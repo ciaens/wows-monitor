@@ -54,7 +54,7 @@
               "fast-xml-parser"
             ],
             "scripts": [
-              "node_modules/file-saver/dist/filesaver.js"
+              "node_modules/file-saver/dist/FileSaver.js"
             ],
             "customWebpackConfig": {
               "path": "./angular.webpack.js"
