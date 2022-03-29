@@ -188,24 +188,28 @@ async function appReady() {
     });
 
     globalShortcut.register('f6', () => {
-      win.loadURL('http://localhost:4200');
+      win.loadURL(url.format({
+        pathname: path.join(__dirname, '../dist/desktop/index.html'),
+        protocol: 'file:',
+        slashes: true
+      }));
     });
 
     require('electron-reload')(__dirname, {
       electron: require(`${__dirname}/../node_modules/electron`)
     });
-    win.loadURL('http://localhost:4200');
 
     win.webContents.openDevTools();
 
-  } else {
-    logger.error(path.join(__dirname, '../dist/desktop/index.html'));
-    win.loadURL(url.format({
-      pathname: path.join(__dirname, '../dist/desktop/index.html'),
-      protocol: 'file:',
-      slashes: true
-    }));
   }
+
+  logger.error(path.join(__dirname, '../dist/desktop/index.html'));
+  win.loadURL(url.format({
+    pathname: path.join(__dirname, '../dist/desktop/index.html'),
+    protocol: 'file:',
+    slashes: true
+  }));
+
   win.on('closed', () => {
     tray.destroy();
     contextMenu = null;

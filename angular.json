@@ -126,17 +126,6 @@
           },
           "defaultConfiguration": ""
         },
-        "serve-desktop": {
-          "builder": "@angular-devkit/build-angular:dev-server",
-          "options": {
-            "browserTarget": "app:build-desktop:dev"
-          },
-          "configurations": {
-            "production": {
-              "browserTarget": "app:build-desktop:production"
-            }
-          }
-        },
         "serve": {
           "builder": "@angular-builders/custom-webpack:dev-server",
           "options": {
