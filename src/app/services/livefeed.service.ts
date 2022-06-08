@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { SettingsService } from '@services/settings.service';
 import { GatewayService } from '@services/gateway.service';
-import { BaseInjection } from '@stewie/framework';
+import { BaseService } from '@stewie/framework';
 import { LivefeedAppModel } from '../generated/models';
 
 @Injectable()
-export class LivefeedService extends BaseInjection {
+export class LivefeedService {
 
   private _items: LivefeedAppModel[] = [];
 
@@ -21,8 +21,8 @@ export class LivefeedService extends BaseInjection {
 
   constructor(
     private settingsService: SettingsService,
-    private signalrService: GatewayService) {
-    super();
+    private signalrService: GatewayService,
+    private base: BaseService) {
 
     this.form.liveUpdate.valueChanges.subscribe(value => this.signalrService.sendSettings({ liveUpdate: value }));
 
@@ -34,8 +34,8 @@ export class LivefeedService extends BaseInjection {
     if (items.length < 0) {
       return;
     }
-    const livefeedConfig = this.settingsService.form.livefeedConfig.model;
-    const clanwarsConfig = this.settingsService.form.clanWarsConfig.model;
+    const livefeedConfig = this.settingsService.form.livefeedConfig.value;
+    const clanwarsConfig = this.settingsService.form.clanWarsConfig.value;
 
     if (clanwarsConfig.onlyShowFavs && clanwarsConfig.favClanIds) {
       items = items.filter(item => clanwarsConfig.favClanIds.includes(item.winnerClanId) || clanwarsConfig.favClanIds.includes(item.looserClanId));
@@ -59,7 +59,7 @@ export class LivefeedService extends BaseInjection {
         count = items.filter(item => clanwarsConfig.favClanIds.includes(item.winnerClanId) || clanwarsConfig.favClanIds.includes(item.looserClanId)).length;
       }
       if (count > 0) {
-        this.uiSuccess('cwFeedUpdated', 1500);
+        this.base.uiSuccess('cwFeedUpdated', 1500);
       }
     }
 

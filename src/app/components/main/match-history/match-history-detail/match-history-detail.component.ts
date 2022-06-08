@@ -1,28 +1,26 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { BaseComponent } from '@components/base.component';
 import { MatchAppModel } from '@generated/models/match-app-model';
 import { TopbarTitleService } from '@services/topbar-title.service';
+import { BaseService } from '@stewie/framework';
 import { map } from 'rxjs/operators';
 
 @Component({
-  templateUrl: './match-history-detail.component.html'
+  templateUrl: './match-history-detail.component.html',
+  providers: [BaseService]
 })
-export class MatchHistoryDetailComponent extends BaseComponent implements OnInit, OnDestroy {
+export class MatchHistoryDetailComponent implements OnDestroy {
 
   matchInfo = this.route.data.pipe(map(data => data.match as MatchAppModel));
 
   constructor(private route: ActivatedRoute,
-              private topbarTitleService: TopbarTitleService) {
-    super();
-    this.matchInfo.pipe(this.untilDestroy()).subscribe(match => topbarTitleService.setMatch(match));
-  }
+              private topbarTitleService: TopbarTitleService,
+              private base: BaseService) {
 
-  ngOnInit(): void {
+    this.matchInfo.pipe(this.base.untilDestroy()).subscribe(match => topbarTitleService.setMatch(match));
   }
 
   ngOnDestroy() {
-    super.ngOnDestroy();
     this.topbarTitleService.setMatch(null);
   }
 }

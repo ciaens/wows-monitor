@@ -1,9 +1,10 @@
 import { LivefeedConfig } from '../models';
-import { AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
-import { StFormControl, StFormGroup, ValidatorGetter } from '@stewie/framework';
+import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
+import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
 
 
-export class LivefeedConfigForm extends StFormGroup<LivefeedConfig> {
+
+export class LivefeedConfigForm extends FormGroup<LivefeedConfig> {
 
   constructor(model: LivefeedConfig | null | undefined, validatorOrOpts?: ValidatorFn | ValidatorFn[] | AbstractControlOptions | null,
               asyncValidator?: AsyncValidatorFn | AsyncValidatorFn[] | null, validatorGetter?: ValidatorGetter) {
@@ -11,11 +12,11 @@ export class LivefeedConfigForm extends StFormGroup<LivefeedConfig> {
   }
   
   protected addControls(model: LivefeedConfig) {
-    this.addControl('liveUpdate', new StFormControl<boolean | null>(model?.liveUpdate, null, null));
-    this.addControl('notification', new StFormControl<boolean | null>(model?.notification, null, null));
-    this.addControl('notificationFavsOnly', new StFormControl<boolean | null>(model?.notificationFavsOnly, null, null));
-    this.addControl('entries', new StFormControl<number | null>(model?.entries, null, null));
-    this.addControl('showFilters', new StFormControl<boolean | null>(model?.showFilters, null, null));
+    this.addControl('liveUpdate', new FormControl<boolean | null | undefined>(model?.liveUpdate, null, null));
+    this.addControl('notification', new FormControl<boolean | null | undefined>(model?.notification, null, null));
+    this.addControl('notificationFavsOnly', new FormControl<boolean | null | undefined>(model?.notificationFavsOnly, null, null));
+    this.addControl('entries', new FormControl<number | null | undefined>(model?.entries, null, null));
+    this.addControl('showFilters', new FormControl<boolean | null | undefined>(model?.showFilters, null, null));
 
     if(this.validatorGetter?.getCustomValidators){
       this.validatorGetter.getCustomValidators(this);
@@ -25,24 +26,16 @@ export class LivefeedConfigForm extends StFormGroup<LivefeedConfig> {
     }
   }
 
-  reset(model?: LivefeedConfig, options?: {
-    onlySelf?: boolean;
-    emitEvent?: boolean;
-  }) {
-      this.liveUpdate?.reset(model ? model?.liveUpdate : null, options);    
-      this.notification?.reset(model ? model?.notification : null, options);    
-      this.notificationFavsOnly?.reset(model ? model?.notificationFavsOnly : null, options);    
-      this.entries?.reset(model ? model?.entries : null, options);    
-      this.showFilters?.reset(model ? model?.showFilters : null, options);    
+  reset(model?: LivefeedConfig | null, options?: Parameters<AbstractControl['reset']>[1]) {
+      this.liveUpdate?.reset(model?.liveUpdate, options);    
+      this.notification?.reset(model?.notification, options);    
+      this.notificationFavsOnly?.reset(model?.notificationFavsOnly, options);    
+      this.entries?.reset(model?.entries, options);    
+      this.showFilters?.reset(model?.showFilters, options);    
     
   }
   
-  setValue(model?: LivefeedConfig, options?: {
-    onlySelf?: boolean;
-    emitEvent?: boolean;
-    emitModelToViewChange?: boolean;
-    emitViewToModelChange?: boolean;
-  }) {
+  setValue(model?: LivefeedConfig | null, options?: Parameters<AbstractControl['setValue']>[1]) {
     this.liveUpdate?.setValue(model?.liveUpdate, options);
     this.notification?.setValue(model?.notification, options);
     this.notificationFavsOnly?.setValue(model?.notificationFavsOnly, options);
@@ -53,36 +46,51 @@ export class LivefeedConfigForm extends StFormGroup<LivefeedConfig> {
 
 
   get liveUpdate() {
-    return this.controls.liveUpdate as StFormControl<boolean | null>;
+    return this.controls.liveUpdate as FormControl<boolean | null | undefined>;
   }
   get notification() {
-    return this.controls.notification as StFormControl<boolean | null>;
+    return this.controls.notification as FormControl<boolean | null | undefined>;
   }
   get notificationFavsOnly() {
-    return this.controls.notificationFavsOnly as StFormControl<boolean | null>;
+    return this.controls.notificationFavsOnly as FormControl<boolean | null | undefined>;
   }
   get entries() {
-    return this.controls.entries as StFormControl<number | null>;
+    return this.controls.entries as FormControl<number | null | undefined>;
   }
   get showFilters() {
-    return this.controls.showFilters as StFormControl<boolean | null>;
+    return this.controls.showFilters as FormControl<boolean | null | undefined>;
   }
 
+  // @ts-ignore
+  set value(value: LivefeedConfig | null){
+    // @ts-ignore
+    super['value'] = value;
+  }
 
-  get model(): LivefeedConfig | null {
-    if (this.returnNull) {
-      return null;
-    }
-
+  // @ts-ignore
+  get value(): LivefeedConfig | null {
     const model = {
-      liveUpdate: this.liveUpdate?.model,
-      notification: this.notification?.model,
-      notificationFavsOnly: this.notificationFavsOnly?.model,
-      entries: this.entries?.model,
-      showFilters: this.showFilters?.model,
+      liveUpdate: this.liveUpdate?.value,
+      notification: this.notification?.value,
+      notificationFavsOnly: this.notificationFavsOnly?.value,
+      entries: this.entries?.value,
+      showFilters: this.showFilters?.value,
       
     } as LivefeedConfig;
     
-    return Object.assign(this.originalModel ?? {}, model);
+    return this.originalModel ? { ...this.originalModel, ...model } : { ...model };
+  }
+
+  getRawValue(): LivefeedConfig | null {
+    const model = {
+      liveUpdate: this.liveUpdate?.getRawValue(),
+      notification: this.notification?.getRawValue(),
+      notificationFavsOnly: this.notificationFavsOnly?.getRawValue(),
+      entries: this.entries?.getRawValue(),
+      showFilters: this.showFilters?.getRawValue(),
+      
+    } as LivefeedConfig;
+    
+    return this.originalModel ? { ...this.originalModel, ...model } : { ...model };
   }
 }

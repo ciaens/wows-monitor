@@ -1,5 +1,5 @@
 <ng-container *ngIf="signalrService.status$ | async; let status">
-  <div class="iconWrapper status-{{status}}" *ngIf="isDesktop || (status == 5)"
+  <div class="iconWrapper status-{{status}}" *ngIf="!base.isBrowser"
        [pTooltip]="(statusText | async) | translate" tooltipPosition="bottom">
     <fa-icon *ngIf="status == 1" [icon]="circleIcon" size="2x" [fixedWidth]="true"></fa-icon>
     <fa-icon *ngIf="status == 2" [icon]="syncIcon" size="2x" [fixedWidth]="true" [spin]="true"></fa-icon>

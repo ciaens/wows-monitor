@@ -1,18 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
-import { faRedo } from '@fortawesome/free-solid-svg-icons';
+import { Router } from '@angular/router';
 import { CwHistoryListService } from '@services/cw-history-list.service';
 
 @Component({
   selector: 'app-history',
   templateUrl: './history.component.html'
 })
-export class HistoryComponent extends BaseComponent implements OnInit {
+export class HistoryComponent implements OnInit {
 
-  faRedo = faRedo;
-
-  constructor(public service: CwHistoryListService) {
-    super();
+  constructor(public service: CwHistoryListService,
+              private router: Router) {
   }
 
   ngOnInit() {

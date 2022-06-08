@@ -50,9 +50,9 @@
 </div>
 
 
-<p-blockUI [blocked]="selectingRegion">
+<p-blockUI #blockUI [blocked]="selectingRegion">
   <button pButton class="region-select-close p-button p-button-rounded p-button-outlined p-button-xl" icon="pi pi-times"
-          (click)="selectingRegion = false">
+          (click)="selectingRegion = false;blockUI.destroyModal()">
   </button>
   <div class="p-grid">
     <div class="p-col-12 p-md-6 p-d-flex p-ai-center p-jc-center">

@@ -52,5 +52,7 @@ export { SignalRModelDummy } from './models/signal-r-model-dummy';
 export { LivefeedAppModel } from './models/livefeed-app-model';
 export { GatewayStatus } from './models/gateway-status';
 export { GatewaySettings } from './models/gateway-settings';
+export { MatchInfoWorkItem } from './models/match-info-work-item';
+export { WorkItemPlayer } from './models/work-item-player';
 export { Arenainfo } from './models/arenainfo';
 export { ArenaInfoVehicle } from './models/arena-info-vehicle';

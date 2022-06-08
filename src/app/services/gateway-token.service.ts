@@ -22,11 +22,11 @@ export class GatewayTokenService {
 
   async getToken() {
     await this.settings.waitForInitialized();
-    let token = this.settings.form.signalRToken.model;
+    let token = this.settings.form.signalRToken.value;
 
     if (!token || (environment.desktop && this.authService.isAuthenticated) || (environment.browser && this.authService.isAuthenticated && !token)) {
       token = await this.webConnect.webConnectToken().toPromise();
-      if (this.settings.form.signalRToken.model != token) {
+      if (this.settings.form.signalRToken.value != token) {
         this.settings.form.signalRToken.setValue(token);
       }
     }

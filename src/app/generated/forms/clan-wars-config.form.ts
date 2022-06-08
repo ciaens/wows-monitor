@@ -1,9 +1,10 @@
 import { ClanLeague, ClanWarsConfig, Region } from '../models';
-import { AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
-import { StFormControl, StFormGroup, ValidatorGetter } from '@stewie/framework';
+import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
+import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
 
 
-export class ClanWarsConfigForm extends StFormGroup<ClanWarsConfig> {
+
+export class ClanWarsConfigForm extends FormGroup<ClanWarsConfig> {
 
   constructor(model: ClanWarsConfig | null | undefined, validatorOrOpts?: ValidatorFn | ValidatorFn[] | AbstractControlOptions | null,
               asyncValidator?: AsyncValidatorFn | AsyncValidatorFn[] | null, validatorGetter?: ValidatorGetter) {
@@ -11,12 +12,12 @@ export class ClanWarsConfigForm extends StFormGroup<ClanWarsConfig> {
   }
   
   protected addControls(model: ClanWarsConfig) {
-    this.addControl('favClanIds', new StFormControl<number[] | null>(model?.favClanIds ?? [], null, null));
-    this.addControl('onlyShowFavs', new StFormControl<boolean | null>(model?.onlyShowFavs, null, null));
-    this.addControl('leagues', new StFormControl<ClanLeague[] | null>(model?.leagues ?? [], null, null));
-    this.addControl('divisions', new StFormControl<number[] | null>(model?.divisions ?? [], null, null));
-    this.addControl('regions', new StFormControl<Region[] | null>(model?.regions ?? [], null, null));
-    this.addControl('season', new StFormControl<number | null>(model?.season, null, null));
+    this.addControl('favClanIds', new FormControl<number[] | null | undefined>(model?.favClanIds ?? [], null, null));
+    this.addControl('onlyShowFavs', new FormControl<boolean | null | undefined>(model?.onlyShowFavs, null, null));
+    this.addControl('leagues', new FormControl<ClanLeague[] | null | undefined>(model?.leagues ?? [], null, null));
+    this.addControl('divisions', new FormControl<number[] | null | undefined>(model?.divisions ?? [], null, null));
+    this.addControl('regions', new FormControl<Region[] | null | undefined>(model?.regions ?? [], null, null));
+    this.addControl('season', new FormControl<number | null | undefined>(model?.season, null, null));
 
     if(this.validatorGetter?.getCustomValidators){
       this.validatorGetter.getCustomValidators(this);
@@ -26,25 +27,17 @@ export class ClanWarsConfigForm extends StFormGroup<ClanWarsConfig> {
     }
   }
 
-  reset(model?: ClanWarsConfig, options?: {
-    onlySelf?: boolean;
-    emitEvent?: boolean;
-  }) {
-      this.favClanIds?.reset(model ? model?.favClanIds ?? [] : null, options);    
-      this.onlyShowFavs?.reset(model ? model?.onlyShowFavs : null, options);    
-      this.leagues?.reset(model ? model?.leagues ?? [] : null, options);    
-      this.divisions?.reset(model ? model?.divisions ?? [] : null, options);    
-      this.regions?.reset(model ? model?.regions ?? [] : null, options);    
-      this.season?.reset(model ? model?.season : null, options);    
+  reset(model?: ClanWarsConfig | null, options?: Parameters<AbstractControl['reset']>[1]) {
+      this.favClanIds?.reset(model?.favClanIds ?? [], options);    
+      this.onlyShowFavs?.reset(model?.onlyShowFavs, options);    
+      this.leagues?.reset(model?.leagues ?? [], options);    
+      this.divisions?.reset(model?.divisions ?? [], options);    
+      this.regions?.reset(model?.regions ?? [], options);    
+      this.season?.reset(model?.season, options);    
     
   }
   
-  setValue(model?: ClanWarsConfig, options?: {
-    onlySelf?: boolean;
-    emitEvent?: boolean;
-    emitModelToViewChange?: boolean;
-    emitViewToModelChange?: boolean;
-  }) {
+  setValue(model?: ClanWarsConfig | null, options?: Parameters<AbstractControl['setValue']>[1]) {
     this.favClanIds?.setValue(model?.favClanIds ?? [], options);
     this.onlyShowFavs?.setValue(model?.onlyShowFavs, options);
     this.leagues?.setValue(model?.leagues ?? [], options);
@@ -56,40 +49,56 @@ export class ClanWarsConfigForm extends StFormGroup<ClanWarsConfig> {
 
 
   get favClanIds() {
-    return this.controls.favClanIds as StFormControl<number[] | null>;
+    return this.controls.favClanIds as FormControl<number[] | null | undefined>;
   }
   get onlyShowFavs() {
-    return this.controls.onlyShowFavs as StFormControl<boolean | null>;
+    return this.controls.onlyShowFavs as FormControl<boolean | null | undefined>;
   }
   get leagues() {
-    return this.controls.leagues as StFormControl<ClanLeague[] | null>;
+    return this.controls.leagues as FormControl<ClanLeague[] | null | undefined>;
   }
   get divisions() {
-    return this.controls.divisions as StFormControl<number[] | null>;
+    return this.controls.divisions as FormControl<number[] | null | undefined>;
   }
   get regions() {
-    return this.controls.regions as StFormControl<Region[] | null>;
+    return this.controls.regions as FormControl<Region[] | null | undefined>;
   }
   get season() {
-    return this.controls.season as StFormControl<number | null>;
+    return this.controls.season as FormControl<number | null | undefined>;
   }
 
+  // @ts-ignore
+  set value(value: ClanWarsConfig | null){
+    // @ts-ignore
+    super['value'] = value;
+  }
 
-  get model(): ClanWarsConfig | null {
-    if (this.returnNull) {
-      return null;
-    }
-
+  // @ts-ignore
+  get value(): ClanWarsConfig | null {
     const model = {
-      favClanIds: this.favClanIds?.model,
-      onlyShowFavs: this.onlyShowFavs?.model,
-      leagues: this.leagues?.model,
-      divisions: this.divisions?.model,
-      regions: this.regions?.model,
-      season: this.season?.model,
+      favClanIds: this.favClanIds?.value,
+      onlyShowFavs: this.onlyShowFavs?.value,
+      leagues: this.leagues?.value,
+      divisions: this.divisions?.value,
+      regions: this.regions?.value,
+      season: this.season?.value,
       
     } as ClanWarsConfig;
     
-    return Object.assign(this.originalModel ?? {}, model);
+    return this.originalModel ? { ...this.originalModel, ...model } : { ...model };
+  }
+
+  getRawValue(): ClanWarsConfig | null {
+    const model = {
+      favClanIds: this.favClanIds?.getRawValue(),
+      onlyShowFavs: this.onlyShowFavs?.getRawValue(),
+      leagues: this.leagues?.getRawValue(),
+      divisions: this.divisions?.getRawValue(),
+      regions: this.regions?.getRawValue(),
+      season: this.season?.getRawValue(),
+      
+    } as ClanWarsConfig;
+    
+    return this.originalModel ? { ...this.originalModel, ...model } : { ...model };
   }
 }

@@ -1,5 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
+import { Component } from '@angular/core';
 import { CwHistoryListService } from '@services/cw-history-list.service';
 import { LivefeedService } from '@services/livefeed.service';
 import { ClanwarsComponent } from '../clanwars.component';
@@ -8,20 +7,12 @@ import { ClanwarsComponent } from '../clanwars.component';
   selector: 'app-livefeed-filter',
   templateUrl: './livefeed-filter.component.html'
 })
-export class LivefeedFilterComponent extends BaseComponent implements OnInit, OnDestroy {
+export class LivefeedFilterComponent {
 
   constructor(
     public clanwars: ClanwarsComponent,
     public service: LivefeedService,
     public cwService: CwHistoryListService
   ) {
-    super();
-  }
-
-  ngOnInit() {
-  }
-
-  ngOnDestroy() {
-    super.ngOnDestroy();
   }
 }

@@ -1,5 +1,5 @@
 import { Component, HostBinding, HostListener, Input, OnInit } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
+import { Router } from '@angular/router';
 import { faStar as faStar } from '@fortawesome/free-regular-svg-icons';
 import { faCaretDown, faCaretUp, faSort, faStar as faStarSolid, IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { CwClanAppModel, CwHistoryEntryAppModel } from '@generated/models';
@@ -8,7 +8,7 @@ import { CwClanAppModel, CwHistoryEntryAppModel } from '@generated/models';
   selector: 'app-match-item-team',
   templateUrl: './match-item-team.component.html'
 })
-export class MatchItemTeamComponent extends BaseComponent implements OnInit {
+export class MatchItemTeamComponent implements OnInit {
 
   faStarSolid = faStarSolid;
   faStar = faStar;
@@ -34,8 +34,8 @@ export class MatchItemTeamComponent extends BaseComponent implements OnInit {
   globalRankIcon: IconDefinition;
   regionRankIcon: IconDefinition;
 
-  constructor() {
-    super();
+  constructor(private router: Router) {
+
   }
 
 

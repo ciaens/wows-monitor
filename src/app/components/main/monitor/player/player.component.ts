@@ -1,20 +1,22 @@
-import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Optional, Output, SecurityContext, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, Optional, Output, SecurityContext } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { BaseComponent } from '@components/base.component';
 import { PlayerAppModel, PlayerBackgrounds, PlayerBackgroundsMode, StatType } from '@generated/models';
 import { ScreenshotService } from '@services/desktop/screenshot.service';
 import { SettingsService } from '@services/settings.service';
-import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
+import { InputObservable } from '@stewie/framework';
+import { combineLatest, Observable } from 'rxjs';
 import { map, shareReplay, startWith } from 'rxjs/operators';
 
 @Component({
   selector: 'app-player',
   templateUrl: './player.component.html'
 })
-export class PlayerComponent extends BaseComponent implements OnInit, OnChanges {
+export class PlayerComponent {
 
   @Input()
-  playerInput: PlayerAppModel;
+  @InputObservable()
+  player: PlayerAppModel;
+  player$!: Observable<PlayerAppModel>;
 
   @Input()
   cw: boolean;
@@ -31,60 +33,43 @@ export class PlayerComponent extends BaseComponent implements OnInit, OnChanges 
   @Output()
   clickPlayer = new EventEmitter();
 
-  backgroundColor: Observable<string>;
-  borderColor: Observable<string>;
-  borderEnabled: Observable<boolean>;
+  private colorObs$ = combineLatest([
+    this.settings.form.monitorConfig.playerBackgrounds.valueChanges.pipe(startWith(this.settings.form.monitorConfig.playerBackgrounds.value)),
+    this.settings.form.monitorConfig.playerBackgroundsMode.valueChanges.pipe(startWith(this.settings.form.monitorConfig.playerBackgroundsMode.value)),
+    this.settings.form.monitorConfig.soloStats.valueChanges.pipe(startWith(this.settings.form.monitorConfig.soloStats.value)),
+    this.player$
+  ]).pipe(map(arr => {
+    const playerBackgrounds = arr[0];
+    const playerBackgroundsMode = arr[1];
+    const soloStats = arr[2];
+    const player = arr[3];
 
-  public player$ = new BehaviorSubject<PlayerAppModel>(null);
-  public config = this.settings.form.monitorConfig.model;
+    const color = this.getColor(playerBackgroundsMode, playerBackgrounds, player, soloStats);
+
+    return {
+      background: playerBackgroundsMode === PlayerBackgroundsMode.Background
+        ? this.sanitizer.sanitize(SecurityContext.STYLE, color + '28')
+        : '',
+      border: playerBackgroundsMode === PlayerBackgroundsMode.Border
+        ? this.sanitizer.sanitize(SecurityContext.STYLE, color + '99')
+        : '#FFF',
+      borderEnabled: playerBackgroundsMode === PlayerBackgroundsMode.Border
+    };
+  }), shareReplay(1));
+
+  backgroundColor$ = this.colorObs$.pipe(map(d => d.background));
+  borderColor$ = this.colorObs$.pipe(map(d => d.border));
+  borderEnabled$ = this.colorObs$.pipe(map(d => d.borderEnabled));
+
+  config = this.settings.form.monitorConfig.value;
 
   constructor(public el: ElementRef,
               private sanitizer: DomSanitizer,
               public settings: SettingsService,
               @Optional() public screenshotService: ScreenshotService) {
-    super();
+
   }
 
-  ngOnInit() {
-    this.initColors();
-  }
-
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes['playerInput']) {
-      this.player$.next(changes['playerInput'].currentValue);
-    }
-  }
-
-  private initColors() {
-
-    const obs = combineLatest([
-      this.settings.form.monitorConfig.playerBackgrounds.valueChanges.pipe(startWith(this.settings.form.monitorConfig.playerBackgrounds.value)),
-      this.settings.form.monitorConfig.playerBackgroundsMode.valueChanges.pipe(startWith(this.settings.form.monitorConfig.playerBackgroundsMode.value)),
-      this.settings.form.monitorConfig.soloStats.valueChanges.pipe(startWith(this.settings.form.monitorConfig.soloStats.value)),
-      this.player$
-    ]).pipe(this.untilDestroy(), map(arr => {
-      const playerBackgrounds = arr[0];
-      const playerBackgroundsMode = arr[1];
-      const soloStats = arr[2];
-      const player = arr[3];
-
-      const color = this.getColor(playerBackgroundsMode, playerBackgrounds, player, soloStats);
-
-      return {
-        background: playerBackgroundsMode === PlayerBackgroundsMode.Background
-          ? this.sanitizer.sanitize(SecurityContext.STYLE, color + '28')
-          : '',
-        border: playerBackgroundsMode === PlayerBackgroundsMode.Border
-          ? this.sanitizer.sanitize(SecurityContext.STYLE, color + '99')
-          : '#FFF',
-        borderEnabled: playerBackgroundsMode === PlayerBackgroundsMode.Border
-      };
-    }), shareReplay(1));
-
-    this.backgroundColor = obs.pipe(map(d => d.background));
-    this.borderColor = obs.pipe(map(d => d.border));
-    this.borderEnabled = obs.pipe(map(d => d.borderEnabled));
-  }
 
   private getColor(playerBackgroundsMode: PlayerBackgroundsMode, playerBackgrounds: PlayerBackgrounds, player: PlayerAppModel, soloStats: StatType[]) {
 

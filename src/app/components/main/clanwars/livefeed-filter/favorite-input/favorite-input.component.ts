@@ -1,13 +1,12 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { BaseComponent } from '@components/base.component';
 
 @Component({
   selector: 'app-favorite-input',
   templateUrl: './favorite-input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class FavoriteInputComponent extends BaseComponent implements OnInit {
+export class FavoriteInputComponent implements OnInit {
 
   @Input()
   control: FormControl;
@@ -15,7 +14,6 @@ export class FavoriteInputComponent extends BaseComponent implements OnInit {
   array = [];
 
   constructor(public cd: ChangeDetectorRef) {
-    super();
   }
 
   ngOnInit() {

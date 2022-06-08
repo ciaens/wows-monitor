@@ -1,5 +1,4 @@
 import { Component, OnInit, Optional } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
 import { SettingsService } from '@services/settings.service';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 
@@ -7,12 +6,11 @@ import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
   selector: 'app-analytics-info',
   templateUrl: './analytics-info.component.html'
 })
-export class AnalyticsInfoComponent extends BaseComponent implements OnInit {
+export class AnalyticsInfoComponent implements OnInit {
 
   constructor(@Optional() public ref: DynamicDialogRef,
               @Optional() private dialogConfig: DynamicDialogConfig,
               private settingsService: SettingsService) {
-    super();
   }
 
   ngOnInit() {

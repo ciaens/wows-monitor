@@ -2,8 +2,8 @@
 
 <div class="input-wrap p-fluid p-mb-4">
   <div class="p-inputgroup">
-    <input pInputText [title]="settingsService.form.mainClient.model" type="text" [disabled]="true"
-           [value]="settingsService.form.mainClient.model">
+    <input pInputText [title]="settingsService.form.mainClient.value" type="text" [disabled]="true"
+           [value]="settingsService.form.mainClient.value">
     <button pButton type="button" icon="pi pi-folder" (click)="pickPath()"></button>
   </div>
 </div>
@@ -13,7 +13,7 @@
     <p-dropdown [options]="options" [formControl]="settingsService.form.selectedDirectory" appendTo="body"></p-dropdown>
   </div>
 </ng-container>
-<ng-container *ngIf="additionalInformation | async;let info">
+<ng-container *ngIf="additionalInformation$ | async;let info">
   <h3>{{'pathPicker.additionalInfo.title' | translate}}</h3>
   <table>
     <tbody>

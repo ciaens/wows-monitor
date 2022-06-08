@@ -1,25 +1,25 @@
 import { Injectable } from '@angular/core';
 import { HistoryListRequestForm } from '@generated/forms/history-list-request.form';
-import { CwMatchAppModel } from '@generated/models';
+import { CwMatchAppModel, HistoryListRequest } from '@generated/models';
 import { ClansService } from '@generated/services';
 import { SettingsService } from '@services/settings.service';
 import { BaseListService } from '@stewie/framework';
 import { startWith } from 'rxjs/operators';
 
 @Injectable()
-export class CwHistoryListService extends BaseListService<CwMatchAppModel, HistoryListRequestForm> {
+export class CwHistoryListService extends BaseListService<CwMatchAppModel, HistoryListRequest, HistoryListRequestForm> {
 
   constructor(private settingsService: SettingsService,
               private clansService: ClansService) {
     super(request => clansService.clansHistory({ body: request }), () => {
       const form = new HistoryListRequestForm({
         pageSize: 25,
-        regions: settingsService.form.clanWarsConfig.regions.model,
-        divisions: settingsService.form.clanWarsConfig.divisions.model,
-        leagues: settingsService.form.clanWarsConfig.leagues.model,
-        season: settingsService.form.clanWarsConfig.season.model,
-        clanIds: settingsService.form.clanWarsConfig.favClanIds.model,
-        filterClanIds: settingsService.form.clanWarsConfig.onlyShowFavs.model
+        regions: settingsService.form.clanWarsConfig.regions.value,
+        divisions: settingsService.form.clanWarsConfig.divisions.value,
+        leagues: settingsService.form.clanWarsConfig.leagues.value,
+        season: settingsService.form.clanWarsConfig.season.value,
+        clanIds: settingsService.form.clanWarsConfig.favClanIds.value,
+        filterClanIds: settingsService.form.clanWarsConfig.onlyShowFavs.value
       });
 
       form.regions.valueChanges.subscribe(v => settingsService.form.clanWarsConfig.regions.setValue(v));
@@ -28,15 +28,17 @@ export class CwHistoryListService extends BaseListService<CwMatchAppModel, Histo
       form.season.valueChanges.subscribe(v => settingsService.form.clanWarsConfig.season.setValue(v));
       form.clanIds.valueChanges.subscribe(v => settingsService.form.clanWarsConfig.favClanIds.setValue(v));
       form.filterClanIds.valueChanges.pipe(startWith(form.filterClanIds.value)).subscribe(v => {
-        if(v){
-          form.clanIds.enable({emitEvent: false});
-        } else{
-          form.clanIds.disable({emitEvent: false, returnNull: true});
+        if (v) {
+          form.clanIds.enable({ emitEvent: false });
+        } else {
+          form.clanIds.disable({ emitEvent: false });
         }
-        settingsService.form.clanWarsConfig.onlyShowFavs.setValue(v)
+        settingsService.form.clanWarsConfig.onlyShowFavs.setValue(v);
       });
 
       return form;
     }, true);
+
+    this.firstLazyLoad = false;
   }
 }

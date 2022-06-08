@@ -1,11 +1,11 @@
 /* tslint:disable */
 /* eslint-disable */
 export enum MatchGroup {
-  PVE = 'PVE',
-  PVP = 'PVP',
-  COOPERATIVE = 'COOPERATIVE',
-  RANKED = 'RANKED',
-  CLAN = 'CLAN',
-  BRAWL = 'BRAWL',
-  EVENT = 'EVENT'
+  PVE = 0,
+  PVP = 1,
+  COOPERATIVE = 2,
+  RANKED = 3,
+  CLAN = 4,
+  BRAWL = 5,
+  EVENT = 6
 }

@@ -1,14 +1,12 @@
 import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { HistoryResolver } from '@components/main/clanwars/history/history.resolver';
-import { StRoutes } from '@stewie/framework';
+import { RouterModule, Routes } from '@angular/router';
 import { ClanwarsComponent } from './clanwars.component';
 import { HistoryClanComponent } from './history/history-clan/history-clan.component';
 import { HistoryClanResolver } from './history/history-clan/history-clan.resolver';
 import { HistoryComponent } from './history/history.component';
 import { LivefeedComponent } from './livefeed/livefeed.component';
 
-const routes: StRoutes = [
+const routes: Routes = [
   {
     path: '',
     component: ClanwarsComponent,
@@ -26,8 +24,7 @@ const routes: StRoutes = [
         path: ':clanId',
         component: HistoryClanComponent,
         resolve: {
-          clan: HistoryClanResolver,
-          history: HistoryResolver
+          clan: HistoryClanResolver
         },
         data: {
           meta: {
@@ -39,8 +36,7 @@ const routes: StRoutes = [
         path: ':clanId/:season',
         component: HistoryClanComponent,
         resolve: {
-          clan: HistoryClanResolver,
-          history: HistoryResolver
+          clan: HistoryClanResolver
         },
         data: {
           meta: {
@@ -51,9 +47,6 @@ const routes: StRoutes = [
       {
         path: '',
         component: HistoryComponent,
-        resolve: {
-          history: HistoryResolver
-        },
         data: {
           meta: {
             title: 'meta.clanwars.title'

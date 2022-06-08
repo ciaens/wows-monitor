@@ -1,9 +1,10 @@
 import { ConfigtoolConfig } from '../models';
-import { AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
-import { StFormControl, StFormGroup, ValidatorGetter } from '@stewie/framework';
+import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
+import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
 
 
-export class ConfigtoolConfigForm extends StFormGroup<ConfigtoolConfig> {
+
+export class ConfigtoolConfigForm extends FormGroup<ConfigtoolConfig> {
 
   constructor(model: ConfigtoolConfig | null | undefined, validatorOrOpts?: ValidatorFn | ValidatorFn[] | AbstractControlOptions | null,
               asyncValidator?: AsyncValidatorFn | AsyncValidatorFn[] | null, validatorGetter?: ValidatorGetter) {
@@ -11,16 +12,16 @@ export class ConfigtoolConfigForm extends StFormGroup<ConfigtoolConfig> {
   }
   
   protected addControls(model: ConfigtoolConfig) {
-    this.addControl('clientPaths', new StFormControl<string[] | null>(model?.clientPaths ?? [], null, null));
-    this.addControl('maxFrameRate', new StFormControl<number | null>(model?.maxFrameRate, null, null));
-    this.addControl('cacheEffectsEnabled', new StFormControl<boolean | null>(model?.cacheEffectsEnabled, null, null));
-    this.addControl('cacheEffects', new StFormControl<boolean | null>(model?.cacheEffects, null, null));
-    this.addControl('streamCacheSizeKBEnabled', new StFormControl<boolean | null>(model?.streamCacheSizeKBEnabled, null, null));
-    this.addControl('streamCacheSizeKB', new StFormControl<number | null>(model?.streamCacheSizeKB, null, null));
-    this.addControl('maxReplaysToSaveEnabled', new StFormControl<boolean | null>(model?.maxReplaysToSaveEnabled, null, null));
-    this.addControl('maxReplaysToSave', new StFormControl<number | null>(model?.maxReplaysToSave, null, null));
-    this.addControl('versionedReplaysEnabled', new StFormControl<boolean | null>(model?.versionedReplaysEnabled, null, null));
-    this.addControl('versionedReplays', new StFormControl<boolean | null>(model?.versionedReplays, null, null));
+    this.addControl('clientPaths', new FormControl<string[] | null | undefined>(model?.clientPaths ?? [], null, null));
+    this.addControl('maxFrameRate', new FormControl<number | null | undefined>(model?.maxFrameRate, null, null));
+    this.addControl('cacheEffectsEnabled', new FormControl<boolean | null | undefined>(model?.cacheEffectsEnabled, null, null));
+    this.addControl('cacheEffects', new FormControl<boolean | null | undefined>(model?.cacheEffects, null, null));
+    this.addControl('streamCacheSizeKBEnabled', new FormControl<boolean | null | undefined>(model?.streamCacheSizeKBEnabled, null, null));
+    this.addControl('streamCacheSizeKB', new FormControl<number | null | undefined>(model?.streamCacheSizeKB, null, null));
+    this.addControl('maxReplaysToSaveEnabled', new FormControl<boolean | null | undefined>(model?.maxReplaysToSaveEnabled, null, null));
+    this.addControl('maxReplaysToSave', new FormControl<number | null | undefined>(model?.maxReplaysToSave, null, null));
+    this.addControl('versionedReplaysEnabled', new FormControl<boolean | null | undefined>(model?.versionedReplaysEnabled, null, null));
+    this.addControl('versionedReplays', new FormControl<boolean | null | undefined>(model?.versionedReplays, null, null));
 
     if(this.validatorGetter?.getCustomValidators){
       this.validatorGetter.getCustomValidators(this);
@@ -30,29 +31,21 @@ export class ConfigtoolConfigForm extends StFormGroup<ConfigtoolConfig> {
     }
   }
 
-  reset(model?: ConfigtoolConfig, options?: {
-    onlySelf?: boolean;
-    emitEvent?: boolean;
-  }) {
-      this.clientPaths?.reset(model ? model?.clientPaths ?? [] : null, options);    
-      this.maxFrameRate?.reset(model ? model?.maxFrameRate : null, options);    
-      this.cacheEffectsEnabled?.reset(model ? model?.cacheEffectsEnabled : null, options);    
-      this.cacheEffects?.reset(model ? model?.cacheEffects : null, options);    
-      this.streamCacheSizeKBEnabled?.reset(model ? model?.streamCacheSizeKBEnabled : null, options);    
-      this.streamCacheSizeKB?.reset(model ? model?.streamCacheSizeKB : null, options);    
-      this.maxReplaysToSaveEnabled?.reset(model ? model?.maxReplaysToSaveEnabled : null, options);    
-      this.maxReplaysToSave?.reset(model ? model?.maxReplaysToSave : null, options);    
-      this.versionedReplaysEnabled?.reset(model ? model?.versionedReplaysEnabled : null, options);    
-      this.versionedReplays?.reset(model ? model?.versionedReplays : null, options);    
+  reset(model?: ConfigtoolConfig | null, options?: Parameters<AbstractControl['reset']>[1]) {
+      this.clientPaths?.reset(model?.clientPaths ?? [], options);    
+      this.maxFrameRate?.reset(model?.maxFrameRate, options);    
+      this.cacheEffectsEnabled?.reset(model?.cacheEffectsEnabled, options);    
+      this.cacheEffects?.reset(model?.cacheEffects, options);    
+      this.streamCacheSizeKBEnabled?.reset(model?.streamCacheSizeKBEnabled, options);    
+      this.streamCacheSizeKB?.reset(model?.streamCacheSizeKB, options);    
+      this.maxReplaysToSaveEnabled?.reset(model?.maxReplaysToSaveEnabled, options);    
+      this.maxReplaysToSave?.reset(model?.maxReplaysToSave, options);    
+      this.versionedReplaysEnabled?.reset(model?.versionedReplaysEnabled, options);    
+      this.versionedReplays?.reset(model?.versionedReplays, options);    
     
   }
   
-  setValue(model?: ConfigtoolConfig, options?: {
-    onlySelf?: boolean;
-    emitEvent?: boolean;
-    emitModelToViewChange?: boolean;
-    emitViewToModelChange?: boolean;
-  }) {
+  setValue(model?: ConfigtoolConfig | null, options?: Parameters<AbstractControl['setValue']>[1]) {
     this.clientPaths?.setValue(model?.clientPaths ?? [], options);
     this.maxFrameRate?.setValue(model?.maxFrameRate, options);
     this.cacheEffectsEnabled?.setValue(model?.cacheEffectsEnabled, options);
@@ -68,56 +61,76 @@ export class ConfigtoolConfigForm extends StFormGroup<ConfigtoolConfig> {
 
 
   get clientPaths() {
-    return this.controls.clientPaths as StFormControl<string[] | null>;
+    return this.controls.clientPaths as FormControl<string[] | null | undefined>;
   }
   get maxFrameRate() {
-    return this.controls.maxFrameRate as StFormControl<number | null>;
+    return this.controls.maxFrameRate as FormControl<number | null | undefined>;
   }
   get cacheEffectsEnabled() {
-    return this.controls.cacheEffectsEnabled as StFormControl<boolean | null>;
+    return this.controls.cacheEffectsEnabled as FormControl<boolean | null | undefined>;
   }
   get cacheEffects() {
-    return this.controls.cacheEffects as StFormControl<boolean | null>;
+    return this.controls.cacheEffects as FormControl<boolean | null | undefined>;
   }
   get streamCacheSizeKBEnabled() {
-    return this.controls.streamCacheSizeKBEnabled as StFormControl<boolean | null>;
+    return this.controls.streamCacheSizeKBEnabled as FormControl<boolean | null | undefined>;
   }
   get streamCacheSizeKB() {
-    return this.controls.streamCacheSizeKB as StFormControl<number | null>;
+    return this.controls.streamCacheSizeKB as FormControl<number | null | undefined>;
   }
   get maxReplaysToSaveEnabled() {
-    return this.controls.maxReplaysToSaveEnabled as StFormControl<boolean | null>;
+    return this.controls.maxReplaysToSaveEnabled as FormControl<boolean | null | undefined>;
   }
   get maxReplaysToSave() {
-    return this.controls.maxReplaysToSave as StFormControl<number | null>;
+    return this.controls.maxReplaysToSave as FormControl<number | null | undefined>;
   }
   get versionedReplaysEnabled() {
-    return this.controls.versionedReplaysEnabled as StFormControl<boolean | null>;
+    return this.controls.versionedReplaysEnabled as FormControl<boolean | null | undefined>;
   }
   get versionedReplays() {
-    return this.controls.versionedReplays as StFormControl<boolean | null>;
+    return this.controls.versionedReplays as FormControl<boolean | null | undefined>;
   }
 
+  // @ts-ignore
+  set value(value: ConfigtoolConfig | null){
+    // @ts-ignore
+    super['value'] = value;
+  }
 
-  get model(): ConfigtoolConfig | null {
-    if (this.returnNull) {
-      return null;
-    }
-
+  // @ts-ignore
+  get value(): ConfigtoolConfig | null {
     const model = {
-      clientPaths: this.clientPaths?.model,
-      maxFrameRate: this.maxFrameRate?.model,
-      cacheEffectsEnabled: this.cacheEffectsEnabled?.model,
-      cacheEffects: this.cacheEffects?.model,
-      streamCacheSizeKBEnabled: this.streamCacheSizeKBEnabled?.model,
-      streamCacheSizeKB: this.streamCacheSizeKB?.model,
-      maxReplaysToSaveEnabled: this.maxReplaysToSaveEnabled?.model,
-      maxReplaysToSave: this.maxReplaysToSave?.model,
-      versionedReplaysEnabled: this.versionedReplaysEnabled?.model,
-      versionedReplays: this.versionedReplays?.model,
+      clientPaths: this.clientPaths?.value,
+      maxFrameRate: this.maxFrameRate?.value,
+      cacheEffectsEnabled: this.cacheEffectsEnabled?.value,
+      cacheEffects: this.cacheEffects?.value,
+      streamCacheSizeKBEnabled: this.streamCacheSizeKBEnabled?.value,
+      streamCacheSizeKB: this.streamCacheSizeKB?.value,
+      maxReplaysToSaveEnabled: this.maxReplaysToSaveEnabled?.value,
+      maxReplaysToSave: this.maxReplaysToSave?.value,
+      versionedReplaysEnabled: this.versionedReplaysEnabled?.value,
+      versionedReplays: this.versionedReplays?.value,
       
     } as ConfigtoolConfig;
     
-    return Object.assign(this.originalModel ?? {}, model);
+    return this.originalModel ? { ...this.originalModel, ...model } : { ...model };
+  }
+
+  getRawValue(): ConfigtoolConfig | null {
+    const model = {
+      clientPaths: this.clientPaths?.getRawValue(),
+      maxFrameRate: this.maxFrameRate?.getRawValue(),
+      cacheEffectsEnabled: this.cacheEffectsEnabled?.getRawValue(),
+      cacheEffects: this.cacheEffects?.getRawValue(),
+      streamCacheSizeKBEnabled: this.streamCacheSizeKBEnabled?.getRawValue(),
+      streamCacheSizeKB: this.streamCacheSizeKB?.getRawValue(),
+      maxReplaysToSaveEnabled: this.maxReplaysToSaveEnabled?.getRawValue(),
+      maxReplaysToSave: this.maxReplaysToSave?.getRawValue(),
+      versionedReplaysEnabled: this.versionedReplaysEnabled?.getRawValue(),
+      versionedReplays: this.versionedReplays?.getRawValue(),
+      
+    } as ConfigtoolConfig;
+    
+    return this.originalModel ? { ...this.originalModel, ...model } : { ...model };
   }
 }

@@ -1,5 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
+import { Component, Input } from '@angular/core';
 import { ClanRatingAppModel } from '@generated/models';
 import { Region } from '@generated/models/region';
 
@@ -7,7 +6,7 @@ import { Region } from '@generated/models/region';
   selector: 'app-team-overlay-rating',
   templateUrl: './team-overlay-rating.component.html'
 })
-export class TeamOverlayRatingComponent extends BaseComponent implements OnInit {
+export class TeamOverlayRatingComponent {
 
   @Input()
   rating: ClanRatingAppModel;
@@ -19,10 +18,7 @@ export class TeamOverlayRatingComponent extends BaseComponent implements OnInit 
   leading: boolean;
 
   constructor() {
-    super();
-  }
 
-  ngOnInit(): void {
   }
 
 }

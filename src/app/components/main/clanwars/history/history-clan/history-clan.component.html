@@ -1,5 +1,5 @@
 <p-card>
-  <div *ngIf="routeClan | async; let clan">
+  <div *ngIf="clan$ | async; let clan">
     <div class="p-d-flex p-ai-start p-jc-between p-mb-2">
       <div>
         <a (click)="back()" class="p-mb-1">
@@ -31,16 +31,19 @@
       </div>
     </div>
 
-    <p-paginator [rows]="service.form.pageSize.value" [first]="service.primeNgFirst" [totalRecords]="service.result?.totalCount"
+    <p-paginator [rows]="service.form.pageSize.value" [first]="service.primeNgFirst" [totalRecords]="(service.result$ | async)?.totalCount"
                  [rowsPerPageOptions]="[25, 50,75 ,100]" (onPageChange)="service.primeNgLazyLoad($event)">
     </p-paginator>
   </div>
 </p-card>
-<div *ngFor="let item of service.result?.items">
-  <p-card class="no-padding">
-    <app-match-item [match]="item" [clanId]="service.form.clanId.value" class="p-flex-grow"></app-match-item>
-  </p-card>
-</div>
-<p-paginator [rows]="service.form.pageSize.value" [first]="service.primeNgFirst" [totalRecords]="service.result?.totalCount"
-             [rowsPerPageOptions]="[25, 50,75 ,100]" (onPageChange)="service.primeNgLazyLoad($event)">
-</p-paginator>
+<ng-container *ngIf="service.result$ | async as result">
+  <div *ngFor="let item of result?.items">
+    <p-card class="no-padding">
+      <app-match-item [match]="item" [clanId]="service.form.clanId.value" class="p-flex-grow"></app-match-item>
+    </p-card>
+  </div>
+  <p-paginator [rows]="service.form.pageSize.value" [first]="service.primeNgFirst" [totalRecords]="result?.totalCount"
+               [rowsPerPageOptions]="[25, 50,75 ,100]" (onPageChange)="service.primeNgLazyLoad($event)">
+  </p-paginator>
+</ng-container>
+

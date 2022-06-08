@@ -12,9 +12,6 @@ export class MatchHistoryResolver implements Resolve<IPagedResult<MatchListAppMo
   }
 
   resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<IPagedResult<MatchListAppModel>> {
-    if (this.listService.result == null) {
-      this.listService.primeNgLazyLoad(null);
-    }
     return this.listService.getResolveObservable(true);
   }
 }

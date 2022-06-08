@@ -19,7 +19,7 @@ specifiers:
   '@angular/router': 13.3.11
   '@angular/service-worker': 13.3.11
   '@biesbjerg/ngx-translate-extract-marker': ~1.0.0
-  '@fortawesome/angular-fontawesome': ^0.11.0
+  '@fortawesome/angular-fontawesome': ^0.10.2
   '@fortawesome/fontawesome-svg-core': ^6.1.1
   '@fortawesome/free-brands-svg-icons': ^6.1.1
   '@fortawesome/free-regular-svg-icons': ^6.1.1
@@ -29,7 +29,7 @@ specifiers:
   '@ngx-loading-bar/router': ~6.0.2
   '@ngx-translate/core': ^14.0.0
   '@ngx-translate/http-loader': ^7.0.0
-  '@stewie/framework': ^1.0.506
+  '@stewie/framework': ^1.0.507
   '@stewie/meta': ^1.0.0
   '@stewieoo/ng-openapi-gen': ^0.19.2
   '@stewieoo/ngx-translate-extract': ~8.0.0
@@ -77,7 +77,7 @@ dependencies:
   '@angular/pwa': 13.3.7
   '@angular/router': 13.3.11_k5i434uah3ayhhpzgo76tjk2ai
   '@angular/service-worker': 13.3.11_ve2xnktmvxgo5glgd6utpzcxwq
-  '@fortawesome/angular-fontawesome': 0.11.0_uvcyuhs5rmk3zrlhk2zlead5bi
+  '@fortawesome/angular-fontawesome': 0.10.2_uvcyuhs5rmk3zrlhk2zlead5bi
   '@fortawesome/fontawesome-svg-core': 6.1.1
   '@fortawesome/free-brands-svg-icons': 6.1.1
   '@fortawesome/free-regular-svg-icons': 6.1.1
@@ -85,7 +85,7 @@ dependencies:
   '@ngx-loading-bar/core': 6.0.2_hbsdgte7ya5ovm5v7ok3i5du5e
   '@ngx-loading-bar/http-client': 6.0.2_6fqrnubsgllhabviwxmap4il3a
   '@ngx-loading-bar/router': 6.0.2_yfffp4uvuudakkg6ooy3rrgn3y
-  '@stewie/framework': 1.0.506_l2l6elg44fw6zzr54vnp2r6g6m
+  '@stewie/framework': 1.0.507_l2l6elg44fw6zzr54vnp2r6g6m
   '@stewie/meta': 1.0.9_mfynynpqhigf5dhfd42mlqooba
   '@stewieoo/signalr': 5.0.7
   '@zxing/ngx-scanner': 3.5.0_jq6bhzx5v7n4t6kgy5ftw3sjii
@@ -1831,8 +1831,8 @@ packages:
       - supports-color
     dev: true
 
-  /@fortawesome/angular-fontawesome/0.11.0_uvcyuhs5rmk3zrlhk2zlead5bi:
-    resolution: {integrity: sha512-/WbG9s83dmZn2FBkCN6IjlhODmMUbkzkMxPjFokKKprlB7QXR047avG3xDTfxPJEcLDGNQmdX/vbsEhoT36/bA==}
+  /@fortawesome/angular-fontawesome/0.10.2_uvcyuhs5rmk3zrlhk2zlead5bi:
+    resolution: {integrity: sha512-VxsCAo2lK74KwD236AKAhGpiethfz9yqCViIG2iRAZqgNmuZ6ihwumjbLW32n6hV4fFvCqLcHmpngoEl3TNiOg==}
     peerDependencies:
       '@fortawesome/fontawesome-svg-core': ~1.2.27 || ~1.3.0-beta2 || ^6.1.0
     dependencies:
@@ -2162,8 +2162,8 @@ packages:
     engines: {node: '>=6'}
     dev: true
 
-  /@stewie/framework/1.0.506_l2l6elg44fw6zzr54vnp2r6g6m:
-    resolution: {integrity: sha1-FYb6ixb1ucwN+N7pmZJTJcuSFzs=}
+  /@stewie/framework/1.0.507_l2l6elg44fw6zzr54vnp2r6g6m:
+    resolution: {integrity: sha1-RZjkyjYta2tN9MFdmciiXGvk8ww=}
     hasBin: true
     peerDependencies:
       '@angular/common': ^13.0.0

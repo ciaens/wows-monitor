@@ -3,10 +3,10 @@
   'last': last,
   'first': first,
   'me': player.relation == 0,
-  'border-mode': borderEnabled | async
+  'border-mode': borderEnabled$ | async
 }" [ngStyle]="{
-  backgroundColor: backgroundColor | async,
-  borderColor: borderColor | async
+  backgroundColor: backgroundColor$ | async,
+  borderColor: borderColor$ | async
 }" *ngIf="player$ | async; let player">
   <div class="info-wrapper" (click)="clickPlayer.emit($event)"
        [ngClass]="{

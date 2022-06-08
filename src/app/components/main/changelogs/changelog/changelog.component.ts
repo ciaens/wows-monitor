@@ -1,54 +1,32 @@
-import { Component, Input, OnChanges, OnDestroy, Optional, SimpleChanges } from '@angular/core';
-import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { Subscription } from 'rxjs';
-import { ChangelogAppModel } from '@generated/models';
+import { Component, Input, Optional } from '@angular/core';
 import { ChangelogService } from '@generated/services';
-import { BaseComponent } from '@components/base.component';
+import { filterNotNull, InputObservable, shareReplayRefCount, switchMapCatchError } from '@stewie/framework';
+import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { BehaviorSubject, merge, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-changelog',
   templateUrl: './changelog.component.html'
 })
-export class ChangelogComponent extends BaseComponent implements OnChanges, OnDestroy {
+export class ChangelogComponent {
+
+  private dialogId$ = new BehaviorSubject<number | null>(null);
 
   @Input()
+  @InputObservable()
   id: number;
+  id$!: Observable<number>;
 
-  changelog: ChangelogAppModel;
-
-  private changelogSubscription: Subscription;
+  changelog$ = merge(this.id$, this.dialogId$)
+    .pipe(filterNotNull(), switchMapCatchError(id => this.changelogService.changelogDetail({ id })), shareReplayRefCount(1));
 
   constructor(
     @Optional() public ref: DynamicDialogRef,
     @Optional() private dialogConfig: DynamicDialogConfig,
     private changelogService: ChangelogService
   ) {
-    super();
-
     if (this.dialogConfig) {
-      this.loadChangelog(this.dialogConfig.data.changelog);
+      this.dialogId$.next(this.dialogConfig.data.changelog as number);
     }
-  }
-
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes.id && changes.id.currentValue) {
-      if (this.changelogSubscription) {
-        this.changelogSubscription.unsubscribe();
-      }
-
-      this.changelogSubscription = this.changelogService.changelogDetail({ id: changes.id.currentValue })
-        .pipe(this.untilDestroy())
-        .subscribe(c => {
-          this.loadChangelog(c);
-        });
-    }
-  }
-
-  private loadChangelog(changelog: ChangelogAppModel) {
-    this.changelog = changelog;
-  }
-
-  ngOnDestroy() {
-    super.ngOnDestroy();
   }
 }

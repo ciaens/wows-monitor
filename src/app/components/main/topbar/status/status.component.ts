@@ -1,12 +1,11 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
-import { BaseComponent } from '@components/base.component';
 import { faCircle } from '@fortawesome/free-regular-svg-icons';
 import { faCheckCircle, faSync } from '@fortawesome/free-solid-svg-icons';
-import { StatsService } from '@generated/services/stats.service';
 import { Status } from '@interfaces/signalr';
 import { ApiService } from '@services/api.service';
 import { GatewayService } from '@services/gateway.service';
+import { BaseService } from '@stewie/framework';
 import { map } from 'rxjs/operators';
 
 marker('service.status.idle');
@@ -18,7 +17,7 @@ marker('monitor.refreshStats');
   selector: 'app-status',
   templateUrl: './status.component.html'
 })
-export class StatusComponent extends BaseComponent implements OnInit {
+export class StatusComponent implements OnInit {
 
   syncIcon = faSync;
   checkIcon = faCheckCircle;
@@ -38,9 +37,10 @@ export class StatusComponent extends BaseComponent implements OnInit {
 
   constructor(
     public signalrService: GatewayService,
-    public apiService: ApiService
+    public apiService: ApiService,
+    public base: BaseService
   ) {
-    super();
+
   }
 
   ngOnInit() {

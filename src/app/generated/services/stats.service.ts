@@ -11,6 +11,7 @@ import { map, filter } from 'rxjs/operators';
 
 import { Arenainfo } from '../models/arenainfo';
 import { MatchAppModel } from '../models/match-app-model';
+import { MatchInfoWorkItem } from '../models/match-info-work-item';
 
 @Injectable({
   providedIn: 'root',
@@ -21,6 +22,52 @@ export class StatsService extends BaseService {
     http: HttpClient
   ) {
     super(config, http);
+  }
+
+  /**
+   * Path part for operation statsTest
+   */
+  static readonly StatsTestPath = '/stats-test';
+
+  /**
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `statsTest()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  statsTest$Response(params: {
+    body: MatchInfoWorkItem
+  }): Observable<StrictHttpResponse<Blob>> {
+
+    const rb = new RequestBuilder(this.rootUrl, StatsService.StatsTestPath, 'post');
+    if (params) {
+      rb.body(params.body, 'application/json');
+    }
+
+    return this.http.request(rb.build({
+      responseType: 'blob',
+      accept: 'application/octet-stream'
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<Blob>;
+      })
+    );
+  }
+
+  /**
+   * This method provides access to only to the response body.
+   * To access the full response (for headers, for example), `statsTest$Response()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  statsTest(params: {
+    body: MatchInfoWorkItem
+  }): Observable<Blob> {
+
+    return this.statsTest$Response(params).pipe(
+      map((r: StrictHttpResponse<Blob>) => r.body as Blob)
+    );
   }
 
   /**

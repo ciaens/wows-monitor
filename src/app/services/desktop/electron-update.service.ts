@@ -55,7 +55,7 @@ export class ElectronUpdateService implements UpdateService {
 
   async checkForUpdate() {
     await this.settingsService.waitForInitialized();
-    if (this.settingsService.form.monitorConfig.autoUpdate.model && this.electronService.isWindows()) {
+    if (this.settingsService.form.monitorConfig.autoUpdate.value && this.electronService.isWindows()) {
       this.electronService.ipcRenderer.send('checkForUpdate');
     } else {
       this._$updateAvailable.next(false);

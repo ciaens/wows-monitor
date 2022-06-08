@@ -1,21 +1,22 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { BaseComponent } from '@components/base.component';
 import { faDesktop } from '@fortawesome/free-solid-svg-icons';
 import { FontSize, LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, StatType, TeamWinrate } from '@generated/models';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ScrollService } from '@services/scroll.service';
 import { SettingsService } from '@services/settings.service';
+import { BaseService } from '@stewie/framework';
 import { Observable } from 'rxjs';
 
 declare type ExtSelectItem = { label$: Observable<string>; value: any };
 
 @Component({
   selector: 'app-settings',
-  templateUrl: './settings.component.html'
+  templateUrl: './settings.component.html',
+  providers: [BaseService]
 })
-export class SettingsComponent extends BaseComponent implements OnInit, OnDestroy, AfterViewInit {
+export class SettingsComponent implements OnInit, AfterViewInit {
 
   faDesktop = faDesktop;
 
@@ -164,8 +165,9 @@ export class SettingsComponent extends BaseComponent implements OnInit, OnDestro
               private translate: TranslateService,
               @Inject(ElectronServiceToken) private electronService: ElectronService,
               private activatedRoute: ActivatedRoute,
-              private scrollService: ScrollService) {
-    super();
+              private scrollService: ScrollService,
+              private base: BaseService) {
+
   }
 
   ngOnInit() {
@@ -173,7 +175,7 @@ export class SettingsComponent extends BaseComponent implements OnInit, OnDestro
 
   ngAfterViewInit() {
     this.activatedRoute.params
-      .pipe(this.untilDestroy())
+      .pipe(this.base.untilDestroy())
       .subscribe(params => {
         if (params.goto) {
           this.scrollService.scrollToAnchor(params.goto);
@@ -183,15 +185,11 @@ export class SettingsComponent extends BaseComponent implements OnInit, OnDestro
 
   async selectReplaysPath() {
     const odr = await this.electronService.showOpenDialog({
-      defaultPath: this.settingsService.form.selectedDirectory.model,
+      defaultPath: this.settingsService.form.selectedDirectory.value,
       properties: ['openDirectory']
     });
     if (odr && odr.filePaths && odr.filePaths.length > 0) {
-      this.ngZone.run(() => this.monitorConfig.overwriteReplaysDirectory.setValue(odr.filePaths[0]));
+      this.base.ngZone.run(() => this.monitorConfig.overwriteReplaysDirectory.setValue(odr.filePaths[0]));
     }
-  }
-
-  ngOnDestroy() {
-    super.ngOnDestroy();
   }
 }

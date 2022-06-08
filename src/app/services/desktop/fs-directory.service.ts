@@ -5,7 +5,7 @@ import { DirectoryService, DirectoryStatus } from '@interfaces/directory.service
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
 import { SettingsService } from '@services/settings.service';
-import { parse as parseXml2Json } from 'fast-xml-parser';
+import { XMLParser } from 'fast-xml-parser';
 import * as fs from 'fs';
 import { join as pathJoin, normalize as pathNormalize } from 'path';
 import { BehaviorSubject, combineLatest, interval, Subject, Subscription } from 'rxjs';
@@ -31,7 +31,7 @@ export class FsDirectoryService implements DirectoryService {
 
   // promisified
 
-  private checkPath$ = new Subject();
+  private checkPath$ = new Subject<void>();
 
   get currentStatus() {
     return this._$status.value;
@@ -57,8 +57,8 @@ export class FsDirectoryService implements DirectoryService {
   ) {
     this._fs = electronService.fs;
     combineLatest([
-      this.settingsService.form.selectedDirectory.valueChanges.pipe(startWith(this.settingsService.form.selectedDirectory.model), filter(p => p != null)),
-      this.settingsService.form.monitorConfig.overwriteReplaysDirectory.valueChanges.pipe(startWith(this.settingsService.form.monitorConfig.overwriteReplaysDirectory.model))
+      this.settingsService.form.selectedDirectory.valueChanges.pipe(startWith(this.settingsService.form.selectedDirectory.value), filter(p => p != null)),
+      this.settingsService.form.monitorConfig.overwriteReplaysDirectory.valueChanges.pipe(startWith(this.settingsService.form.monitorConfig.overwriteReplaysDirectory.value))
     ]).pipe(debounceTime(100))
       .subscribe(c => {
         if (c[1] != null) {
@@ -103,7 +103,7 @@ export class FsDirectoryService implements DirectoryService {
       this._$preferencesSubscription.unsubscribe();
     }
     this._$preferencesSubscription = interval(500).subscribe(async () => {
-      const basePath = this.settingsService.form.selectedDirectory.model;
+      const basePath = this.settingsService.form.selectedDirectory.value;
       const preferencesStat = await this.existsStat(pathJoin(basePath, 'preferences.xml'));
       if (!preferencesStat) {
         return;
@@ -125,7 +125,7 @@ export class FsDirectoryService implements DirectoryService {
   }
 
   private async _checkPath() {
-    const path = this.settingsService.form.selectedDirectory.model;
+    const path = this.settingsService.form.selectedDirectory.value;
     const status = {} as DirectoryStatus;
 
     this.loggerService.debug('CheckPath', 'started', path);
@@ -189,7 +189,8 @@ export class FsDirectoryService implements DirectoryService {
     const path = pathJoin(resPath, 'engine_config.xml');
     if (await this.existsStat(path)) {
       const content = await this._fs.readFile(path, 'utf8');
-      const json = parseXml2Json(content);
+      const parser = new XMLParser();
+      const json = parser.parse(content);
 
       const engineConfig = json['engine_config.xml'];
       try {
@@ -244,8 +245,8 @@ export class FsDirectoryService implements DirectoryService {
   }
 
   private setReplaysFolder(basePath: string, status: DirectoryStatus) {
-    if (this.settingsService.form.monitorConfig.overwriteReplaysDirectory.model?.length > 0) {
-      status.replaysFolders = [this.settingsService.form.monitorConfig.overwriteReplaysDirectory.model];
+    if (this.settingsService.form.monitorConfig.overwriteReplaysDirectory.value?.length > 0) {
+      status.replaysFolders = [this.settingsService.form.monitorConfig.overwriteReplaysDirectory.value];
     } else {
       if (status.replaysPathBase === 'CWD') {
         status.replaysFolders = [pathJoin(basePath, status.replaysDirPath)];

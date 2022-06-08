@@ -2,28 +2,28 @@ import { AfterViewInit, Component } from '@angular/core';
 import { ChangelogService } from '@generated/services';
 import { TranslateService } from '@ngx-translate/core';
 import { SettingsService } from '@services/settings.service';
+import { BaseService } from '@stewie/framework';
 import { DialogService } from 'primeng/dynamicdialog';
 import { first } from 'rxjs/operators';
-import { BaseComponent } from '../base.component';
 import { AnalyticsInfoComponent } from './analytics-info/analytics-info.component';
 import { ChangelogComponent } from './changelogs/changelog/changelog.component';
 
 @Component({
   templateUrl: './main.component.html'
 })
-export class MainComponent extends BaseComponent implements AfterViewInit {
+export class MainComponent implements AfterViewInit {
 
   constructor(
     private translateService: TranslateService,
     private changelogsService: ChangelogService,
     private settingsService: SettingsService,
-    private dialogService: DialogService) {
-    super();
+    private dialogService: DialogService,
+    private base: BaseService) {
   }
 
   async ngAfterViewInit() {
     // await this.settingsService.waitForInitialized();
-    if (!this.settingsService.form.analyticsInfoSeen.model) {
+    if (!this.settingsService.form.analyticsInfoSeen.value) {
       this.showAnalyticsInfo();
     } else {
       this.showChangelogs();
@@ -32,29 +32,28 @@ export class MainComponent extends BaseComponent implements AfterViewInit {
 
   showAnalyticsInfo() {
     const ref = this.dialogService.open(AnalyticsInfoComponent, {
-      styleClass: 'custom-popup ' + (this.isDesktop ? 'desktop' : 'browser'),
+      styleClass: 'custom-popup ' + (this.base.isBrowser ? 'browser' : 'desktop'),
       closable: false,
       header: this.translateService.instant('analytics.dialogHeader')
     });
-    ref.onClose.pipe(this.untilDestroy(), first()).subscribe(() => {
+    ref.onClose.pipe(first()).subscribe(() => {
       this.showChangelogs();
     });
   }
 
   showChangelogs() {
-    this.changelogsService.changelogLatest(this.settingsService.form.monitorConfig.allowBeta.model ? { channel: 'beta' } : null)
-      .pipe(this.untilDestroy())
+    this.changelogsService.changelogLatest(this.settingsService.form.monitorConfig.allowBeta.value ? { channel: 'beta' } : null)
       .subscribe(changelog => {
-        if (!this.settingsService.form.seenChangelogs.model || !this.settingsService.form.seenChangelogs.model.some(id => id == changelog.id)) {
+        if (!this.settingsService.form.seenChangelogs.value || !this.settingsService.form.seenChangelogs.value.some(id => id == changelog.id)) {
           const ref = this.dialogService.open(ChangelogComponent, {
-            styleClass: 'custom-popup ' + (this.isDesktop ? 'desktop' : 'browser'),
+            styleClass: 'custom-popup ' + (this.base.isBrowser ? 'browser' : 'desktop'),
             header: this.translateService.instant('changelogs.dialogHeader', { version: changelog.version }),
             data: {
               changelog
             }
           });
-          ref.onClose.pipe(this.untilDestroy()).subscribe(() => {
-            this.settingsService.form.seenChangelogs.model.push(changelog.id);
+          ref.onClose.subscribe(() => {
+            this.settingsService.form.seenChangelogs.value.push(changelog.id);
             this.settingsService.form.seenChangelogs.updateValueAndValidity({ emitEvent: true });
           });
         }

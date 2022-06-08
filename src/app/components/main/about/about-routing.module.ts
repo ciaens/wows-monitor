@@ -1,9 +1,8 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
-import { StRoutes } from '@stewie/framework';
+import { RouterModule, Routes } from '@angular/router';
 import { AboutComponent } from './about.component';
 
-const routes: StRoutes = [
+const routes: Routes = [
   {
     path: '',
     component: AboutComponent,
@@ -19,4 +18,5 @@ const routes: StRoutes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class AboutRoutingModule { }
+export class AboutRoutingModule {
+}

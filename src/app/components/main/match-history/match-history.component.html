@@ -8,11 +8,11 @@
         <div class="p-lg-3 p-col-12">
           <div class="p-grid">
             <div class="p-col-12">
-              <p-calendar [formControl]="listService.form.start" appendTo="body" showButtonBar="true"
+              <p-calendar [formControl]="listService.form.start" appendTo="body" [showButtonBar]="true"
                           [placeholder]="'matchHistory.from' | translate" [showIcon]="true"></p-calendar>
             </div>
             <div class="p-col-12">
-              <p-calendar [formControl]="listService.form.end" appendTo="body" showButtonBar="true"
+              <p-calendar [formControl]="listService.form.end" appendTo="body" [showButtonBar]="true"
                           [placeholder]="'matchHistory.until' | translate" [showIcon]="true"></p-calendar>
             </div>
           </div>
@@ -81,45 +81,47 @@
 
       <p-paginator [rows]="listService.form.pageSize.value"
                    [first]="listService.primeNgFirst"
-                   [totalRecords]="listService.result?.totalCount"
+                   [totalRecords]="(listService.result$ | async)?.totalCount"
                    [rowsPerPageOptions]="[25, 50,75 ,100]"
                    dropdownAppendTo="body"
                    (onPageChange)="listService.primeNgLazyLoad($event)"></p-paginator>
     </div>
   </p-card>
 
-  <div *ngFor="let item of listService.result?.items">
-    <p-card class="no-padding">
-      <div style="position:relative" class="match-history-item p-d-flex p-flex-grow p-jc-start p-ai-center p-p-3"
-           [class.p-cursor-pointer]="!item.notEligable"
-           [class.not-eligable]="item.notEligable" [pTooltip]="item.notEligable ? ('matchHistory.notEligable' | translate) : null"
-           tooltipPosition="top"
-           [routerLink]="item.notEligable ? null : item.id">
-        <div class="not-eligable-overlay p-d-flex p-jc-center p-ai-center">
-          <fa-icon [icon]="faLock" [fixedWidth]="true"></fa-icon>
+  <ng-container *ngIf="listService.result$ | async as result">
+    <div *ngFor="let item of result?.items">
+      <p-card class="no-padding">
+        <div style="position:relative" class="match-history-item p-d-flex p-flex-grow p-jc-start p-ai-center p-p-3"
+             [class.p-cursor-pointer]="!item.notEligable"
+             [class.not-eligable]="item.notEligable" [pTooltip]="item.notEligable ? ('matchHistory.notEligable' | translate) : null"
+             tooltipPosition="top"
+             [routerLink]="item.notEligable ? null : [item.id]">
+          <div class="not-eligable-overlay p-d-flex p-jc-center p-ai-center">
+            <fa-icon [icon]="faLock" [fixedWidth]="true"></fa-icon>
+          </div>
+
+          <div class="p-mr-2">
+            <img style="width: 2.5rem" src="assets/region-{{item.region}}.svg"/>
+          </div>
+          <div class="p-d-flex p-flex-column">
+            <h3 class="p-m-0">{{item.matchGroup | matchGroup | translate}} - {{item.map.name}} - {{item.shipName}}</h3>
+            <span *ngIf="item.rankedSeason">{{ 'monitor.season' | translate }} {{item.rankedSeason}}</span>
+            <span *ngIf="item.clanSeasonId">{{ 'monitor.season' | translate }} {{item.clanSeasonId}}</span>
+            <small>{{item.date | stDate:'medium-s' | async}}</small>
+          </div>
         </div>
 
-        <div class="p-mr-2">
-          <img style="width: 2.5rem" src="assets/region-{{item.region}}.svg"/>
-        </div>
-        <div class="p-d-flex p-flex-column">
-          <h3 class="p-m-0">{{item.matchGroup | matchGroup | translate}} - {{item.map.name}} - {{item.shipName}}</h3>
-          <span *ngIf="item.rankedSeason">{{ 'monitor.season' | translate }} {{item.rankedSeason}}</span>
-          <span *ngIf="item.clanSeasonId">{{ 'monitor.season' | translate }} {{item.clanSeasonId}}</span>
-          <small>{{item.date | stDate:'medium-s' | async}}</small>
-        </div>
-      </div>
 
+      </p-card>
+    </div>
 
-    </p-card>
-  </div>
-
-  <p-paginator [rows]="listService.form.pageSize.value"
-               [first]="listService.primeNgFirst"
-               [totalRecords]="listService.result?.totalCount"
-               [rowsPerPageOptions]="[25, 50,75 ,100]"
-               dropdownAppendTo="body"
-               (onPageChange)="listService.primeNgLazyLoad($event)"></p-paginator>
+    <p-paginator [rows]="listService.form.pageSize.value"
+                 [first]="listService.primeNgFirst"
+                 [totalRecords]="result?.totalCount"
+                 [rowsPerPageOptions]="[25, 50,75 ,100]"
+                 dropdownAppendTo="body"
+                 (onPageChange)="listService.primeNgLazyLoad($event)"></p-paginator>
+  </ng-container>
 </div>
 
 <div class="floating-buttons force-show" *showOnScroll="300">

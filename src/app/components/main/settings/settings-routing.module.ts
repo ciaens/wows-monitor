@@ -1,9 +1,8 @@
 import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { StRoutes } from '@stewie/framework';
+import { RouterModule, Routes } from '@angular/router';
 import { SettingsComponent } from './settings.component';
 
-const routes: StRoutes = [
+const routes: Routes = [
   {
     path: '',
     component: SettingsComponent,

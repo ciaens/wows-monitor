@@ -1,11 +1,10 @@
 import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { ConnectComponent } from '@components/connect/connect.component';
-import { StRoutes } from '@stewie/framework';
 import { MetaGuard } from '@stewie/meta';
 import { AppActivator, AppComponent } from './app.component';
 
-const routes: StRoutes = [
+const routes: Routes = [
   {
     path: '',
     component: AppComponent,

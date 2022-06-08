@@ -6,7 +6,7 @@ import { CustomUserInfoResult } from '@generated/models/custom-user-info-result'
 import { Region } from '@generated/models/region';
 import { IdentityService } from '@generated/services/identity.service';
 import { DeviceUuidService, DeviceUuidServiceToken } from '@services/device-uuid.service';
-import { BaseInjection } from '@stewie/framework';
+import { BaseService } from '@stewie/framework';
 import { AuthService } from '@stewie/framework/lib/auth/auth.service';
 import { BehaviorSubject, Observable, of, Subscription } from 'rxjs';
 import { map, switchMap, tap } from 'rxjs/operators';
@@ -17,14 +17,14 @@ marker('uimessages.apiError.wgError.summary');
 marker('uimessages.apiError.wgError.details');
 
 @Injectable()
-export class JwtAuthService extends BaseInjection implements AuthService {
+export class JwtAuthService implements AuthService {
 
   private _userinfo$ = new BehaviorSubject<CustomUserInfoResult>(null);
   private _isLoaded$ = new BehaviorSubject(false);
 
   constructor(private identityService: IdentityService,
+              private base: BaseService,
               @Inject(DeviceUuidServiceToken) private uuid: DeviceUuidService) {
-    super();
     this.getRefreshToken().subscribe(() => {
       this.loadUserInfo();
     }, err => {
@@ -102,7 +102,7 @@ export class JwtAuthService extends BaseInjection implements AuthService {
         this.windowRef = null;
 
         if (event.data.error) {
-          this.uiError(event.data.error);
+          this.base.uiError(event.data.error);
         } else {
           const tokenResponse = event.data as TokenAppModel;
           this.token = tokenResponse.token;
@@ -131,7 +131,7 @@ export class JwtAuthService extends BaseInjection implements AuthService {
     }));
   }
 
-  logout(onlyLocal: boolean = false): Subscription {
+  logout(redirectUrl?: string, onlyLocal: boolean = false): Subscription {
     if (onlyLocal) {
       sessionStorage.removeItem('token');
       localStorage.removeItem('refreshToken');
@@ -182,7 +182,7 @@ export class JwtAuthService extends BaseInjection implements AuthService {
         this.windowRef = null;
 
         if (event.data.error) {
-          this.uiError(event.data.error);
+          this.base.uiError(event.data.error);
         }
 
         sub.next();
@@ -213,7 +213,7 @@ export class JwtAuthService extends BaseInjection implements AuthService {
         this.token = res.token;
         this.refreshToken = res.refreshToken;
       }, err => {
-        this.logout(true);
+        this.logout(undefined, true);
       }));
   }
 

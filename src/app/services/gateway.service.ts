@@ -8,14 +8,14 @@ import { ApiService } from '@services/api.service';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
-import { AUTHSERVICETOKEN, BaseInjection } from '@stewie/framework';
+import { AUTHSERVICETOKEN, BaseService } from '@stewie/framework';
 import { HubConnection, HubConnectionBuilder, HubConnectionState, LogLevel } from '@stewieoo/signalr';
 import { BehaviorSubject, interval, Observable, Subject } from 'rxjs';
 import { delayWhen, distinctUntilChanged, filter, pairwise, share, skipWhile, take } from 'rxjs/operators';
 import { GatewaySettings, LivefeedAppModel, MatchAppModel } from '../generated/models';
 
 @Injectable()
-export class GatewayService extends BaseInjection {
+export class GatewayService {
 
   private connection: HubConnection;
   private _settings: GatewaySettings;
@@ -35,7 +35,7 @@ export class GatewayService extends BaseInjection {
     return this._matches$.asObservable();
   }
 
-  get gatewayStatus$(): Observable<SignalrStatus> {
+  get gatewayStatus$(): Observable<SignalrStatus | number> {
     return this._gatewayStatus$.asObservable();
   }
 
@@ -64,9 +64,9 @@ export class GatewayService extends BaseInjection {
     @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService,
     private apiService: ApiService,
     private gatewayTokenService: GatewayTokenService,
-    private ngZone: NgZone
+    private ngZone: NgZone,
+    private base: BaseService
   ) {
-    super();
   }
 
   async init() {
@@ -75,7 +75,7 @@ export class GatewayService extends BaseInjection {
     const url = environment.apiUrl + staticValues.hub + '?host=' + (environment.desktop ? 'true' : 'false');
 
     this._settings = {
-      liveUpdate: this.settingsService.form.livefeedConfig.liveUpdate.model
+      liveUpdate: this.settingsService.form.livefeedConfig.liveUpdate.value
     };
 
     this.authService.isAuthenticated$.pipe(pairwise()).subscribe(async ([prev, curr]) => {
@@ -98,7 +98,7 @@ export class GatewayService extends BaseInjection {
 
     this.settingsService.settingsSaved$.pipe(delayWhen(delaySave)).subscribe(() => {
       if (this.authService.isAuthenticated && this.authService.userInfo.syncSettings) {
-        this.connection.send('SendConfig', this.settingsService.form.model);
+        this.connection.send('SendConfig', this.settingsService.form.value);
       }
     });
 
@@ -113,51 +113,39 @@ export class GatewayService extends BaseInjection {
       .configureLogging(logLevel)
       .build();
 
-    this.connection.onreconnecting(() => {
-      this.ngZone.run(() => {
+    this.ngZone.run(() => {
+      this.connection.onreconnecting(() => {
         this._gatewayStatus$.next(SignalrStatus.Reconnecting);
       });
-    });
 
-    this.connection.onreconnected(() => {
-      this.ngZone.run(() => {
+      this.connection.onreconnected(() => {
         if (environment.desktop) {
           this._gatewayStatus$.next(SignalrStatus.Connected);
         } else {
-          this._gatewayStatus$.next(this.settingsService.form.signalRToken.model ? SignalrStatus.HostDisconnected : SignalrStatus.NoToken);
+          this._gatewayStatus$.next(this.settingsService.form.signalRToken.value ? SignalrStatus.HostDisconnected : SignalrStatus.NoToken);
         }
       });
-    });
 
-    this.connection.on('OverallClientCount', (count) => {
-      this.ngZone.run(() => {
+      this.connection.on('OverallClientCount', (count) => {
         this._clients$.next(count);
       });
-    });
 
-    this.connection.on('MatchCount', (count) => {
-      this.ngZone.run(() => {
+      this.connection.on('MatchCount', (count) => {
         this._matches$.next(count);
       });
-    });
 
-    this.connection.on('ReceiveConfig', (config) => {
-      this.ngZone.run(() => {
+      this.connection.on('ReceiveConfig', (config) => {
         this.settingsService.form.setValue(config, { emitEvent: false, emitModelToViewChange: true });
         this.settingsService.save(true).subscribe();
       });
-    });
 
-    this.connection.on('UpdateStatus', (status) => {
-      this.ngZone.run(() => {
+      this.connection.on('UpdateStatus', (status) => {
         this._status$.next(status);
       });
-    });
 
 
-    this.connection.on('UpdateMatch', (info) => {
-      this.ngZone.run(() => {
-        this.uiSuccess('matchUpdated');
+      this.connection.on('UpdateMatch', (info) => {
+        this.base.uiSuccess('matchUpdated');
         this._status$.next(Status.Fetched);
         this._info$.next(info);
         if (environment.desktop && this.ownClientCount > 0) {
@@ -165,74 +153,57 @@ export class GatewayService extends BaseInjection {
         }
       });
 
-    });
-
-    this.connection.on('RequestInfo', () => {
-      this._info$.pipe(take(1), filter(info => info != null)).subscribe(info => {
-        this.connection.invoke('SendInfoToClients', info);
+      this.connection.on('RequestInfo', () => {
+        this._info$.pipe(take(1), filter(info => info != null)).subscribe(info => {
+          this.connection.invoke('SendInfoToClients', info);
+        });
       });
-    });
 
 
-    this.connection.on('ClientConnected', () => {
-      this.ngZone.run(() => {
-        this.uiSuccess('clientConnected');
+      this.connection.on('ClientConnected', () => {
+        this.base.uiSuccess('clientConnected');
         this.ownClientCount++;
       });
-    });
 
 
-    this.connection.on('ClientDisconnected', () => {
-      this.ngZone.run(() => {
-        this.uiWarn('clientDisconnected');
+      this.connection.on('ClientDisconnected', () => {
+        this.base.uiWarn('clientDisconnected');
         this.ownClientCount--;
       });
-    });
 
-    this.connection.on('Connected', () => {
-      this.ngZone.run(() => {
-      });
-      if (environment.desktop) {
-        this._gatewayStatus$.next(SignalrStatus.Connected);
-      } else {
-        this._gatewayStatus$.next(this.settingsService.form.signalRToken.model ? SignalrStatus.HostDisconnected : SignalrStatus.NoToken);
-      }
-    });
-
-    this.connection.on('HostConnected', () => {
-      this.ngZone.run(() => {
-        this._gatewayStatus$.next(SignalrStatus.HostConnected);
-        this.uiSuccess('hostConnected');
-      });
-    });
-
-    this.connection.on('HostDisconnected', () => {
-      this.ngZone.run(() => {
-        if (this._gatewayStatus$.value === SignalrStatus.HostConnected) {
-          this.uiWarn('hostLost');
+      this.connection.on('Connected', () => {
+        if (environment.desktop) {
+          this._gatewayStatus$.next(SignalrStatus.Connected);
         } else {
-          this.uiWarn('noHostPaired');
+          this._gatewayStatus$.next(this.settingsService.form.signalRToken.value ? SignalrStatus.HostDisconnected : SignalrStatus.NoToken);
+        }
+      });
+
+      this.connection.on('HostConnected', () => {
+        this._gatewayStatus$.next(SignalrStatus.HostConnected);
+        this.base.uiSuccess('hostConnected');
+      });
+
+      this.connection.on('HostDisconnected', () => {
+        if (this._gatewayStatus$.value === SignalrStatus.HostConnected) {
+          this.base.uiWarn('hostLost');
+        } else {
+          this.base.uiWarn('noHostPaired');
         }
         this._gatewayStatus$.next(SignalrStatus.HostDisconnected);
       });
-    });
 
-    this.connection.on('SendError', (error) => {
-      this.ngZone.run(() => {
+      this.connection.on('SendError', (error) => {
         this.loggerService.error('Error in api', error);
         this._error$.next(error);
         this._status$.next(Status.Idle);
       });
-    });
 
-    this.connection.on('LivefeedUpdate', (items: LivefeedAppModel[]) => {
-      this.ngZone.run(() => {
+      this.connection.on('LivefeedUpdate', (items: LivefeedAppModel[]) => {
         this._livefeedUpdate$.next(items);
       });
-    });
 
-    this.connection.onclose(() => {
-      this.ngZone.run(() => {
+      this.connection.onclose(() => {
         this._gatewayStatus$.next(SignalrStatus.Disconnected);
       });
 
@@ -240,9 +211,9 @@ export class GatewayService extends BaseInjection {
 
     this.error$.subscribe(error => {
       if (error.startsWith('apiError')) {
-        this.uiError(error);
+        this.base.uiError(error);
       } else {
-        this.uiError('apiError.unknown');
+        this.base.uiError('apiError.unknown');
       }
     });
 
@@ -266,7 +237,7 @@ export class GatewayService extends BaseInjection {
         await this.connection.start();
         await this.sendSettings(this._settings);
       } catch (e) {
-        this.uiError('noServiceConnection');
+        this.base.uiError('noServiceConnection');
         this.loggerService.error('Couldn\'t connect to the signalr hub');
       }
     } else {

@@ -2,6 +2,7 @@
 
 /config.json
 *.log
+.angular
 
 # compiled output
 /dist

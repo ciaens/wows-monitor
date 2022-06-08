@@ -1,5 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
+import { Component, Input } from '@angular/core';
 import { ClanInfoAppModel } from '@generated/models';
 import { OverlayPanel } from 'primeng/overlaypanel';
 
@@ -7,20 +6,16 @@ import { OverlayPanel } from 'primeng/overlaypanel';
   selector: 'app-team-overlay',
   templateUrl: './team-overlay.component.html'
 })
-export class TeamOverlayComponent extends BaseComponent implements OnInit {
+export class TeamOverlayComponent {
 
   @Input()
   clan: ClanInfoAppModel;
 
   constructor(private panel: OverlayPanel) {
-    super();
-  }
-
-  ngOnInit(): void {
 
   }
 
-  close(event: MouseEvent){
+  close(event: MouseEvent) {
     event.preventDefault();
     event.stopPropagation();
     event.cancelBubble = true;

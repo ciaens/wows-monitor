@@ -1,6 +1,5 @@
 import { Component, Inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { BaseComponent } from '@components/base.component';
 import { faChevronUp, faUserLock } from '@fortawesome/free-solid-svg-icons';
 import { MatchGroup, MatchHistoryExportMode, PatreonTier, Region } from '@generated/models';
 import { SelectItem } from '@generated/models/select-item';
@@ -16,7 +15,7 @@ import { map } from 'rxjs/operators';
 @Component({
   templateUrl: './match-history.component.html'
 })
-export class MatchHistoryComponent extends BaseComponent {
+export class MatchHistoryComponent {
 
   faLock = faUserLock;
   faChevronUp = faChevronUp;
@@ -38,7 +37,7 @@ export class MatchHistoryComponent extends BaseComponent {
               private matchHistoryService: MatchHistoryService,
               private translate: TranslateService,
               public scrollService: ScrollService) {
-    super();
+
 
   }
 
@@ -49,7 +48,7 @@ export class MatchHistoryComponent extends BaseComponent {
 
   export(exportMode: MatchHistoryExportMode = MatchHistoryExportMode.JsonCompiled) {
     this.downloading = true;
-    this.matchHistoryService.matchHistoryExport$Response({ exportMode: exportMode, body: this.listService.form.model })
+    this.matchHistoryService.matchHistoryExport$Response({ exportMode: exportMode, body: this.listService.form.value })
       .subscribe(x => {
         window['saveAs'](x.body, this.getFileName(x.headers.get('content-disposition')));
       }, error => {

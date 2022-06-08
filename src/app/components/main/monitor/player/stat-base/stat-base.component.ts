@@ -1,10 +1,9 @@
 import { Component, Inject, InjectionToken, Input, Optional } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
 import { PlayerAppModel, StatsAppModel } from '@generated/models';
 import { StatType } from '@generated/models/stat-type';
 import { SettingsService } from '@services/settings.service';
-import { LocatorService } from '@stewie/framework';
-import { Observable, of } from 'rxjs';
+import { InputObservable, LocatorService } from '@stewie/framework';
+import { Observable, of,combineLatest } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 
 export const SHIPPLACEHOLDERTOKEN = new InjectionToken('ship-placeholder');
@@ -13,42 +12,40 @@ export const SHIPPLACEHOLDERTOKEN = new InjectionToken('ship-placeholder');
 @Component({
   template: ''
 })
-export class StatBaseComponent extends BaseComponent {
+export class StatBaseComponent {
 
   @Input()
-  public player: PlayerAppModel;
+  @InputObservable()
+  player: PlayerAppModel;
+  player$!: Observable<PlayerAppModel>;
 
   @Input()
   public cw: boolean;
 
-  protected settings: SettingsService;
+  protected settings = LocatorService.Injector.get(SettingsService) as SettingsService;
 
-  public stats: Observable<StatsAppModel>;
-  public soloStats: Observable<boolean>;
+  soloStats$ = this.statType != null ? this.settings.form.monitorConfig.soloStats.valueChanges
+    .pipe(startWith(this.settings.form.monitorConfig.soloStats.value),
+      map((statsTypes: StatType[]) => statsTypes.includes(this.statType))) : of(false);
+
+  stats$ = combineLatest([
+    this.player$,
+    this.soloStats$
+  ]).pipe(map(([player, soloStats]) => this.getStats(player, soloStats)));
+
 
   constructor(private statType: StatType, @Inject(SHIPPLACEHOLDERTOKEN) @Optional() private ship = false) {
-    super();
-    this.settings = LocatorService.Injector.get(SettingsService) as SettingsService;
-    this.soloStats = statType != null ? this.settings.form.monitorConfig.soloStats.valueChanges
-      .pipe(startWith(this.settings.form.monitorConfig.soloStats.value), this.untilDestroy(),
-        map((statsTypes: StatType[]) => statsTypes.includes(statType))) : of(false);
-
-    this.stats = this.soloStats.pipe(map(val => this.getStats(val)));
   }
 
-  ngOnInit(): void {
-
-  }
-
-  private getStats(solo: boolean) {
+  private getStats(player: PlayerAppModel, solo: boolean) {
     if (this.ship && solo) {
-      return this.player.soloShipStats;
+      return player.soloShipStats;
     } else if (this.ship && !solo) {
-      return this.player.shipStats;
+      return player.shipStats;
     } else if (!this.ship && solo) {
-      return this.player.soloOverallStats;
+      return player.soloOverallStats;
     } else {
-      return this.player.overallStats;
+      return player.overallStats;
     }
   }
 }

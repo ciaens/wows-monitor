@@ -1,12 +1,12 @@
-import { Component, OnDestroy, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
-import { BaseComponent } from '@components/base.component';
 import { faQrcode, faWifi } from '@fortawesome/free-solid-svg-icons';
 import { SignalrStatus } from '@interfaces/signalr';
 import { TranslateService } from '@ngx-translate/core';
-import { ResizeService } from '@services/resize.service';
 import { GatewayService } from '@services/gateway.service';
+import { ResizeService } from '@services/resize.service';
 import { ShowOnDirective } from '@shared/directives/show-on.directive';
+import { BaseService } from '@stewie/framework';
 import { DialogService } from 'primeng/dynamicdialog';
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { map } from 'rxjs/operators';
@@ -23,7 +23,7 @@ marker('service.issues.connection');
   selector: 'app-connection',
   templateUrl: './connection.component.html'
 })
-export class ConnectionComponent extends BaseComponent implements OnDestroy {
+export class ConnectionComponent {
 
   connectionIcon = faWifi;
   qrIcon = faQrcode;
@@ -53,9 +53,10 @@ export class ConnectionComponent extends BaseComponent implements OnDestroy {
     public signalrService: GatewayService,
     private dialogService: DialogService,
     private resizeService: ResizeService,
-    private translateService: TranslateService
+    private translateService: TranslateService,
+    public base: BaseService
   ) {
-    super();
+
   }
 
 
@@ -68,7 +69,7 @@ export class ConnectionComponent extends BaseComponent implements OnDestroy {
   }
 
   openQrDialog(event) {
-    if (this.isDesktop) {
+    if (!this.base.isBrowser) {
       this.dialogService.open(QrComponent, {
         styleClass: 'qrPopup custom-popup desktop',
         header: this.translateService.instant('webConnect.desktop.title'),
@@ -81,9 +82,5 @@ export class ConnectionComponent extends BaseComponent implements OnDestroy {
         dismissableMask: true
       });
     }
-  }
-
-  ngOnDestroy() {
-    super.ngOnDestroy();
   }
 }

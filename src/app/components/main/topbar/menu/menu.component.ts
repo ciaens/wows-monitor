@@ -1,6 +1,15 @@
 import { Component, Inject, Input, OnInit, Renderer2 } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
-import { faCog, faDesktop, faFileAlt, faGavel, faHistory, faPodcast, faQuestionCircle, faShieldAlt, faWrench } from '@fortawesome/free-solid-svg-icons';
+import {
+  faCog,
+  faDesktop,
+  faFileAlt,
+  faGavel,
+  faHistory,
+  faPodcast,
+  faQuestionCircle,
+  faShieldAlt,
+  faWrench
+} from '@fortawesome/free-solid-svg-icons';
 import { Region } from '@generated/models/region';
 import { ChangelogService } from '@generated/services';
 import { MenuEntry } from '@interfaces/menu-entry';
@@ -15,7 +24,7 @@ import { map, startWith } from 'rxjs/operators';
   selector: 'app-menu',
   templateUrl: './menu.component.html'
 })
-export class MenuComponent extends BaseComponent implements OnInit {
+export class MenuComponent implements OnInit {
 
   usersIcon = faPodcast;
   matchesIcon = faGavel;
@@ -101,12 +110,11 @@ export class MenuComponent extends BaseComponent implements OnInit {
               public gatewayService: GatewayService,
               @Inject(AUTHSERVICETOKEN) public auth: JwtAuthService,
               private renderer: Renderer2) {
-    super();
+
     combineLatest([
-      this.changelogService.changelogIds(this.settingsService.form.monitorConfig.allowBeta.model ? { channel: 'beta' } : null),
-      this.settingsService.form.seenChangelogs.valueChanges.pipe(startWith(this.settingsService.form.seenChangelogs.model))
+      this.changelogService.changelogIds(this.settingsService.form.monitorConfig.allowBeta.value ? { channel: 'beta' } : null),
+      this.settingsService.form.seenChangelogs.valueChanges.pipe(startWith(this.settingsService.form.seenChangelogs.value))
     ])
-      .pipe(this.untilDestroy())
       .subscribe(([ids, seenIds]) => {
         if (ids != null && seenIds != null) {
           this.$changelogsBadgeSubject.next(ids.length > seenIds.length);

@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import { MatchListRequestForm } from '@generated/forms/match-list-request.form';
-import { MatchListAppModel } from '@generated/models';
+import { MatchListAppModel, MatchListRequest } from '@generated/models';
 import { MatchHistoryService } from '@generated/services';
 import { SettingsService } from '@services/settings.service';
 import { BaseListService } from '@stewie/framework';
 
 @Injectable()
-export class MatchHistoryListService extends BaseListService<MatchListAppModel, MatchListRequestForm> {
+export class MatchHistoryListService extends BaseListService<MatchListAppModel, MatchListRequest, MatchListRequestForm> {
 
   constructor(private settingsService: SettingsService,
               private matchHistoryService: MatchHistoryService) {

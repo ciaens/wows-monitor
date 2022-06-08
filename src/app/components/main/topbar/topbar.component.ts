@@ -1,6 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit, Optional, ViewChild } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
-import { faBackward, faBars, faCamera, faChevronLeft, faCompress, faExpand } from '@fortawesome/free-solid-svg-icons';
+import { faBars, faCamera, faChevronLeft, faCompress, faExpand } from '@fortawesome/free-solid-svg-icons';
 import { MatchAppModel, MatchGroup } from '@generated/models';
 import { Status } from '@interfaces/signalr';
 import { TranslateService } from '@ngx-translate/core';
@@ -17,7 +16,7 @@ import { MenuComponent } from './menu/menu.component';
   selector: 'app-topbar',
   templateUrl: './topbar.component.html'
 })
-export class TopbarComponent extends BaseComponent implements OnInit {
+export class TopbarComponent implements OnInit {
 
   @ViewChild(MenuComponent, { static: true })
   appMenu: MenuComponent;
@@ -69,7 +68,7 @@ export class TopbarComponent extends BaseComponent implements OnInit {
     private cd: ChangeDetectorRef,
     @Optional() public screenshotService: ScreenshotService
   ) {
-    super();
+
   }
 
   ngOnInit() {
@@ -80,11 +79,10 @@ export class TopbarComponent extends BaseComponent implements OnInit {
     combineLatest([
       this.signalrService.status$,
       this.signalrService.info$
-    ])
-      .pipe(this.untilDestroy()).subscribe(arr => {
+    ]).subscribe(arr => {
       const status = arr[0] as Status;
       const info = arr[1] as MatchAppModel;
-      if (status === Status.Fetching) {
+      if (status === Status.Fetching || !info) {
         this.settingsService.form.forcePVP.disable({emitEvent: false});
       } else if (info && info.matchGroup !== MatchGroup.PVP && info.matchGroup !== MatchGroup.CLAN && info.matchGroup !== MatchGroup.BRAWL){
         this.settingsService.form.forcePVP.enable({emitEvent: false});
@@ -92,7 +90,7 @@ export class TopbarComponent extends BaseComponent implements OnInit {
       this.cd.detectChanges();
     });
 
-    this.settingsService.form.forcePVP.valueChanges.pipe(this.untilDestroy()).subscribe(() => this.apiService.resendState());
+    this.settingsService.form.forcePVP.valueChanges.subscribe(() => this.apiService.resendState());
   }
 
   isFullscreen = false;

@@ -66,7 +66,7 @@
 
   <div class="p-field p-col-12 p-md-3" *ngIf="isHistory">
     <label>{{'clanwars.filters.season.label' | translate}}</label>
-    <p-dropdown appendTo="body" [options]="clanwars.seasonOptions" [formControl]="service.form.season"
+    <p-dropdown appendTo="body" [options]="clanwars.seasonOptions$ | async" [formControl]="service.form.season"
                 [placeholder]="'clanwars.filters.season.empty' | translate" [showClear]="true">
     </p-dropdown>
   </div>

@@ -1,16 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { GatewayTokenService } from '@services/gateway-token.service';
-import { BaseComponent } from '../base.component';
 
 @Component({
   template: ''
 })
-export class ConnectComponent extends BaseComponent implements OnInit {
+export class ConnectComponent implements OnInit {
 
   constructor(private gatewayToken: GatewayTokenService,
-              private route: ActivatedRoute) {
-    super();
+              private route: ActivatedRoute,
+              private router: Router) {
   }
 
   async ngOnInit() {

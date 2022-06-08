@@ -38,7 +38,7 @@ h4 {
   margin-top: 0;
 }
 
-hr{
+hr {
   border-color: $secondaryLightColor;
   margin: 0;
   border-style: solid;
@@ -101,25 +101,25 @@ input[readonly].file-input {
 
 .p-paginator .p-dropdown {
   background: none;
-  outline:none;
-  border:none;
+  outline: none;
+  border: none;
 }
 
-.p-dialog-content p{
+.p-dialog-content p {
   white-space: pre-line;
 }
 
 
 .p-button-rounded.p-button-xl {
-  padding: 0.750rem 1.5rem!important;;
-  height: 3.143rem!important;
+  padding: 0.750rem 1.5rem !important;;
+  height: 3.143rem !important;
 
   span {
     font-size: 1.5rem;
   }
 }
 
-.p-dark-text{
+.p-dark-text {
   color: $primaryTextColor;
 }
 
@@ -249,6 +249,10 @@ ngx-loading-bar.desktop {
   > * {
     margin-bottom: 1rem;
   }
+}
+
+.fade {
+  opacity: .3;
 }
 
 /* Mobile first queries */

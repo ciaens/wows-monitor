@@ -1,13 +1,12 @@
-import { Component, Inject, Input, OnInit, Optional } from '@angular/core';
+import { Component, Inject, Input, NgZone, OnInit, Optional } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { BaseComponent } from '@components/base.component';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 
 @Component({
   selector: 'app-file-picker',
   templateUrl: './file-picker.component.html'
 })
-export class FilePickerComponent extends BaseComponent implements OnInit {
+export class FilePickerComponent implements OnInit {
 
   @Input()
   control: FormControl;
@@ -15,8 +14,9 @@ export class FilePickerComponent extends BaseComponent implements OnInit {
   @Input()
   defaultPath: string;
 
-  constructor(@Inject(ElectronServiceToken) @Optional() private electronService: ElectronService) {
-    super();
+  constructor(@Inject(ElectronServiceToken) @Optional() private electronService: ElectronService,
+              private ngZone: NgZone) {
+
   }
 
   ngOnInit(): void {

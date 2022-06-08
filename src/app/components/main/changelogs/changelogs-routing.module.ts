@@ -1,10 +1,9 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { StRoutes } from '@stewie/framework';
-import { ChangelogsComponent } from './changelogs.component';
 import { ChangelogsResolver } from './changelogs-resolver';
+import { ChangelogsComponent } from './changelogs.component';
 
-const routes: StRoutes = [
+const routes: Routes = [
   {
     path: '',
     component: ChangelogsComponent,
@@ -23,4 +22,5 @@ const routes: StRoutes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class ChangelogsRoutingModule { }
+export class ChangelogsRoutingModule {
+}

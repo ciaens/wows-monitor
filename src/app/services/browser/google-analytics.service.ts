@@ -4,8 +4,7 @@ import { AnalyticsService } from '@interfaces/analytics.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
 import { AUTHSERVICETOKEN } from '@stewie/framework';
-import { interval, of } from 'rxjs';
-import { fromPromise } from 'rxjs/internal-compatibility';
+import { from, interval, of } from 'rxjs';
 import { filter, skipWhile, startWith, switchMap, take } from 'rxjs/operators';
 
 declare var gtag: any;
@@ -22,7 +21,7 @@ export class BrowserGoogleAnalyticsService implements AnalyticsService {
 
   constructor(private settingsService: SettingsService,
               @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService) {
-    fromPromise(this.settingsService.waitForInitialized()).pipe(
+    from(this.settingsService.waitForInitialized()).pipe(
       switchMap(() => interval(90000).pipe(skipWhile(() => window['gtag'] === undefined)))
     ).subscribe(() => {
       if(this.settingsService.form.monitorConfig.enableAnalytics.value){

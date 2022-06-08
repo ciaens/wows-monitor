@@ -1,7 +1,7 @@
 <div class="container extra-small profile">
   <p-card>
     <h2>{{ 'profile.header' | translate}}</h2>
-    <ng-container *ngIf="profile | async; let data;">
+    <ng-container *ngIf="profile$ | async; let data;">
       <h3>{{'profile.settings.header' | translate}}</h3>
       <p class="p-mb-0">
         {{ 'profile.settings.description' | translate }}

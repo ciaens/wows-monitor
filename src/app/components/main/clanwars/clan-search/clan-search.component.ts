@@ -1,16 +1,24 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
 import { ClansService } from '@generated/services';
-import { CwHistoryListService } from '@services/cw-history-list.service';
+import { shareReplayRefCount, switchMapCatchError } from '@stewie/framework';
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-clan-search',
   templateUrl: './clan-search.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ClanSearchComponent extends BaseComponent implements OnInit, OnDestroy {
+export class ClanSearchComponent {
 
-  autoCompleteResult: any[];
+  autoCompleteQuery$ = new Subject<string>();
+  autoCompleteResult$ = this.autoCompleteQuery$.pipe(
+    filter(q => q?.length > 2),
+    debounceTime(300),
+    distinctUntilChanged(),
+    switchMapCatchError(query => this.clansService.clansAutocomplete({ query })),
+    shareReplayRefCount(1)
+  );
 
   selection = null;
 
@@ -19,40 +27,16 @@ export class ClanSearchComponent extends BaseComponent implements OnInit, OnDest
 
   @Output()
   clanSelected = new EventEmitter<number>();
-
-  @Output()
-  onLoaded = new EventEmitter<void>();
-
+  
   constructor(
-    public cwService: CwHistoryListService,
     private clansService: ClansService,
     private cd: ChangeDetectorRef
   ) {
-    super();
-  }
-
-  ngOnInit() {
-  }
-
-  autocomplete(event: any) {
-    if (event.query && event.query.length > 2) {
-      this.clansService.clansAutocomplete({ query: event.query })
-        .pipe(this.untilDestroy())
-        .subscribe(result => {
-          this.autoCompleteResult = result;
-          this.onLoaded.emit();
-          this.cd.markForCheck();
-        });
-    }
   }
 
   onSelect(event: any) {
     this.clanSelected.emit(event.id);
     this.selection = null;
     this.cd.markForCheck();
-  }
-
-  ngOnDestroy() {
-    super.ngOnDestroy();
   }
 }

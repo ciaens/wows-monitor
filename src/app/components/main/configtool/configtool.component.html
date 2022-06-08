@@ -16,22 +16,22 @@
         <h3>{{'configtool.headerClients' | translate}}</h3>
         <div class="options-input-wrapper">
           <label>{{ 'configtool.paths.selectedDirectory' | translate }}</label>
-          <input pInputText [title]="settingsService.form.mainClient.model" class="file-input" type="text" [readOnly]="true" [value]="settingsService.form.mainClient.model">
+          <input pInputText [title]="settingsService.form.mainClient.value" class="file-input" type="text" [readOnly]="true" [value]="settingsService.form.mainClient.value">
         </div>
         <h3>{{ 'configtool.paths.instances' | translate }}</h3>
         <div class="options-input-wrapper"
-          *ngFor="let clientPath of settingsService.form.configtoolConfig.clientPaths.model;let i = index;">
+          *ngFor="let clientPath of settingsService.form.configtoolConfig.clientPaths.value;let i = index;">
           <label>{{ 'configtool.paths.client' | translate }} {{i+1}}</label>
           <div class="p-inputgroup">
             <input pInputText [title]="clientPath" type="text" [disabled]="true"
-              [(ngModel)]="settingsService.form.configtoolConfig.clientPaths.model[i]">
+              [(ngModel)]="settingsService.form.configtoolConfig.clientPaths.value[i]">
 
             <button pButton type="button" icon="pi pi-folder" (click)="selectPath(i)"></button>
             <button (click)="removePath(i)" pButton type="button" icon="pi pi-times"></button>
           </div>
         </div>
         <button class="addButton" pButton type="button" [label]="'configtool.paths.add'| translate" icon="pi pi-plus"
-          (click)="settingsService.form.configtoolConfig.clientPaths.model.push('')">
+          (click)="settingsService.form.configtoolConfig.clientPaths.value.push('')">
         </button>
       </article>
       <article class="options-right settings">
@@ -56,12 +56,12 @@
             <div class="checkbox">
               <p-inputSwitch [formControl]="settingsService.form.configtoolConfig.versionedReplaysEnabled"></p-inputSwitch>
             </div>
-            <summary [class.disabled]="!settingsService.form.model.configtoolConfig.versionedReplaysEnabled">
+            <summary [class.disabled]="!settingsService.form.value.configtoolConfig.versionedReplaysEnabled">
               {{ 'configtool.options.versionedReplays.summary' | translate }}
             </summary>
-            <div class="input-wrap" [class.disabled]="!settingsService.form.model.configtoolConfig.versionedReplaysEnabled">
+            <div class="input-wrap" [class.disabled]="!settingsService.form.value.configtoolConfig.versionedReplaysEnabled">
               <p-inputSwitch [formControl]="settingsService.form.configtoolConfig.versionedReplays"
-                [disabled]="!settingsService.form.model.configtoolConfig.versionedReplaysEnabled"></p-inputSwitch>
+                [disabled]="!settingsService.form.value.configtoolConfig.versionedReplaysEnabled"></p-inputSwitch>
             </div>
           </article>
           <article>
@@ -71,12 +71,12 @@
             <div class="checkbox">
               <p-inputSwitch [formControl]="settingsService.form.configtoolConfig.maxReplaysToSaveEnabled"></p-inputSwitch>
             </div>
-            <summary [class.disabled]="!settingsService.form.model.configtoolConfig.maxReplaysToSaveEnabled">
+            <summary [class.disabled]="!settingsService.form.value.configtoolConfig.maxReplaysToSaveEnabled">
               {{ 'configtool.options.maxReplaysToSave.summary' | translate }}
             </summary>
-            <div class="input-wrap" [class.disabled]="!settingsService.form.model.configtoolConfig.maxReplaysToSaveEnabled">
+            <div class="input-wrap" [class.disabled]="!settingsService.form.value.configtoolConfig.maxReplaysToSaveEnabled">
               <input pInputText [formControl]="settingsService.form.configtoolConfig.maxReplaysToSave"
-                type="number" [disabled]="!settingsService.form.model.configtoolConfig.maxReplaysToSaveEnabled">
+                type="number" [disabled]="!settingsService.form.value.configtoolConfig.maxReplaysToSaveEnabled">
             </div>
           </article>
           <article>
@@ -86,12 +86,12 @@
             <div class="checkbox">
               <p-inputSwitch [formControl]="settingsService.form.configtoolConfig.streamCacheSizeKBEnabled"></p-inputSwitch>
             </div>
-            <summary [class.disabled]="!settingsService.form.model.configtoolConfig.streamCacheSizeKBEnabled">
+            <summary [class.disabled]="!settingsService.form.value.configtoolConfig.streamCacheSizeKBEnabled">
               {{ 'configtool.options.streamCacheSizeKB.summary' | translate }}
             </summary>
-            <div class="input-wrap" [class.disabled]="!settingsService.form.model.configtoolConfig.streamCacheSizeKBEnabled">
+            <div class="input-wrap" [class.disabled]="!settingsService.form.value.configtoolConfig.streamCacheSizeKBEnabled">
               <input pInputText [formControl]="settingsService.form.configtoolConfig.streamCacheSizeKB" type="number"
-                [disabled]="!settingsService.form.model.configtoolConfig.streamCacheSizeKBEnabled">
+                [disabled]="!settingsService.form.value.configtoolConfig.streamCacheSizeKBEnabled">
             </div>
           </article>
           <article>
@@ -101,12 +101,12 @@
             <div class="checkbox">
               <p-inputSwitch [formControl]="settingsService.form.configtoolConfig.cacheEffectsEnabled"></p-inputSwitch>
             </div>
-            <summary [class.disabled]="!settingsService.form.model.configtoolConfig.cacheEffectsEnabled">
+            <summary [class.disabled]="!settingsService.form.value.configtoolConfig.cacheEffectsEnabled">
               {{ 'configtool.options.cacheEffects.summary' | translate }}
             </summary>
-            <div class="input-wrap" [class.disabled]="!settingsService.form.model.configtoolConfig.cacheEffectsEnabled">
+            <div class="input-wrap" [class.disabled]="!settingsService.form.value.configtoolConfig.cacheEffectsEnabled">
               <p-inputSwitch [formControl]="settingsService.form.configtoolConfig.cacheEffects"
-                [disabled]="!settingsService.form.model.configtoolConfig.cacheEffectsEnabled"></p-inputSwitch>
+                [disabled]="!settingsService.form.value.configtoolConfig.cacheEffectsEnabled"></p-inputSwitch>
             </div>
           </article>
         </section>

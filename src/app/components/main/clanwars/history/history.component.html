@@ -27,7 +27,7 @@
 
     <p-paginator [rows]="service.form.pageSize.value"
                  [first]="service.primeNgFirst"
-                 [totalRecords]="service.result?.totalCount"
+                 [totalRecords]="(service.result$ | async)?.totalCount"
                  [rowsPerPageOptions]="[25, 50,75 ,100]"
                  dropdownAppendTo="body"
                  (onPageChange)="service.primeNgLazyLoad($event)"></p-paginator>
@@ -35,16 +35,19 @@
 </p-card>
 
 
-<div *ngFor="let item of service.result?.items">
-  <p-card class="no-padding">
-    <app-match-item [match]="item" class="p-flex-grow"></app-match-item>
-  </p-card>
-</div>
-<p-paginator *ngIf="service.result?.items.length > 0"
-             [first]="service.primeNgFirst"
-             [rows]="service.form.pageSize.value"
-             [totalRecords]="service.result?.totalCount"
-             [rowsPerPageOptions]="[25, 50,75 ,100]"
-             dropdownAppendTo="body"
-             (onPageChange)="service.primeNgLazyLoad($event)">
-</p-paginator>
+<ng-container *ngIf="service.result$ | async as result">
+  <div *ngFor="let item of result?.items">
+    <p-card class="no-padding">
+      <app-match-item [match]="item" class="p-flex-grow"></app-match-item>
+    </p-card>
+  </div>
+  <p-paginator *ngIf="result?.items.length > 0"
+               [first]="service.primeNgFirst"
+               [rows]="service.form.pageSize.value"
+               [totalRecords]="result?.totalCount"
+               [rowsPerPageOptions]="[25, 50,75 ,100]"
+               dropdownAppendTo="body"
+               (onPageChange)="service.primeNgLazyLoad($event)">
+  </p-paginator>
+</ng-container>
+

@@ -3,10 +3,10 @@ import { SwUpdate } from '@angular/service-worker';
 import { environment } from '@environments/environment';
 import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
 import { UpdateService } from '@interfaces/update.service';
-import { BaseInjection } from '@stewie/framework';
+import { BaseService } from '@stewie/framework';
 import { BehaviorSubject } from 'rxjs';
 
-export class ServiceWorkerUpdateService extends BaseInjection implements UpdateService {
+export class ServiceWorkerUpdateService implements UpdateService {
 
   private _$updateAvailable = new BehaviorSubject<boolean>(null);
   private _$updateProgress = new BehaviorSubject<number>(0);
@@ -23,11 +23,11 @@ export class ServiceWorkerUpdateService extends BaseInjection implements UpdateS
 
   constructor(
     private swUpdate: SwUpdate,
-    @Inject(LoggerServiceToken) private logger: LoggerService) {
-    super();
+    @Inject(LoggerServiceToken) private logger: LoggerService,
+    private base: BaseService) {
     this.swUpdate.available.subscribe(event => {
       if (environment.browser) {
-        this.uiWarn('restartForUpdate');
+        this.base.uiWarn('restartForUpdate');
         setTimeout(() => this.quitAndInstall(), 3000);
       } else {
         this._$updateAvailable.next(true);

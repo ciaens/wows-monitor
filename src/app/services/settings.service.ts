@@ -4,12 +4,12 @@ import { AppConfig } from '@generated/models/app-config';
 import { ConfigService } from '@generated/services/config.service';
 import { TranslateService } from '@ngx-translate/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
-import { AUTHSERVICETOKEN, BaseInjection, DynamicDialogService, StDatePipe } from '@stewie/framework';
+import { AUTHSERVICETOKEN, BaseService, DynamicDialogService, StDatePipe } from '@stewie/framework';
 import { interval, Observable, of, Subject } from 'rxjs';
 import { debounceTime, skipWhile, switchMap, take } from 'rxjs/operators';
 
 @Injectable()
-export class SettingsService extends BaseInjection {
+export class SettingsService {
 
   private _form: AppConfigForm;
   get form() {
@@ -21,9 +21,8 @@ export class SettingsService extends BaseInjection {
   constructor(private configService: ConfigService,
               @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService,
               private dynamicDialog: DynamicDialogService,
-              private translate: TranslateService) {
-    super();
-
+              private translate: TranslateService,
+              private base: BaseService) {
   }
 
   public async loadConfig() {
@@ -95,7 +94,7 @@ export class SettingsService extends BaseInjection {
     this._form = new AppConfigForm(config);
 
     this._form.monitorConfig.valueChanges.pipe(debounceTime(300)).subscribe(() => {
-      this.uiSuccess('settingsSaved');
+      this.base.uiSuccess('settingsSaved');
     });
 
     this._form.valueChanges.pipe(debounceTime(300),
@@ -103,14 +102,14 @@ export class SettingsService extends BaseInjection {
       .subscribe();
   }
 
-  public settingsSaved$ = new Subject();
+  public settingsSaved$ = new Subject<void>();
 
   save(fromGateway: boolean = false, fromAuth = false): Observable<any> {
 
     if (!fromGateway) {
       this._form.lastSave.setValue(new Date().toJSON(), { emitEvent: false });
     }
-    const config = this._form.model;
+    const config = this._form.value;
     localStorage.setItem('config', JSON.stringify(config));
     if (!fromGateway && !fromAuth) {
       this.settingsSaved$.next();

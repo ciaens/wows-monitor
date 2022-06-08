@@ -1,5 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
+import { Component, Input } from '@angular/core';
 import { PlayerAppModel } from '@generated/models/player-app-model';
 import { OverlayPanel } from 'primeng/overlaypanel';
 
@@ -7,18 +6,12 @@ import { OverlayPanel } from 'primeng/overlaypanel';
   selector: 'app-player-overlay',
   templateUrl: './player-overlay.component.html'
 })
-export class PlayerOverlayComponent extends BaseComponent implements OnInit {
+export class PlayerOverlayComponent {
 
   @Input()
   player: PlayerAppModel;
 
-  constructor(private panel: OverlayPanel) {
-    super();
-  }
-
-
-  ngOnInit(): void {
-  }
+  constructor(private panel: OverlayPanel) {}
 
   close() {
     this.panel.hide();

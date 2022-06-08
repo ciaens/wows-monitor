@@ -27,11 +27,11 @@ import { ScrollService } from '@services/scroll.service';
 import { SettingsService } from '@services/settings.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
 import {
-  AuthModule,
+  AuthModule, BaseService,
   CoreModule,
   CustomDefaultTranslateHttpLoader,
   CustomTranslateParser,
-  ErrorModule,
+  ErrorModule, ISPRODTOKEN,
   LocatorService,
   StDynamicDialogModule
 } from '@stewie/framework';
@@ -136,7 +136,9 @@ const metaFactory = (translate: TranslateService) => {
     ScrollService,
     CwHistoryListService,
     GatewayTokenService,
-    TopbarTitleService
+    TopbarTitleService,
+    BaseService,
+    { provide: ISPRODTOKEN, useValue: environment.production }
   ]
 })
 export class AppSharedModule {

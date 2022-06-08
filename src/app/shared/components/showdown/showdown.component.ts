@@ -1,5 +1,4 @@
 import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
-import { BaseComponent } from '@stewie/framework';
 import * as Showdown from 'showdown';
 import { getShowdownConverter } from './showdown-converter';
 
@@ -7,7 +6,7 @@ import { getShowdownConverter } from './showdown-converter';
   selector: 'app-showdown',
   templateUrl: './showdown.component.html'
 })
-export class ShowdownComponent extends BaseComponent implements OnInit {
+export class ShowdownComponent implements OnInit {
 
   @Input()
   markdown: string;
@@ -17,7 +16,7 @@ export class ShowdownComponent extends BaseComponent implements OnInit {
   private converter: Showdown.Converter = getShowdownConverter();
 
   constructor() {
-    super();
+
   }
 
   ngOnInit() {

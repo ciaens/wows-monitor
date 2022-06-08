@@ -1,5 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
+import { Component, Input } from '@angular/core';
 import { CwHistoryListService } from '@services/cw-history-list.service';
 import { ClanwarsComponent } from '../clanwars.component';
 
@@ -7,7 +6,7 @@ import { ClanwarsComponent } from '../clanwars.component';
   selector: 'app-general-filter',
   templateUrl: './general-filter.component.html'
 })
-export class GeneralFilterComponent extends BaseComponent implements OnInit, OnDestroy {
+export class GeneralFilterComponent {
 
   @Input()
   isHistory = false;
@@ -18,15 +17,5 @@ export class GeneralFilterComponent extends BaseComponent implements OnInit, OnD
   constructor(
     public clanwars: ClanwarsComponent,
     public service: CwHistoryListService) {
-    super();
   }
-
-  ngOnInit() {
-
-  }
-
-  ngOnDestroy() {
-    super.ngOnDestroy();
-  }
-
 }

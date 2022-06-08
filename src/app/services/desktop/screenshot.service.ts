@@ -3,12 +3,12 @@ import { MatchGroup } from '@generated/models';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { SettingsService } from '@services/settings.service';
 import { GatewayService } from '@services/gateway.service';
-import { BaseInjection } from '@stewie/framework';
+import { BaseService } from '@stewie/framework';
 import { interval } from 'rxjs';
 import { take } from 'rxjs/operators';
 
 @Injectable()
-export class ScreenshotService extends BaseInjection {
+export class ScreenshotService {
 
   public takingScreenshot = false;
 
@@ -16,8 +16,8 @@ export class ScreenshotService extends BaseInjection {
 
   constructor(@Inject(ElectronServiceToken) @Optional() private electron: ElectronService,
               private settings: SettingsService,
-              private signalrService: GatewayService) {
-    super();
+              private signalrService: GatewayService,
+              private base: BaseService) {
   }
 
 
@@ -32,7 +32,7 @@ export class ScreenshotService extends BaseInjection {
 
       let filename = 'wows-monitor';
       let rect = null;
-      if (this.router.url === '/' && matchInfo) {
+      if (this.base.router.url === '/' && matchInfo) {
         filename = `${matchInfo.map.name.replace(this.spaceRegex, '-').toLowerCase()}-${MatchGroup[matchInfo.matchGroup].toLowerCase()}`;
         const element = document.querySelectorAll('main > .monitor .container')[0].getBoundingClientRect();
         rect = {
@@ -54,9 +54,9 @@ export class ScreenshotService extends BaseInjection {
       });
 
       if (this.settings.form.monitorConfig.screenshotPath) {
-        this.uiSuccess('screenshotSaved',);
+        this.base.uiSuccess('screenshotSaved',);
       } else {
-        this.uiSuccess('screenshotTaken');
+        this.base.uiSuccess('screenshotTaken');
       }
 
       this.takingScreenshot = false;

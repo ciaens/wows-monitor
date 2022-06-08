@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, HostBinding, Inject, Input, OnInit, Optional, QueryList, ViewChildren } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
 import { FontSize } from '@generated/models/font-size';
 import { MatchAppModel } from '@generated/models/match-app-model';
 import { PlayerAppModel } from '@generated/models/player-app-model';
@@ -14,7 +13,7 @@ import { map, startWith } from 'rxjs/operators';
   selector: 'app-monitor-display',
   templateUrl: './monitor-display.component.html'
 })
-export class MonitorDisplayComponent extends BaseComponent implements OnInit, AfterViewInit {
+export class MonitorDisplayComponent implements OnInit, AfterViewInit {
 
   @Input()
   matchInfo: MatchAppModel;
@@ -26,9 +25,9 @@ export class MonitorDisplayComponent extends BaseComponent implements OnInit, Af
   playerOverlays: QueryList<OverlayPanel>;
   selectedPlayer: PlayerAppModel;
 
-  get $fontSizeClass() {
-    return this.settingsService.form.monitorConfig.fontSize.valueChanges.pipe(startWith(this.settingsService.form.monitorConfig.fontSize.model), map((fz: FontSize) => 'fz-' + FontSize[fz]));
-  }
+  fontSizeClass$ = this.settingsService.form.monitorConfig.fontSize.valueChanges.pipe(
+    startWith(this.settingsService.form.monitorConfig.fontSize.value),
+    map((fz: FontSize) => 'fz-' + FontSize[fz]));
 
   constructor(
     private translateService: TranslateService,
@@ -36,7 +35,7 @@ export class MonitorDisplayComponent extends BaseComponent implements OnInit, Af
     @Optional() @Inject(ElectronServiceToken) private electronService: ElectronService,
     public settingsService: SettingsService
   ) {
-    super();
+
   }
 
   ngOnInit() {

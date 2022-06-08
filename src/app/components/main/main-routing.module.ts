@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { environment } from '@environments/environment';
-import { AuthGuard, StRoutes } from '@stewie/framework';
+import { AuthGuard } from '@stewie/framework';
 import { MainComponent } from './main.component';
 
-const routes: StRoutes = [
+const routes: Routes = [
   {
     path: '',
     component: MainComponent,

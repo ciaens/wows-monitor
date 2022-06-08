@@ -78,7 +78,7 @@ async function appReady() {
       webSecurity: false,
       contextIsolation: false,
       allowRunningInsecureContent: isDebug,
-      nativeWindowOpen: true
+      //nativeWindowOpen: true
     }
   });
 

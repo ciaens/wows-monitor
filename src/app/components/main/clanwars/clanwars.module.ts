@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { HistoryResolver } from '@components/main/clanwars/history/history.resolver';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedModule } from '@shared/shared.module';
@@ -66,7 +65,6 @@ import { MatchItemComponent } from './match-item/match-item.component';
     ChipModule
   ],
   providers: [
-    HistoryResolver,
     HistoryClanResolver
   ]
 })

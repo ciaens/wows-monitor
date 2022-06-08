@@ -3,7 +3,8 @@
 import { MatchListAppModel } from './match-list-app-model';
 export interface PagedResultOfMatchListAppModel {
   count?: number;
-  items?: null | Array<MatchListAppModel>;
+  items?: Array<MatchListAppModel>;
+  local?: boolean;
   page?: number;
   pageSize?: number;
   totalCount?: number;

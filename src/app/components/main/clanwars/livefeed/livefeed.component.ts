@@ -1,7 +1,5 @@
 import { animate, style, transition, trigger } from '@angular/animations';
-import { Component, OnInit } from '@angular/core';
-import { faFilter } from '@fortawesome/free-solid-svg-icons';
-import { BaseComponent } from '@components/base.component';
+import { Component } from '@angular/core';
 import { LivefeedService } from '@services/livefeed.service';
 
 @Component({
@@ -20,7 +18,7 @@ import { LivefeedService } from '@services/livefeed.service';
         style({ transform: 'scale(1)', opacity: 1, height: '*' }),
         animate('1s cubic-bezier(.8,-0.6,0.2,1.5)',
           style({ transform: 'scale(0.5)', opacity: 0, height: '0px', margin: '0px' }))
-      ]),
+      ])
     ]),
     trigger('showHideAnimation', [
       transition(':enter', [   // :enter is alias to 'void => *'
@@ -33,14 +31,12 @@ import { LivefeedService } from '@services/livefeed.service';
     ])
   ]
 })
-export class LivefeedComponent extends BaseComponent implements OnInit {
+export class LivefeedComponent {
 
-  faFilter = faFilter;
 
   constructor(
     public service: LivefeedService
   ) {
-    super();
   }
 
   ngOnInit() {

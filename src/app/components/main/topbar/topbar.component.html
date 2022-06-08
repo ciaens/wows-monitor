@@ -5,7 +5,9 @@
 
 
 <div class="p-d-flex p-ai-center">
-  <p-sidebar [(visible)]="sidebarVisible" appendTo="body" [showCloseIcon]="false" class="sidebar">
+  <p-sidebar [(visible)]="sidebarVisible" appendTo="body" [modal]="true" [showCloseIcon]="false" class="sidebar"
+             #NavSideBar
+             (onHide)="NavSideBar.destroyModal()">
     <app-menu [menuClickAction]="toggleSidebar"></app-menu>
   </p-sidebar>
   <div id="menuIconWrapper" class="iconWrapper" (click)="toggleSidebar()">
@@ -21,10 +23,10 @@
       <div id="matchInfoWrapper" class="iconWrapper">
         <span style="display: inline-block">
           <span>{{matchInfo.matchGroup | matchGroup | translate}}</span>
-          <ng-container *ngIf="matchInfo.matchGroup == 'CLAN'">
+          <ng-container *ngIf="matchInfo.matchGroup == 4">
             <span>&nbsp;({{ 'monitor.season' | translate }} {{matchInfo.clanSeasonId}})</span>
           </ng-container>
-          <ng-container *ngIf="matchInfo.matchGroup == 'RANKED'">
+          <ng-container *ngIf="matchInfo.matchGroup== 3">
             <span>&nbsp;({{ 'monitor.season' | translate }} {{matchInfo.rankedSeason}})</span></ng-container>
           <span>, {{matchInfo.map.name}}</span>
         </span>

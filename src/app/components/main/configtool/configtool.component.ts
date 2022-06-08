@@ -1,16 +1,15 @@
-import { Component, HostBinding, Inject, OnDestroy, OnInit } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
+import { Component, HostBinding, Inject, NgZone } from '@angular/core';
 import { ConfigtoolConfig } from '@generated/models/configtool-config';
 import { DirectoryService, DirectoryServiceToken } from '@interfaces/directory.service';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { SettingsService } from '@services/settings.service';
-import { j2xParser, parse as parseXml2Json } from 'fast-xml-parser';
+import { XMLBuilder, XMLParser } from 'fast-xml-parser';
 import { join as pathJoin } from 'path';
 
 @Component({
   templateUrl: './configtool.component.html'
 })
-export class ConfigtoolComponent extends BaseComponent implements OnInit, OnDestroy {
+export class ConfigtoolComponent {
 
   @HostBinding('class.configtool')
   public classConfigtool = true;
@@ -19,20 +18,17 @@ export class ConfigtoolComponent extends BaseComponent implements OnInit, OnDest
   showDescription = false;
 
   constructor(
+    private ngZone: NgZone,
     @Inject(ElectronServiceToken) private electronService: ElectronService,
     public settingsService: SettingsService,
     @Inject(DirectoryServiceToken) private directoryService: DirectoryService) {
-    super();
-  }
-
-  ngOnInit() {
 
   }
 
   async start() {
     this.lines = [];
-    const combinedPaths = [...this.settingsService.form.configtoolConfig.clientPaths.model];
-    combinedPaths.unshift(this.settingsService.form.selectedDirectory.model);
+    const combinedPaths = [...this.settingsService.form.configtoolConfig.clientPaths.value];
+    combinedPaths.unshift(this.settingsService.form.selectedDirectory.value);
 
     for (let i = 0; i < combinedPaths.length; i++) {
       const path = combinedPaths[i];
@@ -47,36 +43,31 @@ export class ConfigtoolComponent extends BaseComponent implements OnInit, OnDest
       resPath = await this.directoryService.getResFolderPath(path);
       //}
       await this.setValues(pathJoin(resPath, 'engine_config.xml'),
-        this.settingsService.form.configtoolConfig.model);
+        this.settingsService.form.configtoolConfig.value);
       await this.setValues(pathJoin(resPath + '_mods', 'engine_config.xml'),
-        this.settingsService.form.configtoolConfig.model, true);
+        this.settingsService.form.configtoolConfig.value, true);
     }
   }
 
   async removePath(i: number) {
-    const path = this.settingsService.form.configtoolConfig.clientPaths.model[i];
-    if (path == this.settingsService.form.selectedDirectory.model) {
-      this.settingsService.form.selectedDirectory.setValue(this.settingsService.form.mainClient.model);
+    const path = this.settingsService.form.configtoolConfig.clientPaths.value[i];
+    if (path == this.settingsService.form.selectedDirectory.value) {
+      this.settingsService.form.selectedDirectory.setValue(this.settingsService.form.mainClient.value);
     }
-    this.settingsService.form.configtoolConfig.clientPaths.model.splice(i, 1);
+    this.settingsService.form.configtoolConfig.clientPaths.value.splice(i, 1);
     this.settingsService.form.configtoolConfig.clientPaths.updateValueAndValidity({ emitEvent: true });
   }
 
   async selectPath(i: number) {
-    const path = this.settingsService.form.configtoolConfig.clientPaths.model[i];
+    const path = this.settingsService.form.configtoolConfig.clientPaths.value[i];
     const odr = await this.electronService.showOpenDialog({
       defaultPath: path != '' ? path : undefined,
       properties: ['openDirectory']
     });
     if (odr && odr.filePaths && odr.filePaths.length > 0) {
-      this.ngZone.run(() => this.settingsService.form.configtoolConfig.clientPaths.model[i] = odr.filePaths[0]);
+      this.ngZone.run(() => this.settingsService.form.configtoolConfig.clientPaths.value[i] = odr.filePaths[0]);
     }
     this.settingsService.form.configtoolConfig.clientPaths.updateValueAndValidity({ emitEvent: true });
-  }
-
-
-  ngOnDestroy() {
-    super.ngOnDestroy();
   }
 
   private async setValues(path: string, config: ConfigtoolConfig, resMods: boolean = false) {
@@ -96,7 +87,8 @@ export class ConfigtoolComponent extends BaseComponent implements OnInit, OnDest
 
       this.writeInfo(`Config backup ${path.replace('engine_config.xml', 'engine_config_backup.xml')} saved`);
 
-      const json = parseXml2Json(fileContents);
+      const parser = new XMLParser();
+      const json = parser.parse(fileContents);
 
       // json['engine_config.xml'].renderer.maxFrameRate = config.maxFrameRate;
       if (config.cacheEffectsEnabled) {
@@ -111,7 +103,8 @@ export class ConfigtoolComponent extends BaseComponent implements OnInit, OnDest
       if (config.versionedReplaysEnabled) {
         json['engine_config.xml'].replays.versioned = config.versionedReplays;
       }
-      await this.electronService.fs.writeFile(path, new j2xParser({ indentBy: '  ', format: true }).parse(json));
+      const builder = new XMLBuilder({ indentBy: '  ', format: true });
+      await this.electronService.fs.writeFile(path, builder.build(json));
       this.writeInfo(`Config ${path} saved.`);
     } catch (err) {
       this.writeError(`Couldn't read/write file ${path}`);

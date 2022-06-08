@@ -1,12 +1,11 @@
 import { Component, HostBinding, Input, OnInit } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
 import { CwMatchAppModel } from '@generated/models';
 
 @Component({
   selector: 'app-match-item',
   templateUrl: './match-item.component.html'
 })
-export class MatchItemComponent extends BaseComponent implements OnInit {
+export class MatchItemComponent implements OnInit {
 
   @Input()
   match: CwMatchAppModel;
@@ -23,7 +22,6 @@ export class MatchItemComponent extends BaseComponent implements OnInit {
   }
 
   constructor() {
-    super();
   }
 
   ngOnInit() {

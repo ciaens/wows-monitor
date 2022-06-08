@@ -1,16 +1,16 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
+import { Component } from '@angular/core';
 import { faChevronUp } from '@fortawesome/free-solid-svg-icons';
-import { ClanSeasonAppModel, RatingTeam, Region } from '@generated/models';
+import { RatingTeam, Region } from '@generated/models';
 import { ClansService } from '@generated/services';
 import { ScrollService } from '@services/scroll.service';
+import { shareReplayRefCount } from '@stewie/framework';
 import { SelectItem } from 'primeng/api';
 
 @Component({
   selector: 'app-clanwars',
   templateUrl: './clanwars.component.html'
 })
-export class ClanwarsComponent extends BaseComponent implements OnInit, OnDestroy {
+export class ClanwarsComponent {
 
   regionOptions: SelectItem[] = [
     {
@@ -80,22 +80,12 @@ export class ClanwarsComponent extends BaseComponent implements OnInit, OnDestro
     }
   ];
 
-  seasonOptions: ClanSeasonAppModel[] = [];
+  seasonOptions$ = this.clansService.clansSeasons().pipe(shareReplayRefCount(1));
 
   faChevronUp = faChevronUp;
 
   constructor(
     private clansService: ClansService,
     public scrollService: ScrollService) {
-    super();
   }
-
-  ngOnInit() {
-    this.clansService.clansSeasons().pipe(this.untilDestroy()).subscribe(seasons => this.seasonOptions = seasons);
-  }
-
-  ngOnDestroy() {
-    super.ngOnDestroy();
-  }
-
 }

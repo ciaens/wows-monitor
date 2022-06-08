@@ -1,7 +1,6 @@
-import { Component, Inject, OnInit, Renderer2 } from '@angular/core';
+import { Component, Inject, Renderer2 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
-import { BaseComponent } from '@components/base.component';
 import { ProfileAppModel } from '@generated/models';
 import { Region } from '@generated/models/region';
 import { IdentityService } from '@generated/services/identity.service';
@@ -9,7 +8,7 @@ import { ProfileService } from '@generated/services/profile.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DeviceUuidService, DeviceUuidServiceToken } from '@services/device-uuid.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
-import { AUTHSERVICETOKEN, DynamicDialogService } from '@stewie/framework';
+import { AUTHSERVICETOKEN, BaseService, DynamicDialogService } from '@stewie/framework';
 import { of } from 'rxjs';
 import { map, switchMap, tap } from 'rxjs/operators';
 
@@ -19,11 +18,11 @@ marker('profile.patreon.tiers.2');
 @Component({
   templateUrl: './profile.component.html'
 })
-export class ProfileComponent extends BaseComponent implements OnInit {
+export class ProfileComponent {
 
   ownUuid: string;
-  profile = this.route.data.pipe(this.untilDestroy(), map(data => data.profile as ProfileAppModel));
-  patreonAccount = this.profile.pipe(map(p => {
+  profile$ = this.route.data.pipe(map(data => data.profile as ProfileAppModel));
+  patreonAccount = this.profile$.pipe(map(p => {
     return [{ patreonName: p.patreonName, patreonTier: p.patreonTier }];
   }));
   selectingRegion: boolean;
@@ -35,34 +34,32 @@ export class ProfileComponent extends BaseComponent implements OnInit {
               @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService,
               private dynamicDialog: DynamicDialogService,
               private identityService: IdentityService,
-              @Inject(DeviceUuidServiceToken) private uuidService: DeviceUuidService) {
-    super();
-    this.ownUuid = this.uuidService.getUuid();
-  }
+              @Inject(DeviceUuidServiceToken) private uuidService: DeviceUuidService,
+              private base: BaseService) {
 
-  ngOnInit(): void {
+    this.ownUuid = this.uuidService.getUuid();
   }
 
   setSync(value: boolean) {
     this.profileService.profileSetSyncSettings({ syncSettings: value }).subscribe(() => {
-      this.uiSuccess('profileSaved');
+      this.base.uiSuccess('profileSaved');
       this.authService.loadUserInfo();
-      this.router.navigate(['.'], { relativeTo: this.route });
+      this.base.router.navigate(['.'], { relativeTo: this.route });
     });
   }
 
   setPublic(accountId: number, value: boolean) {
     this.profileService.profileSetPublic({ accountId, value }).subscribe(() => {
-      this.uiSuccess('profileSaved');
-      this.router.navigate(['.'], { relativeTo: this.route });
+      this.base.uiSuccess('profileSaved');
+      this.base.router.navigate(['.'], { relativeTo: this.route });
     });
   }
 
   setPrimary(accountId: number) {
     this.profileService.profileSetPrimary({ accountId }).subscribe(() => {
-      this.uiSuccess('profileSaved');
+      this.base.uiSuccess('profileSaved');
       this.authService.loadUserInfo();
-      this.router.navigate(['.'], { relativeTo: this.route });
+      this.base.router.navigate(['.'], { relativeTo: this.route });
     });
   }
 
@@ -88,8 +85,8 @@ export class ProfileComponent extends BaseComponent implements OnInit {
     }).pipe(switchMap(id => {
       if (id === 'ok') {
         return this.profileService.profileDeleteWgAccount({ accountId }).pipe(tap(() => {
-          this.uiSuccess('profileSaved');
-          this.router.navigate(['.'], { relativeTo: this.route });
+          this.base.uiSuccess('profileSaved');
+          this.base.router.navigate(['.'], { relativeTo: this.route });
         }));
       } else {
         return of(id);
@@ -102,13 +99,13 @@ export class ProfileComponent extends BaseComponent implements OnInit {
     event.cancelBubble = true;
     this.selectingRegion = false;
     await this.authService.login({ renderer: this.renderer, region }).toPromise();
-    this.uiSuccess('profileSaved');
-    this.router.navigate(['.'], { relativeTo: this.route });
+    this.base.uiSuccess('profileSaved');
+    this.base.router.navigate(['.'], { relativeTo: this.route });
   }
 
   logout() {
     this.authService.logout();
-    this.router.navigateByUrl('/');
+    this.base.router.navigateByUrl('/');
   }
 
   logoutDevice(deviceId: string) {
@@ -133,8 +130,8 @@ export class ProfileComponent extends BaseComponent implements OnInit {
     }).subscribe(id => {
       if (id === 'ok') {
         this.identityService.identityLogout({ deviceId: deviceId }).subscribe(() => {
-          this.uiSuccess('deviceLoggedOut');
-          this.router.navigate(['.'], { relativeTo: this.route });
+          this.base.uiSuccess('deviceLoggedOut');
+          this.base.router.navigate(['.'], { relativeTo: this.route });
         });
       }
     });
@@ -143,8 +140,8 @@ export class ProfileComponent extends BaseComponent implements OnInit {
   connectPatreon() {
     this.authService.connectPatreon(this.renderer).pipe(switchMap(() => this.authService.getRefreshToken())).subscribe(() => {
       this.authService.loadUserInfo();
-      this.uiSuccess('profileSaved');
-      this.router.navigate(['.'], { relativeTo: this.route });
+      this.base.uiSuccess('profileSaved');
+      this.base.router.navigate(['.'], { relativeTo: this.route });
     });
   }
 
@@ -173,8 +170,8 @@ export class ProfileComponent extends BaseComponent implements OnInit {
           switchMap(() => this.authService.getRefreshToken()),
           tap(() => {
             this.authService.loadUserInfo();
-            this.uiSuccess('profileSaved');
-            this.router.navigate(['.'], { relativeTo: this.route });
+            this.base.uiSuccess('profileSaved');
+            this.base.router.navigate(['.'], { relativeTo: this.route });
           }));
       } else {
         return of(id);

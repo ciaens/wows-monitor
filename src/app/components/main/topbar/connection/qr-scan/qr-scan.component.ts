@@ -1,8 +1,7 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
-import { BaseComponent } from '@components/base.component';
+import { AfterViewInit, Component, ElementRef, Inject, ViewChild } from '@angular/core';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
+import { AnalyticsService, AnalyticsServiceToken } from '@interfaces/analytics.service';
 import { GatewayTokenService } from '@services/gateway-token.service';
-import { SettingsService } from '@services/settings.service';
 import { GatewayService } from '@services/gateway.service';
 import { ZXingScannerComponent } from '@zxing/ngx-scanner';
 import { SelectItem } from 'primeng/api';
@@ -12,7 +11,7 @@ import { DynamicDialogRef } from 'primeng/dynamicdialog';
   selector: 'app-qr-scan',
   templateUrl: './qr-scan.component.html'
 })
-export class QrScanComponent extends BaseComponent implements AfterViewInit, OnDestroy {
+export class QrScanComponent implements AfterViewInit {
 
   closeIcon = faTimes;
 
@@ -33,14 +32,15 @@ export class QrScanComponent extends BaseComponent implements AfterViewInit, OnD
   constructor(
     public ref: DynamicDialogRef,
     private signalrService: GatewayService,
-    private gatewayTokenService: GatewayTokenService
+    private gatewayTokenService: GatewayTokenService,
+    @Inject(AnalyticsServiceToken) private analyticsService: AnalyticsService
   ) {
-    super();
+
 
   }
 
   async ngAfterViewInit() {
-    this.ref.onClose.pipe(this.untilDestroy()).subscribe(() => {
+    this.ref.onClose.subscribe(() => {
       this.selectedDevice = null;
       this.enabled = false;
     });
@@ -78,9 +78,5 @@ export class QrScanComponent extends BaseComponent implements AfterViewInit, OnD
 
   close() {
     this.ref.close();
-  }
-
-  ngOnDestroy() {
-    super.ngOnDestroy();
   }
 }

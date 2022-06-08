@@ -1,50 +1,49 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { BaseComponent } from '@components/base.component';
-import { faArrowLeft, faRedo } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { ClanInfoAppModel } from '@generated/models';
 import { CwHistoryListService } from '@services/cw-history-list.service';
+import { BaseService, routeParamInt } from '@stewie/framework';
 import { combineLatest } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'app-history-clan',
-  templateUrl: './history-clan.component.html'
+  templateUrl: './history-clan.component.html',
+  providers: [BaseService, CwHistoryListService]
 })
-export class HistoryClanComponent extends BaseComponent implements OnInit, OnDestroy {
+export class HistoryClanComponent implements OnInit {
 
-  faRedo = faRedo;
+
   faLeft = faArrowLeft;
 
-  routeClan = this.route.data.pipe(map(d => d.clan as ClanInfoAppModel));
+  clan$ = this.route.data.pipe(map(d => d.clan as ClanInfoAppModel));
 
   constructor(
     public service: CwHistoryListService,
-    public route: ActivatedRoute
+    public route: ActivatedRoute,
+    private base: BaseService
   ) {
-    super();
+    routeParamInt(route, 'clanId').pipe(base.untilDestroy()).subscribe(clanId => service.form.clanId.setValue(clanId?.toString()));
+    routeParamInt(route, 'seasonId').pipe(base.untilDestroy()).subscribe(seasonId => service.form.season.setValue(seasonId));
   }
 
   ngOnInit() {
     combineLatest([
-      this.routeClan,
+      this.clan$,
       this.service.form.season.valueChanges
     ])
-      .pipe(this.untilDestroy())
+      .pipe(this.base.untilDestroy())
       .subscribe(([clan, seasonId]) => {
         if (seasonId) {
-          this.router.navigate(['clanwars', clan.id, seasonId], { state: { skipHistory: true } });
+          this.base.router.navigate(['clanwars', clan.id, seasonId], { state: { skipHistory: true }, replaceUrl: true });
         } else {
-          this.router.navigate(['clanwars', clan.id], { state: { skipHistory: true } });
+          this.base.router.navigate(['clanwars', clan.id], { state: { skipHistory: true }, replaceUrl: true });
         }
       });
   }
 
   back() {
     history.back();
-  }
-
-  ngOnDestroy() {
-    super.ngOnDestroy();
   }
 }
