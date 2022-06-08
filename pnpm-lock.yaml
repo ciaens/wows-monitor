@@ -47,6 +47,7 @@ specifiers:
   electron-updater: 5.0.1
   fast-xml-parser: 4.0.8
   file-saver: ^2.0.5
+  glob: ^8.0.3
   node-machine-id: ^1.1.12
   npm-run-all: ~4.1.5
   path: ^0.12.7
@@ -119,6 +120,7 @@ devDependencies:
   electron-builder: 23.0.3
   electron-reload: 2.0.0-alpha.1
   fast-xml-parser: 4.0.8
+  glob: 8.0.3
   npm-run-all: 4.1.5
   path: 0.12.7
   primeflex: 2.0.0
@@ -6312,6 +6314,7 @@ packages:
 
   /json-schema-traverse/0.4.1:
     resolution: {integrity: sha512-xbbCH5dCYU5T8LcEhhuh7HJ88HXuW3qsI3Y0zOZFKfZEHcpWiHU/Jxzk629Brsab/mMiHQti9wMP+845RPe3Vg==}
+    requiresBuild: true
 
   /json-schema-traverse/1.0.0:
     resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
@@ -7003,6 +7006,7 @@ packages:
 
   /node-addon-api/3.2.1:
     resolution: {integrity: sha512-mmcei9JghVNDYydghQmeDX8KoAm0FAiYyIcUt/N4nhyAipB17pllZQDOJD2fotxABnt4Mdz+dKTO7eftLg4d0A==}
+    requiresBuild: true
     dev: true
     optional: true
 
@@ -7040,6 +7044,7 @@ packages:
   /node-gyp-build/4.4.0:
     resolution: {integrity: sha512-amJnQCcgtRVw9SvoebO3BKGESClrfXGCUTX9hSn1OuGQTQBOZmVd0Z0OlecpuRksKvbsUqALE8jls/ErClAPuQ==}
     hasBin: true
+    requiresBuild: true
     dev: true
     optional: true
 
