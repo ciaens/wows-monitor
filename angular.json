@@ -151,5 +151,8 @@
       }
     }
   },
+  "cli": {
+    "packageManager": "pnpm"
+  },
   "defaultProject": "app"
 }
