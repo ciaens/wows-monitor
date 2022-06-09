@@ -51,7 +51,7 @@ specifiers:
   node-machine-id: ^1.1.12
   npm-run-all: ~4.1.5
   path: ^0.12.7
-  primeflex: ^2.0.0
+  primeflex: ^3.2.1
   primeicons: ^5.0.0
   primeng: ^13.4.1
   rxjs: 7.5.5
@@ -123,7 +123,7 @@ devDependencies:
   glob: 8.0.3
   npm-run-all: 4.1.5
   path: 0.12.7
-  primeflex: 2.0.0
+  primeflex: 3.2.1
   primeicons: 5.0.0
   primeng: 13.4.1_mzgh7e5cj66h2makpy5hwuyiii
   semver: 7.3.7
@@ -7987,8 +7987,8 @@ packages:
     engines: {node: '>=6'}
     dev: true
 
-  /primeflex/2.0.0:
-    resolution: {integrity: sha512-t6AG3iRI1rh04uI+9nC4JSlbKfA8PnpRDFtjyqi3rDSLRgdfOuhIiunJbjVQ4alnnCfuQAAbVyde1AKN9QxT/w==}
+  /primeflex/3.2.1:
+    resolution: {integrity: sha512-sGDJ4mh2fG19xa1yc4IPGSQ8MUMyu5nU+tYnl27AFuFHhX8XwEA7fWCtWyBbclclVhXtre+Kf9WobWPnfxWAEQ==}
     dev: true
 
   /primeicons/5.0.0:

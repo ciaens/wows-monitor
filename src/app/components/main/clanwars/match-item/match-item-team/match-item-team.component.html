@@ -1,9 +1,9 @@
-<div class="p-d-flex p-flex-column p-ai-center p-ai-md-start" *ngIf="clan" [class.p-ai-md-end]="right">
-  <div class="info-row p-ai-center p-mb-1">
+<div class="flex flex-column align-items-center md:align-items-start" *ngIf="clan" [class.md:align-items-end]="right">
+  <div class="info-row align-items-center mb-1">
     <strong [style.color]="entry.color | sanitizeCss">[{{ clan?.tag }}]</strong>
     <span>{{ clan?.name }}</span>
   </div>
-  <div class="info-row p-ai-center p-mb-1" [class.p-flex-row-reverse]="right">
+  <div class="info-row align-items-center mb-1" [class.flex-row-reverse]="right">
     <img class="team" src="assets/team-{{entry.team}}.svg" />
     <span>{{ 'monitor.cw.leagues.' + entry.league | translate }}&nbsp;{{ entry.division | roman }}</span>
     <ng-container *ngIf="!entry.stageType">
@@ -15,19 +15,19 @@
     </ng-container>
 
   </div>
-  <div class="info-row p-ai-center p-mb-1" *ngIf="entry.regionRank > 0" [class.p-flex-row-reverse]="right">
+  <div class="info-row align-items-center mb-1" *ngIf="entry.regionRank > 0" [class.flex-row-reverse]="right">
     <img class="region" src="assets/region-{{clan.region}}.svg" />
     <span>#{{ entry.regionRank}}</span>
     <fa-icon style="font-size: 1.4em" [icon]="regionRankIcon"></fa-icon>
     <strong style="font-size: 1.1em">{{entry.regionRankDiff * -1 | addPlus}}</strong>
   </div>
-  <div class="info-row p-ai-center p-mb-1"  *ngIf="entry.globalRank > 0" [class.p-flex-row-reverse]="right">
+  <div class="info-row align-items-center mb-1"  *ngIf="entry.globalRank > 0" [class.flex-row-reverse]="right">
     <img class="globe" src="assets/globe.svg" />
     <span>#{{ entry.globalRank }}</span>
     <fa-icon style="font-size: 1.4em" [icon]="globalRankIcon"></fa-icon>
     <strong style="font-size: 1.1em">{{entry.globalRankDiff * -1 | addPlus}}</strong>
   </div>
-  <div class="info-row p-ai-center" *ngIf="entry.stageProgress?.length > 0" [class.p-flex-row-reverse]="right">
+  <div class="info-row align-items-center" *ngIf="entry.stageProgress?.length > 0" [class.flex-row-reverse]="right">
     <div class="stage-progress">
       <ng-container *ngFor="let state of entry.stageProgress">
         <fa-icon *ngIf="state == 0  || state == 2" [class.fade]="state == 2" [icon]="faStar" [fixedWidth]="true">
@@ -40,7 +40,7 @@
   </div>
 </div>
 <ng-container *ngIf="!clan">
-  <div class="p-d-flex p-flex-grow p-ai-center p-jc-center p-p-3 p-p-md-0">
+  <div class="flex flex-grow-1 align-items-center justify-content-center p-3 p-md:col-0">
     <span>Couldn't match opponent</span>
   </div>
 </ng-container>

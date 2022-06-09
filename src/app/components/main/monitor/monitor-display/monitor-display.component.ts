@@ -46,7 +46,7 @@ export class MonitorDisplayComponent implements OnInit, AfterViewInit {
   }
 
   clickPlayer(event: MouseEvent, player: PlayerAppModel, panel: OverlayPanel) {
-    if (player.hidden || player.bot) {
+    if (player.bot) {
       return;
     }
     // this.items = [

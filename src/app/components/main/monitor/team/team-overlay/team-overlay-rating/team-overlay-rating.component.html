@@ -1,22 +1,22 @@
-<div class="p-col-12 p-d-flex p-ai-center">
-  <img style="height: 2rem" class="team p-mr-2" src="assets/team-{{rating.teamNumber}}.svg"/>
+<div class="col-12 flex align-items-center">
+  <img style="height: 2rem" class="team mr-2" src="assets/team-{{rating.teamNumber}}.svg"/>
   <div [ngStyle]="{ color: rating.color }">
-    <strong class="p-mr-1" >{{ rating.teamNumber == 0 ? 'Alpha' : 'Bravo' }}</strong>
+    <strong class="mr-1" >{{ rating.teamNumber == 0 ? 'Alpha' : 'Bravo' }}</strong>
     <i *ngIf="leading"class="pi pi-star"></i>
   </div>
 
 </div>
-<div class="p-col-12 p-d-flex p-ai-center p-jc-start">
-  <span class="p-d-flex p-ai-center p-mr-3">
-    <img src="assets/globe.svg" style="height: 1.3rem" class="p-mr-1">
+<div class="col-12 flex align-items-center justify-content-start">
+  <span class="flex align-items-center mr-3">
+    <img src="assets/globe.svg" style="height: 1.3rem" class="mr-1">
     <span>#{{rating.globalRank}}</span>
   </span>
-  <span class="p-d-flex p-ai-center">
-    <img src="assets/region-{{region}}.svg" style="height: 1.3rem" class="p-mr-1"/>
+  <span class="flex align-items-center">
+    <img src="assets/region-{{region}}.svg" style="height: 1.3rem" class="mr-1"/>
     <span>#{{rating.rank}}</span>
   </span>
 </div>
-<div class="p-d-flex p-flex-column p-col-6">
+<div class="flex flex-column col-6">
 
   <span>{{ 'monitor.labels.league' | translate }}</span>
   <span>{{ 'monitor.labels.division' | translate }}</span>
@@ -27,7 +27,7 @@
   <span>{{ 'monitor.labels.longestStreak' | translate }}</span>
   <span>{{ 'monitor.labels.streak' | translate}}</span>
 </div>
-<div class="p-d-flex p-flex-column p-col-6">
+<div class="flex flex-column col-6">
   <span>{{ 'monitor.cw.leagues.' + rating.league | translate }}</span>
   <span>{{ rating.division | roman }}</span>
   <span>{{ rating.publicRating }}</span>

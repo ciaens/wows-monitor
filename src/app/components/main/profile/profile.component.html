@@ -3,10 +3,10 @@
     <h2>{{ 'profile.header' | translate}}</h2>
     <ng-container *ngIf="profile$ | async; let data;">
       <h3>{{'profile.settings.header' | translate}}</h3>
-      <p class="p-mb-0">
+      <p class="mb-0">
         {{ 'profile.settings.description' | translate }}
       </p>
-      <div class="p-d-flex p-jc-end p-mb-4">
+      <div class="flex justify-content-end mb-4">
         <p-inputSwitch [(ngModel)]="data.syncSettings" (ngModelChange)="setSync($event)"></p-inputSwitch>
       </div>
 
@@ -17,13 +17,13 @@
       <p *ngIf="data.requiresPatreonRefresh">
         <strong>Due to a limitation with the patreon api you need to refresh your connection after not using the monitor app for 30 days.</strong>
       </p>
-      <div class="p-d-flex p-jc-end" *ngIf="!data.patreonConnected">
+      <div class="flex justify-content-end" *ngIf="!data.patreonConnected">
         <button pButton icon="pi pi-user-plus" (click)="connectPatreon()" class="p-button-success"
                 [label]="'profile.patreon.connect' | translate"></button>
       </div>
 
 
-      <div class="p-mb-4" *ngIf="data.patreonConnected && patreonAccount | async as patreonInfo">
+      <div class="mb-4" *ngIf="data.patreonConnected && patreonAccount | async as patreonInfo">
         <p-table [value]="patreonInfo" styleClass="p-datatable-sm">
           <ng-template pTemplate="header">
             <tr>
@@ -42,7 +42,7 @@
               </td>
               <td class="p-text-right">
                 <button *ngIf="data.requiresPatreonRefresh" pButton icon="pi pi-refresh" (click)="connectPatreon()"
-                        class="p-button-warning p-mr-2"
+                        class="p-button-warning mr-2"
                         [label]="'profile.patreon.refresh' | translate"></button>
                 <button pButton class="p-button-danger p-button-rounded" icon="pi pi-trash" (click)="deletePatreonAccount()"></button>
               </td>
@@ -63,7 +63,7 @@
       </p>
 
 
-      <div class="p-mb-3">
+      <div class="mb-3">
         <p-table [value]="data.wargamingAccounts" styleClass="p-datatable-sm">
           <ng-template pTemplate="header">
             <tr>
@@ -87,7 +87,7 @@
                 <i class="pi pi-check" *ngIf="acc.primary"></i>
               </td>
               <td class="p-text-right">
-                <button pButton class="p-button-rounded p-mr-2" icon="pi pi-check" *ngIf="!acc.primary" (click)="setPrimary(acc.id)"
+                <button pButton class="p-button-rounded mr-2" icon="pi pi-check" *ngIf="!acc.primary" (click)="setPrimary(acc.id)"
                         [pTooltip]="'profile.wgAccounts.setPrimary' | translate" tooltipPosition="top"
                 ></button>
                 <button pButton class="p-button-danger p-button-rounded" icon="pi pi-trash" (click)="deleteWgAccount(acc.id)"
@@ -97,14 +97,14 @@
           </ng-template>
         </p-table>
       </div>
-      <div class="p-d-flex p-jc-end p-mb-4">
+      <div class="flex justify-content-end mb-4">
         <button pButton icon="pi pi-plus" class="p-button-success" [label]="'profile.wgAccounts.add' | translate"
                 (click)="selectingRegion = true"></button>
       </div>
 
       <h3>{{'profile.devices.header' | translate}}</h3>
 
-      <div class="p-mb-3 p-mb-4">
+      <div class="mb-3 mb-4">
         <p-table [value]="data.devices" styleClass="p-datatable-sm">
           <ng-template pTemplate="header">
             <tr>
@@ -121,7 +121,7 @@
               </td>
               <td class="p-text-left" style="overflow: hidden;text-overflow: ellipsis; white-space: nowrap">
                 <span>{{ dev.deviceName | deviceName }}</span>
-                <span *ngIf="dev.deviceId === ownUuid" class="p-ml-1">(Current)</span>
+                <span *ngIf="dev.deviceId === ownUuid" class="ml-1">(Current)</span>
               </td>
               <td class="p-text-center">
                 {{dev.lastLogin | stDate:'medium-s' | async}}
@@ -136,7 +136,7 @@
         </p-table>
       </div>
 
-      <div class="p-d-flex p-jc-start">
+      <div class="flex justify-content-start">
         <button pButton icon="pi pi-sign-out" class="p-button-danger" [label]="'profile.logout' | translate" (click)="logout()"></button>
       </div>
     </ng-container>
@@ -147,17 +147,17 @@
   <button pButton class="region-select-close p-button p-button-rounded p-button-outlined p-button-xl" icon="pi pi-times"
           (click)="selectingRegion = false">
   </button>
-  <div class="p-grid">
-    <div class="p-col-12 p-md-6 p-d-flex p-ai-center p-jc-center">
+  <div class="grid">
+    <div class="col-12 md:col-6 flex align-items-center justify-content-center">
       <img class="region-select-icon" src="assets/region-0.svg" (click)="login($event, 0)"/>
     </div>
-    <div class="p-col-12 p-md-6 p-d-flex p-ai-center p-jc-center">
+    <div class="col-12 md:col-6 flex align-items-center justify-content-center">
       <img class="region-select-icon" src="assets/region-1.svg" (click)="login($event, 1)"/>
     </div>
-    <div class="p-col-12 p-md-6 p-d-flex p-ai-center p-jc-center">
+    <div class="col-12 md:col-6 flex align-items-center justify-content-center">
       <img class="region-select-icon" src="assets/region-2.svg" (click)="login($event, 2)"/>
     </div>
-    <div class="p-col-12 p-md-6 p-d-flex p-ai-center p-jc-center">
+    <div class="col-12 md:col-6 flex align-items-center justify-content-center">
       <img class="region-select-icon" src="assets/region-3.svg" (click)="login($event, 3)"/>
     </div>
   </div>

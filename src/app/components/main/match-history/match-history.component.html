@@ -1,25 +1,25 @@
 <div class="container small">
   <p-card>
     <div class="history-filter-card p-fluid">
-      <div class="p-d-flex p-ai-center p-jc-between p-mb-2">
-        <h2 class="p-mb-0">{{ 'matchHistory.title' | translate }}</h2>
+      <div class="flex align-items-center justify-content-between mb-2">
+        <h2 class="mb-0">{{ 'matchHistory.title' | translate }}</h2>
       </div>
-      <div class="p-grid p-mb-2">
-        <div class="p-lg-3 p-col-12">
-          <div class="p-grid">
-            <div class="p-col-12">
+      <div class="grid mb-2">
+        <div class="lg:col-3 col-12">
+          <div class="grid">
+            <div class="col-12">
               <p-calendar [formControl]="listService.form.start" appendTo="body" [showButtonBar]="true"
                           [placeholder]="'matchHistory.from' | translate" [showIcon]="true"></p-calendar>
             </div>
-            <div class="p-col-12">
+            <div class="col-12">
               <p-calendar [formControl]="listService.form.end" appendTo="body" [showButtonBar]="true"
                           [placeholder]="'matchHistory.until' | translate" [showIcon]="true"></p-calendar>
             </div>
           </div>
         </div>
-        <div class="p-lg-3 p-col-12">
-          <div class="p-grid">
-            <div class="p-col-12">
+        <div class="lg:col-3 col-12">
+          <div class="grid">
+            <div class="col-12">
               <p-dropdown appendTo="body" [options]="regions" [formControl]="listService.form.region" [showClear]="true"
                           [placeholder]="'matchHistory.region' | translate">
                 <ng-template let-item pTemplate="item">
@@ -29,16 +29,16 @@
             </div>
           </div>
         </div>
-        <div class="p-lg-3 p-col-12">
-          <div class="p-grid">
-            <div class="p-col-12">
+        <div class="lg:col-3 col-12">
+          <div class="grid">
+            <div class="col-12">
               <p-multiSelect [options]="maps | async" [formControl]="listService.form.mapIds" appendTo="body" [showToggleAll]="true"
                              [showHeader]="true"
                              [placeholder]="'matchHistory.maps' | translate">
 
               </p-multiSelect>
             </div>
-            <div class="p-col-12">
+            <div class="col-12">
               <p-multiSelect [options]="ships | async" [formControl]="listService.form.shipIds" appendTo="body" [showToggleAll]="true"
                              [showHeader]="true"
                              [placeholder]="'matchHistory.ships' | translate">
@@ -47,9 +47,9 @@
             </div>
           </div>
         </div>
-        <div class="p-lg-3 p-col-12">
-          <div class="p-grid">
-            <div class="p-col-12">
+        <div class="lg:col-3 col-12">
+          <div class="grid">
+            <div class="col-12">
               <p-multiSelect [options]="matchGroups" [formControl]="listService.form.matchGroups" appendTo="body" [showToggleAll]="true"
                              [showHeader]="true"
                              [placeholder]="'matchHistory.matchGroups' | translate">
@@ -65,8 +65,8 @@
             </div>
           </div>
         </div>
-        <div class="p-col-12 p-d-flex p-jc-end p-ai-center">
-          <div class="p-mr-2"  [pTooltip]="canExport ? null : ('matchHistory.notEligableExport' | translate)" tooltipPosition="bottom">
+        <div class="col-12 flex justify-content-end align-items-center">
+          <div class="mr-2"  [pTooltip]="canExport ? null : ('matchHistory.notEligableExport' | translate)" tooltipPosition="bottom">
             <p-splitButton
                            [label]="'matchHistory.exportJson' | translate" icon="pi pi-cloud-download" (onClick)="export()"
                            [model]="exportItems" [disabled]="downloading || !canExport"></p-splitButton>
@@ -91,20 +91,20 @@
   <ng-container *ngIf="listService.result$ | async as result">
     <div *ngFor="let item of result?.items">
       <p-card class="no-padding">
-        <div style="position:relative" class="match-history-item p-d-flex p-flex-grow p-jc-start p-ai-center p-p-3"
+        <div style="position:relative" class="match-history-item flex flex-grow-1 justify-content-start align-items-center p-3"
              [class.p-cursor-pointer]="!item.notEligable"
              [class.not-eligable]="item.notEligable" [pTooltip]="item.notEligable ? ('matchHistory.notEligable' | translate) : null"
              tooltipPosition="top"
              [routerLink]="item.notEligable ? null : [item.id]">
-          <div class="not-eligable-overlay p-d-flex p-jc-center p-ai-center">
+          <div class="not-eligable-overlay flex justify-content-center align-items-center">
             <fa-icon [icon]="faLock" [fixedWidth]="true"></fa-icon>
           </div>
 
-          <div class="p-mr-2">
+          <div class="mr-2">
             <img style="width: 2.5rem" src="assets/region-{{item.region}}.svg"/>
           </div>
-          <div class="p-d-flex p-flex-column">
-            <h3 class="p-m-0">{{item.matchGroup | matchGroup | translate}} - {{item.map.name}} - {{item.shipName}}</h3>
+          <div class="flex flex-column">
+            <h3 class="m-0">{{item.matchGroup | matchGroup | translate}} - {{item.map.name}} - {{item.shipName}}</h3>
             <span *ngIf="item.rankedSeason">{{ 'monitor.season' | translate }} {{item.rankedSeason}}</span>
             <span *ngIf="item.clanSeasonId">{{ 'monitor.season' | translate }} {{item.clanSeasonId}}</span>
             <small>{{item.date | stDate:'medium-s' | async}}</small>

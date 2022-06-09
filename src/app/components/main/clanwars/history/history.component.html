@@ -1,25 +1,25 @@
 <p-card>
   <div class="history-filter-card p-fluid">
-    <div class="p-d-flex p-ai-center p-jc-between p-mb-2">
-      <h2 class="p-mb-0">{{ 'clanwars.history.title' | translate }}</h2>
+    <div class="flex align-items-center justify-content-between mb-2">
+      <h2 class="mb-0">{{ 'clanwars.history.title' | translate }}</h2>
       <button pButton class="p-button-primary p-button-rounded p-button-xl" icon="pi pi-refresh" (click)="service.reload()"></button>
     </div>
     <app-general-filter [isHistory]="true"></app-general-filter>
-    <div class="p-grid p-mb-2">
-      <div class="p-col-12 p-md-3">
+    <div class="grid mb-2">
+      <div class="col-12 md:col-3">
         <app-clan-search class="p-field" [placeholder]="'clanwars.clansearch.placeholder' | translate"
                          (clanSelected)="clanSelected($event)">
         </app-clan-search>
       </div>
-      <div class="p-col-12 p-md-3 p-d-flex p-ai-start p-jc-end">
-        <div class="p-field p-d-flex p-ai-center">
-          <label class="p-mr-2">
+      <div class="col-12 md:col-3 flex align-items-start justify-content-end">
+        <div class="p-field flex align-items-center">
+          <label class="mr-2">
             {{ 'clanwars.filters.favsOnly.labelHistory' | translate }}
           </label>
           <p-inputSwitch [formControl]="service.form.filterClanIds"></p-inputSwitch>
         </div>
       </div>
-      <div class="p-col-12 p-md-6">
+      <div class="col-12 md:col-6">
         <app-favorite-input [control]="service.form.clanIds"></app-favorite-input>
       </div>
     </div>
@@ -38,7 +38,7 @@
 <ng-container *ngIf="service.result$ | async as result">
   <div *ngFor="let item of result?.items">
     <p-card class="no-padding">
-      <app-match-item [match]="item" class="p-flex-grow"></app-match-item>
+      <app-match-item [match]="item" class="flex-grow-1"></app-match-item>
     </p-card>
   </div>
   <p-paginator *ngIf="result?.items.length > 0"

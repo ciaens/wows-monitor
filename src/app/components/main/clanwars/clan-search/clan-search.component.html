@@ -2,7 +2,7 @@
                 (completeMethod)="autoCompleteQuery$.next($event.query)"
                 [placeholder]="placeholder ? placeholder : 'clanwars.filters.favorites.placeholder' | translate">
   <ng-template let-item pTemplate="item">
-    <span class="clan-search-item p-d-flex p-ai-center">
+    <span class="clan-search-item flex align-items-center">
       <img src="assets/region-{{item.region}}.svg"/>[{{item.tag}}]&nbsp;{{item.name}}
     </span>
   </ng-template>

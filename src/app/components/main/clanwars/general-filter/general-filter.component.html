@@ -1,5 +1,5 @@
-<div [class.history]="isHistory" [class.clan]="isClan" class="p-grid p-fluid ">
-  <div class="p-field p-col-12 p-md-3" *ngIf="!isClan">
+<div [class.history]="isHistory" [class.clan]="isClan" class="grid p-fluid ">
+  <div class="p-field col-12 md:col-3" *ngIf="!isClan">
     <label>{{'clanwars.filters.region.label' | translate}}</label>
     <p-multiSelect appendTo="body" [options]="clanwars.regionOptions" [formControl]="service.form.regions"
                    [placeholder]="'clanwars.filters.region.empty' | translate"
@@ -18,7 +18,7 @@
     </p-multiSelect>
   </div>
 
-  <div class="p-field p-col-12 p-md-3" *ngIf="!isClan">
+  <div class="p-field col-12 md:col-3" *ngIf="!isClan">
     <label>{{'clanwars.filters.league.label' | translate}}</label>
     <p-multiSelect appendTo="body" [options]="clanwars.leagueOptions" [formControl]="service.form.leagues"
                    [defaultLabel]="'clanwars.filters.league.empty' | translate" [filter]="false">
@@ -39,7 +39,7 @@
     </p-multiSelect>
   </div>
 
-  <div class="p-field p-col-12 p-md-3" *ngIf="!isClan">
+  <div class="p-field col-12 md:col-3" *ngIf="!isClan">
     <label>{{'clanwars.filters.division.label' | translate}}</label>
     <p-multiSelect appendTo="body" [options]="clanwars.divisionOptions" [formControl]="service.form.divisions"
                    [defaultLabel]="'clanwars.filters.division.empty' | translate" [filter]="false">
@@ -57,14 +57,14 @@
     </p-multiSelect>
   </div>
 
-  <div class="p-field p-col-12 p-md-3" *ngIf="isClan">
+  <div class="p-field col-12 md:col-3" *ngIf="isClan">
     <label>{{'clanwars.filters.team.label' | translate}}</label>
     <p-dropdown appendTo="body" [options]="clanwars.teamOptions" [formControl]="service.form.team"
                 [placeholder]="'clanwars.filters.team.empty' | translate" [showClear]="true">
     </p-dropdown>
   </div>
 
-  <div class="p-field p-col-12 p-md-3" *ngIf="isHistory">
+  <div class="p-field col-12 md:col-3" *ngIf="isHistory">
     <label>{{'clanwars.filters.season.label' | translate}}</label>
     <p-dropdown appendTo="body" [options]="clanwars.seasonOptions$ | async" [formControl]="service.form.season"
                 [placeholder]="'clanwars.filters.season.empty' | translate" [showClear]="true">

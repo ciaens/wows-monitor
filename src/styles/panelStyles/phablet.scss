@@ -12,7 +12,7 @@
         '. avg-frags avg-xp';
     }
 
-    &.hidden,
+    &.my-hidden,
     &.bot {
       grid-template-areas: 'name message message'
         '. message message'
@@ -39,7 +39,7 @@
         'ship avg-xp winrate avg-frags';
     }
 
-    &.hidden,
+    &.my-hidden,
     &.bot {
       grid-template-areas: 'name message message message'
         'ship message message message';
@@ -63,7 +63,7 @@
         'ship pr battles winrate avg-damage';
     }
 
-    &.hidden,
+    &.my-hidden,
     &.bot {
       grid-template-areas:
         'name message message message message'

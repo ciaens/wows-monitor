@@ -23,7 +23,7 @@
 
 .p-link {
   font-size: 1rem;
-  font-family: Open Sans;
+  font-family: $fontFamily;
   border-radius: 3px
 }
 
@@ -61,7 +61,7 @@
 }
 
 .p-autocomplete .p-autocomplete-multiple-container .p-autocomplete-input-token input {
-  font-family: Open Sans;
+  font-family: $fontFamily;
   font-size: 1rem;
   color: #dedede;
   padding: 0;
@@ -561,7 +561,7 @@ p-checkbox.ng-dirty.ng-invalid > .p-checkbox > .p-checkbox-box {
 }
 
 .p-chips .p-chips-multiple-container .p-chips-input-token input {
-  font-family: Open Sans;
+  font-family: $fontFamily;
   font-size: 1rem;
   color: #dedede;
   padding: 0;
@@ -963,7 +963,7 @@ p-inputswitch.ng-dirty.ng-invalid > .p-inputswitch {
 }
 
 .p-inputtext {
-  font-family: Open Sans;
+  font-family: $fontFamily;
   font-size: 1rem;
   color: #dedede;
   background: $secondaryLightColor;
@@ -5863,5 +5863,5 @@ p-togglebutton.ng-dirty.ng-invalid > .p-togglebutton.p-button {
 
 .p-terminal .p-terminal-input {
   font-size: 1rem;
-  font-family: Open Sans
+  font-family: $fontFamily
 }

@@ -1,5 +1,5 @@
 <ng-container *ngIf="signalrService.gatewayStatus$ | async; let socketStatus">
-  <div class="iconWrapper p-ml-2" [class.p-disabled]="!base.isBrowser && socketStatus !== 1" (click)="openQrDialog($event)"
+  <div class="iconWrapper ml-2" [class.p-disabled]="!base.isBrowser && socketStatus !== 1" (click)="openQrDialog($event)"
        [pTooltip]="'webConnect.desktop.title' | translate"
        tooltipPosition="bottom">
     <fa-icon [icon]="qrIcon" size="2x" [fixedWidth]="true"></fa-icon>
@@ -19,14 +19,14 @@
   </p-overlayPanel>
 
   <ng-container *ngIf="socketStatus == 0 || socketStatus == 2 || socketStatus == 3 || socketStatus == 4">
-    <div class="iconWrapper p-ml-2 state-{{socketStatus}}" [pTooltip]="(statusText | async) | translate"
+    <div class="iconWrapper ml-2 state-{{socketStatus}}" [pTooltip]="(statusText | async) | translate"
          tooltipPosition="bottom">
       <fa-icon [icon]="connectionIcon" size="2x" [fixedWidth]="true"></fa-icon>
     </div>
   </ng-container>
 
 
-  <div class="iconWrapper p-ml-2" *ngIf="socketStatus == 0 || socketStatus == 4">
+  <div class="iconWrapper ml-2" *ngIf="socketStatus == 0 || socketStatus == 4">
     <p-button *ngIf="!(showOnTablet | async)" (click)="reconnect()" icon="pi pi-replay"
               [label]="'service.reconnect' | translate" styleClass="p-button-success"></p-button>
     <p-button *ngIf="showOnTablet | async" (click)="reconnect()" icon="pi pi-replay" styleClass="p-button-success">

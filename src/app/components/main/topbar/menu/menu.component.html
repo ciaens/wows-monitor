@@ -1,18 +1,18 @@
-<div class="p-d-flex p-flex-grow p-flex-column p-jc-between">
+<div class="flex flex-grow-1 flex-column justify-content-between">
   <div>
-    <div class="menu-topbar p-pt-2 p-pb-2 p-pl-3 p-pr-3 p-d-flex p-ai-center" [routerLink]="'/'" (click)="menuClickAction()">
-      <img src="assets/logo.svg" alt="logo" class="p-mr-4">
+    <div class="menu-topbar pt-2 pb-2 pl-3 pr-3 flex align-items-center" [routerLink]="'/'" (click)="menuClickAction()">
+      <img src="assets/logo.svg" alt="logo" class="mr-4">
       <span style="font-size: 1.2rem">WoWs Monitor</span>
     </div>
-    <div class="menu-statusbar p-d-flex p-pt-1 p-pb-1">
-      <div class="statusbar-users p-pl-3 p-pr-2">
-        <fa-icon [icon]="usersIcon" class="p-mr-1"></fa-icon>
-        <span class="p-mr-1">{{gatewayService.clients$ | async}}</span>
+    <div class="menu-statusbar flex pt-1 pb-1">
+      <div class="statusbar-users pl-3 pr-2">
+        <fa-icon [icon]="usersIcon" class="mr-1"></fa-icon>
+        <span class="mr-1">{{gatewayService.clients$ | async}}</span>
         <span>{{ 'labels.liveUsers' | translate }}</span>
       </div>
-      <div class="statusbar-matches p-pl-2 p-pr-2">
-        <fa-icon [icon]="matchesIcon" class="p-mr-1"></fa-icon>
-        <span class="p-mr-1">{{gatewayService.matches$ | async}}</span>
+      <div class="statusbar-matches pl-2 pr-2">
+        <fa-icon [icon]="matchesIcon" class="mr-1"></fa-icon>
+        <span class="mr-1">{{gatewayService.matches$ | async}}</span>
         <span>{{ 'labels.liveMatches' | translate}}</span>
       </div>
     </div>
@@ -34,14 +34,14 @@
     </div>
   </div>
 
-  <div class="menu-user-section p-d-flex p-ai-center p-jc-center" [class.authenticated]="auth.isAuthenticated">
-    <div class="p-fluid p-flex-grow" *ngIf="!auth.isAuthenticated">
+  <div class="menu-user-section flex align-items-center justify-content-center" [class.authenticated]="auth.isAuthenticated">
+    <div class="p-fluid flex-grow-1" *ngIf="!auth.isAuthenticated">
       <button pButton [label]="'identity.labels.login' | translate" icon="pi pi-sign-in" (click)="selectingRegion = true"></button>
     </div>
-    <div *ngIf="auth.isAuthenticated" class="p-d-flex p-flex-grow p-ai-center p-jc-between" style="font-size: 1.2rem;min-width: 0"
+    <div *ngIf="auth.isAuthenticated" class="flex flex-grow-1 align-items-center justify-content-between" style="font-size: 1.2rem;min-width: 0"
          routerLink="/profile" (click)="menuClickAction()">
-      <span class="p-d-flex p-flex-grow p-ai-center p-mr-1" style="min-width: 0">
-        <img style="height: 2rem;" class="p-mr-2" src="assets/region-{{auth.userInfo.region}}.svg"/>
+      <span class="flex flex-grow-1 align-items-center mr-1" style="min-width: 0">
+        <img style="height: 2rem;" class="mr-2" src="assets/region-{{auth.userInfo.region}}.svg"/>
         <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{auth.userInfo.username}}</span>
       </span>
       <i class="pi pi-cog"></i>
@@ -54,17 +54,17 @@
   <button pButton class="region-select-close p-button p-button-rounded p-button-outlined p-button-xl" icon="pi pi-times"
           (click)="selectingRegion = false;blockUI.destroyModal()">
   </button>
-  <div class="p-grid">
-    <div class="p-col-12 p-md-6 p-d-flex p-ai-center p-jc-center">
+  <div class="grid">
+    <div class="col-12 md:col-6 flex align-items-center justify-content-center">
       <img class="region-select-icon" src="assets/region-0.svg" (click)="login($event, 0)"/>
     </div>
-    <div class="p-col-12 p-md-6 p-d-flex p-ai-center p-jc-center">
+    <div class="col-12 md:col-6 flex align-items-center justify-content-center">
       <img class="region-select-icon" src="assets/region-1.svg" (click)="login($event, 1)"/>
     </div>
-    <div class="p-col-12 p-md-6 p-d-flex p-ai-center p-jc-center">
+    <div class="col-12 md:col-6 flex align-items-center justify-content-center">
       <img class="region-select-icon" src="assets/region-2.svg" (click)="login($event, 2)"/>
     </div>
-    <div class="p-col-12 p-md-6 p-d-flex p-ai-center p-jc-center">
+    <div class="col-12 md:col-6 flex align-items-center justify-content-center">
       <img class="region-select-icon" src="assets/region-3.svg" (click)="login($event, 3)"/>
     </div>
   </div>

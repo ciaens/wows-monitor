@@ -11,7 +11,7 @@
         'pr avg-damage avg-frags avg-xp';
     }
 
-    &.hidden,
+    &.my-hidden,
     &.bot {
       grid-template-areas:
         'name . . .'
@@ -33,7 +33,7 @@
       'name battles wins avg-damage'
       'ship avg-xp winrate avg-frags';
 
-    &.hidden,
+    &.my-hidden,
     &.bot {
       grid-template-areas:
         'name message message message'
@@ -54,7 +54,7 @@
       'name karma acc-battles acc-winrate .'
       'ship pr battles winrate avg-damage';
 
-    &.hidden,
+    &.my-hidden,
     &.bot {
       grid-template-areas:
         'name message message message message'

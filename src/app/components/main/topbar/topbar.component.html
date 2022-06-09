@@ -4,7 +4,7 @@
  -->
 
 
-<div class="p-d-flex p-ai-center">
+<div class="flex align-items-center">
   <p-sidebar [(visible)]="sidebarVisible" appendTo="body" [modal]="true" [showCloseIcon]="false" class="sidebar"
              #NavSideBar
              (onHide)="NavSideBar.destroyModal()">
@@ -22,13 +22,11 @@
     <ng-container *showOn="'tablet';higher:true">
       <div id="matchInfoWrapper" class="iconWrapper">
         <span style="display: inline-block">
-          <span>{{matchInfo.matchGroup | matchGroup | translate}}</span>
-          <ng-container *ngIf="matchInfo.matchGroup == 4">
-            <span>&nbsp;({{ 'monitor.season' | translate }} {{matchInfo.clanSeasonId}})</span>
-          </ng-container>
-          <ng-container *ngIf="matchInfo.matchGroup== 3">
-            <span>&nbsp;({{ 'monitor.season' | translate }} {{matchInfo.rankedSeason}})</span></ng-container>
-          <span>, {{matchInfo.map.name}}</span>
+          <span>{{matchInfo.matchGroup | matchGroup | translate}}</span><ng-container
+                *ngIf="matchInfo.matchGroup == 4"><span>&nbsp;({{ 'monitor.season' | translate }} {{matchInfo.clanSeasonId}}
+          )</span></ng-container><ng-container
+                *ngIf="matchInfo.matchGroup== 3"><span>&nbsp;({{ 'monitor.season' | translate }} {{matchInfo.rankedSeason}}
+          )</span></ng-container><span>, {{matchInfo.map.name}}</span>
         </span>
         <span style="display: inline-block">
           <ng-container *ngIf="matchInfo.refreshed"><small>&nbsp;({{'monitor.refreshedMatch' | translate}})</small></ng-container>
@@ -41,22 +39,22 @@
   </ng-container>
 </div>
 
-<div class="p-d-flex p-ai-center p-jc-end states">
-  <div *ngIf="screenshotService" class="iconWrapper p-ml-2" (click)="screenshotService.screenshot()">
+<div class="flex align-items-center justify-content-end states">
+  <div *ngIf="screenshotService" class="iconWrapper ml-2" (click)="screenshotService.screenshot()">
     <fa-icon [icon]="cameraIcon" size="2x" [fixedWidth]="true"
              [pTooltip]="'screenshot' | translate" tooltipPosition="bottom"></fa-icon>
   </div>
 
   <ng-container *isDesktop>
-    <span class="p-d-flex p-ai-center p-ml-2">
+    <span class="flex align-items-center ml-2">
       <span [class.p-disabled]="settingsService.form.forcePVP.disabled">{{ 'monitor.forcePVP' | translate }}</span>
-      <p-inputSwitch class="p-ml-2" [formControl]="settingsService.form.forcePVP"></p-inputSwitch>
+      <p-inputSwitch class="ml-2" [formControl]="settingsService.form.forcePVP"></p-inputSwitch>
     </span>
   </ng-container>
-  <app-path-picker class="p-ml-2" *isDesktop></app-path-picker>
-  <app-status class="p-ml-2 p-d-flex p-ai-center"></app-status>
-  <app-connection class="p-d-flex p-ai-center"></app-connection>
-  <div class="iconWrapper p-ml-2" *isBrowser (click)="fullscreenSwitch()">
+  <app-path-picker class="ml-2" *isDesktop></app-path-picker>
+  <app-status class="ml-2 flex align-items-center"></app-status>
+  <app-connection class="flex align-items-center"></app-connection>
+  <div class="iconWrapper ml-2" *isBrowser (click)="fullscreenSwitch()">
     <fa-icon *ngIf="!isFullscreen" [icon]="expandIcon" size="2x" [fixedWidth]="true"></fa-icon>
     <fa-icon *ngIf="isFullscreen" [icon]="compressIcon" size="2x" [fixedWidth]="true"></fa-icon>
   </div>

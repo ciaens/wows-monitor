@@ -13,7 +13,7 @@
         'avg-frags avg-xp';
     }
 
-    &.hidden,
+    &.my-hidden,
     &.bot {
       grid-template-areas: 'name karma'
         '. .'
@@ -51,7 +51,7 @@
     }
 
 
-    &.hidden,
+    &.my-hidden,
     &.bot {
       grid-template-areas:
         'name message message message'
@@ -80,7 +80,7 @@
         '. avg-damage';
     }
 
-    &.hidden,
+    &.my-hidden,
     &.bot {
       grid-template-areas:
         'name name'

@@ -10,7 +10,7 @@
 
 <app-monitor-display [matchInfo]="signalrService.info$ | async"></app-monitor-display>
 
-<div *ngIf="!(signalrService.info$ | async)" class="p-d-flex p-flex-grow p-ai-center p-jc-center">
+<div *ngIf="!(signalrService.info$ | async)" class="flex flex-grow-1 align-items-center justify-content-center">
   <span style="font-size: 1.5rem" *isDesktop>
     <fa-icon [icon]="faWifi" [fixedWidth]="true"></fa-icon>&nbsp;{{'monitor.empty' | translate}}
   </span>

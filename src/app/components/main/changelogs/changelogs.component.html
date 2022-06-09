@@ -1,7 +1,7 @@
 <div class="container small changelog-container">
   <p-card class="list">
     <h2>Changelogs</h2>
-    <div *showOn="'desktop'" class="p-mb-2">
+    <div *showOn="'desktop'" class="mb-2">
       <p-dropdown appendTo="body" [options]="changelogs | async" optionLabel="version" optionValue="id"
                   (onChange)="selectChangelog($event.value)">
         <ng-template let-item pTemplate="selectedItem">
@@ -15,7 +15,7 @@
         </ng-template>
       </p-dropdown>
     </div>
-    <ul class="changelog-list p-mb-2 no-list-ui" *showOn="'desktopHd';higher:true">
+    <ul class="changelog-list mb-2 no-list-ui" *showOn="'desktopHd';higher:true">
       <li *ngFor="let changelog of changelogs | async" (click)="selectChangelog(changelog.id)"
           [class.active]="selectedId == changelog.id">
         <span class="circular-badge-wrapper">
