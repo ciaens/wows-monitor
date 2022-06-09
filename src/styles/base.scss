@@ -143,6 +143,15 @@ input[readonly].file-input {
     left: auto;
     right: 3rem;
   }
+
+  > .p-button {
+    position: relative;
+
+    .ng-fa-icon {
+      position: relative;
+      top: 1px;
+    }
+  }
 }
 
 //.round-icon-button {
