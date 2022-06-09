@@ -1,5 +1,5 @@
 <div (click)="openDialog()"
-  class="iconWrapper state-{{((directoryService.$status | async)?.replaysFoldersFound) ? 1 : 0}}"
-  [pTooltip]="'pathPicker.pickFolder' | translate" tooltipPosition="bottom">
+     class="iconWrapper state-{{((directoryService.$status | async)?.replaysFoldersFound) ? 1 : 0}}"
+     [pTooltip]="'pathPicker.pickFolder' | translate" tooltipPosition="left">
   <fa-icon [icon]="folderIcon" size="2x" [fixedWidth]="true"></fa-icon>
 </div>
