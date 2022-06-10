@@ -12,6 +12,11 @@ import { SelectItem } from 'primeng/api';
 import { combineLatest } from 'rxjs';
 import { MenuComponent } from './menu/menu.component';
 
+export function isMatchGroup(infoGroup: MatchGroup, check: MatchGroup) {
+  const str = infoGroup as any as string;
+  return str === MatchGroup[check];
+}
+
 @Component({
   selector: 'app-topbar',
   templateUrl: './topbar.component.html'
@@ -82,10 +87,15 @@ export class TopbarComponent implements OnInit {
     ]).subscribe(arr => {
       const status = arr[0] as Status;
       const info = arr[1] as MatchAppModel;
+      if (info) {
+        console.log(info.matchGroup, MatchGroup.PVP, (info.matchGroup as any as string) !== MatchGroup[MatchGroup.PVP]);
+      }
+
       if (status === Status.Fetching || !info) {
-        this.settingsService.form.forcePVP.disable({emitEvent: false});
-      } else if (info && info.matchGroup !== MatchGroup.PVP && info.matchGroup !== MatchGroup.CLAN && info.matchGroup !== MatchGroup.BRAWL){
-        this.settingsService.form.forcePVP.enable({emitEvent: false});
+        this.settingsService.form.forcePVP.disable({ emitEvent: false });
+      } else if (info && !isMatchGroup(info.matchGroup, MatchGroup.PVP) && !isMatchGroup(info.matchGroup, MatchGroup.CLAN)
+        && !isMatchGroup(info.matchGroup, MatchGroup.BRAWL)) {
+        this.settingsService.form.forcePVP.enable({ emitEvent: false });
       }
       this.cd.detectChanges();
     });

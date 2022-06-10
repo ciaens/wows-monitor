@@ -46,8 +46,10 @@ export class PathPickerComponent implements OnInit {
           this.directoryService.$status.pipe(filter(ss => ss != null))
         ]).pipe(this.base.untilDestroy()).subscribe(arr => {
           if (arr.length === 2 && arr[0] != null) {
-            this.apiService.sendStats(arr[0], arr[1].region).subscribe(undefined, err => {
-              this.logger.error('Error during api call', err);
+            this.apiService.sendStats(arr[0], arr[1].region).subscribe({
+              error: err => {
+                this.logger.error('Error during api call', err);
+              }
             });
           } else {
             this.signalrService.resetInfo();

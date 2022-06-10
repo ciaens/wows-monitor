@@ -37,13 +37,9 @@ export class FsDirectoryService implements DirectoryService {
     return this._$status.value;
   }
 
-  get $status() {
-    return this._$status.asObservable();
-  }
+  $status = this._$status.asObservable();
 
-  get $changeDetected() {
-    return this._$changeDetected.asObservable();
-  }
+  $changeDetected = this._$changeDetected.asObservable();
 
   get lastInfoFound() {
     return this._lastInfoFound;

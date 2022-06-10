@@ -29,7 +29,7 @@ specifiers:
   '@ngx-loading-bar/router': ~6.0.2
   '@ngx-translate/core': ^14.0.0
   '@ngx-translate/http-loader': ^7.0.0
-  '@stewie/framework': ^1.0.507
+  '@stewie/framework': ^1.0.509
   '@stewie/meta': ^1.0.0
   '@stewieoo/ng-openapi-gen': ^0.19.2
   '@stewieoo/ngx-translate-extract': ~8.0.0
@@ -86,7 +86,7 @@ dependencies:
   '@ngx-loading-bar/core': 6.0.2_hbsdgte7ya5ovm5v7ok3i5du5e
   '@ngx-loading-bar/http-client': 6.0.2_6fqrnubsgllhabviwxmap4il3a
   '@ngx-loading-bar/router': 6.0.2_yfffp4uvuudakkg6ooy3rrgn3y
-  '@stewie/framework': 1.0.507_l2l6elg44fw6zzr54vnp2r6g6m
+  '@stewie/framework': 1.0.509_l2l6elg44fw6zzr54vnp2r6g6m
   '@stewie/meta': 1.0.9_mfynynpqhigf5dhfd42mlqooba
   '@stewieoo/signalr': 5.0.7
   '@zxing/ngx-scanner': 3.5.0_jq6bhzx5v7n4t6kgy5ftw3sjii
@@ -2164,8 +2164,8 @@ packages:
     engines: {node: '>=6'}
     dev: true
 
-  /@stewie/framework/1.0.507_l2l6elg44fw6zzr54vnp2r6g6m:
-    resolution: {integrity: sha1-RZjkyjYta2tN9MFdmciiXGvk8ww=}
+  /@stewie/framework/1.0.509_l2l6elg44fw6zzr54vnp2r6g6m:
+    resolution: {integrity: sha1-YTdqHG9cJtPvIO0vmjXG4YB7FWc=}
     hasBin: true
     peerDependencies:
       '@angular/common': ^13.0.0
@@ -9186,30 +9186,6 @@ packages:
       webpack: 5.70.0_esbuild@0.14.22
     dev: true
 
-  /terser-webpack-plugin/5.3.3_webpack@5.70.0:
-    resolution: {integrity: sha512-Fx60G5HNYknNTNQnzQ1VePRuu89ZVYWfjRAeT5rITuCY/1b08s49e5kSQwHDirKZWuoKOBRFS98EUUoZ9kLEwQ==}
-    engines: {node: '>= 10.13.0'}
-    peerDependencies:
-      '@swc/core': '*'
-      esbuild: '*'
-      uglify-js: '*'
-      webpack: ^5.1.0
-    peerDependenciesMeta:
-      '@swc/core':
-        optional: true
-      esbuild:
-        optional: true
-      uglify-js:
-        optional: true
-    dependencies:
-      '@jridgewell/trace-mapping': 0.3.13
-      jest-worker: 27.5.1
-      schema-utils: 3.1.1
-      serialize-javascript: 6.0.0
-      terser: 5.11.0
-      webpack: 5.70.0
-    dev: true
-
   /terser/5.11.0:
     resolution: {integrity: sha512-uCA9DLanzzWSsN1UirKwylhhRz3aKPInlfmpGfw8VN6jHsAtu8HJtIpeeHHK23rxnE/cDc+yvmq5wqkIC6Kn0A==}
     engines: {node: '>=10'}
@@ -9742,7 +9718,7 @@ packages:
       mime-types: 2.1.35
       range-parser: 1.2.1
       schema-utils: 4.0.0
-      webpack: 5.70.0
+      webpack: 5.70.0_esbuild@0.14.22
     dev: true
 
   /webpack-dev-server/4.7.3_webpack@5.70.0:
@@ -9783,7 +9759,7 @@ packages:
       sockjs: 0.3.24
       spdy: 4.0.2
       strip-ansi: 7.0.1
-      webpack: 5.70.0
+      webpack: 5.70.0_esbuild@0.14.22
       webpack-dev-middleware: 5.3.0_webpack@5.70.0
       ws: 8.7.0
     transitivePeerDependencies:
@@ -9819,46 +9795,6 @@ packages:
     dependencies:
       typed-assert: 1.0.9
       webpack: 5.70.0_esbuild@0.14.22
-    dev: true
-
-  /webpack/5.70.0:
-    resolution: {integrity: sha512-ZMWWy8CeuTTjCxbeaQI21xSswseF2oNOwc70QSKNePvmxE7XW36i7vpBMYZFAUHPwQiEbNGCEYIOOlyRbdGmxw==}
-    engines: {node: '>=10.13.0'}
-    hasBin: true
-    peerDependencies:
-      webpack-cli: '*'
-    peerDependenciesMeta:
-      webpack-cli:
-        optional: true
-    dependencies:
-      '@types/eslint-scope': 3.7.3
-      '@types/estree': 0.0.51
-      '@webassemblyjs/ast': 1.11.1
-      '@webassemblyjs/wasm-edit': 1.11.1
-      '@webassemblyjs/wasm-parser': 1.11.1
-      acorn: 8.7.1
-      acorn-import-assertions: 1.8.0_acorn@8.7.1
-      browserslist: 4.20.4
-      chrome-trace-event: 1.0.3
-      enhanced-resolve: 5.9.3
-      es-module-lexer: 0.9.3
-      eslint-scope: 5.1.1
-      events: 3.3.0
-      glob-to-regexp: 0.4.1
-      graceful-fs: 4.2.10
-      json-parse-better-errors: 1.0.2
-      loader-runner: 4.3.0
-      mime-types: 2.1.35
-      neo-async: 2.6.2
-      schema-utils: 3.1.1
-      tapable: 2.2.1
-      terser-webpack-plugin: 5.3.3_webpack@5.70.0
-      watchpack: 2.4.0
-      webpack-sources: 3.2.3
-    transitivePeerDependencies:
-      - '@swc/core'
-      - esbuild
-      - uglify-js
     dev: true
 
   /webpack/5.70.0_esbuild@0.14.22:
