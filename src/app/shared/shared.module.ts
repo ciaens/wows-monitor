@@ -27,6 +27,7 @@ import { SanitizeHtmlPipe } from './pipes/sanitize-html.pipe';
 import { WowsKarmaPipe } from './pipes/wows-karma.pipe';
 import { WowsNumbersPipe } from './pipes/wows-numbers.pipe';
 import { FilePickerComponent } from './components/file-picker/file-picker.component';
+import { MatchGroupEqualsPipe } from './pipes/match-group-equals.pipe';
 
 @NgModule({
   declarations: [
@@ -51,7 +52,8 @@ import { FilePickerComponent } from './components/file-picker/file-picker.compon
     Primetime2RegionPipe,
     ShowdownComponent,
     FilePickerComponent,
-    DeviceNamePipe
+    DeviceNamePipe,
+    MatchGroupEqualsPipe
   ],
   exports: [
     IsDesktopDirective,
@@ -75,7 +77,8 @@ import { FilePickerComponent } from './components/file-picker/file-picker.compon
     Primetime2RegionPipe,
     ShowdownComponent,
     FilePickerComponent,
-    DeviceNamePipe
+    DeviceNamePipe,
+    MatchGroupEqualsPipe
   ],
   imports: [
     PipesModule,
