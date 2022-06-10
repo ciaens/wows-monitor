@@ -28,7 +28,7 @@ export class WindowStateManager {
     try {
       const file = await readFile(this.path, 'utf-8');
       this._state = JSON.parse(file) as WindowState;
-      const s = 1;
+      logger.debug('Loading WindowState', JSON.stringify(this._state));
     } catch (error) {
       logger.error('Error when reading window state', error);
       const display = screen.getPrimaryDisplay();
@@ -42,13 +42,19 @@ export class WindowStateManager {
     }
   }
 
-  async saveState(window: BrowserWindow) {
+  async saveState(window: BrowserWindow, isWindows: boolean) {
     const [x, y] = window.getPosition();
     const [width, height] = window.getSize();
     const maximized = window.isMaximized();
     const state: WindowState = { x, y, width, height, maximized };
+    if (maximized && isWindows) {
+      state.x += 8;
+      state.y += 8;
+      state.width -= 16;
+      state.height -= 16;
+    }
 
-    logger.debug('Logging WindowState', JSON.stringify(state));
+    logger.debug('Saving WindowState', JSON.stringify(state));
     await writeFile(this.path, JSON.stringify(state), { encoding: 'utf-8', flag: 'w' });
 
   }

@@ -87,10 +87,6 @@ export class TopbarComponent implements OnInit {
     ]).subscribe(arr => {
       const status = arr[0] as Status;
       const info = arr[1] as MatchAppModel;
-      if (info) {
-        console.log(info.matchGroup, MatchGroup.PVP, (info.matchGroup as any as string) !== MatchGroup[MatchGroup.PVP]);
-      }
-
       if (status === Status.Fetching || !info) {
         this.settingsService.form.forcePVP.disable({ emitEvent: false });
       } else if (info && !isMatchGroup(info.matchGroup, MatchGroup.PVP) && !isMatchGroup(info.matchGroup, MatchGroup.CLAN)

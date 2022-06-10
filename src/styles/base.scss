@@ -11,7 +11,7 @@
   --text-color-secondary: $textSecondaryColor;
   --primary-color: $primaryColor;
   --primary-color-text: $primaryTextColor;
-  --font-family: "Open Sans", Arial
+  --font-family: $fontFamily;
 }
 
 * {
@@ -23,6 +23,10 @@ html {
   color: $textColor;
   font-size: $fontSize;
 }
+
+//a,span{
+//  font-size: 15px;
+//}
 
 html,
 body {

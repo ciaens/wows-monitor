@@ -137,7 +137,7 @@ async function appReady() {
     const config = await loadConfig(win);
 
     try {
-      const closeToTray = JSON.parse(config).monitorConfig.closeToTray;
+      const closeToTray = JSON.parse(config)?.monitorConfig?.closeToTray;
       if (closeToTray && !isQuitting) {
         win.hide();
       } else {
@@ -146,7 +146,7 @@ async function appReady() {
         for (let child of children) {
           child.close();
         }
-        await windowStateManager.saveState(win);
+        await windowStateManager.saveState(win, isWindows);
         win.close();
       }
     } catch (error) {
