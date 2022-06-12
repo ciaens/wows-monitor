@@ -1,5 +1,7 @@
-import { AfterViewInit, Component } from '@angular/core';
+import { AfterViewInit, Component, Inject } from '@angular/core';
+import { SetPositionComponent } from '@components/main/set-position/set-position.component';
 import { ChangelogService } from '@generated/services';
+import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SettingsService } from '@services/settings.service';
 import { BaseService } from '@stewie/framework';
@@ -18,7 +20,16 @@ export class MainComponent implements AfterViewInit {
     private changelogsService: ChangelogService,
     private settingsService: SettingsService,
     private dialogService: DialogService,
+    @Inject(ElectronServiceToken) private electronService: ElectronService,
     private base: BaseService) {
+
+    this.electronService.ipcRenderer.on('setPosition', (ev, obj) => {
+      this.dialogService.open(SetPositionComponent, {
+        styleClass: 'custom-popup ' + (this.base.isBrowser ? 'browser' : 'desktop'),
+        data: obj,
+        header: 'Set Window Position'
+      });
+    });
   }
 
   async ngAfterViewInit() {

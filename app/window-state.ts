@@ -1,9 +1,9 @@
-import { App, BrowserWindow, screen } from 'electron';
+import { App, BrowserWindow, screen, ipcMain } from 'electron';
 import * as logger from 'electron-log';
 import { readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
 
-interface WindowState {
+export interface WindowState {
   x: number;
   y: number;
   width: number;
@@ -43,6 +43,12 @@ export class WindowStateManager {
   }
 
   async saveState(window: BrowserWindow, isWindows: boolean) {
+    const state = this.getCurrentState(window, isWindows);
+    logger.debug('Saving WindowState', JSON.stringify(state));
+    await writeFile(this.path, JSON.stringify(state), { encoding: 'utf-8', flag: 'w' });
+  }
+
+  getCurrentState(window: Electron.CrossProcessExports.BrowserWindow, isWindows: boolean) {
     const [x, y] = window.getPosition();
     const [width, height] = window.getSize();
     const maximized = window.isMaximized();
@@ -53,7 +59,6 @@ export class WindowStateManager {
       state.width -= 16;
       state.height -= 16;
     }
-    logger.debug('Saving WindowState', JSON.stringify(state));
-    await writeFile(this.path, JSON.stringify(state), { encoding: 'utf-8', flag: 'w' });
+    return state;
   }
 }

@@ -12,6 +12,7 @@ import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { DropdownModule } from 'primeng/dropdown';
 import { DialogService, DynamicDialogModule } from 'primeng/dynamicdialog';
+import { InputNumberModule } from 'primeng/inputnumber';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { InputTextModule } from 'primeng/inputtext';
 import { MenuModule } from 'primeng/menu';
@@ -37,6 +38,7 @@ import { PathPickerComponent } from './topbar/path-picker/path-picker.component'
 import { StatusComponent } from './topbar/status/status.component';
 import { TopbarComponent } from './topbar/topbar.component';
 import { QuickSwitchComponent } from './topbar/quick-switch/quick-switch.component';
+import { SetPositionComponent } from './set-position/set-position.component';
 
 @NgModule({
   declarations: [
@@ -51,7 +53,8 @@ import { QuickSwitchComponent } from './topbar/quick-switch/quick-switch.compone
     QrScanComponent,
     PathPickerDialogComponent,
     AnalyticsInfoComponent,
-    QuickSwitchComponent
+    QuickSwitchComponent,
+    SetPositionComponent
   ],
   imports: [
     CommonModule,
@@ -81,7 +84,8 @@ import { QuickSwitchComponent } from './topbar/quick-switch/quick-switch.compone
     ProgressSpinnerModule,
     ProgressBarModule,
     PipesModule,
-    MenuModule
+    MenuModule,
+    InputNumberModule
   ],
   providers: [
     DialogService,

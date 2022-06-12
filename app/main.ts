@@ -1,4 +1,4 @@
-import { app, BrowserWindow, globalShortcut, Menu, Tray } from 'electron';
+import { app, BrowserWindow, globalShortcut, ipcMain, Menu, Tray } from 'electron';
 import * as logger from 'electron-log';
 import { autoUpdater } from 'electron-updater';
 import * as os from 'os';
@@ -8,7 +8,7 @@ import { initElectronLogger } from './electron-log';
 import { initIpcModule } from './ipc-module';
 import { loadConfig } from './load-config';
 import { initUpdater } from './update-tasks';
-import { WindowStateManager } from './window-state';
+import { WindowState, WindowStateManager } from './window-state';
 
 const isWindows = os.platform() === 'win32';
 
@@ -77,7 +77,7 @@ async function appReady() {
       nodeIntegration: true,
       webSecurity: false,
       contextIsolation: false,
-      allowRunningInsecureContent: isDebug,
+      allowRunningInsecureContent: isDebug
       //nativeWindowOpen: true
     }
   });
@@ -163,12 +163,25 @@ async function appReady() {
       }
     },
     {
+      label: 'Set Position', click: () => {
+        win.webContents.send('setPosition', windowStateManager.getCurrentState(win, isWindows));
+      }
+    },
+    {
       label: 'Close', click: () => {
         isQuitting = true;
         app.quit();
       }
     }
   ]);
+
+  ipcMain.on('setPosition', (event, args) => {
+    const state = args as WindowState;
+    if (win.isMaximized())
+      return;
+    win.setSize(state.width, state.height, false);
+    win.setPosition(state.x, state.y, false);
+  });
 
   tray.addListener('click', () => {
     win.show();
