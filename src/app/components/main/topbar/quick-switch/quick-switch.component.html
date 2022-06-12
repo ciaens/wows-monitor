@@ -1,0 +1,7 @@
+<div class="iconWrapper" (click)="menu.toggle($event)"
+     [pTooltip]="'settings.appearance.quickSwitchButton' | translate" tooltipPosition="left"
+>
+  <fa-icon [icon]="faToggleOff" size="2x" [fixedWidth]="true"></fa-icon>
+</div>
+
+<p-menu #menu [popup]="true" [style]="{minWidth: '200px'}" [model]="(items$ | async)!" appendTo="body"></p-menu>

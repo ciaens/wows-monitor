@@ -61,7 +61,7 @@ export class PlayerComponent {
   borderColor$ = this.colorObs$.pipe(map(d => d.border));
   borderEnabled$ = this.colorObs$.pipe(map(d => d.borderEnabled));
 
-  config = this.settings.form.monitorConfig.value;
+  config$ = this.settings.form.monitorConfig.value$;
 
   constructor(public el: ElementRef,
               private sanitizer: DomSanitizer,

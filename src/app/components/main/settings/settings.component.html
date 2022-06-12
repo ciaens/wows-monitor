@@ -102,6 +102,10 @@
               <span class="p-button-text p-clickable ng-star-inserted">{{item.label$ | async}}</span>
             </ng-template>
           </p-selectButton>
+          <div class="quick-switch">
+            <span>{{'settings.appearance.quickSwitch' | translate}}</span>
+            <p-inputSwitch [formControl]="monitorConfig.layoutModeQuickSwitch"></p-inputSwitch>
+          </div>
         </div>
       </article>
       <article>
@@ -128,6 +132,10 @@
               <span class="p-button-text p-clickable ng-star-inserted">{{item.label$ | async}}</span>
             </ng-template>
           </p-selectButton>
+          <div class="quick-switch">
+            <span>{{'settings.appearance.quickSwitch' | translate}}</span>
+            <p-inputSwitch [formControl]="monitorConfig.playerBackgroundsModeQuickSwitch"></p-inputSwitch>
+          </div>
         </div>
       </article>
       <article [class.disabled]="monitorConfig.playerBackgroundsMode.value === 0">
@@ -143,6 +151,10 @@
               <span class="p-button-text p-clickable ng-star-inserted">{{item.label$ | async}}</span>
             </ng-template>
           </p-selectButton>
+          <div class="quick-switch">
+            <span>{{'settings.appearance.quickSwitch' | translate}}</span>
+            <p-inputSwitch [formControl]="monitorConfig.playerBackgroundsQuickSwitch"></p-inputSwitch>
+          </div>
           <!-- <p-dropdown appendTo="body" [options]="playerBackgroundsOptions" [formControl]="config.playerBackgrounds">
             <ng-template let-item pTemplate="selectedItem">
               {{item.label | translate}}
@@ -171,7 +183,7 @@
         <summary>
           {{ 'settings.appearance.soloStats.summary' | translate }}
         </summary>
-        <div class="input-wrap p-inputgroup">
+        <div class="input-wrap">
           <p-multiSelect [style]="{ minWidth: '200px' }"
                          [appendTo]="'body'"
                          [options]="soloStatsOptions"
@@ -179,7 +191,7 @@
                          [showToggleAll]="true"
                          [placeholder]="'settings.appearance.soloStats.placeholder' | translate">
             <ng-template let-types pTemplate="selectedItems">
-              <span>{{'settings.appearance.soloStats.itemsSelected' | translate:{count: types.length} }}</span>
+              <span>{{'settings.appearance.soloStats.itemsSelected' | translate:{ count: types.length } }}</span>
             </ng-template>
             <ng-template let-type pTemplate="item">
               {{type.label$ | async}}
@@ -226,6 +238,10 @@ weighted_WR = total_wins/total_battles
               <span class="p-button-text p-clickable ng-star-inserted">{{item.label$ | async}}</span>
             </ng-template>
           </p-selectButton>
+          <div class="quick-switch">
+            <span>{{'settings.appearance.quickSwitch' | translate}}</span>
+            <p-inputSwitch [formControl]="monitorConfig.teamWinrateQuickSwitch"></p-inputSwitch>
+          </div>
         </div>
       </article>
       <article>

@@ -17,12 +17,16 @@ export interface MonitorConfig {
   fontSize?: null | FontSize;
   highContrastMode?: null | boolean;
   layoutMode?: null | LayoutMode;
+  layoutModeQuickSwitch?: null | boolean;
   overwriteReplaysDirectory?: null | string;
   playerBackgrounds?: null | PlayerBackgrounds;
   playerBackgroundsMode?: null | PlayerBackgroundsMode;
+  playerBackgroundsModeQuickSwitch?: null | boolean;
+  playerBackgroundsQuickSwitch?: null | boolean;
   screenshotPath?: null | string;
   showWowsKarma?: null | boolean;
   soloStats?: null | Array<StatType>;
   teamWinrate?: null | TeamWinrate;
+  teamWinrateQuickSwitch?: null | boolean;
 }
 

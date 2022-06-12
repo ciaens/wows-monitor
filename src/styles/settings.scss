@@ -54,21 +54,36 @@
   .input-wrap {
     grid-area: input;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: end;
+    justify-content: center;
     padding-top: 1rem;
-    flex-direction: row-reverse;
 
     input[type="text"] {
       min-width: 400px;
+    }
+
+    .quick-switch {
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: row;
+      justify-content: end;
+      align-items: center;
+
+      > span {
+        margin-right: .5rem;
+      }
     }
   }
 }
 
 /* Larger than mobile */
-@media (min-width: 400px) {}
+@media (min-width: 400px) {
+}
 
 /* Larger than phablet */
-@media (min-width: 576px) {}
+@media (min-width: 576px) {
+}
 
 /* Larger than tablet */
 @media (min-width: 768px) {
@@ -81,13 +96,15 @@
 
     .input-wrap {
       padding-top: 0;
-      flex-direction: row;
+      // flex-direction: row;
     }
   }
 }
 
 /* Larger than desktop */
-@media (min-width: 992px) {}
+@media (min-width: 992px) {
+}
 
 /* Larger than Desktop HD */
-@media (min-width: 1200px) {}
+@media (min-width: 1200px) {
+}

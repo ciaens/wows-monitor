@@ -53,9 +53,7 @@ export class WindowStateManager {
       state.width -= 16;
       state.height -= 16;
     }
-
     logger.debug('Saving WindowState', JSON.stringify(state));
     await writeFile(this.path, JSON.stringify(state), { encoding: 'utf-8', flag: 'w' });
-
   }
 }

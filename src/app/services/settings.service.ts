@@ -5,8 +5,8 @@ import { ConfigService } from '@generated/services/config.service';
 import { TranslateService } from '@ngx-translate/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { AUTHSERVICETOKEN, BaseService, DynamicDialogService, StDatePipe } from '@stewie/framework';
-import { interval, Observable, of, Subject } from 'rxjs';
-import { debounceTime, skipWhile, switchMap, take } from 'rxjs/operators';
+import { BehaviorSubject, interval, Observable, of, Subject } from 'rxjs';
+import { debounceTime, skipWhile, startWith, switchMap, take } from 'rxjs/operators';
 
 @Injectable()
 export class SettingsService {
@@ -17,6 +17,9 @@ export class SettingsService {
   }
 
   private initialized = false;
+
+  form$ = new BehaviorSubject<AppConfigForm>(null);
+  quickSwitchEnabled$ = new BehaviorSubject<boolean>(false);
 
   constructor(private configService: ConfigService,
               @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService,
@@ -77,7 +80,7 @@ export class SettingsService {
     try {
       const { useConfig, differs } = await this.loadConfig();
       this.initForm(useConfig);
-      if(differs){
+      if (differs) {
         await this.save().toPromise();
       }
       this.initialized = true;
@@ -92,6 +95,7 @@ export class SettingsService {
 
   private initForm(config: AppConfig) {
     this._form = new AppConfigForm(config);
+    this.form$.next(this._form);
 
     this._form.monitorConfig.valueChanges.pipe(debounceTime(300)).subscribe(() => {
       this.base.uiSuccess('settingsSaved');
@@ -100,6 +104,14 @@ export class SettingsService {
     this._form.valueChanges.pipe(debounceTime(300),
       switchMap(() => this.save()))
       .subscribe();
+
+    this._form.monitorConfig.valueChanges.pipe(startWith(this._form.monitorConfig.value), debounceTime(300)).subscribe(value => {
+      if (value.playerBackgroundsModeQuickSwitch || value.playerBackgroundsQuickSwitch
+        || value.teamWinrateQuickSwitch || value.layoutModeQuickSwitch)
+        this.quickSwitchEnabled$.next(true);
+      else
+        this.quickSwitchEnabled$.next(false);
+    });
   }
 
   public settingsSaved$ = new Subject<void>();

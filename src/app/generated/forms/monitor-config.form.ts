@@ -17,12 +17,16 @@ export class MonitorConfigForm extends FormGroup<MonitorConfig> {
     this.addControl('enableAnalytics', new FormControl<boolean | null | undefined>(model?.enableAnalytics, null, null));
     this.addControl('allowBeta', new FormControl<boolean | null | undefined>(model?.allowBeta, null, null));
     this.addControl('layoutMode', new FormControl<LayoutMode | null | undefined>(model?.layoutMode, null, null));
+    this.addControl('layoutModeQuickSwitch', new FormControl<boolean | null | undefined>(model?.layoutModeQuickSwitch, null, null));
     this.addControl('playerBackgrounds', new FormControl<PlayerBackgrounds | null | undefined>(model?.playerBackgrounds, null, null));
+    this.addControl('playerBackgroundsQuickSwitch', new FormControl<boolean | null | undefined>(model?.playerBackgroundsQuickSwitch, null, null));
     this.addControl('playerBackgroundsMode', new FormControl<PlayerBackgroundsMode | null | undefined>(model?.playerBackgroundsMode, null, null));
+    this.addControl('playerBackgroundsModeQuickSwitch', new FormControl<boolean | null | undefined>(model?.playerBackgroundsModeQuickSwitch, null, null));
     this.addControl('highContrastMode', new FormControl<boolean | null | undefined>(model?.highContrastMode, null, null));
     this.addControl('fontSize', new FormControl<FontSize | null | undefined>(model?.fontSize, null, null));
     this.addControl('coloredValues', new FormControl<boolean | null | undefined>(model?.coloredValues, null, null));
     this.addControl('teamWinrate', new FormControl<TeamWinrate | null | undefined>(model?.teamWinrate, null, null));
+    this.addControl('teamWinrateQuickSwitch', new FormControl<boolean | null | undefined>(model?.teamWinrateQuickSwitch, null, null));
     this.addControl('overwriteReplaysDirectory', new FormControl<string | null | undefined>(model?.overwriteReplaysDirectory, null, null));
     this.addControl('closeToTray', new FormControl<boolean | null | undefined>(model?.closeToTray, null, null));
     this.addControl('anonymScreenshot', new FormControl<boolean | null | undefined>(model?.anonymScreenshot, null, null));
@@ -44,12 +48,16 @@ export class MonitorConfigForm extends FormGroup<MonitorConfig> {
       this.enableAnalytics?.reset(model?.enableAnalytics, options);    
       this.allowBeta?.reset(model?.allowBeta, options);    
       this.layoutMode?.reset(model?.layoutMode, options);    
+      this.layoutModeQuickSwitch?.reset(model?.layoutModeQuickSwitch, options);    
       this.playerBackgrounds?.reset(model?.playerBackgrounds, options);    
+      this.playerBackgroundsQuickSwitch?.reset(model?.playerBackgroundsQuickSwitch, options);    
       this.playerBackgroundsMode?.reset(model?.playerBackgroundsMode, options);    
+      this.playerBackgroundsModeQuickSwitch?.reset(model?.playerBackgroundsModeQuickSwitch, options);    
       this.highContrastMode?.reset(model?.highContrastMode, options);    
       this.fontSize?.reset(model?.fontSize, options);    
       this.coloredValues?.reset(model?.coloredValues, options);    
       this.teamWinrate?.reset(model?.teamWinrate, options);    
+      this.teamWinrateQuickSwitch?.reset(model?.teamWinrateQuickSwitch, options);    
       this.overwriteReplaysDirectory?.reset(model?.overwriteReplaysDirectory, options);    
       this.closeToTray?.reset(model?.closeToTray, options);    
       this.anonymScreenshot?.reset(model?.anonymScreenshot, options);    
@@ -65,12 +73,16 @@ export class MonitorConfigForm extends FormGroup<MonitorConfig> {
     this.enableAnalytics?.setValue(model?.enableAnalytics, options);
     this.allowBeta?.setValue(model?.allowBeta, options);
     this.layoutMode?.setValue(model?.layoutMode, options);
+    this.layoutModeQuickSwitch?.setValue(model?.layoutModeQuickSwitch, options);
     this.playerBackgrounds?.setValue(model?.playerBackgrounds, options);
+    this.playerBackgroundsQuickSwitch?.setValue(model?.playerBackgroundsQuickSwitch, options);
     this.playerBackgroundsMode?.setValue(model?.playerBackgroundsMode, options);
+    this.playerBackgroundsModeQuickSwitch?.setValue(model?.playerBackgroundsModeQuickSwitch, options);
     this.highContrastMode?.setValue(model?.highContrastMode, options);
     this.fontSize?.setValue(model?.fontSize, options);
     this.coloredValues?.setValue(model?.coloredValues, options);
     this.teamWinrate?.setValue(model?.teamWinrate, options);
+    this.teamWinrateQuickSwitch?.setValue(model?.teamWinrateQuickSwitch, options);
     this.overwriteReplaysDirectory?.setValue(model?.overwriteReplaysDirectory, options);
     this.closeToTray?.setValue(model?.closeToTray, options);
     this.anonymScreenshot?.setValue(model?.anonymScreenshot, options);
@@ -96,11 +108,20 @@ export class MonitorConfigForm extends FormGroup<MonitorConfig> {
   get layoutMode() {
     return this.controls.layoutMode as FormControl<LayoutMode | null | undefined>;
   }
+  get layoutModeQuickSwitch() {
+    return this.controls.layoutModeQuickSwitch as FormControl<boolean | null | undefined>;
+  }
   get playerBackgrounds() {
     return this.controls.playerBackgrounds as FormControl<PlayerBackgrounds | null | undefined>;
   }
+  get playerBackgroundsQuickSwitch() {
+    return this.controls.playerBackgroundsQuickSwitch as FormControl<boolean | null | undefined>;
+  }
   get playerBackgroundsMode() {
     return this.controls.playerBackgroundsMode as FormControl<PlayerBackgroundsMode | null | undefined>;
+  }
+  get playerBackgroundsModeQuickSwitch() {
+    return this.controls.playerBackgroundsModeQuickSwitch as FormControl<boolean | null | undefined>;
   }
   get highContrastMode() {
     return this.controls.highContrastMode as FormControl<boolean | null | undefined>;
@@ -113,6 +134,9 @@ export class MonitorConfigForm extends FormGroup<MonitorConfig> {
   }
   get teamWinrate() {
     return this.controls.teamWinrate as FormControl<TeamWinrate | null | undefined>;
+  }
+  get teamWinrateQuickSwitch() {
+    return this.controls.teamWinrateQuickSwitch as FormControl<boolean | null | undefined>;
   }
   get overwriteReplaysDirectory() {
     return this.controls.overwriteReplaysDirectory as FormControl<string | null | undefined>;
@@ -147,12 +171,16 @@ export class MonitorConfigForm extends FormGroup<MonitorConfig> {
       enableAnalytics: this.enableAnalytics?.value,
       allowBeta: this.allowBeta?.value,
       layoutMode: this.layoutMode?.value,
+      layoutModeQuickSwitch: this.layoutModeQuickSwitch?.value,
       playerBackgrounds: this.playerBackgrounds?.value,
+      playerBackgroundsQuickSwitch: this.playerBackgroundsQuickSwitch?.value,
       playerBackgroundsMode: this.playerBackgroundsMode?.value,
+      playerBackgroundsModeQuickSwitch: this.playerBackgroundsModeQuickSwitch?.value,
       highContrastMode: this.highContrastMode?.value,
       fontSize: this.fontSize?.value,
       coloredValues: this.coloredValues?.value,
       teamWinrate: this.teamWinrate?.value,
+      teamWinrateQuickSwitch: this.teamWinrateQuickSwitch?.value,
       overwriteReplaysDirectory: this.overwriteReplaysDirectory?.value,
       closeToTray: this.closeToTray?.value,
       anonymScreenshot: this.anonymScreenshot?.value,
@@ -172,12 +200,16 @@ export class MonitorConfigForm extends FormGroup<MonitorConfig> {
       enableAnalytics: this.enableAnalytics?.getRawValue(),
       allowBeta: this.allowBeta?.getRawValue(),
       layoutMode: this.layoutMode?.getRawValue(),
+      layoutModeQuickSwitch: this.layoutModeQuickSwitch?.getRawValue(),
       playerBackgrounds: this.playerBackgrounds?.getRawValue(),
+      playerBackgroundsQuickSwitch: this.playerBackgroundsQuickSwitch?.getRawValue(),
       playerBackgroundsMode: this.playerBackgroundsMode?.getRawValue(),
+      playerBackgroundsModeQuickSwitch: this.playerBackgroundsModeQuickSwitch?.getRawValue(),
       highContrastMode: this.highContrastMode?.getRawValue(),
       fontSize: this.fontSize?.getRawValue(),
       coloredValues: this.coloredValues?.getRawValue(),
       teamWinrate: this.teamWinrate?.getRawValue(),
+      teamWinrateQuickSwitch: this.teamWinrateQuickSwitch?.getRawValue(),
       overwriteReplaysDirectory: this.overwriteReplaysDirectory?.getRawValue(),
       closeToTray: this.closeToTray?.getRawValue(),
       anonymScreenshot: this.anonymScreenshot?.getRawValue(),

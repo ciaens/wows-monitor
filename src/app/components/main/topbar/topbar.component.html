@@ -40,6 +40,7 @@
 </div>
 
 <div class="flex align-items-center justify-content-end states">
+  <app-quick-switch class="ml-2 flex align-items-center" *ngIf="settingsService.quickSwitchEnabled$ | async"></app-quick-switch>
   <div *ngIf="screenshotService" class="iconWrapper ml-2" (click)="screenshotService.screenshot()">
     <fa-icon [icon]="cameraIcon" size="2x" [fixedWidth]="true"
              [pTooltip]="'screenshot' | translate" tooltipPosition="bottom"></fa-icon>

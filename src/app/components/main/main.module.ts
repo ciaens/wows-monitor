@@ -14,6 +14,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { DialogService, DynamicDialogModule } from 'primeng/dynamicdialog';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { InputTextModule } from 'primeng/inputtext';
+import { MenuModule } from 'primeng/menu';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
@@ -35,6 +36,7 @@ import { PathPickerDialogComponent } from './topbar/path-picker/path-picker-dial
 import { PathPickerComponent } from './topbar/path-picker/path-picker.component';
 import { StatusComponent } from './topbar/status/status.component';
 import { TopbarComponent } from './topbar/topbar.component';
+import { QuickSwitchComponent } from './topbar/quick-switch/quick-switch.component';
 
 @NgModule({
   declarations: [
@@ -48,7 +50,8 @@ import { TopbarComponent } from './topbar/topbar.component';
     QrComponent,
     QrScanComponent,
     PathPickerDialogComponent,
-    AnalyticsInfoComponent
+    AnalyticsInfoComponent,
+    QuickSwitchComponent
   ],
   imports: [
     CommonModule,
@@ -77,7 +80,8 @@ import { TopbarComponent } from './topbar/topbar.component';
     BlockUIModule,
     ProgressSpinnerModule,
     ProgressBarModule,
-    PipesModule
+    PipesModule,
+    MenuModule
   ],
   providers: [
     DialogService,

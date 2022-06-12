@@ -95,15 +95,15 @@ body .p-sidebar {
   }
 }
 
-.menu-statusbar{
+.menu-statusbar {
   cursor: default;
   background: $secondaryDarkColor;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
   border-bottom: 1px solid $secondaryColor;
   font-size: .8rem;
 
-  .statusbar-users{
-    fa-icon{
+  .statusbar-users {
+    fa-icon {
       color: $dangerColor;
     }
   }
@@ -164,17 +164,22 @@ app-qr-scan {
   grid-template-rows: auto minmax(250px, 1fr);
 }
 
-.menu-user-section{
+.menu-user-section {
   border-top: 1px solid $secondaryLightColor;
   padding: 1rem;
   transition: all .3s ease-in-out;
 
-  &.authenticated{
+  &.authenticated {
     cursor: pointer;
-    &:hover{
+
+    &:hover {
       background: $secondaryColor;
     }
   }
+}
+
+.p-menuitem-text {
+  white-space: nowrap;
 }
 
 /* Larger than mobile */
