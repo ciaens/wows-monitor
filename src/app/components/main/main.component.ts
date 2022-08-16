@@ -23,13 +23,14 @@ export class MainComponent implements AfterViewInit {
     @Inject(ElectronServiceToken) private electronService: ElectronService,
     private base: BaseService) {
 
-    this.electronService.ipcRenderer.on('setPosition', (ev, obj) => {
-      this.dialogService.open(SetPositionComponent, {
-        styleClass: 'custom-popup ' + (this.base.isBrowser ? 'browser' : 'desktop'),
-        data: obj,
-        header: 'Set Window Position'
+    if (!this.base.isBrowser)
+      this.electronService.ipcRenderer.on('setPosition', (ev, obj) => {
+        this.dialogService.open(SetPositionComponent, {
+          styleClass: 'custom-popup ' + (this.base.isBrowser ? 'browser' : 'desktop'),
+          data: obj,
+          header: 'Set Window Position'
+        });
       });
-    });
   }
 
   async ngAfterViewInit() {

@@ -2,8 +2,8 @@ import { Inject, Injectable, Injector } from '@angular/core';
 import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
-import { BehaviorSubject, interval, Observable, of, Subscription } from 'rxjs';
-import { filter, first, last, map, shareReplay, switchMap, tap } from 'rxjs/operators';
+import { BehaviorSubject, interval, of, Subscription } from 'rxjs';
+import { filter, first, map, switchMap } from 'rxjs/operators';
 import { Arenainfo, MatchGroup, Region, Relation } from '../generated/models';
 import { StatsService } from '../generated/services';
 
@@ -27,7 +27,7 @@ export class ApiService {
   }
 
   refreshStats() {
-    if(this.refreshSubscription && this._refreshTimeout$.value < 30){
+    if (this.refreshSubscription && this._refreshTimeout$.value < 30) {
       return of();
     }
     this.refreshSubscription?.unsubscribe();
@@ -40,13 +40,20 @@ export class ApiService {
   }
 
   resendState() {
-    this.sendStats(this.lastInfo, ApiService.lastRegion, true).subscribe();
+    if (this.lastInfo)
+      this.sendStats(this.lastInfo, ApiService.lastRegion, true).subscribe();
   }
 
   sendStats(tempArenaInfoJson: string, region: Region, force = false) {
     this.lastInfo = tempArenaInfoJson;
     ApiService.lastRegion = region;
-    const tempArenaInfo = JSON.parse(tempArenaInfoJson) as Arenainfo;
+    let tempArenaInfo: Arenainfo;
+    try {
+      tempArenaInfo = JSON.parse(tempArenaInfoJson) as Arenainfo;
+    } catch (e) {
+      this.logger.error('StatsService', 'Error when parsing arena info', tempArenaInfoJson);
+      throw e;
+    }
     const hash = this.createHash(tempArenaInfo);
     if (!force && hash === this.lastHash) {
       return of();
