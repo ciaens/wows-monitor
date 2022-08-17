@@ -1,10 +1,11 @@
 import { AfterViewInit, Component, Inject } from '@angular/core';
 import { SetPositionComponent } from '@components/main/set-position/set-position.component';
+import { environment } from '@environments/environment';
 import { ChangelogService } from '@generated/services';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SettingsService } from '@services/settings.service';
-import { BaseService } from '@stewie/framework';
+import { filterNotNull } from '@stewie/framework';
 import { DialogService } from 'primeng/dynamicdialog';
 import { first } from 'rxjs/operators';
 import { AnalyticsInfoComponent } from './analytics-info/analytics-info.component';
@@ -20,13 +21,12 @@ export class MainComponent implements AfterViewInit {
     private changelogsService: ChangelogService,
     private settingsService: SettingsService,
     private dialogService: DialogService,
-    @Inject(ElectronServiceToken) private electronService: ElectronService,
-    private base: BaseService) {
+    @Inject(ElectronServiceToken) private electronService: ElectronService) {
 
-    if (!this.base.isBrowser)
+    if (!environment.browser)
       this.electronService.ipcRenderer.on('setPosition', (ev, obj) => {
         this.dialogService.open(SetPositionComponent, {
-          styleClass: 'custom-popup ' + (this.base.isBrowser ? 'browser' : 'desktop'),
+          styleClass: 'custom-popup ' + (environment.browser ? 'browser' : 'desktop'),
           data: obj,
           header: 'Set Window Position'
         });
@@ -44,7 +44,7 @@ export class MainComponent implements AfterViewInit {
 
   showAnalyticsInfo() {
     const ref = this.dialogService.open(AnalyticsInfoComponent, {
-      styleClass: 'custom-popup ' + (this.base.isBrowser ? 'browser' : 'desktop'),
+      styleClass: 'custom-popup ' + (environment.browser ? 'browser' : 'desktop'),
       closable: false,
       header: this.translateService.instant('analytics.dialogHeader')
     });
@@ -55,10 +55,11 @@ export class MainComponent implements AfterViewInit {
 
   showChangelogs() {
     this.changelogsService.changelogLatest(this.settingsService.form.monitorConfig.allowBeta.value ? { channel: 'beta' } : null)
+      .pipe(filterNotNull())
       .subscribe(changelog => {
         if (!this.settingsService.form.seenChangelogs.value || !this.settingsService.form.seenChangelogs.value.some(id => id == changelog.id)) {
           const ref = this.dialogService.open(ChangelogComponent, {
-            styleClass: 'custom-popup ' + (this.base.isBrowser ? 'browser' : 'desktop'),
+            styleClass: 'custom-popup ' + (environment.browser ? 'browser' : 'desktop'),
             header: this.translateService.instant('changelogs.dialogHeader', { version: changelog.version }),
             data: {
               changelog

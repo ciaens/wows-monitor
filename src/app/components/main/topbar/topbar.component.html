@@ -31,7 +31,7 @@
         <span style="display: inline-block">
           <ng-container *ngIf="matchInfo.refreshed"><small>&nbsp;({{'monitor.refreshedMatch' | translate}})</small></ng-container>
         <ng-container *ngIf="matchInfo.history">
-          <small>&nbsp;({{'monitor.historyMatch' | translate}}&nbsp;-&nbsp;{{matchInfo.date | stDate:'medium-s' | async}})</small>
+          <small>&nbsp;({{'monitor.historyMatch' | translate}}&nbsp;-&nbsp;{{matchInfo.date | appDate:'medium-s' | async}})</small>
         </ng-container>
         </span>
       </div>

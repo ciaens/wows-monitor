@@ -1,5 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { environment } from '@environments/environment';
 import { faQrcode, faWifi } from '@fortawesome/free-solid-svg-icons';
 import { SignalrStatus } from '@interfaces/signalr';
 import { TranslateService } from '@ngx-translate/core';
@@ -30,6 +31,8 @@ export class ConnectionComponent {
 
   @ViewChild('qrErrorDetails', { static: true })
   qrErrorDetails: OverlayPanel;
+
+  isBrowser = environment.browser;
 
   statusText = this.signalrService.gatewayStatus$.pipe(map(status => {
     if (status === SignalrStatus.Connected) {
@@ -69,7 +72,7 @@ export class ConnectionComponent {
   }
 
   openQrDialog(event) {
-    if (!this.base.isBrowser) {
+    if (!environment.browser) {
       this.dialogService.open(QrComponent, {
         styleClass: 'qrPopup custom-popup desktop',
         header: this.translateService.instant('webConnect.desktop.title'),

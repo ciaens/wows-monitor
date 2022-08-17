@@ -107,7 +107,7 @@
             <h3 class="m-0">{{item.matchGroup | matchGroup | translate}} - {{item.map.name}} - {{item.shipName}}</h3>
             <span *ngIf="item.rankedSeason">{{ 'monitor.season' | translate }} {{item.rankedSeason}}</span>
             <span *ngIf="item.clanSeasonId">{{ 'monitor.season' | translate }} {{item.clanSeasonId}}</span>
-            <small>{{item.date | stDate:'medium-s' | async}}</small>
+            <small>{{item.date | appDate:'medium-s' | async}}</small>
           </div>
         </div>
 

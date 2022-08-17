@@ -7,6 +7,7 @@ import { DeviceNamePipe } from '@shared/pipes/device-name.pipe';
 import { PipesModule } from '@stewie/framework';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
+import { FilePickerComponent } from './components/file-picker/file-picker.component';
 import { ExternalLinkDirective } from './directives/external-link.directive';
 import { IsBrowserDirective } from './directives/is-browser.directive';
 import { IsDesktopDirective } from './directives/is-desktop.directive';
@@ -15,7 +16,9 @@ import { ShowMenuEntryDirective } from './directives/show-menu-entry.directive';
 import { ShowOnScrollDirective } from './directives/show-on-scroll.directive';
 import { ShowOnDirective } from './directives/show-on.directive';
 import { AddPlusPipe } from './pipes/add-plus.pipe';
+import { AppDatePipe } from './pipes/date.pipe';
 import { JoinPipe } from './pipes/join.pipe';
+import { MatchGroupEqualsPipe } from './pipes/match-group-equals.pipe';
 import { MatchGroupPipe } from './pipes/match-group.pipe';
 import { Primetime2RegionPipe } from './pipes/primetime-region.pipe';
 import { RegionPipe } from './pipes/region.pipe';
@@ -26,8 +29,6 @@ import { SanitizeCssPipe } from './pipes/sanitize-css.pipe';
 import { SanitizeHtmlPipe } from './pipes/sanitize-html.pipe';
 import { WowsKarmaPipe } from './pipes/wows-karma.pipe';
 import { WowsNumbersPipe } from './pipes/wows-numbers.pipe';
-import { FilePickerComponent } from './components/file-picker/file-picker.component';
-import { MatchGroupEqualsPipe } from './pipes/match-group-equals.pipe';
 
 @NgModule({
   declarations: [
@@ -53,7 +54,8 @@ import { MatchGroupEqualsPipe } from './pipes/match-group-equals.pipe';
     ShowdownComponent,
     FilePickerComponent,
     DeviceNamePipe,
-    MatchGroupEqualsPipe
+    MatchGroupEqualsPipe,
+    AppDatePipe
   ],
   exports: [
     IsDesktopDirective,
@@ -78,7 +80,8 @@ import { MatchGroupEqualsPipe } from './pipes/match-group-equals.pipe';
     ShowdownComponent,
     FilePickerComponent,
     DeviceNamePipe,
-    MatchGroupEqualsPipe
+    MatchGroupEqualsPipe,
+    AppDatePipe
   ],
   imports: [
     PipesModule,

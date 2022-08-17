@@ -27,23 +27,44 @@ import { ScrollService } from '@services/scroll.service';
 import { SettingsService } from '@services/settings.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
 import {
-  AuthModule, BaseService,
+  AuthModule,
+  BaseCustomTranslateLoader,
+  BaseService,
   CoreModule,
-  CustomDefaultTranslateHttpLoader,
+  createFromServerTransferTranslations,
   CustomTranslateParser,
-  ErrorModule, ISPRODTOKEN,
+  ErrorModule,
+  ISPRODTOKEN,
   LocatorService,
   StDynamicDialogModule
 } from '@stewie/framework';
 import { MetaLoader, MetaModule, MetaStaticLoader, PageTitlePositioning } from '@stewie/meta';
 import { MessageService } from 'primeng/api';
 import { ProgressBarModule } from 'primeng/progressbar';
-import { of } from 'rxjs';
+import { forkJoin, Observable, of } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
 import { AppRoutingModule } from './app-routing.module';
 import { AppActivator, AppComponent, AppWrapperComponent } from './app.component';
 
+export class CustomTranslateHttpLoader extends BaseCustomTranslateLoader {
+
+  constructor(http: HttpClient, prefix?: string, suffix?: string) {
+    super(http, prefix, suffix);
+  }
+
+  getTranslation(lang: string): Observable<any> {
+    if(lang !== 'en')
+      return of({});
+    return forkJoin({
+      default: createFromServerTransferTranslations(lang + '-default', super.getTranslation(lang + '-default')).pipe(catchError(err => of(null))),
+      lang: createFromServerTransferTranslations(lang, super.getTranslation(lang)).pipe(catchError(err => of(null)))
+    }).pipe(map(res => this.recursiveTranslationMapper(res.lang, res.default)));
+  }
+}
+
+
 const translateHttpLoader = (http: HttpClient) => {
-  return new CustomDefaultTranslateHttpLoader(http, './assets/i18n/', '.json');
+  return new CustomTranslateHttpLoader(http, './assets/i18n/', '.json');
 };
 
 const missingTranslationHandler = (loggerServiceDepHolder: LoggerServiceDepHolder) => {

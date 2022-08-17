@@ -124,7 +124,7 @@
                 <span *ngIf="dev.deviceId === ownUuid" class="ml-1">(Current)</span>
               </td>
               <td class="p-text-center">
-                {{dev.lastLogin | stDate:'medium-s' | async}}
+                {{dev.lastLogin | appDate:'medium-s' | async}}
               </td>
               <td class="p-text-right">
                 <button *ngIf="dev.deviceId !== ownUuid" pButton
