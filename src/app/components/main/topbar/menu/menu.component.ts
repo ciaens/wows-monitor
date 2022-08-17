@@ -17,6 +17,7 @@ import { GatewayService } from '@services/gateway.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
 import { AUTHSERVICETOKEN } from '@stewie/framework';
+import { BlockUI } from 'primeng/blockui';
 import { BehaviorSubject, combineLatest } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 
@@ -136,11 +137,11 @@ export class MenuComponent implements OnInit {
     }
   }
 
-  async login(event: MouseEvent, region: Region) {
+  async login(event: MouseEvent, region: Region, blockui: BlockUI) {
     event.stopPropagation();
     event.cancelBubble = true;
     this.selectingRegion = false;
-    this.auth.login({ renderer: this.renderer, region }).subscribe();
+    this.auth.login({ renderer: this.renderer, region }).subscribe(() => blockui.destroyModal());
   }
 
   logout() {
