@@ -1,18 +1,18 @@
 {
-  "matchGroup": "pvp",
-  "gameMode": 11,
-  "clientVersionFromExe": "0,10,9,4610639",
+  "matchGroup": "clan",
+  "gameMode": 7,
+  "clientVersionFromExe": "0,11,7,6081105",
   "scenarioUiCategoryId": 0,
-  "mapDisplayName": "41_Conquest",
-  "mapId": 24,
-  "clientVersionFromXml": "0,10,9,4610639",
+  "eventType": "",
+  "mapDisplayName": "13_OC_new_dawn",
+  "mapId": 6,
+  "clientVersionFromXml": "0,11,7,6081105",
   "weatherParams": {
     "0": [
-      "PCOW005_Evening",
       "PCOW001_Sunny"
     ],
     "1": [
-      "PCOW005_Evening",
+      "PCOW002_Storm",
       "PCOW001_Sunny"
     ]
   },
@@ -21,162 +21,90 @@
   "duration": 1200,
   "gameLogic": "Domination",
   "name": "12x12",
-  "scenario": "Domination_2point",
+  "scenario": "CvC_Domination",
   "playerID": 0,
   "vehicles": [
     {
-      "shipId": 4288624624,
+      "shipId": 4076746448,
       "relation": 2,
-      "id": 404751662,
-      "name": "Ezequiel_Flores_5"
+      "id": 805914787,
+      "name": "kublaikhaan"
     },
     {
-      "shipId": 4289607664,
+      "shipId": 4181669680,
       "relation": 1,
-      "id": 268443014,
-      "name": "Capt_Mack1956"
+      "id": 939989028,
+      "name": "Nazrael"
     },
     {
-      "shipId": 4183209776,
+      "shipId": 3762173936,
       "relation": 2,
-      "id": 402732695,
-      "name": "borchmann29"
+      "id": 805969287,
+      "name": "__ZELAZNY__"
     },
     {
-      "shipId": 4183734256,
+      "shipId": 4076779344,
       "relation": 2,
-      "id": 402699156,
-      "name": "pirimba"
+      "id": 806112649,
+      "name": "mavrakis"
     },
     {
-      "shipId": 4183799504,
+      "shipId": 4285445840,
       "relation": 2,
-      "id": 268582165,
-      "name": "thiagox29"
+      "id": 805492775,
+      "name": "_DonPeppone_"
     },
     {
-      "shipId": 4184815408,
+      "shipId": 3762173776,
       "relation": 1,
-      "id": 402694295,
-      "name": "Hjonk_2"
+      "id": 940022925,
+      "name": "Headhunter_Agency"
     },
     {
-      "shipId": 4288624624,
+      "shipId": 4076778960,
+      "relation": 1,
+      "id": 939959471,
+      "name": "Ragnarcz"
+    },
+    {
+      "shipId": 4076779344,
+      "relation": 1,
+      "id": 805519158,
+      "name": "Sagarixx"
+    },
+    {
+      "shipId": 4181637104,
+      "relation": 2,
+      "id": 805519227,
+      "name": "anzaj"
+    },
+    {
+      "shipId": 4181636912,
+      "relation": 1,
+      "id": 940109724,
+      "name": "Azumii"
+    },
+    {
+      "shipId": 4282333168,
+      "relation": 2,
+      "id": 939968510,
+      "name": "Bullzey_12"
+    },
+    {
+      "shipId": 3752736720,
       "relation": 0,
-      "id": 268502981,
-      "name": "SlartiBartFastE2"
-    },
-    {
-      "shipId": 4289640144,
-      "relation": 2,
-      "id": 402718388,
-      "name": "brown_chicken_brown_cow"
-    },
-    {
-      "shipId": 3744380368,
-      "relation": 1,
-      "id": 402807104,
-      "name": "xxblacwolfxx"
-    },
-    {
-      "shipId": 4183734256,
-      "relation": 1,
-      "id": 402720835,
-      "name": "FURY_3600"
-    },
-    {
-      "shipId": 3765384944,
-      "relation": 2,
-      "id": 268596677,
-      "name": "Oskr73"
-    },
-    {
-      "shipId": 3659445712,
-      "relation": 2,
-      "id": 402739917,
-      "name": "SKI_62"
-    },
-    {
-      "shipId": 3764369232,
-      "relation": 1,
-      "id": 402665678,
-      "name": "Warlord78"
-    },
-    {
-      "shipId": 4183766832,
-      "relation": 2,
-      "id": 268519773,
-      "name": "robertpinillan"
-    },
-    {
-      "shipId": 3765352176,
-      "relation": 2,
-      "id": 268529249,
-      "name": "sherfxl"
-    },
-    {
-      "shipId": 4289640144,
-      "relation": 1,
-      "id": 402677734,
-      "name": "NightKing_destroyer"
-    },
-    {
-      "shipId": 4183701296,
-      "relation": 2,
-      "id": 402718310,
-      "name": "PR_F"
-    },
-    {
-      "shipId": 4183209776,
-      "relation": 2,
-      "id": 402764520,
-      "name": "kunkman"
-    },
-    {
-      "shipId": 4183209776,
-      "relation": 1,
-      "id": 268447466,
-      "name": "pop_828"
-    },
-    {
-      "shipId": 4184815344,
-      "relation": 2,
-      "id": 402679917,
-      "name": "NEGRUDO"
-    },
-    {
-      "shipId": 4184815344,
-      "relation": 1,
-      "id": 402677743,
-      "name": "Isofiend"
-    },
-    {
-      "shipId": 4183734000,
-      "relation": 1,
-      "id": 402775912,
-      "name": "543893479"
-    },
-    {
-      "shipId": 4183209968,
-      "relation": 1,
-      "id": 268548604,
-      "name": "Klekler_el06"
-    },
-    {
-      "shipId": 4183766480,
-      "relation": 1,
-      "id": 402708735,
-      "name": "XARMEDHYBRIDX"
+      "id": 940006175,
+      "name": "WGPlsBuffThePlayerbase"
     }
   ],
-  "gameType": "RandomBattle",
-  "dateTime": "11.10.2021 09:52:35",
-  "mapName": "spaces/41_Conquest",
-  "playerName": "SlartiBartFastE2",
-  "scenarioConfigId": 188,
+  "gameType": "ClanBattle",
+  "dateTime": "17.08.2022 20:10:42",
+  "mapName": "spaces/13_OC_new_dawn",
+  "playerName": "WGPlsBuffThePlayerbase",
+  "scenarioConfigId": 43,
   "teamsCount": 2,
   "logic": "Domination",
-  "playerVehicle": "PASB006-New-York-1934",
+  "playerVehicle": "PBSD517-Cossack",
   "battleDuration": 1200,
   "mapBorder": null
 }
