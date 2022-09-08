@@ -1,4 +1,4 @@
-import { app, BrowserWindow, globalShortcut, ipcMain, Menu, Tray } from 'electron';
+import { app, BrowserWindow, globalShortcut, ipcMain, Menu, Tray, screen } from 'electron';
 import * as logger from 'electron-log';
 import { autoUpdater } from 'electron-updater';
 import * as os from 'os';
@@ -64,23 +64,27 @@ async function appReady() {
 
   const state = windowStateManager.state;
 
+  const activeScreen = screen.getDisplayMatching(state);
+  logger.debug(activeScreen.scaleFactor);
   win = new BrowserWindow({
     x: state.x,
     y: state.y,
-    width: state.width,
-    height: state.height,
-    minWidth: 650,
+    width: state.width / activeScreen.scaleFactor,
+    height: state.height / activeScreen.scaleFactor,
+    minWidth: 650 / activeScreen.scaleFactor,
     frame: !isWindows,
-
     icon: iconPath,
     webPreferences: {
       nodeIntegration: true,
       webSecurity: false,
       contextIsolation: false,
+      zoomFactor: 1.0 / activeScreen.scaleFactor,
       allowRunningInsecureContent: isDebug
       //nativeWindowOpen: true
     }
   });
+  //win.setPosition(state.x, state.y)
+  //win.setSize(state.width, state.height);
 
   if (state.maximized) {
     win.maximize();

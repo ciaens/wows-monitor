@@ -1,4 +1,4 @@
-import { App, BrowserWindow, screen, ipcMain } from 'electron';
+import { App, BrowserWindow, screen } from 'electron';
 import * as logger from 'electron-log';
 import { readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
@@ -49,9 +49,16 @@ export class WindowStateManager {
   }
 
   getCurrentState(window: Electron.CrossProcessExports.BrowserWindow, isWindows: boolean) {
-    const [x, y] = window.getPosition();
+    let [x, y] = window.getPosition();
     const [width, height] = window.getSize();
     const maximized = window.isMaximized();
+    const matchScreen = screen.getDisplayNearestPoint({ x: x, y: y });
+
+    if (!(x > matchScreen.bounds.x && x < matchScreen.size.width) || !(y > matchScreen.bounds.y && y < matchScreen.size.height)) {
+      x = matchScreen.bounds.x;
+      y = matchScreen.bounds.y;
+    }
+
     const state: WindowState = { x, y, width, height, maximized };
     if (maximized && isWindows) {
       state.x += 8;
