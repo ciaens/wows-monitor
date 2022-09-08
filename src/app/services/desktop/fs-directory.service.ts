@@ -157,7 +157,7 @@ export class FsDirectoryService implements DirectoryService {
       const res = await this.httpClient.get(this.checkUrls[status.region], { observe: 'body', responseType: 'text' }).toPromise();
       const versionResult = versionRegex.exec(res);
       const lastDotIndex = versionResult[2].lastIndexOf('.');
-      status.clientVersion = '0.' + versionResult[2].substring(0, lastDotIndex);
+      status.clientVersion = versionResult[2].substring(0, lastDotIndex);
       status.folderVersion = versionResult[2].substring(lastDotIndex + 1, versionResult[2].length);
       if (!status.clientVersion) {
         throw new Error('Couldn\'t determine clientVersion');

@@ -1,8 +1,10 @@
 import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { environment } from '@environments/environment';
+import * as os from 'os';
+import * as path from 'path';
 
 import { AppModule } from './app/app.module.desktop';
-import { environment } from '@environments/environment';
 
 if (environment.production) {
   enableProdMode();
@@ -14,5 +16,8 @@ window.addEventListener('keydown', event => {
   }
 });
 
-platformBrowserDynamic().bootstrapModule(AppModule)
+platformBrowserDynamic([
+  { provide: 'fs-separator', useValue: path.sep },
+  { provide: 'platform', useValue: os.platform() === 'win32' ? 'win' : 'linux' }
+]).bootstrapModule(AppModule)
   .catch(err => console.error(err));

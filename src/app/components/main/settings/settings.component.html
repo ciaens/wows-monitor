@@ -294,6 +294,17 @@ weighted_WR = total_wins/total_battles
                            [defaultPath]="settingsService.form.selectedDirectory.value"></app-file-picker>
         </div>
       </article>
+      <article *ngIf="platform == 'win'">
+        <caption>
+          {{ 'settings.miscellaneous.logs.caption' | translate }}
+        </caption>
+        <summary>
+          {{ 'settings.miscellaneous.logs.summary' | translate }}
+        </summary>
+        <div class="input-wrap">
+          <button pButton (click)="openLogs()" [label]="'settings.miscellaneous.logs.button' | translate"></button>
+        </div>
+      </article>
     </section>
   </p-card>
 </div>

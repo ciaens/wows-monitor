@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Inject, OnInit, Optional } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { faDesktop } from '@fortawesome/free-solid-svg-icons';
 import { FontSize, LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, StatType, TeamWinrate } from '@generated/models';
@@ -156,7 +156,7 @@ export class SettingsComponent implements OnInit, AfterViewInit {
     {
       label$: this.translate.get('settings.appearance.soloStats.items.pr'),
       value: StatType.Pr
-    },
+    }
   ];
 
   public monitorConfig = this.settingsService.form.monitorConfig;
@@ -166,7 +166,9 @@ export class SettingsComponent implements OnInit, AfterViewInit {
               @Inject(ElectronServiceToken) private electronService: ElectronService,
               private activatedRoute: ActivatedRoute,
               private scrollService: ScrollService,
-              private base: BaseService) {
+              private base: BaseService,
+              @Optional() @Inject('fs-separator') private fsSeparator: string,
+              @Optional() @Inject('platform') public platform: string) {
 
   }
 
@@ -183,13 +185,9 @@ export class SettingsComponent implements OnInit, AfterViewInit {
       });
   }
 
-  async selectReplaysPath() {
-    const odr = await this.electronService.showOpenDialog({
-      defaultPath: this.settingsService.form.selectedDirectory.value,
-      properties: ['openDirectory']
-    });
-    if (odr && odr.filePaths && odr.filePaths.length > 0) {
-      this.base.ngZone.run(() => this.monitorConfig.overwriteReplaysDirectory.setValue(odr.filePaths[0]));
-    }
+
+  openLogs() {
+    const path = [process.env.APPDATA, '@wows-monitor', 'app', 'logs', 'main.log'].join(this.fsSeparator);
+    this.electronService.shell.showItemInFolder(path);
   }
 }

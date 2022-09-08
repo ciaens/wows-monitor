@@ -49,6 +49,8 @@
     grid-area: summary;
     font-size: .85rem;
     opacity: 0.8;
+    display: flex;
+    align-items: center;
   }
 
   .input-wrap {

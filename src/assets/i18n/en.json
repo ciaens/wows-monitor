@@ -412,8 +412,13 @@
     "header": "Settings",
     "miscellaneous": {
       "overwriteReplaysDirectory": {
-        "caption": "Replays directory",
+        "caption": "Overwrite replays directory",
         "summary": "If for some reason the automatic detection does not work for you, you can manually overwrite the replays directory here."
+      },
+      "logs": {
+        "caption": "Log Directory",
+        "summary": "When asked to provide the log file you can use this to go to the location",
+        "button": "Show Logs"
       },
       "title": "Miscellaneous"
     },
