@@ -148,7 +148,7 @@ export class FsDirectoryService implements DirectoryService {
   }
 
   async getResFolderPath(basePath: string, status?: DirectoryStatus) {
-    const versionRegex = new RegExp(/<version>release\.([\.0-9]*)<\/version>/g);
+    const versionRegex = new RegExp(/<version>(release\.)*([\.0-9]*)<\/version>/g);
     if (status == null) {
       status = this._$status.value;
     }
@@ -156,9 +156,12 @@ export class FsDirectoryService implements DirectoryService {
     try {
       const res = await this.httpClient.get(this.checkUrls[status.region], { observe: 'body', responseType: 'text' }).toPromise();
       const versionResult = versionRegex.exec(res);
-      const lastDotIndex = versionResult[1].lastIndexOf('.');
-      status.clientVersion = '0.' + versionResult[1].substring(0, lastDotIndex);
-      status.folderVersion = versionResult[1].substring(lastDotIndex + 1, versionResult[1].length);
+      const lastDotIndex = versionResult[2].lastIndexOf('.');
+      status.clientVersion = '0.' + versionResult[2].substring(0, lastDotIndex);
+      status.folderVersion = versionResult[2].substring(lastDotIndex + 1, versionResult[2].length);
+      if (!status.clientVersion) {
+        throw new Error('Couldn\'t determine clientVersion');
+      }
       if (!status.folderVersion) {
         throw new Error('Couldn\'t determine folderVersion');
       }

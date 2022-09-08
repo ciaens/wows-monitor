@@ -4,7 +4,7 @@ import { ElectronService, ElectronServiceToken } from '@interfaces/electron.serv
 import { SettingsService } from '@services/settings.service';
 import { GatewayService } from '@services/gateway.service';
 import { BaseService } from '@stewie/framework';
-import { interval } from 'rxjs';
+import { firstValueFrom, interval } from 'rxjs';
 import { take } from 'rxjs/operators';
 
 @Injectable()
@@ -25,15 +25,15 @@ export class ScreenshotService {
 
     if (this.electron && !this.takingScreenshot) {
       this.takingScreenshot = true;
-      await interval(100).pipe(take(1)).toPromise();
+      await firstValueFrom(interval(100));
 
 
-      const matchInfo = await this.signalrService.info$.pipe(take(1)).toPromise();
+      const matchInfo = await firstValueFrom(this.signalrService.info$);
 
       let filename = 'wows-monitor';
       let rect = null;
       if (this.base.router.url === '/' && matchInfo) {
-        filename = `${matchInfo.map.name.replace(this.spaceRegex, '-').toLowerCase()}-${MatchGroup[matchInfo.matchGroup].toLowerCase()}`;
+        filename = `${matchInfo.map.name.replace(this.spaceRegex, '-').toLowerCase()}-${matchInfo.matchGroup.toString().toLowerCase()}`;
         const element = document.querySelectorAll('main > .monitor .container')[0].getBoundingClientRect();
         rect = {
           x: Math.floor(element.left),

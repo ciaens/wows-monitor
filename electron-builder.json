@@ -30,6 +30,7 @@
   ],
   "generateUpdatesFilesForAllChannels": true,
   "win": {
+    "verifyUpdateCodeSignature": false,
     "publisherName": [
       "Benjamin Heilmann"
     ],

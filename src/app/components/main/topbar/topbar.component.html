@@ -23,10 +23,10 @@
       <div id="matchInfoWrapper" class="iconWrapper">
         <span style="display: inline-block">
           <span>{{matchInfo.matchGroup | matchGroup | translate}}</span><ng-container
-                *ngIf="matchInfo.matchGroup | matchGroupEquals:'CLAN'"><span>&nbsp;({{ 'monitor.season' | translate }} {{matchInfo.clanSeasonId}}
-          )</span></ng-container><ng-container
-                *ngIf="matchInfo.matchGroup | matchGroupEquals:'RANKED'"><span>&nbsp;({{ 'monitor.season' | translate }} {{matchInfo.rankedSeason}}
-          )</span></ng-container><span>, {{matchInfo.map.name}}</span>
+                *ngIf="matchInfo.matchGroup | matchGroupEquals:'CLAN'"><span>&nbsp;({{ 'monitor.season' | translate }} {{matchInfo.clanSeasonId}})</span>
+        </ng-container><ng-container
+                *ngIf="matchInfo.matchGroup | matchGroupEquals:'RANKED'"><span>&nbsp;({{ 'monitor.season' | translate }} {{matchInfo.rankedSeason}})</span>
+        </ng-container><span>, {{matchInfo.map.name}}</span>
         </span>
         <span style="display: inline-block">
           <ng-container *ngIf="matchInfo.refreshed"><small>&nbsp;({{'monitor.refreshedMatch' | translate}})</small></ng-container>
