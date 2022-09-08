@@ -56,7 +56,7 @@ export function initUpdater(logger: electronLogger.ElectronLog, win: BrowserWind
     win.webContents.send('update-not-available');
   });
 
-  autoUpdater.on('update-error', (err) => {
+  autoUpdater.on('error', (err) => {
     logger.debug('[Electron]', '(update-error)');
     win.webContents.send('update-error', err);
   });

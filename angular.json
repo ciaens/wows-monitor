@@ -149,7 +149,7 @@
     }
   },
   "cli": {
-    "packageManager": "pnpm"
+    "packageManager": "npm"
   },
   "defaultProject": "app"
 }

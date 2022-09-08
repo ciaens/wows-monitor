@@ -9,7 +9,7 @@
   <replays>
     <dirPath>replays</dirPath>
     <pathBase>CWD</pathBase>
-    <versioned>true</versioned>
+    <versioned>false</versioned>
     <maxReplaysToSave>30</maxReplaysToSave>
   </replays>
 </engine_config.xml>
