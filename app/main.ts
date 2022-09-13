@@ -1,4 +1,4 @@
-import { app, BrowserWindow, globalShortcut, ipcMain, Menu, Tray, screen } from 'electron';
+import { app, BrowserWindow, globalShortcut, ipcMain, Menu, screen, Tray } from 'electron';
 import * as logger from 'electron-log';
 import { autoUpdater } from 'electron-updater';
 import * as os from 'os';
@@ -65,7 +65,7 @@ async function appReady() {
   const state = windowStateManager.state;
 
   const activeScreen = screen.getDisplayMatching(state);
-  logger.debug(activeScreen.scaleFactor);
+  logger.debug(state, activeScreen.scaleFactor);
   win = new BrowserWindow({
     x: state.x,
     y: state.y,
@@ -78,13 +78,13 @@ async function appReady() {
       nodeIntegration: true,
       webSecurity: false,
       contextIsolation: false,
-      zoomFactor: 1.0 / activeScreen.scaleFactor,
+      //zoomFactor: 1.0 / activeScreen.scaleFactor,
       allowRunningInsecureContent: isDebug
       //nativeWindowOpen: true
     }
   });
   //win.setPosition(state.x, state.y)
-  //win.setSize(state.width, state.height);
+  win.setSize(state.width, state.height);
 
   if (state.maximized) {
     win.maximize();
@@ -216,11 +216,10 @@ async function appReady() {
       electron: require(`${__dirname}/../node_modules/electron`)
     });
 
-    win.webContents.openDevTools();
+    // win.webContents.openDevTools();
 
   }
 
-  logger.error(path.join(__dirname, '../dist/desktop/index.html'));
   win.loadURL(url.format({
     pathname: path.join(__dirname, '../dist/desktop/index.html'),
     protocol: 'file:',
@@ -243,8 +242,7 @@ try {
   // initialization and is ready to create browser windows.
   // Some APIs can only be used after this event occurs.
   app.on('ready', () => {
-
-    appReady().then(() => console.log('READY')).catch(x => console.warn(x));
+    appReady().catch(x => console.warn(x));
   });
 
   // Quit when all windows are closed.
@@ -265,6 +263,5 @@ try {
   });
 
 } catch (e) {
-  // Catch Error
-  // throw e;
+  logger.error(e);
 }
