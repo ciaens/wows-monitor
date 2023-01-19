@@ -15,6 +15,7 @@ import { InputSwitchModule } from 'primeng/inputswitch';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { PaginatorModule } from 'primeng/paginator';
 import { ProgressBarModule } from 'primeng/progressbar';
+import { SkeletonModule } from 'primeng/skeleton';
 import { ClanSearchComponent } from './clan-search/clan-search.component';
 import { ClanwarsRoutingModule } from './clanwars-routing.module';
 import { ClanwarsComponent } from './clanwars.component';
@@ -62,7 +63,8 @@ import { MatchItemComponent } from './match-item/match-item.component';
     ChipsModule,
     PaginatorModule,
     ProgressBarModule,
-    ChipModule
+    ChipModule,
+    SkeletonModule
   ],
   providers: [
     HistoryClanResolver

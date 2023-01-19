@@ -33,7 +33,7 @@ const routes: Routes = [
         }
       },
       {
-        path: ':clanId/:season',
+        path: ':clanId/:seasonId',
         component: HistoryClanComponent,
         resolve: {
           clan: HistoryClanResolver

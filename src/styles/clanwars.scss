@@ -42,6 +42,7 @@ p-card {
 }
 
 app-match-item {
+
   &.normal {
     border-top: .5em solid $successColor;
     border-bottom: .5em solid $dangerColor;
@@ -62,7 +63,7 @@ app-match-item {
   > * {
     margin-right: .5rem;
   }
-
+  
   img {
     width: 1.5rem;
   }
@@ -88,6 +89,9 @@ app-match-item {
 
 
 app-match-item-team {
+
+  width: 100%;
+  position: relative;
 
   cursor: pointer;
 

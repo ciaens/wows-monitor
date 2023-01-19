@@ -36,14 +36,26 @@
     </p-paginator>
   </div>
 </p-card>
-<ng-container *ngIf="service.result$ | async as result">
-  <div *ngFor="let item of result?.items">
-    <p-card class="no-padding">
-      <app-match-item [match]="item" [clanId]="service.form.clanId.value" class="flex-grow-1"></app-match-item>
-    </p-card>
-  </div>
-  <p-paginator [rows]="service.form.pageSize.value" [first]="service.primeNgFirst" [totalRecords]="result?.totalCount"
-               [rowsPerPageOptions]="[25, 50,75 ,100]" (onPageChange)="service.primeNgLazyLoad($event)">
-  </p-paginator>
+
+
+<ng-container *ngIf="!(service.firstLoading$ | async) else skeleton">
+  <ng-container *ngIf="service.result$ | async as result">
+    <div *ngFor="let item of result?.items">
+      <p-card class="no-padding">
+        <app-match-item [match]="item" [clanId]="service.form.clanId.value" class="flex-grow-1"></app-match-item>
+      </p-card>
+    </div>
+    <p-paginator [rows]="service.form.pageSize.value" [first]="service.primeNgFirst" [totalRecords]="result?.totalCount"
+                 [rowsPerPageOptions]="[25, 50,75 ,100]" (onPageChange)="service.primeNgLazyLoad($event)">
+    </p-paginator>
+  </ng-container>
 </ng-container>
+
+
+<ng-template #skeleton>
+  <div class="mb-3" *ngFor="let x of [1,2,3, 4]">
+    <p-skeleton  height="122px"></p-skeleton>
+  </div>
+</ng-template>
+
 
