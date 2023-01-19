@@ -1,29 +1,56 @@
-import { MatchGroup, MatchListRequest, Region, SortOrder } from '../models';
-import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
-import { DateFormControl, FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
+/* tslint:disable */
+/* eslint-disable */
+import { MatchGroup, Region } from '../enums';
+import { MatchListRequest } from '../models';
+import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn, Validators } from '@angular/forms';
+import { DateFormControl, FormControl, FormGroup, SortOrder, ValidatorGetter } from '@stewie/framework';
 
 
 
-export class MatchListRequestForm extends FormGroup<MatchListRequest> {
+export interface MatchListRequestFormControls {
+  start: DateFormControl;
+  end: DateFormControl;
+  mapIds: FormControl<number[]>;
+  matchGroups: FormControl<MatchGroup[]>;
+  shipIds: FormControl<number[]>;
+  region: FormControl<Region | null | undefined>;
+  page: FormControl<number>;
+  pageSize: FormControl<number>;
+  sortColumn: FormControl<string | null | undefined>;
+  sortDirection: FormControl<SortOrder>;
+}
 
-  constructor(model: MatchListRequest | null | undefined, validatorOrOpts?: ValidatorFn | ValidatorFn[] | AbstractControlOptions | null,
+export class MatchListRequestForm extends FormGroup<MatchListRequest> implements MatchListRequestFormControls {
+
+  start!: DateFormControl;
+  end!: DateFormControl;
+  mapIds!: FormControl<number[]>;
+  matchGroups!: FormControl<MatchGroup[]>;
+  shipIds!: FormControl<number[]>;
+  region!: FormControl<Region | null | undefined>;
+  page!: FormControl<number>;
+  pageSize!: FormControl<number>;
+  sortColumn!: FormControl<string | null | undefined>;
+  sortDirection!: FormControl<SortOrder>;
+
+	constructor(model: MatchListRequest | null | undefined, validatorOrOpts?: ValidatorFn | ValidatorFn[] | AbstractControlOptions | null,
               asyncValidator?: AsyncValidatorFn | AsyncValidatorFn[] | null, validatorGetter?: ValidatorGetter) {
     super(model ?? {} as MatchListRequest, {}, validatorOrOpts, asyncValidator, validatorGetter);
   }
-  
-  protected addControls(model: MatchListRequest) {
-    this.addControl('start', new DateFormControl(model?.start, null, null));
-    this.addControl('end', new DateFormControl(model?.end, null, null));
-    this.addControl('mapIds', new FormControl<number[] | null | undefined>(model?.mapIds, null, null));
-    this.addControl('matchGroups', new FormControl<MatchGroup[] | null | undefined>(model?.matchGroups, null, null));
-    this.addControl('shipIds', new FormControl<number[] | null | undefined>(model?.shipIds, null, null));
-    this.addControl('region', new FormControl<Region | null | undefined>(model?.region, null, null));
-    this.addControl('page', new FormControl<number | null | undefined>(model?.page ?? 1, null, null));
-    this.addControl('pageSize', new FormControl<number | null | undefined>(model?.pageSize ?? 10, null, null));
-    this.addControl('sortColumn', new FormControl<string | null | undefined>(model?.sortColumn, null, null));
-    this.addControl('sortDirection', new FormControl<SortOrder | null | undefined>(model?.sortDirection ?? -1, null, null));
 
-    if(this.validatorGetter?.getCustomValidators){
+  protected addControls(model: MatchListRequest) {
+    this.start = this.addControl('start', new DateFormControl(model.start, null, null));
+    this.end = this.addControl('end', new DateFormControl(model.end, null, null));
+    this.mapIds = this.addControl('mapIds', new FormControl<number[]>(model.mapIds, null, null));
+    this.matchGroups = this.addControl('matchGroups', new FormControl<MatchGroup[]>(model.matchGroups, null, null));
+    this.shipIds = this.addControl('shipIds', new FormControl<number[]>(model.shipIds, null, null));
+    this.region = this.addControl('region', new FormControl<Region | null | undefined>(model.region, null, null));
+    this.page = this.addControl('page', new FormControl<number>(model.page, Validators.compose([Validators.required]), null));
+    this.pageSize = this.addControl('pageSize', new FormControl<number>(model.pageSize, Validators.compose([Validators.required]), null));
+    this.sortColumn = this.addControl('sortColumn', new FormControl<string | null | undefined>(model.sortColumn, null, null));
+    this.sortDirection = this.addControl('sortDirection', new FormControl<SortOrder>(model.sortDirection, null, null));
+
+    if(this.validatorGetter?.getCustomValidators) {
       this.validatorGetter.getCustomValidators(this);
     }
     if(this.validatorGetter?.getCustomAsyncValidators){
@@ -31,64 +58,38 @@ export class MatchListRequestForm extends FormGroup<MatchListRequest> {
     }
   }
 
-  reset(model?: MatchListRequest | null, options?: Parameters<AbstractControl['reset']>[1]) {
-      this.start?.reset(model?.start, options);    
-      this.end?.reset(model?.end, options);    
-      this.mapIds?.reset(model?.mapIds, options);    
-      this.matchGroups?.reset(model?.matchGroups, options);    
-      this.shipIds?.reset(model?.shipIds, options);    
-      this.region?.reset(model?.region, options);    
-      this.page?.reset(model?.page ?? 1, options);    
-      this.pageSize?.reset(model?.pageSize ?? 10, options);    
-      this.sortColumn?.reset(model?.sortColumn, options);    
-      this.sortDirection?.reset(model?.sortDirection ?? -1, options);    
-    
+  override setControl<K extends keyof MatchListRequestFormControls, C extends MatchListRequestFormControls[K]>(controlName: K, control: C) {
+    this[controlName] = control as any;
+    this.controls[controlName] = control as any;
+    control.setParent(this as any);
+  }
+
+  override reset(model?: MatchListRequest | null, options?: Parameters<AbstractControl['reset']>[1]) {
+    model = model ?? {} as MatchListRequest
+    this.start?.reset(model.start, options);    
+    this.end?.reset(model.end, options);    
+    this.mapIds?.reset(model.mapIds, options);    
+    this.matchGroups?.reset(model.matchGroups, options);    
+    this.shipIds?.reset(model.shipIds, options);    
+    this.region?.reset(model.region, options);    
+    this.page?.reset(model.page, options);    
+    this.pageSize?.reset(model.pageSize, options);    
+    this.sortColumn?.reset(model.sortColumn, options);    
+    this.sortDirection?.reset(model.sortDirection, options);    
   }
   
-  setValue(model?: MatchListRequest | null, options?: Parameters<AbstractControl['setValue']>[1]) {
-    this.start?.setValue(model?.start, options);
-    this.end?.setValue(model?.end, options);
-    this.mapIds?.setValue(model?.mapIds, options);
-    this.matchGroups?.setValue(model?.matchGroups, options);
-    this.shipIds?.setValue(model?.shipIds, options);
-    this.region?.setValue(model?.region, options);
-    this.page?.setValue(model?.page ?? 1, options);
-    this.pageSize?.setValue(model?.pageSize ?? 10, options);
-    this.sortColumn?.setValue(model?.sortColumn, options);
-    this.sortDirection?.setValue(model?.sortDirection ?? -1, options);
-    
-  }
-
-
-  get start() {
-    return this.controls.start as DateFormControl;
-  }
-  get end() {
-    return this.controls.end as DateFormControl;
-  }
-  get mapIds() {
-    return this.controls.mapIds as FormControl<number[] | null | undefined>;
-  }
-  get matchGroups() {
-    return this.controls.matchGroups as FormControl<MatchGroup[] | null | undefined>;
-  }
-  get shipIds() {
-    return this.controls.shipIds as FormControl<number[] | null | undefined>;
-  }
-  get region() {
-    return this.controls.region as FormControl<Region | null | undefined>;
-  }
-  get page() {
-    return this.controls.page as FormControl<number | null | undefined>;
-  }
-  get pageSize() {
-    return this.controls.pageSize as FormControl<number | null | undefined>;
-  }
-  get sortColumn() {
-    return this.controls.sortColumn as FormControl<string | null | undefined>;
-  }
-  get sortDirection() {
-    return this.controls.sortDirection as FormControl<SortOrder | null | undefined>;
+  override setValue(model?: MatchListRequest | null, options?: Parameters<AbstractControl['setValue']>[1]) {
+    model = model ?? {} as MatchListRequest
+    this.start?.setValue(model.start, options);
+    this.end?.setValue(model.end, options);
+    this.mapIds?.setValue(model.mapIds, options);
+    this.matchGroups?.setValue(model.matchGroups, options);
+    this.shipIds?.setValue(model.shipIds, options);
+    this.region?.setValue(model.region, options);
+    this.page?.setValue(model.page, options);
+    this.pageSize?.setValue(model.pageSize, options);
+    this.sortColumn?.setValue(model.sortColumn, options);
+    this.sortDirection?.setValue(model.sortDirection, options);
   }
 
   // @ts-ignore
@@ -98,39 +99,37 @@ export class MatchListRequestForm extends FormGroup<MatchListRequest> {
   }
 
   // @ts-ignore
-  get value(): MatchListRequest | null {
+  get value(): MatchListRequest {
     const model = {
-      start: this.start?.value,
-      end: this.end?.value,
-      mapIds: this.mapIds?.value,
-      matchGroups: this.matchGroups?.value,
-      shipIds: this.shipIds?.value,
-      region: this.region?.value,
-      page: this.page?.value,
-      pageSize: this.pageSize?.value,
-      sortColumn: this.sortColumn?.value,
-      sortDirection: this.sortDirection?.value,
-      
-    } as MatchListRequest;
+      start: this.start.value,
+      end: this.end.value,
+      mapIds: this.mapIds.value,
+      matchGroups: this.matchGroups.value,
+      shipIds: this.shipIds.value,
+      region: this.region.value,
+      page: this.page.value,
+      pageSize: this.pageSize.value,
+      sortColumn: this.sortColumn.value,
+      sortDirection: this.sortDirection.value,
+    } as Partial<MatchListRequest>;
     
-    return this.originalModel ? { ...this.originalModel, ...model } : { ...model };
+    return { ...this.originalModel, ...model };
   }
 
-  getRawValue(): MatchListRequest | null {
+  override getRawValue(): MatchListRequest {
     const model = {
-      start: this.start?.getRawValue(),
-      end: this.end?.getRawValue(),
-      mapIds: this.mapIds?.getRawValue(),
-      matchGroups: this.matchGroups?.getRawValue(),
-      shipIds: this.shipIds?.getRawValue(),
-      region: this.region?.getRawValue(),
-      page: this.page?.getRawValue(),
-      pageSize: this.pageSize?.getRawValue(),
-      sortColumn: this.sortColumn?.getRawValue(),
-      sortDirection: this.sortDirection?.getRawValue(),
-      
-    } as MatchListRequest;
+      start: this.start.getRawValue(),
+      end: this.end.getRawValue(),
+      mapIds: this.mapIds.getRawValue(),
+      matchGroups: this.matchGroups.getRawValue(),
+      shipIds: this.shipIds.getRawValue(),
+      region: this.region.getRawValue(),
+      page: this.page.getRawValue(),
+      pageSize: this.pageSize.getRawValue(),
+      sortColumn: this.sortColumn.getRawValue(),
+      sortDirection: this.sortDirection.getRawValue(),
+    } as Partial<MatchListRequest>;
     
-    return this.originalModel ? { ...this.originalModel, ...model } : { ...model };
+    return { ...this.originalModel, ...model };
   }
 }

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TeamStatBaseComponent } from '@components/main/monitor/team/team-stat-base/team-stat-base.component';
 import { faLightbulb } from '@fortawesome/free-solid-svg-icons/faLightbulb';
-import { StatType } from '@generated/models/stat-type';
+import { StatType } from '@generated/enums/stat-type';
 
 @Component({
   selector: 'team-stat-ship-xp',

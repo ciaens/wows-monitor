@@ -1,21 +1,19 @@
 /* tslint:disable */
 /* eslint-disable */
-import { ClanWarsConfig } from './clan-wars-config';
-import { ConfigtoolConfig } from './configtool-config';
-import { LivefeedConfig } from './livefeed-config';
-import { MonitorConfig } from './monitor-config';
+import { ClanWarsConfig, ConfigtoolConfig, LivefeedConfig, MonitorConfig } from '../models';
+
 export interface AppConfig {
-  analyticsInfoSeen?: null | boolean;
-  clanWarsConfig?: null | ClanWarsConfig;
-  configtoolConfig?: null | ConfigtoolConfig;
-  forcePVP?: null | boolean;
-  lastSave?: null | string;
-  livefeedConfig?: null | LivefeedConfig;
-  mainClient?: null | string;
-  monitorConfig?: null | MonitorConfig;
-  seenChangelogs?: null | Array<number>;
-  selectedDirectory?: null | string;
-  signalRToken?: null | string;
-  uuid?: string;
+  monitorConfig: MonitorConfig;
+  analyticsInfoSeen?: boolean | null;
+  signalRToken: string;
+  selectedDirectory: string;
+  mainClient: string;
+  seenChangelogs: number[];
+  uuid: string;
+  configtoolConfig: ConfigtoolConfig;
+  livefeedConfig: LivefeedConfig;
+  clanWarsConfig: ClanWarsConfig;
+  forcePVP?: boolean | null;
+  lastSave?: string | null;
 }
 

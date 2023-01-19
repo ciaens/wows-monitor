@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, Inject, OnInit, Optional } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { faDesktop } from '@fortawesome/free-solid-svg-icons';
-import { FontSize, LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, StatType, TeamWinrate } from '@generated/models';
+import { FontSize, LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, StatType, TeamWinrate } from '@generated/enums';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ScrollService } from '@services/scroll.service';

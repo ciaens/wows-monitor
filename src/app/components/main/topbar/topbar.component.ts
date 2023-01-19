@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit, Optional, ViewChild } from '@angular/core';
 import { faBars, faCamera, faChevronLeft, faCompress, faExpand } from '@fortawesome/free-solid-svg-icons';
-import { MatchAppModel, MatchGroup } from '@generated/models';
+import { MatchGroup } from '@generated/enums/match-group';
+import { MatchAppModel } from '@generated/models';
 import { Status } from '@interfaces/signalr';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiService } from '@services/api.service';

@@ -1,9 +1,9 @@
 import { Component, Inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { faChevronUp, faUserLock } from '@fortawesome/free-solid-svg-icons';
-import { MatchGroup, MatchHistoryExportMode, PatreonTier, Region } from '@generated/models';
+import { MatchGroup, MatchHistoryExportMode, PatreonTier, Region } from '@generated/enums';
 import { SelectItem } from '@generated/models/select-item';
-import { MatchHistoryService } from '@generated/services/match-history.service';
+import { MatchHistoryApiService } from '@generated/services/match-history-api.service';
 import { TranslateService } from '@ngx-translate/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { MatchHistoryListService } from '@services/match-history-list.service';
@@ -34,7 +34,7 @@ export class MatchHistoryComponent {
 
   constructor(private route: ActivatedRoute, public listService: MatchHistoryListService,
               @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService,
-              private matchHistoryService: MatchHistoryService,
+              private matchHistoryService: MatchHistoryApiService,
               private translate: TranslateService,
               public scrollService: ScrollService) {
 
@@ -48,7 +48,7 @@ export class MatchHistoryComponent {
 
   export(exportMode: MatchHistoryExportMode = MatchHistoryExportMode.JsonCompiled) {
     this.downloading = true;
-    this.matchHistoryService.matchHistoryExport$Response({ exportMode: exportMode, body: this.listService.form.value })
+    this.matchHistoryService.export$Response({ exportMode: exportMode, body: this.listService.form.value })
       .subscribe(x => {
         window['saveAs'](x.body, this.getFileName(x.headers.get('content-disposition')));
       }, error => {

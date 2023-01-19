@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { Region } from '@generated/models';
+import { Region } from '@generated/enums';
 
 type SeasonInfo = {
   seasons: number[];
@@ -15,7 +15,7 @@ const map: SeasonInfo[] = [
     primetimes: [
       {
         primetime: [0, 1, 2, 3],
-        region: Region.ASIA
+        region: Region.APAC
       },
       {
         primetime: [4, 5, 6, 7],
@@ -32,7 +32,7 @@ const map: SeasonInfo[] = [
     primetimes: [
       {
         primetime: [0, 1, 2, 3],
-        region: Region.ASIA
+        region: Region.APAC
       },
       {
         primetime: [4, 5, 6, 7],

@@ -1,27 +1,25 @@
 /* tslint:disable */
 /* eslint-disable */
-import { PlayerAccountAppModel } from './player-account-app-model';
-import { Region } from './region';
-import { Relation } from './relation';
-import { ShipAppModel } from './ship-app-model';
-import { StatsAppModel } from './stats-app-model';
+import { Region, Relation } from '../enums';
+import { PlayerAccountAppModel, ShipAppModel, StatsAppModel } from '../models';
+
 export interface PlayerAppModel {
-  account?: null | PlayerAccountAppModel;
-  accountId?: number;
-  bot?: boolean;
-  clanColor?: null | string;
-  clanId?: null | number;
-  clanTag?: null | string;
-  hidden?: boolean;
-  karma?: null | number;
-  name?: null | string;
-  overallStats?: null | StatsAppModel;
-  region?: Region;
-  relation?: Relation;
-  shipInfo?: null | ShipAppModel;
-  shipStats?: null | StatsAppModel;
-  soloOverallStats?: null | StatsAppModel;
-  soloShipStats?: null | StatsAppModel;
-  wowsKarma?: null | number;
+  accountId: number;
+  bot: boolean;
+  hidden: boolean;
+  karma?: number | null;
+  wowsKarma?: number | null;
+  relation: Relation;
+  name: string;
+  region: Region;
+  clanId?: number | null;
+  clanTag: string;
+  clanColor: string;
+  overallStats: StatsAppModel;
+  shipStats: StatsAppModel;
+  soloOverallStats: StatsAppModel;
+  soloShipStats: StatsAppModel;
+  shipInfo: ShipAppModel;
+  account: PlayerAccountAppModel;
 }
 

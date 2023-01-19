@@ -1,8 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
 export interface PlayerAccountAppModel {
-  discordId?: null | number;
-  discordName?: null | string;
-  monitorUser?: boolean;
+  monitorUser: boolean;
+  discordId?: number | null;
+  discordName: string;
 }
 

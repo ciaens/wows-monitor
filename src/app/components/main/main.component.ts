@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, Inject } from '@angular/core';
 import { SetPositionComponent } from '@components/main/set-position/set-position.component';
 import { environment } from '@environments/environment';
-import { ChangelogService } from '@generated/services';
+import { ChangelogApiService } from '@generated/services';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SettingsService } from '@services/settings.service';
@@ -18,7 +18,7 @@ export class MainComponent implements AfterViewInit {
 
   constructor(
     private translateService: TranslateService,
-    private changelogsService: ChangelogService,
+    private changelogsService: ChangelogApiService,
     private settingsService: SettingsService,
     private dialogService: DialogService,
     @Inject(ElectronServiceToken) private electronService: ElectronService) {
@@ -54,7 +54,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   showChangelogs() {
-    this.changelogsService.changelogLatest(this.settingsService.form.monitorConfig.allowBeta.value ? { channel: 'beta' } : null)
+    this.changelogsService.latest(this.settingsService.form.monitorConfig.allowBeta.value ? { channel: 'beta' } : null)
       .pipe(filterNotNull())
       .subscribe(changelog => {
         if (!this.settingsService.form.seenChangelogs.value || !this.settingsService.form.seenChangelogs.value.some(id => id == changelog.id)) {

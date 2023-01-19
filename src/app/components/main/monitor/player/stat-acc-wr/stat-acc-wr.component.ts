@@ -1,7 +1,7 @@
 import { Component, HostBinding, Input, OnInit } from '@angular/core';
 import { StatBaseComponent } from '@components/main/monitor/player/stat-base/stat-base.component';
 import { faTrophy } from '@fortawesome/free-solid-svg-icons/faTrophy';
-import { StatType } from '@generated/models/stat-type';
+import { StatType } from '@generated/enums/stat-type';
 
 @Component({
   selector: 'stat-acc-wr',

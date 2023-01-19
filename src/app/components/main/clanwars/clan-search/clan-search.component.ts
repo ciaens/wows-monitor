@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
-import { ClansService } from '@generated/services';
+import { ClansApiService } from '@generated/services';
 import { shareReplayRefCount, switchMapCatchError } from '@stewie/framework';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
@@ -16,7 +16,7 @@ export class ClanSearchComponent {
     filter(q => q?.length > 2),
     debounceTime(300),
     distinctUntilChanged(),
-    switchMapCatchError(query => this.clansService.clansAutocomplete({ query })),
+    switchMapCatchError(query => this.clansService.autocomplete({ query })),
     shareReplayRefCount(1)
   );
 
@@ -29,7 +29,7 @@ export class ClanSearchComponent {
   clanSelected = new EventEmitter<number>();
   
   constructor(
-    private clansService: ClansService,
+    private clansService: ClansApiService,
     private cd: ChangeDetectorRef
   ) {
   }

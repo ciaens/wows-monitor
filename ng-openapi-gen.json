@@ -1,6 +1,0 @@
-{
-  "$schema": "node_modules/@stewieoo/ng-openapi-gen/ng-openapi-gen-schema.json",
-  "input": "http://localhost:5001/swagger/v1/swagger.json",
-  "output": "src/app/generated",
-  "ignoreUnusedModels": true
-}

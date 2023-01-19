@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { faToggleOff } from '@fortawesome/free-solid-svg-icons';
-import { LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, TeamWinrate } from '@generated/models';
+import { LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, TeamWinrate } from '@generated/enums';
 import { TranslateService } from '@ngx-translate/core';
 import { SettingsService } from '@services/settings.service';
 import { filterNotNull } from '@stewie/framework';

@@ -50,7 +50,8 @@
             ],
             "allowedCommonJsDependencies": [
               "node-machine-id",
-              "fast-xml-parser"
+              "fast-xml-parser",
+              "path"
             ],
             "scripts": [
               "node_modules/file-saver/dist/FileSaver.js"

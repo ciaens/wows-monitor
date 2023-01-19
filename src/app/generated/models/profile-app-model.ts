@@ -1,16 +1,16 @@
 /* tslint:disable */
 /* eslint-disable */
-import { PatreonTier } from './patreon-tier';
-import { ProfileDevice } from './profile-device';
-import { ProfileWgAccountAppModel } from './profile-wg-account-app-model';
+import { PatreonTier } from '../enums';
+import { ProfileDevice, ProfileWgAccountAppModel } from '../models';
+
 export interface ProfileAppModel {
-  devices?: null | Array<ProfileDevice>;
-  name?: null | string;
-  patreonConnected?: boolean;
-  patreonName?: null | string;
-  patreonTier?: null | PatreonTier;
-  requiresPatreonRefresh?: boolean;
-  syncSettings?: null | boolean;
-  wargamingAccounts?: null | Array<ProfileWgAccountAppModel>;
+  name: string;
+  syncSettings?: boolean | null;
+  patreonConnected: boolean;
+  patreonName: string;
+  patreonTier?: PatreonTier | null;
+  requiresPatreonRefresh: boolean;
+  wargamingAccounts: ProfileWgAccountAppModel[];
+  devices: ProfileDevice[];
 }
 

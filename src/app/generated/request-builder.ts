@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-import { HttpRequest, HttpParameterCodec, HttpParams, HttpHeaders } from '@angular/common/http';
+import { HttpHeaders, HttpParameterCodec, HttpParams, HttpRequest } from '@angular/common/http';
 
 /**
  * Custom parameter codec to correctly handle the plus sign in parameter
@@ -23,6 +23,7 @@ class ParameterCodec implements HttpParameterCodec {
     return decodeURIComponent(value);
   }
 }
+
 const ParameterCodecInstance = new ParameterCodec();
 
 /**
@@ -102,7 +103,7 @@ class PathParameter extends Parameter {
         } else {
           // For objects we have to put each the key / value pairs
           value = this.serializeValue(value, ';');
-          alreadySerialized = true
+          alreadySerialized = true;
         }
       }
     }
@@ -113,7 +114,7 @@ class PathParameter extends Parameter {
     return path;
   }
 
-  serializeValue(value: any, separator = ','): string {
+  override serializeValue(value: any, separator = ','): string {
     var result = typeof value === 'string' ? encodeURIComponent(value) : super.serializeValue(value, separator);
     result = result.replace('%3D', '=');
     result = result.replace('%3B', ';');
@@ -201,6 +202,26 @@ class HeaderParameter extends Parameter {
     }
     return headers;
   }
+}
+
+export interface InternalRequestOptions extends RequestOptions {
+  /** Which content types to accept */
+  accept?: string;
+
+  /** The expected response type */
+  responseType?: 'json' | 'text' | 'blob' | 'arraybuffer';
+
+  extraHeaders?: { [key: string]: string };
+}
+
+export interface RequestOptions {
+  /** Whether to report progress on uploads / downloads */
+  reportProgress?: boolean;
+
+  /** Whether to report progress on uploads / downloads */
+  withCredentials?: boolean;
+
+  extraHeaders?: { [key: string]: string };
 }
 
 /**
@@ -310,16 +331,7 @@ export class RequestBuilder {
   /**
    * Builds the request with the current set parameters
    */
-  build<T = any>(options?: {
-    /** Which content types to accept */
-    accept?: string;
-
-    /** The expected response type */
-    responseType?: 'json' | 'text' | 'blob' | 'arraybuffer';
-
-    /** Whether to report progress on uploads / downloads */
-    reportProgress?: boolean;
-  }): HttpRequest<T> {
+  build<T = any>(options?: InternalRequestOptions): HttpRequest<T> {
 
     options = options || {};
 
@@ -343,6 +355,13 @@ export class RequestBuilder {
     if (options.accept) {
       httpHeaders = httpHeaders.append('Accept', options.accept);
     }
+
+    if (options.extraHeaders) {
+      for (const key of Object.keys(options.extraHeaders)) {
+        httpHeaders = httpHeaders.set(key, options.extraHeaders[key].toString());
+      }
+    }
+
     for (const headerParam of this._header.values()) {
       httpHeaders = headerParam.append(httpHeaders);
     }
@@ -357,7 +376,8 @@ export class RequestBuilder {
       params: httpParams,
       headers: httpHeaders,
       responseType: options.responseType,
-      reportProgress: options.reportProgress
+      reportProgress: options.reportProgress,
+      withCredentials: options.withCredentials
     });
   }
 }

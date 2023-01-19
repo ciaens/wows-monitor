@@ -1,15 +1,15 @@
 /* tslint:disable */
 /* eslint-disable */
 export interface ConfigtoolConfig {
-  cacheEffects?: null | boolean;
-  cacheEffectsEnabled?: null | boolean;
-  clientPaths?: null | Array<string>;
-  maxFrameRate?: null | number;
-  maxReplaysToSave?: null | number;
-  maxReplaysToSaveEnabled?: null | boolean;
-  streamCacheSizeKB?: null | number;
-  streamCacheSizeKBEnabled?: null | boolean;
-  versionedReplays?: null | boolean;
-  versionedReplaysEnabled?: null | boolean;
+  clientPaths: string[];
+  maxFrameRate?: number | null;
+  cacheEffectsEnabled?: boolean | null;
+  cacheEffects?: boolean | null;
+  streamCacheSizeKBEnabled?: boolean | null;
+  streamCacheSizeKB?: number | null;
+  maxReplaysToSaveEnabled?: boolean | null;
+  maxReplaysToSave?: number | null;
+  versionedReplaysEnabled?: boolean | null;
+  versionedReplays?: boolean | null;
 }
 

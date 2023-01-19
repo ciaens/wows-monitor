@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { MatchListRequestForm } from '@generated/forms/match-list-request.form';
 import { MatchListAppModel, MatchListRequest } from '@generated/models';
-import { MatchHistoryService } from '@generated/services';
+import { MatchHistoryApiService } from '@generated/services';
 import { SettingsService } from '@services/settings.service';
 import { BaseListService } from '@stewie/framework';
 
@@ -9,12 +9,14 @@ import { BaseListService } from '@stewie/framework';
 export class MatchHistoryListService extends BaseListService<MatchListAppModel, MatchListRequest, MatchListRequestForm> {
 
   constructor(private settingsService: SettingsService,
-              private matchHistoryService: MatchHistoryService) {
-    super(request => matchHistoryService.matchHistoryList({ body: request }), () => {
+              private matchHistoryService: MatchHistoryApiService) {
+    super(request => matchHistoryService.list({ body: request }), () => {
       const form = new MatchListRequestForm(null);
       form.start.setValue(null);
       form.end.setValue(null);
       return form;
-    }, true);
+    }, {
+      compareBeforePost: true
+    });
   }
 }

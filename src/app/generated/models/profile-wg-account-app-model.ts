@@ -1,11 +1,12 @@
 /* tslint:disable */
 /* eslint-disable */
-import { Region } from './region';
+import { Region } from '../enums';
+
 export interface ProfileWgAccountAppModel {
-  id?: number;
-  name?: null | string;
-  primary?: boolean;
-  public?: boolean;
-  region?: Region;
+  id: number;
+  name: string;
+  region: Region;
+  primary: boolean;
+  public: boolean;
 }
 

@@ -11,8 +11,10 @@ declare var ga: any;
 export class ClientIdHttpInterceptor implements HttpInterceptor {
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    if(req.url.includes('identity'))
+
+    if(req.url.includes('identity') || req.url.includes('config') || req.url.includes('assets'))
       return next.handle(req);
+
     const authService = LocatorService.Injector.get(AUTHSERVICETOKEN) as JwtAuthService;
     const settings = LocatorService.Injector.get(SettingsService) as SettingsService;
 

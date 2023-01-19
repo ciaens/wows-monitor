@@ -72,7 +72,7 @@
                            [model]="exportItems" [disabled]="downloading || !canExport"></p-splitButton>
           </div>
           <div>
-            <button pButton icon="pi pi-refresh" (click)="listService.form.reset({start: null, end: null})"
+            <button pButton icon="pi pi-refresh" (click)="listService.form.reset()"
                     [label]="'matchHistory.reset' | translate"></button>
           </div>
         </div>

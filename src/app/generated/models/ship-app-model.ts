@@ -1,12 +1,12 @@
 /* tslint:disable */
 /* eslint-disable */
-import { ShipTier } from './ship-tier';
-import { ShipType } from './ship-type';
+import { ShipTier, ShipType } from '../enums';
+
 export interface ShipAppModel {
-  id?: number;
-  name?: null | string;
-  testship?: boolean;
-  tier?: ShipTier;
-  type?: ShipType;
+  id: number;
+  tier: ShipTier;
+  type: ShipType;
+  testship: boolean;
+  name: string;
 }
 

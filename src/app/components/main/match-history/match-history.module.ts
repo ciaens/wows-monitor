@@ -7,7 +7,7 @@ import { MatchHistoryShipsResolver } from '@components/main/match-history/match-
 import { MatchHistoryResolver } from '@components/main/match-history/match-history.resolver';
 import { MonitorDisplayModule } from '@components/main/monitor/monitor-display.module';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { MatchHistoryService } from '@generated/services';
+import { MatchHistoryApiService } from '@generated/services';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatchHistoryListService } from '@services/match-history-list.service';
 import { SharedModule } from '@shared/shared.module';
@@ -47,7 +47,7 @@ import { MatchHistoryComponent } from './match-history.component';
     SplitButtonModule
   ],
   providers: [
-    MatchHistoryService,
+    MatchHistoryApiService,
     MatchHistoryListService,
     MatchHistoryResolver,
     MatchHistoryMapsResolver,

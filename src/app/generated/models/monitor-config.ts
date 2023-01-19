@@ -1,32 +1,28 @@
 /* tslint:disable */
 /* eslint-disable */
-import { FontSize } from './font-size';
-import { LayoutMode } from './layout-mode';
-import { PlayerBackgrounds } from './player-backgrounds';
-import { PlayerBackgroundsMode } from './player-backgrounds-mode';
-import { StatType } from './stat-type';
-import { TeamWinrate } from './team-winrate';
+import { FontSize, LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, StatType, TeamWinrate } from '../enums';
+
 export interface MonitorConfig {
-  allowBeta?: null | boolean;
-  anonymIp?: null | boolean;
-  anonymScreenshot?: null | boolean;
-  autoUpdate?: null | boolean;
-  closeToTray?: null | boolean;
-  coloredValues?: null | boolean;
-  enableAnalytics?: null | boolean;
-  fontSize?: null | FontSize;
-  highContrastMode?: null | boolean;
-  layoutMode?: null | LayoutMode;
-  layoutModeQuickSwitch?: null | boolean;
-  overwriteReplaysDirectory?: null | string;
-  playerBackgrounds?: null | PlayerBackgrounds;
-  playerBackgroundsMode?: null | PlayerBackgroundsMode;
-  playerBackgroundsModeQuickSwitch?: null | boolean;
-  playerBackgroundsQuickSwitch?: null | boolean;
-  screenshotPath?: null | string;
-  showWowsKarma?: null | boolean;
-  soloStats?: null | Array<StatType>;
-  teamWinrate?: null | TeamWinrate;
-  teamWinrateQuickSwitch?: null | boolean;
+  autoUpdate?: boolean | null;
+  anonymIp?: boolean | null;
+  enableAnalytics?: boolean | null;
+  allowBeta?: boolean | null;
+  layoutMode?: LayoutMode | null;
+  layoutModeQuickSwitch?: boolean | null;
+  playerBackgrounds?: PlayerBackgrounds | null;
+  playerBackgroundsQuickSwitch?: boolean | null;
+  playerBackgroundsMode?: PlayerBackgroundsMode | null;
+  playerBackgroundsModeQuickSwitch?: boolean | null;
+  highContrastMode?: boolean | null;
+  fontSize?: FontSize | null;
+  coloredValues?: boolean | null;
+  teamWinrate?: TeamWinrate | null;
+  teamWinrateQuickSwitch?: boolean | null;
+  overwriteReplaysDirectory: string;
+  closeToTray?: boolean | null;
+  anonymScreenshot?: boolean | null;
+  screenshotPath: string;
+  soloStats: StatType[];
+  showWowsKarma?: boolean | null;
 }
 

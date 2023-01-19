@@ -1,17 +1,17 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, Resolve, RouterStateSnapshot } from '@angular/router';
 import { SelectItem } from '@generated/models/select-item';
-import { MatchHistoryService } from '@generated/services/match-history.service';
+import { MatchHistoryApiService } from '@generated/services/match-history-api.service';
 import { Observable } from 'rxjs';
 
 @Injectable()
 export class MatchHistoryMapsResolver implements Resolve<SelectItem[]> {
-  constructor(private historyService: MatchHistoryService) {
+  constructor(private historyService: MatchHistoryApiService) {
 
   }
 
 
   resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<SelectItem[]> {
-    return this.historyService.matchHistoryMaps();
+    return this.historyService.maps();
   }
 }

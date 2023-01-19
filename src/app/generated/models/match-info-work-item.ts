@@ -1,19 +1,19 @@
 /* tslint:disable */
 /* eslint-disable */
-import { MatchGroup } from './match-group';
-import { Region } from './region';
-import { WorkItemPlayer } from './work-item-player';
+import { MatchGroup, Region } from '../enums';
+import { WorkItemPlayer } from '../models';
+
 export interface MatchInfoWorkItem {
-  date?: string;
-  mapId?: number;
-  matchGroup?: MatchGroup;
-  matchIdentifier?: null | string;
-  players?: null | Array<WorkItemPlayer>;
-  refreshMatch?: boolean;
-  region?: Region;
-  requesterAccountName?: null | string;
-  token?: null | string;
-  useMatchGroup?: null | MatchGroup;
-  userId?: null | number;
+  matchIdentifier: string;
+  requesterAccountName: string;
+  token: string;
+  userId?: number | null;
+  players: WorkItemPlayer[];
+  matchGroup: MatchGroup;
+  useMatchGroup?: MatchGroup | null;
+  mapId: number;
+  date: string;
+  region: Region;
+  refreshMatch: boolean;
 }
 

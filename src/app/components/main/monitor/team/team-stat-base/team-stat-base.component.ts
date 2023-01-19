@@ -1,6 +1,7 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { TeamAverageAppModel, TeamWinrate } from '@generated/models';
-import { StatType } from '@generated/models/stat-type';
+import { TeamWinrate } from '@generated/enums/team-winrate';
+import { TeamAverageAppModel } from '@generated/models';
+import { StatType } from '@generated/enums/stat-type';
 import { SettingsService } from '@services/settings.service';
 import { InputObservable, LocatorService } from '@stewie/framework';
 import { BehaviorSubject, combineLatest, Observable, of } from 'rxjs';

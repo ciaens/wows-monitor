@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@angular/core';
 import { AppConfigForm } from '@generated/forms/app-config.form';
 import { AppConfig } from '@generated/models/app-config';
-import { ConfigService } from '@generated/services/config.service';
+import { ConfigApiService } from '@generated/services/config-api.service';
 import { TranslateService } from '@ngx-translate/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { AUTHSERVICETOKEN, BaseService, DynamicDialogService, StDatePipe } from '@stewie/framework';
@@ -21,7 +21,7 @@ export class SettingsService {
   form$ = new BehaviorSubject<AppConfigForm>(null);
   quickSwitchEnabled$ = new BehaviorSubject<boolean>(false);
 
-  constructor(private configService: ConfigService,
+  constructor(private configService: ConfigApiService,
               @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService,
               private dynamicDialog: DynamicDialogService,
               private translate: TranslateService,
@@ -42,7 +42,7 @@ export class SettingsService {
 
 
     if (this.authService.userInfo.syncSettings && this.authService.isAuthenticated) {
-      remoteConfig = await this.configService.configGet().toPromise();
+      remoteConfig = await this.configService.get().toPromise();
     }
     if (remoteConfig?.lastSave != null && new Date(remoteConfig.lastSave).getTime() != new Date(localConfig.lastSave).getTime()) {
       // lastSave difference
@@ -86,7 +86,7 @@ export class SettingsService {
       this.initialized = true;
       return true;
     } catch {
-      const config = await this.configService.configDefault().toPromise();
+      const config = await this.configService.default().toPromise();
       this.initForm(config);
       this.initialized = true;
       return true;
@@ -127,7 +127,7 @@ export class SettingsService {
       this.settingsSaved$.next();
     }
     if (!fromGateway && this.authService.isAuthenticated) {
-      return this.configService.configSave({ body: config });
+      return this.configService.save({ body: config });
     }
     return of();
   }

@@ -1,6 +1,9 @@
 import { Component, ElementRef, EventEmitter, Input, Optional, Output, SecurityContext } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { PlayerAppModel, PlayerBackgrounds, PlayerBackgroundsMode, StatType } from '@generated/models';
+import { PlayerBackgrounds } from '@generated/enums/player-backgrounds';
+import { PlayerBackgroundsMode } from '@generated/enums/player-backgrounds-mode';
+import { StatType } from '@generated/enums/stat-type';
+import { PlayerAppModel } from '@generated/models';
 import { ScreenshotService } from '@services/desktop/screenshot.service';
 import { SettingsService } from '@services/settings.service';
 import { InputObservable } from '@stewie/framework';

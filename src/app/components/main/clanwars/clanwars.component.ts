@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { faChevronUp } from '@fortawesome/free-solid-svg-icons';
-import { RatingTeam, Region } from '@generated/models';
-import { ClansService } from '@generated/services';
+import { RatingTeam, Region } from '@generated/enums';
+import { ClansApiService } from '@generated/services';
 import { ScrollService } from '@services/scroll.service';
 import { shareReplayRefCount } from '@stewie/framework';
 import { SelectItem } from 'primeng/api';
@@ -26,8 +26,8 @@ export class ClanwarsComponent {
       value: Region.RU
     },
     {
-      label: Region.ASIA.toString(),
-      value: Region.ASIA
+      label: Region.APAC.toString(),
+      value: Region.APAC
     }
   ];
 
@@ -80,12 +80,12 @@ export class ClanwarsComponent {
     }
   ];
 
-  seasonOptions$ = this.clansService.clansSeasons().pipe(shareReplayRefCount(1));
+  seasonOptions$ = this.clansService.seasons().pipe(shareReplayRefCount(1));
 
   faChevronUp = faChevronUp;
 
   constructor(
-    private clansService: ClansService,
+    private clansService: ClansApiService,
     public scrollService: ScrollService) {
   }
 }

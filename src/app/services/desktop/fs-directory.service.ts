@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Inject, Injectable } from '@angular/core';
-import { Region } from '@generated/models';
+import { Region } from '@generated/enums';
 import { DirectoryService, DirectoryStatus } from '@interfaces/directory.service';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';

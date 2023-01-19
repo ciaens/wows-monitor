@@ -1,19 +1,19 @@
 /* tslint:disable */
 /* eslint-disable */
-import { ClanLeague } from './clan-league';
-import { RatingTeam } from './rating-team';
+import { ClanLeague, RatingTeam } from '../enums';
+
 export interface ClanRatingAppModel {
-  battlesCount?: number;
-  color?: null | string;
-  currentWinningStreak?: number;
-  division?: number;
-  globalRank?: number;
-  league?: ClanLeague;
-  longestWinningStreak?: number;
-  publicRating?: number;
-  rank?: number;
-  seasonId?: number;
-  teamNumber?: RatingTeam;
-  winsCount?: number;
+  division: number;
+  league: ClanLeague;
+  publicRating: number;
+  teamNumber: RatingTeam;
+  winsCount: number;
+  battlesCount: number;
+  seasonId: number;
+  longestWinningStreak: number;
+  currentWinningStreak: number;
+  rank: number;
+  globalRank: number;
+  color: string;
 }
 

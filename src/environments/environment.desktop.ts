@@ -4,7 +4,7 @@ export const environment: Environment = {
   production: false,
   browser: false,
   desktop: true,
-  apiUrl: 'https://localhost:5000',
+  apiUrl: 'https://localhost:5001',
   gaCode: 'UA-151253199-8',
   appUrl: 'http://localhost:4201'
 };

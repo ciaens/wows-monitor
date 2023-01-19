@@ -1,9 +1,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export interface ProfileDevice {
-  deviceId?: string;
-  deviceIp?: null | string;
-  deviceName?: null | string;
-  lastLogin?: string;
+  deviceId: string;
+  deviceIp: string;
+  deviceName: string;
+  lastLogin: string;
 }
 

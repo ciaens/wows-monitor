@@ -2,9 +2,9 @@ import { Component, Inject, Renderer2 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 import { ProfileAppModel } from '@generated/models';
-import { Region } from '@generated/models/region';
-import { IdentityService } from '@generated/services/identity.service';
-import { ProfileService } from '@generated/services/profile.service';
+import { Region } from '@generated/enums/region';
+import { IdentityApiService } from '@generated/services/identity-api.service';
+import { ProfileApiService } from '@generated/services/profile-api.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DeviceUuidService, DeviceUuidServiceToken } from '@services/device-uuid.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
@@ -29,11 +29,11 @@ export class ProfileComponent {
 
   constructor(private route: ActivatedRoute,
               private renderer: Renderer2,
-              private profileService: ProfileService,
+              private profileService: ProfileApiService,
               private translate: TranslateService,
               @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService,
               private dynamicDialog: DynamicDialogService,
-              private identityService: IdentityService,
+              private identityService: IdentityApiService,
               @Inject(DeviceUuidServiceToken) private uuidService: DeviceUuidService,
               private base: BaseService) {
 
@@ -41,7 +41,7 @@ export class ProfileComponent {
   }
 
   setSync(value: boolean) {
-    this.profileService.profileSetSyncSettings({ syncSettings: value }).subscribe(() => {
+    this.profileService.setSyncSettings({ syncSettings: value }).subscribe(() => {
       this.base.uiSuccess('profileSaved');
       this.authService.loadUserInfo();
       this.base.router.navigate(['.'], { relativeTo: this.route });
@@ -49,14 +49,14 @@ export class ProfileComponent {
   }
 
   setPublic(accountId: number, value: boolean) {
-    this.profileService.profileSetPublic({ accountId, value }).subscribe(() => {
+    this.profileService.setPublic({ accountId, value }).subscribe(() => {
       this.base.uiSuccess('profileSaved');
       this.base.router.navigate(['.'], { relativeTo: this.route });
     });
   }
 
   setPrimary(accountId: number) {
-    this.profileService.profileSetPrimary({ accountId }).subscribe(() => {
+    this.profileService.setPrimary({ accountId }).subscribe(() => {
       this.base.uiSuccess('profileSaved');
       this.authService.loadUserInfo();
       this.base.router.navigate(['.'], { relativeTo: this.route });
@@ -84,7 +84,7 @@ export class ProfileComponent {
       ]
     }).pipe(switchMap(id => {
       if (id === 'ok') {
-        return this.profileService.profileDeleteWgAccount({ accountId }).pipe(tap(() => {
+        return this.profileService.deleteWgAccount({ accountId }).pipe(tap(() => {
           this.base.uiSuccess('profileSaved');
           this.base.router.navigate(['.'], { relativeTo: this.route });
         }));
@@ -129,7 +129,7 @@ export class ProfileComponent {
       ]
     }).subscribe(id => {
       if (id === 'ok') {
-        this.identityService.identityLogout({ deviceId: deviceId }).subscribe(() => {
+        this.identityService.logout({ deviceId: deviceId }).subscribe(() => {
           this.base.uiSuccess('deviceLoggedOut');
           this.base.router.navigate(['.'], { relativeTo: this.route });
         });
@@ -166,7 +166,7 @@ export class ProfileComponent {
       ]
     }).pipe(switchMap(id => {
       if (id === 'ok') {
-        return this.profileService.profileDeletePatreonAccount().pipe(
+        return this.profileService.deletePatreonAccount().pipe(
           switchMap(() => this.authService.getRefreshToken()),
           tap(() => {
             this.authService.loadUserInfo();

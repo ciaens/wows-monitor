@@ -1,6 +1,6 @@
 import { InjectionToken } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Region } from '../generated/models';
+import { Region } from '@generated/enums';
 
 export const DirectoryServiceToken = new InjectionToken('directory-service');
 export type PathBase = 'CWD' | 'EXE_PATH';

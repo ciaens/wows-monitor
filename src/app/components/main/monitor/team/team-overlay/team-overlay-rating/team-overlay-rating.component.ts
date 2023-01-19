@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { ClanRatingAppModel } from '@generated/models';
-import { Region } from '@generated/models/region';
+import { Region } from '@generated/enums/region';
 
 @Component({
   selector: 'app-team-overlay-rating',

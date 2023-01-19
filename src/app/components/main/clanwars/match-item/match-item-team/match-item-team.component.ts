@@ -2,7 +2,7 @@ import { Component, HostBinding, HostListener, Input, OnInit } from '@angular/co
 import { Router } from '@angular/router';
 import { faStar as faStar } from '@fortawesome/free-regular-svg-icons';
 import { faCaretDown, faCaretUp, faSort, faStar as faStarSolid, IconDefinition } from '@fortawesome/free-solid-svg-icons';
-import { CwClanAppModel, CwHistoryEntryAppModel } from '@generated/models';
+import { CWClanAppModel, CWHistoryEntryAppModel } from '@generated/models';
 
 @Component({
   selector: 'app-match-item-team',
@@ -14,10 +14,10 @@ export class MatchItemTeamComponent implements OnInit {
   faStar = faStar;
 
   @Input()
-  clan: CwClanAppModel;
+  clan: CWClanAppModel;
 
   @Input()
-  entry: CwHistoryEntryAppModel;
+  entry: CWHistoryEntryAppModel;
 
   @Input()
   season: number;

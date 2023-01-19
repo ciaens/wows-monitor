@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { StatBaseComponent } from '@components/main/monitor/player/stat-base/stat-base.component';
 import { faFire } from '@fortawesome/free-solid-svg-icons/faFire';
-import { StatType } from '@generated/models/stat-type';
+import { StatType } from '@generated/enums/stat-type';
 
 @Component({
   selector: 'stat-ship-damage',

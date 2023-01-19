@@ -10,8 +10,8 @@ import {
   faShieldAlt,
   faWrench
 } from '@fortawesome/free-solid-svg-icons';
-import { Region } from '@generated/models/region';
-import { ChangelogService } from '@generated/services';
+import { Region } from '@generated/enums/region';
+import { ChangelogApiService } from '@generated/services';
 import { MenuEntry } from '@interfaces/menu-entry';
 import { GatewayService } from '@services/gateway.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
@@ -106,14 +106,14 @@ export class MenuComponent implements OnInit {
     }
   ];
 
-  constructor(private changelogService: ChangelogService,
+  constructor(private changelogService: ChangelogApiService,
               private settingsService: SettingsService,
               public gatewayService: GatewayService,
               @Inject(AUTHSERVICETOKEN) public auth: JwtAuthService,
               private renderer: Renderer2) {
 
     combineLatest([
-      this.changelogService.changelogIds(this.settingsService.form.monitorConfig.allowBeta.value ? { channel: 'beta' } : null),
+      this.changelogService.ids(this.settingsService.form.monitorConfig.allowBeta.value ? { channel: 'beta' } : null),
       this.settingsService.form.seenChangelogs.valueChanges.pipe(startWith(this.settingsService.form.seenChangelogs.value))
     ])
       .subscribe(([ids, seenIds]) => {

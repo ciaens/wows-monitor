@@ -1,17 +1,38 @@
 /* tslint:disable */
 /* eslint-disable */
-import { BaseListRequestOfClanMatch } from './base-list-request-of-clan-match';
-import { ClanLeague } from './clan-league';
-import { RatingTeam } from './rating-team';
-import { Region } from './region';
-export type HistoryListRequest = BaseListRequestOfClanMatch & {
-'clanId'?: string | null;
-'clanIdLong'?: number | null;
-'team'?: RatingTeam | null;
-'clanIds'?: Array<number> | null;
-'filterClanIds'?: boolean;
-'regions'?: Array<Region> | null;
-'leagues'?: Array<ClanLeague> | null;
-'divisions'?: Array<number> | null;
-'season'?: number | null;
-};
+import { ClanLeague, RatingTeam, Region } from '../enums';
+import { BaseListRequest } from '../models';
+
+export interface HistoryListRequest extends BaseListRequest<any> {
+  clanId?: string | null;
+  clanIdLong?: number | null;
+  team?: RatingTeam | null;
+  clanIds?: number[] | null;
+  filterClanIds: boolean;
+  regions?: Region[] | null;
+  leagues?: ClanLeague[] | null;
+  divisions?: number[] | null;
+  season?: number | null;
+}
+
+export namespace HistoryListRequest {
+  export function create(merge?: Partial<HistoryListRequest>): HistoryListRequest {
+    const obj: HistoryListRequest = {
+      clanId: null,
+      clanIdLong: null,
+      team: null,
+      clanIds: null,
+      filterClanIds: false,
+      regions: null,
+      leagues: null,
+      divisions: null,
+      season: null,
+      page: 1,
+      pageSize: 10,
+      sortColumn: null,
+      sortDirection: 0,
+    };
+
+    return merge ? { ...obj, ...merge } : obj;
+  }
+}

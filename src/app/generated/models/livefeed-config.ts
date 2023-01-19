@@ -1,10 +1,10 @@
 /* tslint:disable */
 /* eslint-disable */
 export interface LivefeedConfig {
-  entries?: null | number;
-  liveUpdate?: null | boolean;
-  notification?: null | boolean;
-  notificationFavsOnly?: null | boolean;
-  showFilters?: null | boolean;
+  liveUpdate?: boolean | null;
+  notification?: boolean | null;
+  notificationFavsOnly?: boolean | null;
+  entries?: number | null;
+  showFilters?: boolean | null;
 }
 

@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { Region } from '@generated/models/region';
+import { Region } from '@generated/enums/region';
 
 @Pipe({
   name: 'wowsNumbers'
@@ -20,7 +20,7 @@ export class WowsNumbersPipe implements PipeTransform {
         return 'https://na.wows-numbers.com/';
       case Region.RU:
         return 'https://ru.wows-numbers.com/';
-      case Region.ASIA:
+      case Region.APAC:
         return 'https://asia.wows-numbers.com/';
     }
   }

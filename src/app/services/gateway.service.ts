@@ -1,7 +1,7 @@
 import { Inject, Injectable, NgZone } from '@angular/core';
 import { environment } from '@environments/environment';
 import { staticValues } from '@environments/static-values';
-import { WebConnectService } from '@generated/services/web-connect.service';
+import { WebConnectApiService } from '@generated/services/web-connect-api.service';
 import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
 import { SignalrSettings, SignalrStatus, Status } from '@interfaces/signalr';
 import { ApiService } from '@services/api.service';
@@ -60,7 +60,7 @@ export class GatewayService {
   constructor(
     private settingsService: SettingsService,
     @Inject(LoggerServiceToken) private loggerService: LoggerService,
-    private qrService: WebConnectService,
+    private qrService: WebConnectApiService,
     @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService,
     private apiService: ApiService,
     private gatewayTokenService: GatewayTokenService,
@@ -102,7 +102,7 @@ export class GatewayService {
       }
     });
 
-    const logLevel = environment.production ? LogLevel.Error : LogLevel.Trace;
+    const logLevel = environment.production ? LogLevel.Error : LogLevel.Warning;
 
     this.connection = new HubConnectionBuilder()
       .withUrl(url, {

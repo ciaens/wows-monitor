@@ -1,19 +1,19 @@
 /* tslint:disable */
 /* eslint-disable */
-import { MapAppModel } from './map-app-model';
-import { MatchGroup } from './match-group';
-import { Region } from './region';
+import { MatchGroup, Region } from '../enums';
+import { MapAppModel } from '../models';
+
 export interface MatchListAppModel {
-  clanSeasonId?: null | number;
-  clanSeasonName?: null | string;
-  date?: string;
-  id?: number;
-  map?: null | MapAppModel;
-  mapId?: number;
-  matchGroup?: MatchGroup;
-  notEligable?: boolean;
-  rankedSeason?: null | number;
-  region?: Region;
-  shipName?: null | string;
+  id: number;
+  mapId: number;
+  map: MapAppModel;
+  matchGroup: MatchGroup;
+  date: string;
+  region: Region;
+  rankedSeason?: number | null;
+  clanSeasonId?: number | null;
+  clanSeasonName: string;
+  notEligable: boolean;
+  shipName: string;
 }
 

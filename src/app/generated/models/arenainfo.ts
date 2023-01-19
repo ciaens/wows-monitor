@@ -1,16 +1,16 @@
 /* tslint:disable */
 /* eslint-disable */
-import { ArenaInfoVehicle } from './arena-info-vehicle';
-import { MatchGroup } from './match-group';
-import { Region } from './region';
+import { MatchGroup, Region } from '../enums';
+import { ArenaInfoVehicle } from '../models';
+
 export interface Arenainfo {
-  dateTime?: string;
-  mapId?: number;
-  matchGroup?: MatchGroup;
-  playerId?: number;
-  region?: Region;
-  token?: null | string;
-  useMatchGroup?: null | MatchGroup;
-  vehicles?: null | Array<ArenaInfoVehicle>;
+  mapId: number;
+  matchGroup: MatchGroup;
+  useMatchGroup?: MatchGroup | null;
+  playerId: number;
+  vehicles: ArenaInfoVehicle[];
+  dateTime: string;
+  token: string;
+  region: Region;
 }
 

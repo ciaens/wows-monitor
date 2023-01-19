@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, HostBinding, Inject, Input, OnInit, Optional, QueryList, ViewChildren } from '@angular/core';
-import { FontSize } from '@generated/models/font-size';
+import { FontSize } from '@generated/enums/font-size';
 import { MatchAppModel } from '@generated/models/match-app-model';
 import { PlayerAppModel } from '@generated/models/player-app-model';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';

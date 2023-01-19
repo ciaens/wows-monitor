@@ -1,10 +1,11 @@
-export { ChangelogService } from './services/changelog.service';
-export { ClansService } from './services/clans.service';
-export { ConfigService } from './services/config.service';
-export { DownloadsService } from './services/downloads.service';
-export { IdentityService } from './services/identity.service';
-export { MatchHistoryService } from './services/match-history.service';
-export { ProfileService } from './services/profile.service';
-export { SignalRService } from './services/signal-r.service';
-export { StatsService } from './services/stats.service';
-export { WebConnectService } from './services/web-connect.service';
+export * from './services/changelog-api.service'
+export * from './services/clans-api.service'
+export * from './services/config-api.service'
+export * from './services/downloads-api.service'
+export * from './services/game-version-api.service'
+export * from './services/identity-api.service'
+export * from './services/match-history-api.service'
+export * from './services/profile-api.service'
+export * from './services/signal-r-api.service'
+export * from './services/stats-api.service'
+export * from './services/web-connect-api.service'

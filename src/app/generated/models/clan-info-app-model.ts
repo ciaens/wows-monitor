@@ -1,16 +1,17 @@
 /* tslint:disable */
 /* eslint-disable */
-import { ClanRatingAppModel } from './clan-rating-app-model';
-import { Region } from './region';
+import { Region } from '../enums';
+import { ClanRatingAppModel } from '../models';
+
 export interface ClanInfoAppModel {
-  alphaRating?: null | ClanRatingAppModel;
-  bravoRating?: null | ClanRatingAppModel;
-  color?: null | string;
-  id?: number;
-  leadingRating?: null | ClanRatingAppModel;
-  name?: null | string;
-  rank?: number;
-  region?: Region;
-  tag?: null | string;
+  id: number;
+  tag: string;
+  name: string;
+  color: string;
+  rank: number;
+  region: Region;
+  alphaRating: ClanRatingAppModel;
+  bravoRating: ClanRatingAppModel;
+  leadingRating: ClanRatingAppModel;
 }
 

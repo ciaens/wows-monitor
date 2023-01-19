@@ -1,17 +1,17 @@
 /* tslint:disable */
 /* eslint-disable */
-import { CwMatchAppModel } from './cw-match-app-model';
-import { ClanLeague } from './clan-league';
-import { Region } from './region';
+import { ClanLeague, Region } from '../enums';
+import { CWMatchAppModel } from '../models';
+
 export interface LivefeedAppModel {
-  clanMatch?: null | CwMatchAppModel;
-  looserClanId?: null | number;
-  looserDivision?: null | number;
-  looserLeague?: null | ClanLeague;
-  looserRegion?: null | Region;
-  winnerClanId?: null | number;
-  winnerDivision?: null | number;
-  winnerLeague?: null | ClanLeague;
-  winnerRegion?: null | Region;
+  winnerClanId?: number | null;
+  winnerDivision?: number | null;
+  winnerLeague?: ClanLeague | null;
+  winnerRegion?: Region | null;
+  looserClanId?: number | null;
+  looserDivision?: number | null;
+  looserLeague?: ClanLeague | null;
+  looserRegion?: Region | null;
+  clanMatch: CWMatchAppModel;
 }
 

@@ -1,6 +1,6 @@
 import { Component, Inject, InjectionToken, Input, Optional } from '@angular/core';
 import { PlayerAppModel, StatsAppModel } from '@generated/models';
-import { StatType } from '@generated/models/stat-type';
+import { StatType } from '@generated/enums/stat-type';
 import { SettingsService } from '@services/settings.service';
 import { InputObservable, LocatorService } from '@stewie/framework';
 import { Observable, of,combineLatest } from 'rxjs';

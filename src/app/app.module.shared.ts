@@ -1,14 +1,16 @@
 import { HTTP_INTERCEPTORS, HttpClient, HttpClientModule } from '@angular/common/http';
 import { ErrorHandler, Inject, Injectable, Injector, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ConnectComponent } from '@components/connect/connect.component';
 import { environment } from '@environments/environment';
 import { staticValues } from '@environments/static-values';
+import { API_URL } from '@generated/api-url.token';
 import { ApiModule } from '@generated/api.module';
 import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
 import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
 import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
-import { MissingTranslationHandler, TranslateLoader, TranslateModule, TranslateParser, TranslateService } from '@ngx-translate/core';
+import { MissingTranslationHandler, TranslateLoader, TranslateService } from '@ngx-translate/core';
 import { ApiService } from '@services/api.service';
 import { AppInitService } from '@services/app-init.service';
 import { ClientIdHttpInterceptor } from '@services/client-id.http-interceptor';
@@ -28,43 +30,23 @@ import { SettingsService } from '@services/settings.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
 import {
   AuthModule,
-  BaseCustomTranslateLoader,
   BaseService,
   CoreModule,
-  createFromServerTransferTranslations,
-  CustomTranslateParser,
+  CustomDefaultTranslateHttpLoader,
+  DefaultTranslateModule,
   ErrorModule,
-  ISPRODTOKEN,
   LocatorService,
   StDynamicDialogModule
 } from '@stewie/framework';
 import { MetaLoader, MetaModule, MetaStaticLoader, PageTitlePositioning } from '@stewie/meta';
 import { MessageService } from 'primeng/api';
 import { ProgressBarModule } from 'primeng/progressbar';
-import { forkJoin, Observable, of } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { of } from 'rxjs';
 import { AppRoutingModule } from './app-routing.module';
 import { AppActivator, AppComponent, AppWrapperComponent } from './app.component';
 
-export class CustomTranslateHttpLoader extends BaseCustomTranslateLoader {
-
-  constructor(http: HttpClient, prefix?: string, suffix?: string) {
-    super(http, prefix, suffix);
-  }
-
-  getTranslation(lang: string): Observable<any> {
-    if(lang !== 'en')
-      return of({});
-    return forkJoin({
-      default: createFromServerTransferTranslations(lang + '-default', super.getTranslation(lang + '-default')).pipe(catchError(err => of(null))),
-      lang: createFromServerTransferTranslations(lang, super.getTranslation(lang)).pipe(catchError(err => of(null)))
-    }).pipe(map(res => this.recursiveTranslationMapper(res.lang, res.default)));
-  }
-}
-
-
 const translateHttpLoader = (http: HttpClient) => {
-  return new CustomTranslateHttpLoader(http, './assets/i18n/', '.json');
+  return new CustomDefaultTranslateHttpLoader(http, './assets/i18n/', '.json');
 };
 
 const missingTranslationHandler = (loggerServiceDepHolder: LoggerServiceDepHolder) => {
@@ -106,17 +88,19 @@ const metaFactory = (translate: TranslateService) => {
   ],
   imports: [
     BrowserModule,
-    CoreModule.forRoot(environment.production),
+    BrowserAnimationsModule,
+    CoreModule,
     HttpClientModule,
     LoadingBarRouterModule,
     LoadingBarHttpClientModule,
     StDynamicDialogModule,
-    ApiModule.forRoot({ rootUrl: environment.apiUrl }),
+    ApiModule.forRoot(environment.apiUrl),
     AuthModule.forRoot(JwtAuthService, {}),
     AppRoutingModule,
     ErrorModule.withConfig({ customErrorCodes: [] }),
-    TranslateModule.forRoot({
+    DefaultTranslateModule.forRoot({
       useDefaultLang: true,
+      defaultLanguage: 'en',
       loader: {
         provide: TranslateLoader,
         useFactory: (translateHttpLoader),
@@ -126,10 +110,6 @@ const metaFactory = (translate: TranslateService) => {
         provide: MissingTranslationHandler,
         useFactory: (missingTranslationHandler),
         deps: [LoggerServiceDepHolder]
-      },
-      parser: {
-        provide: TranslateParser,
-        useClass: CustomTranslateParser
       }
     }),
     MetaModule.forRoot({
@@ -159,7 +139,7 @@ const metaFactory = (translate: TranslateService) => {
     GatewayTokenService,
     TopbarTitleService,
     BaseService,
-    { provide: ISPRODTOKEN, useValue: environment.production }
+    {provide: API_URL, useValue: environment.apiUrl }
   ]
 })
 export class AppSharedModule {

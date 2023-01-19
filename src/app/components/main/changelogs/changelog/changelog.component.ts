@@ -1,5 +1,5 @@
 import { Component, Input, Optional } from '@angular/core';
-import { ChangelogService } from '@generated/services';
+import { ChangelogApiService } from '@generated/services';
 import { filterNotNull, InputObservable, shareReplayRefCount, switchMapCatchError } from '@stewie/framework';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { BehaviorSubject, merge, Observable } from 'rxjs';
@@ -18,12 +18,12 @@ export class ChangelogComponent {
   id$!: Observable<number>;
 
   changelog$ = merge(this.id$, this.dialogId$)
-    .pipe(filterNotNull(), switchMapCatchError(id => this.changelogService.changelogDetail({ id })), shareReplayRefCount(1));
+    .pipe(filterNotNull(), switchMapCatchError(id => this.changelogService.detail({ id })), shareReplayRefCount(1));
 
   constructor(
     @Optional() public ref: DynamicDialogRef,
     @Optional() private dialogConfig: DynamicDialogConfig,
-    private changelogService: ChangelogService
+    private changelogService: ChangelogApiService
   ) {
     if (this.dialogConfig) {
       this.dialogId$.next(this.dialogConfig.data.changelog as number);

@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { Region } from '@generated/models';
+import { Region } from '@generated/enums';
 
 @Pipe({
   name: 'region'

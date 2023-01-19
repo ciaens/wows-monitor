@@ -13,7 +13,7 @@ export class JwtInterceptor implements HttpInterceptor {
   private accessTokenSubject: BehaviorSubject<string> = new BehaviorSubject<string>(null);
 
   private get authService() {
-    return LocatorService.Injector.get(AUTHSERVICETOKEN) as JwtAuthService;
+    return LocatorService.Injector.get(AUTHSERVICETOKEN) as unknown as JwtAuthService;
   }
 
   constructor() {

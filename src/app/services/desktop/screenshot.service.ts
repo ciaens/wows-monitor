@@ -1,5 +1,5 @@
 import { Inject, Injectable, Optional } from '@angular/core';
-import { MatchGroup } from '@generated/models';
+import { MatchGroup } from '@generated/enums';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { SettingsService } from '@services/settings.service';
 import { GatewayService } from '@services/gateway.service';

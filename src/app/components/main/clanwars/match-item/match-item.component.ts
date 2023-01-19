@@ -1,5 +1,5 @@
 import { Component, HostBinding, Input, OnInit } from '@angular/core';
-import { CwMatchAppModel } from '@generated/models';
+import { CWMatchAppModel } from '@generated/models';
 
 @Component({
   selector: 'app-match-item',
@@ -8,7 +8,7 @@ import { CwMatchAppModel } from '@generated/models';
 export class MatchItemComponent implements OnInit {
 
   @Input()
-  match: CwMatchAppModel;
+  match: CWMatchAppModel;
 
   @Input()
   clanId: string;

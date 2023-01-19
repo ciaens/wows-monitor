@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { MatchGroup } from '@generated/models/match-group';
+import { MatchGroup } from '@generated/enums/match-group';
 
 @Pipe({
   name: 'matchGroup'

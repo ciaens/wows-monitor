@@ -1,11 +1,14 @@
 import { Inject, Injectable, Injector } from '@angular/core';
+import { MatchGroup } from '@generated/enums/match-group';
+import { Region } from '@generated/enums/region';
+import { Relation } from '@generated/enums/relation';
 import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
 import { BehaviorSubject, interval, of, Subscription } from 'rxjs';
 import { filter, first, map, switchMap } from 'rxjs/operators';
-import { Arenainfo, MatchGroup, Region, Relation } from '../generated/models';
-import { StatsService } from '../generated/services';
+import { Arenainfo } from '../generated/models';
+import { StatsApiService } from '../generated/services';
 
 @Injectable()
 export class ApiService {
@@ -21,7 +24,7 @@ export class ApiService {
     return this._refreshTimeout$.pipe(map(x => x > 30 ? -1 : 30 - x));
   }
 
-  constructor(private statsService: StatsService, private settingsService: SettingsService,
+  constructor(private statsService: StatsApiService, private settingsService: SettingsService,
               @Inject(LoggerServiceToken) private logger: LoggerService,
               private injector: Injector) {
   }
@@ -35,7 +38,7 @@ export class ApiService {
     const gateway = this.injector.get(GatewayService) as GatewayService;
     return gateway.info$.pipe(filter(m => m != null), first(), switchMap(m => {
       const name = m.friendly.find(v => v.relation === Relation.Self).name;
-      return this.statsService.statsRefreshStats({ matchId: m.id, token: this.settingsService.form.signalRToken.value, accountName: name });
+      return this.statsService.refreshStats({ matchId: m.id, token: this.settingsService.form.signalRToken.value, accountName: name });
     }));
   }
 
@@ -51,7 +54,7 @@ export class ApiService {
     try {
       tempArenaInfo = JSON.parse(tempArenaInfoJson) as Arenainfo;
     } catch (e) {
-      this.logger.error('StatsService', 'Error when parsing arena info', tempArenaInfoJson);
+      this.logger.error('StatsApiService', 'Error when parsing arena info', tempArenaInfoJson);
       throw e;
     }
     const hash = this.createHash(tempArenaInfo);
@@ -64,12 +67,12 @@ export class ApiService {
       tempArenaInfo.useMatchGroup = MatchGroup.PVP;
     }
     if (tempArenaInfo == null) {
-      this.logger.error('StatsService', 'Error when reading tempArenaInfo. It\'s empty');
+      this.logger.error('StatsApiService', 'Error when reading tempArenaInfo. It\'s empty');
       return of(null);
     }
     tempArenaInfo.token = this.settingsService.form.signalRToken.value;
     tempArenaInfo.dateTime = new Date(tempArenaInfo.dateTime.replace(this.dateRegex, '$3-$2-$1T$4:$5:$6')).toJSON();
-    return this.statsService.statsSendStats({ body: tempArenaInfo });
+    return this.statsService.sendStats({ body: tempArenaInfo });
   }
 
   private createHash(info: Arenainfo): string {

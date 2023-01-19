@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TeamStatBaseComponent } from '@components/main/monitor/team/team-stat-base/team-stat-base.component';
-import { faGavel } from '@fortawesome/free-solid-svg-icons/faGavel';
-import { StatType } from '@generated/models';
+import { faGavel } from '@fortawesome/free-solid-svg-icons';
+import { StatType } from '@generated/enums';
 
 @Component({
   selector: 'team-stat-acc-battles',

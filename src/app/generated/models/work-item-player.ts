@@ -1,11 +1,12 @@
 /* tslint:disable */
 /* eslint-disable */
-import { Relation } from './relation';
+import { Relation } from '../enums';
+
 export interface WorkItemPlayer {
-  accountId?: null | number;
-  accountName?: null | string;
-  relation?: Relation;
-  shipId?: null | number;
-  tempId?: null | number;
+  tempId?: number | null;
+  accountName: string;
+  accountId?: number | null;
+  shipId?: number | null;
+  relation: Relation;
 }
 

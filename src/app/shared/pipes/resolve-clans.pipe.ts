@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { CwClanSearchAppModel } from '@generated/models';
-import { ClansService } from '@generated/services';
+import { CWClanSearchAppModel } from '@generated/models';
+import { ClansApiService } from '@generated/services';
 import { Observable, of } from 'rxjs';
 
 @Pipe({
@@ -8,13 +8,13 @@ import { Observable, of } from 'rxjs';
 })
 export class ResolveClansPipe implements PipeTransform {
 
-  constructor(private clansService: ClansService) {
+  constructor(private clansService: ClansApiService) {
   }
 
-  transform(arr: number[]): Observable<CwClanSearchAppModel[]> {
+  transform(arr: number[]): Observable<CWClanSearchAppModel[]> {
     if (!arr || arr.length === 0) {
       return of([]);
     }
-    return this.clansService.clansResolveIds({ ids: arr.join(',') });
+    return this.clansService.resolveIds({ ids: arr.join(',') });
   }
 }

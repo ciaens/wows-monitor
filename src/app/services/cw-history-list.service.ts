@@ -1,18 +1,18 @@
 import { Injectable } from '@angular/core';
 import { HistoryListRequestForm } from '@generated/forms/history-list-request.form';
-import { CwMatchAppModel, HistoryListRequest } from '@generated/models';
-import { ClansService } from '@generated/services';
+import { CWMatchAppModel, HistoryListRequest } from '@generated/models';
+import { ClansApiService } from '@generated/services';
 import { SettingsService } from '@services/settings.service';
 import { BaseListService } from '@stewie/framework';
 import { startWith } from 'rxjs/operators';
 
 @Injectable()
-export class CwHistoryListService extends BaseListService<CwMatchAppModel, HistoryListRequest, HistoryListRequestForm> {
+export class CwHistoryListService extends BaseListService<CWMatchAppModel, HistoryListRequest, HistoryListRequestForm> {
 
   constructor(private settingsService: SettingsService,
-              private clansService: ClansService) {
-    super(request => clansService.clansHistory({ body: request }), () => {
-      const form = new HistoryListRequestForm({
+              private clansService: ClansApiService) {
+    super(request => clansService.history({ body: request }), () => {
+      const form = new HistoryListRequestForm(HistoryListRequest.create({
         pageSize: 25,
         regions: settingsService.form.clanWarsConfig.regions.value,
         divisions: settingsService.form.clanWarsConfig.divisions.value,
@@ -20,7 +20,7 @@ export class CwHistoryListService extends BaseListService<CwMatchAppModel, Histo
         season: settingsService.form.clanWarsConfig.season.value,
         clanIds: settingsService.form.clanWarsConfig.favClanIds.value,
         filterClanIds: settingsService.form.clanWarsConfig.onlyShowFavs.value
-      });
+      }));
 
       form.regions.valueChanges.subscribe(v => settingsService.form.clanWarsConfig.regions.setValue(v));
       form.divisions.valueChanges.subscribe(v => settingsService.form.clanWarsConfig.divisions.setValue(v));
@@ -37,7 +37,9 @@ export class CwHistoryListService extends BaseListService<CwMatchAppModel, Histo
       });
 
       return form;
-    }, true);
+    }, {
+      compareBeforePost: true
+    });
 
     this.firstLazyLoad = false;
   }
