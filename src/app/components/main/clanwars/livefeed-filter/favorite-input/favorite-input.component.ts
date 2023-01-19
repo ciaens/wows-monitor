@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-favorite-input',
@@ -9,7 +9,7 @@ import { FormControl } from '@angular/forms';
 export class FavoriteInputComponent implements OnInit {
 
   @Input()
-  control: FormControl;
+  control: UntypedFormControl;
 
   array = [];
 

@@ -150,6 +150,5 @@
   },
   "cli": {
     "packageManager": "npm"
-  },
-  "defaultProject": "app"
+  }
 }

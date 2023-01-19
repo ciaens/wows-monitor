@@ -6,20 +6,18 @@ import { ChangelogComponent } from './changelog.component';
 import { ButtonModule } from 'primeng/button';
 
 @NgModule({
-  declarations: [
-    ChangelogComponent
-  ],
-  exports: [
-    ChangelogComponent
-  ],
-  imports: [
-    CommonModule,
-    SharedModule,
-    TranslateModule,
-    ButtonModule
-  ],
-  providers: [
-  ],
-  entryComponents: [ChangelogComponent]
+    declarations: [
+        ChangelogComponent
+    ],
+    exports: [
+        ChangelogComponent
+    ],
+    imports: [
+        CommonModule,
+        SharedModule,
+        TranslateModule,
+        ButtonModule
+    ],
+    providers: []
 })
 export class ChangelogModule { }

@@ -1,5 +1,5 @@
 import { Component, Inject, Input, NgZone, OnInit, Optional } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 
 @Component({
@@ -9,7 +9,7 @@ import { ElectronService, ElectronServiceToken } from '@interfaces/electron.serv
 export class FilePickerComponent implements OnInit {
 
   @Input()
-  control: FormControl;
+  control: UntypedFormControl;
 
   @Input()
   defaultPath: string;

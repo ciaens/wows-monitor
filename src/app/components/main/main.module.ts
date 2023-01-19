@@ -41,62 +41,56 @@ import { QuickSwitchComponent } from './topbar/quick-switch/quick-switch.compone
 import { SetPositionComponent } from './set-position/set-position.component';
 
 @NgModule({
-  declarations: [
-    MainComponent,
-    TopbarComponent,
-    MenuComponent,
-    PathPickerComponent,
-    ConnectionComponent,
-    StatusComponent,
-    TitlebarComponent,
-    QrComponent,
-    QrScanComponent,
-    PathPickerDialogComponent,
-    AnalyticsInfoComponent,
-    QuickSwitchComponent,
-    SetPositionComponent
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    MainRoutingModule,
-    SharedModule,
-    TranslateModule,
-    FontAwesomeModule,
-    ChangelogModule,
-    SidebarModule,
-    TooltipModule,
-    InputTextModule,
-    OverlayPanelModule,
-    ButtonModule,
-    DropdownModule,
-    DynamicDialogModule,
-    DialogModule,
-    ScrollPanelModule,
-    ZXingScannerModule,
-    ScrollPanelModule,
-    ToastModule,
-    LoadingBarModule,
-    InputSwitchModule,
-    ReactiveFormsModule,
-    TableModule,
-    BlockUIModule,
-    ProgressSpinnerModule,
-    ProgressBarModule,
-    PipesModule,
-    MenuModule,
-    InputNumberModule
-  ],
-  providers: [
-    DialogService,
-    [{ provide: LOADING_BAR_CONFIG, useValue: { latencyThreshold: 100 } }]
-  ],
-  entryComponents: [
-    QrComponent,
-    QrScanComponent,
-    PathPickerDialogComponent,
-    AnalyticsInfoComponent
-  ]
+    declarations: [
+        MainComponent,
+        TopbarComponent,
+        MenuComponent,
+        PathPickerComponent,
+        ConnectionComponent,
+        StatusComponent,
+        TitlebarComponent,
+        QrComponent,
+        QrScanComponent,
+        PathPickerDialogComponent,
+        AnalyticsInfoComponent,
+        QuickSwitchComponent,
+        SetPositionComponent
+    ],
+    imports: [
+        CommonModule,
+        FormsModule,
+        MainRoutingModule,
+        SharedModule,
+        TranslateModule,
+        FontAwesomeModule,
+        ChangelogModule,
+        SidebarModule,
+        TooltipModule,
+        InputTextModule,
+        OverlayPanelModule,
+        ButtonModule,
+        DropdownModule,
+        DynamicDialogModule,
+        DialogModule,
+        ScrollPanelModule,
+        ZXingScannerModule,
+        ScrollPanelModule,
+        ToastModule,
+        LoadingBarModule,
+        InputSwitchModule,
+        ReactiveFormsModule,
+        TableModule,
+        BlockUIModule,
+        ProgressSpinnerModule,
+        ProgressBarModule,
+        PipesModule,
+        MenuModule,
+        InputNumberModule
+    ],
+    providers: [
+        DialogService,
+        [{ provide: LOADING_BAR_CONFIG, useValue: { latencyThreshold: 100 } }]
+    ]
 })
 export class MainModule {
 }
