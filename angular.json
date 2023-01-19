@@ -51,7 +51,11 @@
             "allowedCommonJsDependencies": [
               "node-machine-id",
               "fast-xml-parser",
-              "path"
+              "path",
+              "showndown",
+              "rxjs",
+              "rxjs/operators",
+              "@fortawesome/free-solid-svg-icons"
             ],
             "scripts": [
               "node_modules/file-saver/dist/FileSaver.js"

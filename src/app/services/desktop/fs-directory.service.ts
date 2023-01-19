@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Inject, Injectable } from '@angular/core';
 import { Region } from '@generated/enums';
+import { GameVersionApiService } from '@generated/services/game-version-api.service';
 import { DirectoryService, DirectoryStatus } from '@interfaces/directory.service';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
@@ -8,18 +9,11 @@ import { SettingsService } from '@services/settings.service';
 import { XMLParser } from 'fast-xml-parser';
 import * as fs from 'fs';
 import { join as pathJoin, normalize as pathNormalize } from 'path';
-import { BehaviorSubject, combineLatest, interval, Subject, Subscription } from 'rxjs';
+import { BehaviorSubject, combineLatest, firstValueFrom, interval, Subject, Subscription } from 'rxjs';
 import { debounceTime, filter, startWith, switchMap } from 'rxjs/operators';
 
 @Injectable()
 export class FsDirectoryService implements DirectoryService {
-
-  private checkUrls: { [key: number]: string } = {
-    0: 'http://csis.worldoftanks.eu/csis/wowseu/',
-    1: 'http://csis.worldoftanks.com/csis/wowsus/',
-    2: 'http://csis.worldoftanks.ru/csis/wowsru/',
-    3: 'http://csis.worldoftanks.asia/csis/wowssg/'
-  };
 
   private _$status = new BehaviorSubject<DirectoryStatus>(null);
   private _$changeDetected = new BehaviorSubject<string>(null);
@@ -49,7 +43,7 @@ export class FsDirectoryService implements DirectoryService {
     @Inject(ElectronServiceToken) private electronService: ElectronService,
     @Inject(LoggerServiceToken) private loggerService: LoggerService,
     private settingsService: SettingsService,
-    private httpClient: HttpClient
+    private gameVersionService: GameVersionApiService
   ) {
     this._fs = electronService.fs;
     combineLatest([
@@ -91,8 +85,7 @@ export class FsDirectoryService implements DirectoryService {
             this._$changeDetected.next(await this._fs.readFile(infoFile, 'utf8'));
           }
         }
-      }
-      ;
+      };
     });
 
     if (this._$preferencesSubscription) {
@@ -148,17 +141,14 @@ export class FsDirectoryService implements DirectoryService {
   }
 
   async getResFolderPath(basePath: string, status?: DirectoryStatus) {
-    const versionRegex = new RegExp(/<version>(release\.)*([\.0-9]*)<\/version>/g);
     if (status == null) {
       status = this._$status.value;
     }
 
     try {
-      const res = await this.httpClient.get(this.checkUrls[status.region], { observe: 'body', responseType: 'text' }).toPromise();
-      const versionResult = versionRegex.exec(res);
-      const lastDotIndex = versionResult[2].lastIndexOf('.');
-      status.clientVersion = versionResult[2].substring(0, lastDotIndex);
-      status.folderVersion = versionResult[2].substring(lastDotIndex + 1, versionResult[2].length);
+      const gameVersion = await firstValueFrom(this.gameVersionService.get({region: status.region}));
+      status.clientVersion = gameVersion.clientVersion;
+      status.folderVersion = gameVersion.folderVersion;
       if (!status.clientVersion) {
         throw new Error('Couldn\'t determine clientVersion');
       }

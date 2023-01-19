@@ -1,5 +1,5 @@
 import { APP_BASE_HREF } from '@angular/common';
-import { Injectable, Inject } from '@angular/core';
+import { Injectable, Inject, Optional } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { StrictHttpResponse } from '../strict-http-response';
 import { RequestBuilder, RequestOptions } from '../request-builder';
@@ -14,7 +14,7 @@ export class MatchHistoryApiService {
   
   private rootUrl: string;
 
-  constructor(@Inject(APP_BASE_HREF) baseHref: string,
+  constructor(@Optional() @Inject(APP_BASE_HREF) baseHref: string | undefined,
               @Inject(API_URL) apiUrl: string, 
               private http: HttpClient) {
     this.rootUrl = apiUrl ?? baseHref ?? ''

@@ -216,7 +216,7 @@ async function appReady() {
       electron: require(`${__dirname}/../node_modules/electron`)
     });
 
-    // win.webContents.openDevTools();
+    win.webContents.openDevTools();
 
   }
 
