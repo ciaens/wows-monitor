@@ -46,12 +46,6 @@ async function appReady() {
   const windowStateManager = new WindowStateManager();
   await windowStateManager.init(app);
 
-  // const size = screen.getPrimaryDisplay().workAreaSize;
-  // const mainWindowState = WindowStateKeeper({
-  //   defaultWidth: size.width,
-  //   defaultHeight: size.height
-  // });
-
   const iconExt = isWindows ? 'ico' : 'png';
 
   const iconPath = isDebug
@@ -64,26 +58,22 @@ async function appReady() {
 
   const state = windowStateManager.state;
 
-  const activeScreen = screen.getDisplayMatching(state);
-  logger.debug(state, activeScreen.scaleFactor);
   win = new BrowserWindow({
     x: state.x,
     y: state.y,
-    width: state.width / activeScreen.scaleFactor,
-    height: state.height / activeScreen.scaleFactor,
-    minWidth: 650 / activeScreen.scaleFactor,
+    width: state.width,
+    height: state.height,
+    minWidth: 650,
     frame: !isWindows,
     icon: iconPath,
     webPreferences: {
       nodeIntegration: true,
       webSecurity: false,
       contextIsolation: false,
-      //zoomFactor: 1.0 / activeScreen.scaleFactor,
       allowRunningInsecureContent: isDebug
-      //nativeWindowOpen: true
     }
   });
-  //win.setPosition(state.x, state.y)
+
   win.setSize(state.width, state.height);
 
   if (state.maximized) {

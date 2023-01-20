@@ -53,12 +53,6 @@ export class WindowStateManager {
     let [x, y] = [bounds.x, bounds.y];
     const [width, height] = [bounds.width, bounds.height];
     const maximized = window.isMaximized();
-    // const matchScreen = screen.getDisplayNearestPoint({ x: x, y: y });
-
-    // if (!(x > matchScreen.bounds.x && x < matchScreen.size.width) || !(y > matchScreen.bounds.y && y < matchScreen.size.height)) {
-    //   x = matchScreen.bounds.x;
-    //   y = matchScreen.bounds.y;
-    // }
 
     const state: WindowState = { x, y, width, height, maximized };
     if (maximized && isWindows) {
