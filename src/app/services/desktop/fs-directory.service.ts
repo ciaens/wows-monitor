@@ -217,17 +217,25 @@ export class FsDirectoryService implements DirectoryService {
     }
   }
 
+  private getRegionFromString(region: string){
+    switch (region) {
+      case "EU":
+        return Region.EU;
+      case "CIS":
+        return Region.RU;
+      case "ASIA":
+        return Region.APAC;
+      case "NA":
+        return Region.NA;
+    }
+  }
+
   private async readPreferences(basePath: string, status: DirectoryStatus) {
-    //const versionRegex = new RegExp(/<clientVersion>([\s,0-9]*)<\/clientVersion>/g);
     const regionRegex = new RegExp(/<active_server>([\sA-Z]*)<\/active_server>/g);
     try {
       const content = await this._fs.readFile(pathJoin(basePath, 'preferences.xml'), 'utf8');
-
-      //const versionResult = versionRegex.exec(content);
       const regionResult = regionRegex.exec(content);
-
-      status.region = Region[regionResult[1].replace('WOWS', '').replace('CIS', 'RU').trim()];
-      //status.clientVersion = versionResult[1].replace(/,/g, '.').replace(/\s/g, '').trim();
+      status.region = this.getRegionFromString(regionResult[1].replace('WOWS', '').trim());
     } catch (error) {
       this.loggerService.error('Error while reading preferences.xml in ' + basePath, error);
     }

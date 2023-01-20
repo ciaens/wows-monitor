@@ -4,6 +4,6 @@ export const environment: Environment = {
   production: false,
   browser: true,
   desktop: false,
-  apiUrl: 'https://api.wows-monitor.com',
+  apiUrl: 'https://localhost:5001',
   gaCode: 'UA-151253199-8'
 };

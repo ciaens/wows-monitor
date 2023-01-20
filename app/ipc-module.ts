@@ -1,6 +1,7 @@
 import { app, BrowserWindow, clipboard, dialog, ipcMain, screen } from 'electron';
 import * as logger from 'electron-log';
 import * as fs from 'fs/promises';
+import OpenDialogOptions = Electron.OpenDialogOptions;
 
 export function initIpcModule(win: BrowserWindow) {
   ipcMain.handle('restart', async (event, args) => {
@@ -15,7 +16,11 @@ export function initIpcModule(win: BrowserWindow) {
   });
 
   ipcMain.handle('open-file-dialog', async (event, args) => {
-    const result = await dialog.showOpenDialog(win, args);
+    const options = args as OpenDialogOptions;
+    // if(!options.defaultPath)
+    //   options.defaultPath = process.execPath;
+
+    const result = await dialog.showOpenDialog(win, options);
     return result;
   });
 

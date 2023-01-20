@@ -24,7 +24,7 @@ export class FilePickerComponent implements OnInit {
 
   public async selectPath() {
     const odr = await this.electronService.showOpenDialog({
-      defaultPath: this.control.value ?? this.defaultPath,
+      defaultPath: this.control.value ?? this.defaultPath ?? '',
       properties: ['openDirectory']
     });
     if (odr && odr.filePaths && odr.filePaths.length > 0) {
