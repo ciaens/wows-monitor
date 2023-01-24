@@ -4,7 +4,6 @@ import { MatchHistoryDetailComponent } from '@components/main/match-history/matc
 import { MatchHistoryDetailResolver } from '@components/main/match-history/match-history-detail/match-history-detail.resolver';
 import { MatchHistoryMapsResolver } from '@components/main/match-history/match-history-maps.resolver';
 import { MatchHistoryShipsResolver } from '@components/main/match-history/match-history-ships.resolver';
-import { MatchHistoryResolver } from '@components/main/match-history/match-history.resolver';
 import { MatchHistoryComponent } from './match-history.component';
 
 const routes: Routes = [
@@ -12,7 +11,6 @@ const routes: Routes = [
     path: '',
     component: MatchHistoryComponent,
     resolve: {
-      list: MatchHistoryResolver,
       maps: MatchHistoryMapsResolver,
       ships: MatchHistoryShipsResolver
     },

@@ -3,16 +3,16 @@
 import { ClanWarsConfig, ConfigtoolConfig, LivefeedConfig, MonitorConfig } from '../models';
 
 export interface AppConfig {
-  monitorConfig: MonitorConfig;
+  monitorConfig?: MonitorConfig | null;
   analyticsInfoSeen?: boolean | null;
-  signalRToken: string;
-  selectedDirectory: string;
-  mainClient: string;
+  signalRToken?: string | null;
+  selectedDirectory?: string | null;
+  mainClient?: string | null;
   seenChangelogs: number[];
-  uuid: string;
-  configtoolConfig: ConfigtoolConfig;
-  livefeedConfig: LivefeedConfig;
-  clanWarsConfig: ClanWarsConfig;
+  uuid?: string | null;
+  configtoolConfig?: ConfigtoolConfig | null;
+  livefeedConfig?: LivefeedConfig | null;
+  clanWarsConfig?: ClanWarsConfig | null;
   forcePVP?: boolean | null;
   lastSave?: string | null;
 }

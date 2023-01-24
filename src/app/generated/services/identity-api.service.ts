@@ -25,14 +25,12 @@ export class IdentityApiService {
   login$Response(params: {
     region: Region  
     device_id: string  
-    device_name: string  
   }, options?: RequestOptions): Observable<StrictHttpResponse<Blob>> {
 
     const rb = new RequestBuilder(this.rootUrl, IdentityApiService.LoginPath, 'get');
     if (params) {
       rb.path('region', params['region'], {});
       rb.query('device_id', params['device_id'], {});
-      rb.query('device_name', params['device_name'], {});
     }
 
     return this.http.request(rb.build({
@@ -52,7 +50,6 @@ export class IdentityApiService {
   login(params: {
     region: Region  
     device_id: string  
-    device_name: string  
   }, options?: RequestOptions): Observable<Blob> {
 
     return this.login$Response(params, options).pipe(

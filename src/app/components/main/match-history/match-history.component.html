@@ -66,10 +66,10 @@
           </div>
         </div>
         <div class="col-12 flex justify-content-end align-items-center">
-          <div class="mr-2"  [pTooltip]="canExport ? null : ('matchHistory.notEligableExport' | translate)" tooltipPosition="bottom">
+          <div class="mr-2" [pTooltip]="canExport ? null : ('matchHistory.notEligableExport' | translate)" tooltipPosition="bottom">
             <p-splitButton
-                           [label]="'matchHistory.exportJson' | translate" icon="pi pi-cloud-download" (onClick)="export()"
-                           [model]="exportItems" [disabled]="downloading || !canExport"></p-splitButton>
+              [label]="'matchHistory.exportJson' | translate" icon="pi pi-cloud-download" (onClick)="export()"
+              [model]="exportItems" [disabled]="downloading || !canExport"></p-splitButton>
           </div>
           <div>
             <button pButton icon="pi pi-refresh" (click)="listService.form.reset()"
@@ -88,33 +88,44 @@
     </div>
   </p-card>
 
-  <ng-container *ngIf="listService.result$ | async as result">
-    <div *ngFor="let item of result?.items">
-      <p-card class="no-padding">
-        <div style="position:relative" class="match-history-item flex flex-grow-1 justify-content-start align-items-center p-3"
-             [class.p-cursor-pointer]="!item.notEligable"
-             [class.not-eligable]="item.notEligable" [pTooltip]="item.notEligable ? ('matchHistory.notEligable' | translate) : null"
-             tooltipPosition="top"
-             [routerLink]="item.notEligable ? null : [item.id]">
-          <div class="not-eligable-overlay flex justify-content-center align-items-center">
-            <fa-icon [icon]="faLock" [fixedWidth]="true"></fa-icon>
+
+  <ng-container *ngIf="!(listService.firstLoading$ | async) else skeleton">
+    <ng-container *ngIf="listService.result$ | async as result">
+      <div *ngFor="let item of result?.items">
+        <p-card class="no-padding">
+          <div style="position:relative" class="match-history-item flex flex-grow-1 justify-content-start align-items-center p-3"
+               [class.p-cursor-pointer]="!item.notEligable"
+               [class.not-eligable]="item.notEligable" [pTooltip]="item.notEligable ? ('matchHistory.notEligable' | translate) : null"
+               tooltipPosition="top"
+               [routerLink]="item.notEligable ? null : [item.id]">
+            <div class="not-eligable-overlay flex justify-content-center align-items-center">
+              <fa-icon [icon]="faLock" [fixedWidth]="true"></fa-icon>
+            </div>
+
+            <div class="mr-2">
+              <img style="width: 2.5rem" src="assets/region-{{item.region}}.svg"/>
+            </div>
+            <div class="flex flex-column">
+              <h3 class="m-0">{{item.matchGroup | matchGroup | translate}} - {{item.map.name}} - {{item.shipName}}</h3>
+              <span *ngIf="item.rankedSeason">{{ 'monitor.season' | translate }} {{item.rankedSeason}}</span>
+              <span *ngIf="item.clanSeasonId">{{ 'monitor.season' | translate }} {{item.clanSeasonId}}</span>
+              <small>{{item.date | appDate:'medium-s' | async}}</small>
+            </div>
           </div>
 
-          <div class="mr-2">
-            <img style="width: 2.5rem" src="assets/region-{{item.region}}.svg"/>
-          </div>
-          <div class="flex flex-column">
-            <h3 class="m-0">{{item.matchGroup | matchGroup | translate}} - {{item.map.name}} - {{item.shipName}}</h3>
-            <span *ngIf="item.rankedSeason">{{ 'monitor.season' | translate }} {{item.rankedSeason}}</span>
-            <span *ngIf="item.clanSeasonId">{{ 'monitor.season' | translate }} {{item.clanSeasonId}}</span>
-            <small>{{item.date | appDate:'medium-s' | async}}</small>
-          </div>
-        </div>
 
+        </p-card>
+      </div>
+    </ng-container>
+  </ng-container>
 
-      </p-card>
+  <ng-template #skeleton>
+    <div class="mb-3" *ngFor="let x of [1,2,3, 4]">
+      <p-skeleton height="67px"></p-skeleton>
     </div>
+  </ng-template>
 
+  <ng-container *ngIf="listService.result$ | async as result">
     <p-paginator [rows]="listService.form.pageSize.value"
                  [first]="listService.primeNgFirst"
                  [totalRecords]="result?.totalCount"

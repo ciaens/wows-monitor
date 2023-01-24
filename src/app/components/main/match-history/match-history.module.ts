@@ -4,7 +4,6 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatchHistoryDetailResolver } from '@components/main/match-history/match-history-detail/match-history-detail.resolver';
 import { MatchHistoryMapsResolver } from '@components/main/match-history/match-history-maps.resolver';
 import { MatchHistoryShipsResolver } from '@components/main/match-history/match-history-ships.resolver';
-import { MatchHistoryResolver } from '@components/main/match-history/match-history.resolver';
 import { MonitorDisplayModule } from '@components/main/monitor/monitor-display.module';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { MatchHistoryApiService } from '@generated/services';
@@ -16,6 +15,7 @@ import { CalendarModule } from 'primeng/calendar';
 import { CardModule } from 'primeng/card';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { PaginatorModule } from 'primeng/paginator';
+import { SkeletonModule } from 'primeng/skeleton';
 import { SplitButtonModule } from 'primeng/splitbutton';
 import { TooltipModule } from 'primeng/tooltip';
 import { MatchHistoryDetailComponent } from './match-history-detail/match-history-detail.component';
@@ -44,12 +44,12 @@ import { MatchHistoryComponent } from './match-history.component';
     FontAwesomeModule,
     TooltipModule,
     MonitorDisplayModule,
-    SplitButtonModule
+    SplitButtonModule,
+    SkeletonModule
   ],
   providers: [
     MatchHistoryApiService,
     MatchHistoryListService,
-    MatchHistoryResolver,
     MatchHistoryMapsResolver,
     MatchHistoryShipsResolver,
     MatchHistoryDetailResolver

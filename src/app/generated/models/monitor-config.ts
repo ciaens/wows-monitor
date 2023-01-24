@@ -18,10 +18,10 @@ export interface MonitorConfig {
   coloredValues?: boolean | null;
   teamWinrate?: TeamWinrate | null;
   teamWinrateQuickSwitch?: boolean | null;
-  overwriteReplaysDirectory: string;
+  overwriteReplaysDirectory?: string | null;
   closeToTray?: boolean | null;
   anonymScreenshot?: boolean | null;
-  screenshotPath: string;
+  screenshotPath?: string | null;
   soloStats: StatType[];
   showWowsKarma?: boolean | null;
 }

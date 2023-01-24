@@ -10,11 +10,11 @@ import { DateFormControl, FormControl, FormGroup, ValidatorGetter } from '@stewi
 export interface AppConfigFormControls {
   monitorConfig: MonitorConfigForm;
   analyticsInfoSeen: FormControl<boolean | null | undefined>;
-  signalRToken: FormControl<string>;
-  selectedDirectory: FormControl<string>;
-  mainClient: FormControl<string>;
+  signalRToken: FormControl<string | null | undefined>;
+  selectedDirectory: FormControl<string | null | undefined>;
+  mainClient: FormControl<string | null | undefined>;
   seenChangelogs: FormControl<number[]>;
-  uuid: FormControl<string>;
+  uuid: FormControl<string | null | undefined>;
   configtoolConfig: ConfigtoolConfigForm;
   livefeedConfig: LivefeedConfigForm;
   clanWarsConfig: ClanWarsConfigForm;
@@ -26,11 +26,11 @@ export class AppConfigForm extends FormGroup<AppConfig> implements AppConfigForm
 
   monitorConfig!: MonitorConfigForm;
   analyticsInfoSeen!: FormControl<boolean | null | undefined>;
-  signalRToken!: FormControl<string>;
-  selectedDirectory!: FormControl<string>;
-  mainClient!: FormControl<string>;
+  signalRToken!: FormControl<string | null | undefined>;
+  selectedDirectory!: FormControl<string | null | undefined>;
+  mainClient!: FormControl<string | null | undefined>;
   seenChangelogs!: FormControl<number[]>;
-  uuid!: FormControl<string>;
+  uuid!: FormControl<string | null | undefined>;
   configtoolConfig!: ConfigtoolConfigForm;
   livefeedConfig!: LivefeedConfigForm;
   clanWarsConfig!: ClanWarsConfigForm;
@@ -45,11 +45,11 @@ export class AppConfigForm extends FormGroup<AppConfig> implements AppConfigForm
   protected addControls(model: AppConfig) {
     this.monitorConfig = this.addControl('monitorConfig', new MonitorConfigForm(model?.monitorConfig, null, null, this.validatorGetter));
     this.analyticsInfoSeen = this.addControl('analyticsInfoSeen', new FormControl<boolean | null | undefined>(model.analyticsInfoSeen, null, null));
-    this.signalRToken = this.addControl('signalRToken', new FormControl<string>(model.signalRToken, Validators.compose([Validators.required]), null));
-    this.selectedDirectory = this.addControl('selectedDirectory', new FormControl<string>(model.selectedDirectory, Validators.compose([Validators.required]), null));
-    this.mainClient = this.addControl('mainClient', new FormControl<string>(model.mainClient, Validators.compose([Validators.required]), null));
+    this.signalRToken = this.addControl('signalRToken', new FormControl<string | null | undefined>(model.signalRToken, null, null));
+    this.selectedDirectory = this.addControl('selectedDirectory', new FormControl<string | null | undefined>(model.selectedDirectory, null, null));
+    this.mainClient = this.addControl('mainClient', new FormControl<string | null | undefined>(model.mainClient, null, null));
     this.seenChangelogs = this.addControl('seenChangelogs', new FormControl<number[]>(model.seenChangelogs, null, null));
-    this.uuid = this.addControl('uuid', new FormControl<string>(model.uuid, Validators.compose([Validators.required]), null));
+    this.uuid = this.addControl('uuid', new FormControl<string | null | undefined>(model.uuid, null, null));
     this.configtoolConfig = this.addControl('configtoolConfig', new ConfigtoolConfigForm(model?.configtoolConfig, null, null, this.validatorGetter));
     this.livefeedConfig = this.addControl('livefeedConfig', new LivefeedConfigForm(model?.livefeedConfig, null, null, this.validatorGetter));
     this.clanWarsConfig = this.addControl('clanWarsConfig', new ClanWarsConfigForm(model?.clanWarsConfig, null, null, this.validatorGetter));

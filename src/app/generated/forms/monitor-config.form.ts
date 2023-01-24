@@ -23,10 +23,10 @@ export interface MonitorConfigFormControls {
   coloredValues: FormControl<boolean | null | undefined>;
   teamWinrate: FormControl<TeamWinrate | null | undefined>;
   teamWinrateQuickSwitch: FormControl<boolean | null | undefined>;
-  overwriteReplaysDirectory: FormControl<string>;
+  overwriteReplaysDirectory: FormControl<string | null | undefined>;
   closeToTray: FormControl<boolean | null | undefined>;
   anonymScreenshot: FormControl<boolean | null | undefined>;
-  screenshotPath: FormControl<string>;
+  screenshotPath: FormControl<string | null | undefined>;
   soloStats: FormControl<StatType[]>;
   showWowsKarma: FormControl<boolean | null | undefined>;
 }
@@ -48,10 +48,10 @@ export class MonitorConfigForm extends FormGroup<MonitorConfig> implements Monit
   coloredValues!: FormControl<boolean | null | undefined>;
   teamWinrate!: FormControl<TeamWinrate | null | undefined>;
   teamWinrateQuickSwitch!: FormControl<boolean | null | undefined>;
-  overwriteReplaysDirectory!: FormControl<string>;
+  overwriteReplaysDirectory!: FormControl<string | null | undefined>;
   closeToTray!: FormControl<boolean | null | undefined>;
   anonymScreenshot!: FormControl<boolean | null | undefined>;
-  screenshotPath!: FormControl<string>;
+  screenshotPath!: FormControl<string | null | undefined>;
   soloStats!: FormControl<StatType[]>;
   showWowsKarma!: FormControl<boolean | null | undefined>;
 
@@ -76,10 +76,10 @@ export class MonitorConfigForm extends FormGroup<MonitorConfig> implements Monit
     this.coloredValues = this.addControl('coloredValues', new FormControl<boolean | null | undefined>(model.coloredValues, null, null));
     this.teamWinrate = this.addControl('teamWinrate', new FormControl<TeamWinrate | null | undefined>(model.teamWinrate, null, null));
     this.teamWinrateQuickSwitch = this.addControl('teamWinrateQuickSwitch', new FormControl<boolean | null | undefined>(model.teamWinrateQuickSwitch, null, null));
-    this.overwriteReplaysDirectory = this.addControl('overwriteReplaysDirectory', new FormControl<string>(model.overwriteReplaysDirectory, Validators.compose([Validators.required]), null));
+    this.overwriteReplaysDirectory = this.addControl('overwriteReplaysDirectory', new FormControl<string | null | undefined>(model.overwriteReplaysDirectory, null, null));
     this.closeToTray = this.addControl('closeToTray', new FormControl<boolean | null | undefined>(model.closeToTray, null, null));
     this.anonymScreenshot = this.addControl('anonymScreenshot', new FormControl<boolean | null | undefined>(model.anonymScreenshot, null, null));
-    this.screenshotPath = this.addControl('screenshotPath', new FormControl<string>(model.screenshotPath, Validators.compose([Validators.required]), null));
+    this.screenshotPath = this.addControl('screenshotPath', new FormControl<string | null | undefined>(model.screenshotPath, null, null));
     this.soloStats = this.addControl('soloStats', new FormControl<StatType[]>(model.soloStats, null, null));
     this.showWowsKarma = this.addControl('showWowsKarma', new FormControl<boolean | null | undefined>(model.showWowsKarma, null, null));
 
