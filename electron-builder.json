@@ -66,8 +66,8 @@
     "icon": "dist/desktop/assets/icons",
     "target": [
       "deb",
-      "snap",
-      "pacman"
+      "pacman",
+      "flatpak"
     ]
   }
 }
