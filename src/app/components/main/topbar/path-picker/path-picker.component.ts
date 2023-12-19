@@ -1,4 +1,5 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { faFolder } from '@fortawesome/free-solid-svg-icons';
 import { DirectoryService, DirectoryServiceToken } from '@interfaces/directory.service';
 import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
@@ -7,7 +8,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { ApiService } from '@services/api.service';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
-import { BaseService } from '@stewie/framework';
 import { DialogService } from 'primeng/dynamicdialog';
 import { combineLatest, Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -15,10 +15,9 @@ import { PathPickerDialogComponent } from './path-picker-dialog/path-picker-dial
 
 @Component({
   selector: 'app-path-picker',
-  templateUrl: './path-picker.component.html',
-  providers: [BaseService]
+  templateUrl: './path-picker.component.html'
 })
-export class PathPickerComponent implements OnInit {
+export class PathPickerComponent {
 
   folderIcon = faFolder;
   showPathInfo = false;
@@ -30,13 +29,8 @@ export class PathPickerComponent implements OnInit {
     private signalrService: GatewayService,
     @Inject(DirectoryServiceToken) public directoryService: DirectoryService,
     public settingsService: SettingsService,
-    private base: BaseService,
     @Inject(LoggerServiceToken) private logger: LoggerService
   ) {
-
-  }
-
-  ngOnInit() {
     let subscribtion: Subscription;
 
     this.signalrService.gatewayStatus$.subscribe(s => {
@@ -44,10 +38,10 @@ export class PathPickerComponent implements OnInit {
         subscribtion = combineLatest([
           this.directoryService.$changeDetected,
           this.directoryService.$status.pipe(filter(ss => ss != null))
-        ]).pipe(this.base.untilDestroy()).subscribe(arr => {
+        ]).pipe(takeUntilDestroyed()).subscribe(arr => {
           if (arr.length === 2 && arr[0] != null) {
-            this.apiService.sendStats(arr[0], arr[1].region).subscribe({
-              error: err => {
+            this.apiService.sendStats(arr[0], arr[1].region!).subscribe({
+              error: (err: any) => {
                 this.logger.error('Error during api call', err);
               }
             });
@@ -62,6 +56,8 @@ export class PathPickerComponent implements OnInit {
       }
     });
   }
+
+
 
   openDialog() {
     this.dialogService.open(PathPickerDialogComponent, {

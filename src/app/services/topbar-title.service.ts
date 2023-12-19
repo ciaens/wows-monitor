@@ -5,7 +5,7 @@ import { BehaviorSubject } from 'rxjs';
 @Injectable()
 export class TopbarTitleService {
 
-  private _currentMatch$ = new BehaviorSubject<MatchAppModel>(null);
+  private _currentMatch$ = new BehaviorSubject<MatchAppModel | null>(null);
 
   public get currentMatch$() {
     return this._currentMatch$.asObservable();
@@ -14,7 +14,7 @@ export class TopbarTitleService {
   constructor() {
   }
 
-  public setMatch(match: MatchAppModel) {
+  public setMatch(match: MatchAppModel | null) {
     this._currentMatch$.next(match);
   }
 }

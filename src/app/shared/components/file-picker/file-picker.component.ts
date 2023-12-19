@@ -9,10 +9,10 @@ import { ElectronService, ElectronServiceToken } from '@interfaces/electron.serv
 export class FilePickerComponent implements OnInit {
 
   @Input()
-  control: UntypedFormControl;
+  control?: UntypedFormControl;
 
   @Input()
-  defaultPath: string;
+  defaultPath?: string;
 
   constructor(@Inject(ElectronServiceToken) @Optional() private electronService: ElectronService,
               private ngZone: NgZone) {
@@ -24,11 +24,11 @@ export class FilePickerComponent implements OnInit {
 
   public async selectPath() {
     const odr = await this.electronService.showOpenDialog({
-      defaultPath: this.control.value ?? this.defaultPath ?? '',
+      defaultPath: this.control?.value ?? this.defaultPath ?? '',
       properties: ['openDirectory']
     });
     if (odr && odr.filePaths && odr.filePaths.length > 0) {
-      this.ngZone.run(() => this.control.setValue(odr.filePaths[0]));
+      this.ngZone.run(() => this.control?.setValue(odr.filePaths[0]));
     }
   }
 }

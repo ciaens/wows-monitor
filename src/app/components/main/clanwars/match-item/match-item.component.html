@@ -5,7 +5,7 @@
   </div>
   <div class="col-12 md:col-2 flex flex-column justify-content-center align-items-center">
     <img *ngIf="match.primeTimeRegion >= 0" style="height: 2rem"
-         src="assets/region-{{match.primeTimeRegion }}.svg" />
+         src="assets/region-{{match.primeTimeRegion }}.svg" >
     <span style="font-size: 1.5rem">vs</span>
     <span class="date">{{match.date | date:'d.M.yy H:mm:ss'}}</span>
     <strong class="estimated" *ngIf="match.estimated">{{'clanwars.labels.estimated' | translate}}</strong>

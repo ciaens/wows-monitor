@@ -8,7 +8,7 @@ export class SanitizeCssPipe implements PipeTransform {
 
   constructor(private sanitizer: DomSanitizer) { }
 
-  transform(css: string): string {
+  transform(css: string): string | null {
     return css != null ? this.sanitizer.sanitize(SecurityContext.STYLE, css) : null;
   }
 }

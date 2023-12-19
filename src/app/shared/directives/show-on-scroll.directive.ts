@@ -1,14 +1,14 @@
-import { ChangeDetectorRef, Directive, Input, OnDestroy, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
+import { ChangeDetectorRef, DestroyRef, Directive, Input, OnDestroy, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subscription } from 'rxjs';
 import { ScrollService } from '@services/scroll.service';
 
 @Directive({
   selector: '[showOnScroll]'
 })
-export class ShowOnScrollDirective implements OnInit, OnDestroy {
+export class ShowOnScrollDirective implements OnInit {
 
-  private subscription: Subscription;
-  private scrollTop: number;
+  private scrollTop?: number;
 
   @Input()
   set showOnScroll(value: number) {
@@ -19,12 +19,13 @@ export class ShowOnScrollDirective implements OnInit, OnDestroy {
     private templateRef: TemplateRef<any>,
     private viewContainer: ViewContainerRef,
     private scrollService: ScrollService,
+    private destroyRef: DestroyRef,
     private cd: ChangeDetectorRef
   ) { }
 
   ngOnInit() {
-    this.subscription = this.scrollService.$onScroll.subscribe(scrollTop => {
-      if (scrollTop > this.scrollTop) {
+    this.scrollService.$onScroll.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(scrollTop => {
+      if (scrollTop > this.scrollTop!) {
         if (this.viewContainer.length === 0) {
           this.viewContainer.createEmbeddedView(this.templateRef);
           this.cd.detectChanges();
@@ -33,12 +34,5 @@ export class ShowOnScrollDirective implements OnInit, OnDestroy {
         this.viewContainer.clear();
       }
     });
-  }
-
-  ngOnDestroy() {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
-      this.subscription = null;
-    }
   }
 }

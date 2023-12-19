@@ -22,6 +22,8 @@ export class WowsNumbersPipe implements PipeTransform {
         return 'https://ru.wows-numbers.com/';
       case Region.APAC:
         return 'https://asia.wows-numbers.com/';
+      default:
+        return '';
     }
   }
 }

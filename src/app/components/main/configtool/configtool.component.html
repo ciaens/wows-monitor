@@ -26,29 +26,27 @@
             <input pInputText [title]="clientPath" type="text" [disabled]="true"
               [(ngModel)]="settingsService.form.configtoolConfig.clientPaths.value[i]">
 
-            <button pButton type="button" icon="pi pi-folder" (click)="selectPath(i)"></button>
-            <button (click)="removePath(i)" pButton type="button" icon="pi pi-times"></button>
+            <p-button icon="pi pi-folder" (click)="selectPath(i)"></p-button>
+            <p-button (click)="removePath(i)" icon="pi pi-times"></p-button>
           </div>
         </div>
-        <button class="addButton" pButton type="button" [label]="'configtool.paths.add'| translate" icon="pi pi-plus"
-          (click)="settingsService.form.configtoolConfig.clientPaths.value.push('')">
-        </button>
+        <p-button styleClass="addButton" type="button" [label]="'configtool.paths.add'| translate" icon="pi pi-plus" (click)="settingsService.form.configtoolConfig.clientPaths.value.push('')"></p-button>
       </article>
       <article class="options-right settings">
         <section>
           <h3>{{'configtool.headerOptions' | translate}}</h3>
-<!--          <article>-->
-<!--            <caption>-->
-<!--              {{ 'configtool.options.maxFrameRate.caption' | translate }}-->
-<!--            </caption>-->
-<!--            <summary>-->
-<!--              {{ 'configtool.options.maxFrameRate.summary' | translate }}-->
-<!--            </summary>-->
-<!--            <div class="input-wrap">-->
-<!--              <input pInputText [formControl]="settingsService.form.configtoolConfig.maxFrameRate"-->
-<!--                type="number">-->
-<!--            </div>-->
-<!--          </article>-->
+
+
+
+
+
+
+
+
+
+
+
+
           <article>
             <caption>
               {{ 'configtool.options.versionedReplays.caption' | translate }}

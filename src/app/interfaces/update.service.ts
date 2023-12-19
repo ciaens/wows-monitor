@@ -7,7 +7,7 @@ export interface UpdateService {
 
   updateChecked: boolean;
 
-  $updateAvailable: Observable<boolean>;
+  $updateAvailable: Observable<boolean | null>;
   $updateProgress: Observable<number>;
 
   checkForUpdate(): void;

@@ -1,11 +1,11 @@
-import { Inject, Injectable, Optional } from '@angular/core';
-import { MatchGroup } from '@generated/enums';
+import { inject, Inject, Injectable, Optional } from '@angular/core';
+import { Router } from '@angular/router';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
-import { SettingsService } from '@services/settings.service';
 import { GatewayService } from '@services/gateway.service';
-import { BaseService } from '@stewie/framework';
+import { SettingsService } from '@services/settings.service';
+import { MESSAGING } from '@stewie/framework';
 import { firstValueFrom, interval } from 'rxjs';
-import { take } from 'rxjs/operators';
+import { messagingKeys } from '../../messaging-keys';
 
 @Injectable()
 export class ScreenshotService {
@@ -14,10 +14,12 @@ export class ScreenshotService {
 
   private spaceRegex = new RegExp('\w', 'g');
 
+  private messaging = inject(MESSAGING);
+
   constructor(@Inject(ElectronServiceToken) @Optional() private electron: ElectronService,
               private settings: SettingsService,
               private signalrService: GatewayService,
-              private base: BaseService) {
+              private router: Router) {
   }
 
 
@@ -32,7 +34,7 @@ export class ScreenshotService {
 
       let filename = 'wows-monitor';
       let rect = null;
-      if (this.base.router.url === '/' && matchInfo) {
+      if (this.router.url === '/' && matchInfo) {
         filename = `${matchInfo.map.name.replace(this.spaceRegex, '-').toLowerCase()}-${matchInfo.matchGroup.toString().toLowerCase()}`;
         const element = document.querySelectorAll('main > .monitor .container')[0].getBoundingClientRect();
         rect = {
@@ -54,9 +56,9 @@ export class ScreenshotService {
       });
 
       if (this.settings.form.monitorConfig.screenshotPath) {
-        this.base.uiSuccess('screenshotSaved',);
+        this.messaging.success(messagingKeys.screenshotSaved);
       } else {
-        this.base.uiSuccess('screenshotTaken');
+        this.messaging.success(messagingKeys.screenshotTaken);
       }
 
       this.takingScreenshot = false;

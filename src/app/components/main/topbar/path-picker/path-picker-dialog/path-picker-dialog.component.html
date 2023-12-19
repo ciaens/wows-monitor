@@ -4,13 +4,13 @@
   <div class="p-inputgroup">
     <input pInputText [title]="settingsService.form.mainClient.value" type="text" [disabled]="true"
            [value]="settingsService.form.mainClient.value">
-    <button pButton type="button" icon="pi pi-folder" (click)="pickPath()"></button>
+    <p-button type="button" icon="pi pi-folder" (click)="pickPath()"></p-button>
   </div>
 </div>
 <ng-container *ngIf="paths.length > 0">
   <h3>{{ 'pathPicker.multiClientSelect' | translate  }}</h3>
   <div class="input-wrap p-fluid mb-4">
-    <p-dropdown [options]="options" [formControl]="settingsService.form.selectedDirectory" appendTo="body"></p-dropdown>
+    <p-dropdown [options]="options" [formControl]="settingsService.form.selectedDirectory" appendTo="body" ngSkipHydration></p-dropdown>
   </div>
 </ng-container>
 <ng-container *ngIf="additionalInformation$ | async;let info">

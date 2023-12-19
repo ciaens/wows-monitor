@@ -1,23 +1,21 @@
 import { Component, OnDestroy } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { MatchAppModel } from '@generated/models/match-app-model';
 import { TopbarTitleService } from '@services/topbar-title.service';
-import { BaseService } from '@stewie/framework';
 import { map } from 'rxjs/operators';
 
 @Component({
-  templateUrl: './match-history-detail.component.html',
-  providers: [BaseService]
+  templateUrl: './match-history-detail.component.html'
 })
 export class MatchHistoryDetailComponent implements OnDestroy {
 
-  matchInfo = this.route.data.pipe(map(data => data.match as MatchAppModel));
+  matchInfo = this.route.data.pipe(map(data => data['match'] as MatchAppModel));
 
   constructor(private route: ActivatedRoute,
-              private topbarTitleService: TopbarTitleService,
-              private base: BaseService) {
+              private topbarTitleService: TopbarTitleService) {
 
-    this.matchInfo.pipe(this.base.untilDestroy()).subscribe(match => topbarTitleService.setMatch(match));
+    this.matchInfo.pipe(takeUntilDestroyed()).subscribe(match => topbarTitleService.setMatch(match));
   }
 
   ngOnDestroy() {

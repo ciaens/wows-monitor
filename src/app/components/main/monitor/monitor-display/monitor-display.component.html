@@ -23,7 +23,7 @@
         <app-player (clickPlayer)="clickPlayer($event, player, overlayPanel);"
                     [player]="player" [cw]="matchInfo.matchGroup | matchGroupEquals:'CLAN'" class="player-card" [last]="l" [first]="f" [index]="i">
         </app-player>
-        <hr class="player-seperator" *ngIf="!l"/>
+        <hr class="player-seperator" *ngIf="!l">
       </ng-container>
     </div>
 
@@ -38,7 +38,7 @@
         <app-player (clickPlayer)="clickPlayer($event, player, overlayPanel);"
                     [player]="player" [cw]="matchInfo.matchGroup | matchGroupEquals:'CLAN'" class="player-card" [last]="l" [first]="f" [index]="i">
         </app-player>
-        <hr class="player-seperator" *ngIf="!l"/>
+        <hr class="player-seperator" *ngIf="!l">
 
       </ng-container>
     </div>

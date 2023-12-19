@@ -9,9 +9,9 @@ import { getShowdownConverter } from './showdown-converter';
 export class ShowdownComponent implements OnInit {
 
   @Input()
-  markdown: string;
+  markdown?: string;
 
-  html: string;
+  html?: string;
 
   private converter: Showdown.Converter = getShowdownConverter();
 

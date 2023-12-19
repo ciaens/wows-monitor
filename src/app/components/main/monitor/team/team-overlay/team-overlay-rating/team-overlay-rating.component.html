@@ -1,5 +1,5 @@
 <div class="col-12 flex align-items-center">
-  <img style="height: 2rem" class="team mr-2" src="assets/team-{{rating.teamNumber}}.svg"/>
+  <img style="height: 2rem" class="team mr-2" src="assets/team-{{rating.teamNumber}}.svg">
   <div [ngStyle]="{ color: rating.color }">
     <strong class="mr-1" >{{ rating.teamNumber == 0 ? 'Alpha' : 'Bravo' }}</strong>
     <i *ngIf="leading"class="pi pi-star"></i>
@@ -12,7 +12,7 @@
     <span>#{{rating.globalRank}}</span>
   </span>
   <span class="flex align-items-center">
-    <img src="assets/region-{{region}}.svg" style="height: 1.3rem" class="mr-1"/>
+    <img src="assets/region-{{region}}.svg" style="height: 1.3rem" class="mr-1">
     <span>#{{rating.rank}}</span>
   </span>
 </div>

@@ -20,8 +20,7 @@
         <div class="lg:col-3 col-12">
           <div class="grid">
             <div class="col-12">
-              <p-dropdown appendTo="body" [options]="regions" [formControl]="listService.form.region" [showClear]="true"
-                          [placeholder]="'matchHistory.region' | translate">
+              <p-dropdown appendTo="body" [options]="regions" [formControl]="listService.form.region" [showClear]="true" [placeholder]="'matchHistory.region' | translate" ngSkipHydration>
                 <ng-template let-item pTemplate="item">
                   <span>{{item.value | region}}</span>
                 </ng-template>
@@ -67,13 +66,12 @@
         </div>
         <div class="col-12 flex justify-content-end align-items-center">
           <div class="mr-2" [pTooltip]="canExport ? null : ('matchHistory.notEligableExport' | translate)" tooltipPosition="bottom">
-            <p-splitButton
+            <p-splitButton 
               [label]="'matchHistory.exportJson' | translate" icon="pi pi-cloud-download" (onClick)="export()"
               [model]="exportItems" [disabled]="downloading || !canExport"></p-splitButton>
           </div>
           <div>
-            <button pButton icon="pi pi-refresh" (click)="listService.form.reset()"
-                    [label]="'matchHistory.reset' | translate"></button>
+            <p-button icon="pi pi-refresh" (click)="listService.form.reset()" [label]="'matchHistory.reset' | translate"></p-button>
           </div>
         </div>
       </div>
@@ -103,7 +101,7 @@
             </div>
 
             <div class="mr-2">
-              <img style="width: 2.5rem" src="assets/region-{{item.region}}.svg"/>
+              <img style="width: 2.5rem" src="assets/region-{{item.region}}.svg">
             </div>
             <div class="flex flex-column">
               <h3 class="m-0">{{item.matchGroup | matchGroup | translate}} - {{item.map.name}} - {{item.shipName}}</h3>

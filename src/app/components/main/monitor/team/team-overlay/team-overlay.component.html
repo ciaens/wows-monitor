@@ -2,7 +2,7 @@
   <div class="flex flex-row flex-grow-1 justify-content-start align-items-center p-3"
        [ngStyle]="{ height: '4rem', background: clan.color, position: 'relative' }">
     <i class="overlaypanel-close pi pi-times" (click)="close($event)"></i>
-    <img *ngIf="clan.region >= 0" src="assets/region-{{clan.region}}.svg" style="height: 2rem" class="mr-2"/>
+    <img *ngIf="clan.region >= 0" src="assets/region-{{clan.region}}.svg" style="height: 2rem" class="mr-2">
     <strong class="p-dark-text mr-2">[{{clan.tag}}]</strong>
     <strong class="p-dark-text" style="text-overflow: ellipsis; white-space: nowrap; overflow: hidden">{{clan.name}}</strong>
   </div>

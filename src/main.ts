@@ -1,10 +1,7 @@
-import { APP_BASE_HREF } from '@angular/common';
-import { enableProdMode } from '@angular/core';
+import { enableProdMode, StaticProvider } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 import { environment } from '@environments/environment';
-import { createStaticProviders } from '@stewie/framework';
-import * as os from 'os';
-import * as path from 'path';
+import { API_URL, APP_URL } from '@stewie/framework';
 
 import { AppModule } from './app/app.module.desktop';
 
@@ -18,18 +15,10 @@ window.addEventListener('keydown', event => {
   }
 });
 
-const staticProviders = createStaticProviders({
-  isProd: environment.production,
-  applicationUrl: '',
-  appBaseHref: null
-})
-
-const extraStaticProviders = [
-  { provide: 'fs-separator', useValue: path.sep },
-  { provide: 'platform', useValue: os.platform() === 'win32' ? 'win' : 'linux' }
+const staticProviders: StaticProvider[] = [
+  { provide: API_URL, useValue: environment.apiUrl },
+  { provide: APP_URL, useValue: environment.appUrl }
 ]
 
-
-
-platformBrowserDynamic([...staticProviders, ...extraStaticProviders]).bootstrapModule(AppModule)
+platformBrowserDynamic(staticProviders).bootstrapModule(AppModule)
   .catch(err => console.error(err));

@@ -1,8 +1,8 @@
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
-import { AUTHSERVICETOKEN, LocatorService } from '@stewie/framework';
+import { AUTH_SERVICE } from '@stewie/framework';
 import { Observable } from 'rxjs';
 
 declare var ga: any;
@@ -15,8 +15,8 @@ export class ClientIdHttpInterceptor implements HttpInterceptor {
     if(req.url.includes('identity') || req.url.includes('config') || req.url.includes('assets'))
       return next.handle(req);
 
-    const authService = LocatorService.Injector.get(AUTHSERVICETOKEN) as JwtAuthService;
-    const settings = LocatorService.Injector.get(SettingsService) as SettingsService;
+    const authService = inject(AUTH_SERVICE) as JwtAuthService;
+    const settings = inject(SettingsService);
 
     const uuid = authService?.userInfo?.uuid ?? settings?.form?.uuid?.value;
     if (uuid) {

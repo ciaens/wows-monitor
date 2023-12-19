@@ -7,8 +7,8 @@ import { ElectronService, ElectronServiceToken } from '@interfaces/electron.serv
 })
 export class ExternalLinkDirective implements OnInit, OnDestroy {
 
-  private desktopListen: () => void;
-  private browserListen: () => void;
+  private desktopListen?: () => void;
+  private browserListen?: () => void;
 
   constructor(
     @Inject(ElectronServiceToken) private electronService: ElectronService,

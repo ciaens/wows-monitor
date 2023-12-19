@@ -3,8 +3,8 @@ import { environment } from '@environments/environment';
 import { WebConnectApiService } from '@generated/services/web-connect-api.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
-import { AUTHSERVICETOKEN } from '@stewie/framework';
-import { Subject } from 'rxjs';
+import { AUTH_SERVICE } from '@stewie/framework';
+import { firstValueFrom, Subject } from 'rxjs';
 
 @Injectable()
 export class GatewayTokenService {
@@ -12,9 +12,9 @@ export class GatewayTokenService {
   private _tokenChanged$ = new Subject<string>();
   tokenChanged$ = this._tokenChanged$.asObservable();
 
-  constructor(private webConnect: WebConnectApiService,
-              private settings: SettingsService,
-              @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService) {
+  constructor(private settings: SettingsService,
+              private webConnect: WebConnectApiService,
+              @Inject(AUTH_SERVICE) private authService: JwtAuthService) {
     // this.authService.isAuthenticated$.subscribe(() => {
     //   this.settings.form.signalRToken.setValue(null);
     // });
@@ -25,7 +25,7 @@ export class GatewayTokenService {
     let token = this.settings.form.signalRToken.value;
 
     if (!token || (environment.desktop && this.authService.isAuthenticated) || (environment.browser && this.authService.isAuthenticated && !token)) {
-      token = await this.webConnect.token().toPromise();
+      token = await firstValueFrom(this.webConnect.token());
       if (this.settings.form.signalRToken.value != token) {
         this.settings.form.signalRToken.setValue(token);
       }

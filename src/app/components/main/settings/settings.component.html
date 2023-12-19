@@ -155,14 +155,7 @@
             <span>{{'settings.appearance.quickSwitch' | translate}}</span>
             <p-inputSwitch [formControl]="monitorConfig.playerBackgroundsQuickSwitch"></p-inputSwitch>
           </div>
-          <!-- <p-dropdown appendTo="body" [options]="playerBackgroundsOptions" [formControl]="config.playerBackgrounds">
-            <ng-template let-item pTemplate="selectedItem">
-              {{item.label | translate}}
-            </ng-template>
-            <ng-template let-item pTemplate="item">
-              {{item.label | translate}}
-            </ng-template>
-          </p-dropdown> -->
+          
         </div>
       </article>
       <article>
@@ -210,11 +203,11 @@
         <p-dialog [header]="'settings.appearance.teamWinrate.explanation' | translate" [dismissableMask]="true"
                   [(visible)]="showExaplanationDialog" [style]="{'max-width': '600px'}" [modal]="true">
           <p externalLink>
-            <strong>Average (Mean) and Median</strong> <br/>
+            <strong>Average (Mean) and Median</strong> <br>
             <a href="https://www.purplemath.com/modules/meanmode.htm">https://www.purplemath.com/modules/meanmode.htm</a>
           </p>
           <p>
-            <strong>Weighted</strong> <br/>
+            <strong>Weighted</strong> <br>
             Weighted calculates the average by taking all wins divided by all battles, so that players with less battles
             have less impact on the end result. However, it caps the battles at 40. Meaning all players with more than
             40 battles are weighted equally.
@@ -302,7 +295,7 @@ weighted_WR = total_wins/total_battles
           {{ 'settings.miscellaneous.logs.summary' | translate }}
         </summary>
         <div class="input-wrap">
-          <button pButton (click)="openLogs()" [label]="'settings.miscellaneous.logs.button' | translate"></button>
+          <p-button (click)="openLogs()" [label]="'settings.miscellaneous.logs.button' | translate"></p-button>
         </div>
       </article>
     </section>

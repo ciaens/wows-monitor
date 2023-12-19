@@ -3,7 +3,7 @@
 </ng-container>
 
 <app-topbar class="flex align-items-center justify-content-between p-2"></app-topbar>
-<!-- <app-menu></app-menu> -->
+
 <ng-container *isDesktop>
   <ngx-loading-bar class="desktop" color="#eb4a0f" [includeSpinner]="false"></ngx-loading-bar>
 </ng-container>
@@ -19,7 +19,7 @@
 <p-toast position="bottom-right" [styleClass]="'p-toast-custom'">
   <ng-template let-message pTemplate="message">
     <div class="p-toast-message-text">
-<!--      <div class="p-toast-summary">{{message.summary | translate}}</div>-->
+
       <div class="p-toast-title">{{message.detail | translate}}</div>
     </div>
   </ng-template>

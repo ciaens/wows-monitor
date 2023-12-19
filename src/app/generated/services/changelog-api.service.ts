@@ -5,7 +5,7 @@ import { StrictHttpResponse } from '../strict-http-response';
 import { RequestBuilder, RequestOptions } from '../request-builder';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
-import { ChangelogAppModel, ProblemDetails } from '../models';
+import { ChangelogAppModel } from '../models';
 
 @Injectable()
 export class ChangelogApiService {
@@ -19,7 +19,7 @@ export class ChangelogApiService {
 
   latest$Response(params: {
     channel?: string | null  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<ProblemDetails>> {
+  }, options?: RequestOptions): Observable<StrictHttpResponse<ChangelogAppModel>> {
 
     const rb = new RequestBuilder(this.rootUrl, ChangelogApiService.LatestPath, 'get');
     if (params) {
@@ -35,17 +35,17 @@ export class ChangelogApiService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<ProblemDetails>;
+        return r as StrictHttpResponse<ChangelogAppModel>;
       })
     );
   }
 
   latest(params: {
     channel?: string | null  
-  }, options?: RequestOptions): Observable<ProblemDetails> {
+  }, options?: RequestOptions): Observable<ChangelogAppModel> {
 
     return this.latest$Response(params, options).pipe(
-      map((r: StrictHttpResponse<ProblemDetails>) => r.body as ProblemDetails)
+      map((r: StrictHttpResponse<ChangelogAppModel>) => r.body as ChangelogAppModel)
     );
   }
   static readonly IdsPath = '/changelog/ids';
@@ -118,40 +118,7 @@ export class ChangelogApiService {
 
   detail$Response(params: {
     id: number  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<ProblemDetails>> {
-
-    const rb = new RequestBuilder(this.rootUrl, ChangelogApiService.DetailPath, 'post');
-    if (params) {
-      rb.query('id', params['id'], {});
-    }
-
-    return this.http.request(rb.build({
-      responseType: 'json',
-      accept: 'application/json',
-      reportProgress: options?.reportProgress,
-      withCredentials: options?.withCredentials,
-      extraHeaders: options?.extraHeaders
-    })).pipe(
-      filter((r: any) => r instanceof HttpResponse),
-      map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<ProblemDetails>;
-      })
-    );
-  }
-
-  detail(params: {
-    id: number  
-  }, options?: RequestOptions): Observable<ProblemDetails> {
-
-    return this.detail$Response(params, options).pipe(
-      map((r: StrictHttpResponse<ProblemDetails>) => r.body as ProblemDetails)
-    );
-  }
-  static readonly DetailPath = '/changelog/detail';
-
-  detail$Response(params: {
-    id: number  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<ProblemDetails>> {
+  }, options?: RequestOptions): Observable<StrictHttpResponse<ChangelogAppModel>> {
 
     const rb = new RequestBuilder(this.rootUrl, ChangelogApiService.DetailPath, 'get');
     if (params) {
@@ -167,17 +134,17 @@ export class ChangelogApiService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<ProblemDetails>;
+        return r as StrictHttpResponse<ChangelogAppModel>;
       })
     );
   }
 
   detail(params: {
     id: number  
-  }, options?: RequestOptions): Observable<ProblemDetails> {
+  }, options?: RequestOptions): Observable<ChangelogAppModel> {
 
     return this.detail$Response(params, options).pipe(
-      map((r: StrictHttpResponse<ProblemDetails>) => r.body as ProblemDetails)
+      map((r: StrictHttpResponse<ChangelogAppModel>) => r.body as ChangelogAppModel)
     );
   }
 }

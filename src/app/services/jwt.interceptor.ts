@@ -1,7 +1,7 @@
 import { HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
-import { AUTHSERVICETOKEN, LocatorService } from '@stewie/framework';
+import { AUTH_SERVICE } from '@stewie/framework';
 
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, filter, switchMap, take } from 'rxjs/operators';
@@ -9,11 +9,11 @@ import { catchError, filter, switchMap, take } from 'rxjs/operators';
 
 @Injectable()
 export class JwtInterceptor implements HttpInterceptor {
-  private refreshingInProgress: boolean;
-  private accessTokenSubject: BehaviorSubject<string> = new BehaviorSubject<string>(null);
+  private refreshingInProgress?: boolean;
+  private accessTokenSubject: BehaviorSubject<string | null> = new BehaviorSubject<string | null>(null);
 
   private get authService() {
-    return LocatorService.Injector.get(AUTHSERVICETOKEN) as unknown as JwtAuthService;
+    return inject(AUTH_SERVICE) as unknown as JwtAuthService;
   }
 
   constructor() {
@@ -26,7 +26,7 @@ export class JwtInterceptor implements HttpInterceptor {
 
     const accessToken = sessionStorage.getItem('token');
 
-    return next.handle(this.addAuthorizationHeader(req, accessToken)).pipe(
+    return next.handle(this.addAuthorizationHeader(req, accessToken!)).pipe(
       catchError(err => {
         // in case of 401 http error
         if (err instanceof HttpErrorResponse && err.status === 401) {
@@ -60,7 +60,7 @@ export class JwtInterceptor implements HttpInterceptor {
     return request;
   }
 
-  private logout(err): Observable<HttpEvent<any>> {
+  private logout(err: any): Observable<HttpEvent<any>> {
     this.authService.logout(undefined, true);
     return throwError(err);
   }
@@ -73,9 +73,9 @@ export class JwtInterceptor implements HttpInterceptor {
       return this.authService.getRefreshToken(refreshToken).pipe(
         switchMap((res) => {
           this.refreshingInProgress = false;
-          this.accessTokenSubject.next(res.token);
+          this.accessTokenSubject.next(res?.token!);
           // repeat failed request with new token
-          return next.handle(this.addAuthorizationHeader(request, res.token));
+          return next.handle(this.addAuthorizationHeader(request, res?.token!));
         })
       );
     } else {
@@ -85,7 +85,7 @@ export class JwtInterceptor implements HttpInterceptor {
         take(1),
         switchMap(token => {
           // repeat failed request with new token
-          return next.handle(this.addAuthorizationHeader(request, token));
+          return next.handle(this.addAuthorizationHeader(request, token!));
         }));
     }
   }

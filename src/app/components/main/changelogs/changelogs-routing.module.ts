@@ -1,9 +1,11 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { RouterModule } from '@angular/router';
+import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { StRoutes } from '@stewie/framework';
 import { ChangelogsResolver } from './changelogs-resolver';
 import { ChangelogsComponent } from './changelogs.component';
 
-const routes: Routes = [
+const routes: StRoutes = [
   {
     path: '',
     component: ChangelogsComponent,
@@ -11,8 +13,8 @@ const routes: Routes = [
       changelogs: ChangelogsResolver
     },
     data: {
-      meta: {
-        title: 'meta.changelogs.title'
+      translateMeta: {
+        title: marker('meta.changelogs.title')
       }
     }
   }

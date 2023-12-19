@@ -1,21 +1,18 @@
-import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-import { createStaticProviders } from '@stewie/framework';
+import { initEnumNames } from '@generated/enums/enum-names';
+import { enumNameStorage } from '@stewie/framework';
 
 import { AppModule } from './app/app.module.browser';
-import { environment } from './environments/environment';
 
+function bootstrap() {
 
+  initEnumNames(enumNameStorage);
 
-if (environment.production) {
-  enableProdMode();
+  platformBrowserDynamic([]).bootstrapModule(AppModule)
 }
 
-const staticProviders = createStaticProviders({
-  isProd: environment.production,
-  applicationUrl: '',
-  appBaseHref: ''
-})
-
-platformBrowserDynamic(staticProviders).bootstrapModule(AppModule)
-  .catch(err => console.error(err));
+if (document.readyState === 'complete') {
+  bootstrap();
+} else {
+  document.addEventListener('DOMContentLoaded', bootstrap);
+}

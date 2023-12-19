@@ -27,8 +27,11 @@
 
 
   <div class="iconWrapper ml-2" *ngIf="socketStatus == 0 || socketStatus == 4">
-    <p-button *ngIf="!(showOnTablet | async)" (click)="reconnect()" icon="pi pi-replay"
-              [label]="'service.reconnect' | translate" styleClass="p-button-success"></p-button>
+    <p-button *ngIf="!(showOnTablet | async)" (click)="reconnect()"
+              icon="pi pi-replay"
+              [label]="'service.reconnect' | translate"
+              severity="success">
+    </p-button>
     <p-button *ngIf="showOnTablet | async" (click)="reconnect()" icon="pi pi-replay" styleClass="p-button-success">
     </p-button>
   </div>

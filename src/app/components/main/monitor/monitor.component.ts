@@ -1,12 +1,11 @@
 import { Component, HostBinding, OnDestroy } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { faPaintBrush, faQrcode, faWifi } from '@fortawesome/free-solid-svg-icons';
 import { GatewayService } from '@services/gateway.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
-import { BaseService } from '@stewie/framework';
 
 @Component({
   templateUrl: './monitor.component.html',
-  providers: [BaseService]
 })
 export class MonitorComponent implements OnDestroy {
 
@@ -20,10 +19,9 @@ export class MonitorComponent implements OnDestroy {
 
   constructor(
     public signalrService: GatewayService,
-    private topbarTitleService: TopbarTitleService,
-    private base: BaseService
+    private topbarTitleService: TopbarTitleService
   ) {
-    signalrService.info$.pipe(this.base.untilDestroy()).subscribe(match => this.topbarTitleService.setMatch(match));
+    signalrService.info$.pipe(takeUntilDestroyed()).subscribe(match => this.topbarTitleService.setMatch(match));
   }
 
   ngOnDestroy() {

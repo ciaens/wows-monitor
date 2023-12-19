@@ -26,6 +26,6 @@ export class BrowserElectronService implements ElectronService {
   }
 
   async showOpenDialog(options: OpenDialogOptions) {
-    return null;
+    return null as any;
   }
 }

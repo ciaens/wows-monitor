@@ -16,9 +16,9 @@ import { MenuEntry } from '@interfaces/menu-entry';
 import { GatewayService } from '@services/gateway.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
-import { AUTHSERVICETOKEN } from '@stewie/framework';
+import { AUTH_SERVICE } from '@stewie/framework';
 import { BlockUI } from 'primeng/blockui';
-import { BehaviorSubject, combineLatest } from 'rxjs';
+import { BehaviorSubject, combineLatest, of } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 
 @Component({
@@ -35,7 +35,7 @@ export class MenuComponent implements OnInit {
   public selectingRegion = false;
 
   @Input()
-  menuClickAction: () => void;
+  menuClickAction?: () => void;
 
   menu: MenuEntry[] = [
     {
@@ -85,13 +85,13 @@ export class MenuComponent implements OnInit {
     }
   ];
 
-  badge = combineLatest([...this.menu.filter(e => e.badge).map(e => e.badge)])
+  badge = combineLatest(this.menu.filter(e => e.badge).map(e => e.badge!))
     .pipe(map(arr => {
       return arr.some(b => b);
     }));
 
 
-  badgeCount = combineLatest([...this.menu.filter(e => e.badgeCount).map(e => e.badgeCount)])
+  badgeCount = combineLatest(this.menu.filter(e => e.badgeCount).map(e => e.badgeCount!))
     .pipe(map(arr => {
       return arr.reduce((a, b) => a + b);
     }));
@@ -109,12 +109,12 @@ export class MenuComponent implements OnInit {
   constructor(private changelogService: ChangelogApiService,
               private settingsService: SettingsService,
               public gatewayService: GatewayService,
-              @Inject(AUTHSERVICETOKEN) public auth: JwtAuthService,
+              @Inject(AUTH_SERVICE) public auth: JwtAuthService,
               private renderer: Renderer2) {
 
     combineLatest([
-      this.changelogService.ids(this.settingsService.form.monitorConfig.allowBeta.value ? { channel: 'beta' } : null),
-      this.settingsService.form.seenChangelogs.valueChanges.pipe(startWith(this.settingsService.form.seenChangelogs.value))
+      this.changelogService.ids(this.settingsService.form?.monitorConfig.allowBeta.value ? { channel: 'beta' } : {}),
+      this.settingsService.form?.seenChangelogs.valueChanges.pipe(startWith(this.settingsService.form.seenChangelogs.value)) ?? of([])
     ])
       .subscribe(([ids, seenIds]) => {
         if (ids != null && seenIds != null) {
@@ -132,7 +132,7 @@ export class MenuComponent implements OnInit {
       event.stopPropagation();
       event.cancelBubble = true;
       this.selectingRegion = true;
-    } else {
+    } else if(this.menuClickAction) {
       this.menuClickAction();
     }
   }

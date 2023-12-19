@@ -1,12 +1,14 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { StRoutes } from '@stewie/framework';
 import { ClanwarsComponent } from './clanwars.component';
 import { HistoryClanComponent } from './history/history-clan/history-clan.component';
 import { HistoryClanResolver } from './history/history-clan/history-clan.resolver';
 import { HistoryComponent } from './history/history.component';
 import { LivefeedComponent } from './livefeed/livefeed.component';
 
-const routes: Routes = [
+const routes: StRoutes = [
   {
     path: '',
     component: ClanwarsComponent,
@@ -15,8 +17,8 @@ const routes: Routes = [
         path: 'livefeed',
         component: LivefeedComponent,
         data: {
-          meta: {
-            title: 'meta.livefeed.title'
+          translateMeta: {
+            title: marker('meta.livefeed.title')
           }
         }
       },
@@ -27,8 +29,8 @@ const routes: Routes = [
           clan: HistoryClanResolver
         },
         data: {
-          meta: {
-            title: 'meta.clanwars.title'
+          translateMeta: {
+            title: marker('meta.clanwars.title')
           }
         }
       },
@@ -39,8 +41,8 @@ const routes: Routes = [
           clan: HistoryClanResolver
         },
         data: {
-          meta: {
-            title: 'meta.clanwars.title'
+          translateMeta: {
+            title: marker('meta.clanwars.title')
           }
         }
       },
@@ -48,8 +50,8 @@ const routes: Routes = [
         path: '',
         component: HistoryComponent,
         data: {
-          meta: {
-            title: 'meta.clanwars.title'
+          translateMeta: {
+            title: marker('meta.clanwars.title')
           }
         }
       }

@@ -1,12 +1,14 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { RouterModule } from '@angular/router';
+import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 import { MatchHistoryDetailComponent } from '@components/main/match-history/match-history-detail/match-history-detail.component';
 import { MatchHistoryDetailResolver } from '@components/main/match-history/match-history-detail/match-history-detail.resolver';
 import { MatchHistoryMapsResolver } from '@components/main/match-history/match-history-maps.resolver';
 import { MatchHistoryShipsResolver } from '@components/main/match-history/match-history-ships.resolver';
+import { StRoutes } from '@stewie/framework';
 import { MatchHistoryComponent } from './match-history.component';
 
-const routes: Routes = [
+const routes: StRoutes = [
   {
     path: '',
     component: MatchHistoryComponent,
@@ -15,8 +17,8 @@ const routes: Routes = [
       ships: MatchHistoryShipsResolver
     },
     data: {
-      meta: {
-        title: 'meta.matchHistory.title'
+      translateMeta: {
+        title: marker('meta.matchHistory.title')
       }
     }
   },
@@ -27,8 +29,8 @@ const routes: Routes = [
       match: MatchHistoryDetailResolver
     },
     data: {
-      meta: {
-        title: 'meta.matchHistory.title'
+      translateMeta: {
+        title: marker('meta.matchHistory.title')
       }
     }
   }

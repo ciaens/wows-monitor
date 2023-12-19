@@ -6,7 +6,7 @@ import { RequestBuilder, RequestOptions } from '../request-builder';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 import { Region } from '../enums';
-import { ProblemDetails } from '../models';
+import { GameVersion } from '../models';
 
 @Injectable()
 export class GameVersionApiService {
@@ -20,7 +20,7 @@ export class GameVersionApiService {
 
   get$Response(params: {
     region: Region  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<ProblemDetails>> {
+  }, options?: RequestOptions): Observable<StrictHttpResponse<GameVersion>> {
 
     const rb = new RequestBuilder(this.rootUrl, GameVersionApiService.GetPath, 'get');
     if (params) {
@@ -36,17 +36,17 @@ export class GameVersionApiService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<ProblemDetails>;
+        return r as StrictHttpResponse<GameVersion>;
       })
     );
   }
 
   get(params: {
     region: Region  
-  }, options?: RequestOptions): Observable<ProblemDetails> {
+  }, options?: RequestOptions): Observable<GameVersion> {
 
     return this.get$Response(params, options).pipe(
-      map((r: StrictHttpResponse<ProblemDetails>) => r.body as ProblemDetails)
+      map((r: StrictHttpResponse<GameVersion>) => r.body as GameVersion)
     );
   }
 }

@@ -1,36 +1,39 @@
-import { Inject, Injectable } from '@angular/core';
+import { inject, Inject, Injectable } from '@angular/core';
 import { AppConfigForm } from '@generated/forms/app-config.form';
 import { AppConfig } from '@generated/models/app-config';
 import { ConfigApiService } from '@generated/services/config-api.service';
 import { TranslateService } from '@ngx-translate/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
-import { AUTHSERVICETOKEN, BaseService, DynamicDialogService, StDatePipe } from '@stewie/framework';
-import { BehaviorSubject, interval, Observable, of, Subject } from 'rxjs';
+import { AUTH_SERVICE, DynamicDialogService, MESSAGING, StDatePipe } from '@stewie/framework';
+import { BehaviorSubject, firstValueFrom, interval, Observable, of, Subject } from 'rxjs';
 import { debounceTime, skipWhile, startWith, switchMap, take } from 'rxjs/operators';
+import { messagingKeys } from '../messaging-keys';
 
 @Injectable()
 export class SettingsService {
 
-  private _form: AppConfigForm;
+  private _form?: AppConfigForm;
+
   get form() {
-    return this._form;
+    return this._form!;
   }
 
   private initialized = false;
 
-  form$ = new BehaviorSubject<AppConfigForm>(null);
+  form$ = new BehaviorSubject<AppConfigForm | null>(null);
   quickSwitchEnabled$ = new BehaviorSubject<boolean>(false);
 
+  private messaging = inject(MESSAGING);
+
   constructor(private configService: ConfigApiService,
-              @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService,
+              @Inject(AUTH_SERVICE) private authService: JwtAuthService,
               private dynamicDialog: DynamicDialogService,
-              private translate: TranslateService,
-              private base: BaseService) {
+              private translate: TranslateService) {
   }
 
   public async loadConfig() {
-    let localConfig: AppConfig;
-    let remoteConfig: AppConfig;
+    let localConfig: AppConfig | undefined;
+    let remoteConfig: AppConfig | undefined;
     let useConfig: AppConfig;
     let differs = false;
     const configItem = localStorage.getItem('config');
@@ -41,10 +44,11 @@ export class SettingsService {
     localConfig = JSON.parse(configItem) as AppConfig;
 
 
-    if (this.authService.userInfo.syncSettings && this.authService.isAuthenticated) {
-      remoteConfig = await this.configService.get().toPromise();
+    if (this.authService.userInfo?.syncSettings && this.authService.isAuthenticated) {
+      remoteConfig = await firstValueFrom(this.configService.get());
     }
-    if (remoteConfig?.lastSave != null && new Date(remoteConfig.lastSave).getTime() != new Date(localConfig.lastSave).getTime()) {
+
+    if (remoteConfig?.lastSave != null && new Date(remoteConfig.lastSave).getTime() != new Date(localConfig.lastSave!).getTime()) {
       // lastSave difference
       const dialogResult = await this.dynamicDialog.open({
         config: {
@@ -57,12 +61,12 @@ export class SettingsService {
           {
             id: 'local',
             icon: 'pi pi-desktop',
-            label: await new StDatePipe(this.translate).transform(new Date(localConfig.lastSave), 'medium-s').pipe(take(1)).toPromise()
+            label: (await firstValueFrom(new StDatePipe().transform(new Date(localConfig.lastSave!), 'medium-s')!))!
           },
           {
             id: 'remote',
             icon: 'pi pi-cloud',
-            label: await new StDatePipe(this.translate).transform(new Date(remoteConfig.lastSave), 'medium-s').pipe(take(1)).toPromise()
+            label: (await firstValueFrom(new StDatePipe().transform(new Date(remoteConfig.lastSave), 'medium-s')!))!
           }
         ]
       }).toPromise();
@@ -81,12 +85,12 @@ export class SettingsService {
       const { useConfig, differs } = await this.loadConfig();
       this.initForm(useConfig);
       if (differs) {
-        await this.save().toPromise();
+        await firstValueFrom(this.save());
       }
       this.initialized = true;
       return true;
     } catch {
-      const config = await this.configService.default().toPromise();
+      const config = await firstValueFrom(this.configService.default());
       this.initForm(config);
       this.initialized = true;
       return true;
@@ -98,7 +102,7 @@ export class SettingsService {
     this.form$.next(this._form);
 
     this._form.monitorConfig.valueChanges.pipe(debounceTime(300)).subscribe(() => {
-      this.base.uiSuccess('settingsSaved');
+      this.messaging.success(messagingKeys.settingsSaved);
     });
 
     this._form.valueChanges.pipe(debounceTime(300),
@@ -119,15 +123,15 @@ export class SettingsService {
   save(fromGateway: boolean = false, fromAuth = false): Observable<any> {
 
     if (!fromGateway) {
-      this._form.lastSave.setValue(new Date().toJSON(), { emitEvent: false });
+      this._form?.lastSave.setValue(new Date().toJSON(), { emitEvent: false });
     }
-    const config = this._form.value;
+    const config = this._form?.value;
     localStorage.setItem('config', JSON.stringify(config));
     if (!fromGateway && !fromAuth) {
       this.settingsSaved$.next();
     }
     if (!fromGateway && this.authService.isAuthenticated) {
-      return this.configService.save({ body: config });
+      return this.configService.save({ body: config! });
     }
     return of();
   }
@@ -136,9 +140,8 @@ export class SettingsService {
     if (this.initialized) {
       return true;
     }
-    await interval(300).pipe(
-      skipWhile(() => !this.initialized),
-      take(1)).toPromise();
+    await firstValueFrom(interval(300).pipe(
+      skipWhile(() => !this.initialized)));
     return true;
   }
 

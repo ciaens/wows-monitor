@@ -1,14 +1,16 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { RouterModule } from '@angular/router';
+import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { StRoutes } from '@stewie/framework';
 import { SettingsComponent } from './settings.component';
 
-const routes: Routes = [
+const routes: StRoutes = [
   {
     path: '',
     component: SettingsComponent,
     data: {
-      meta: {
-        title: 'meta.settings.title'
+      translateMeta: {
+        title: marker('meta.settings.title')
       }
     }
   },
@@ -16,8 +18,8 @@ const routes: Routes = [
     path: ':goto',
     component: SettingsComponent,
     data: {
-      meta: {
-        title: 'meta.settings.title'
+      translateMeta: {
+        title: marker('meta.settings.title')
       }
     }
   }

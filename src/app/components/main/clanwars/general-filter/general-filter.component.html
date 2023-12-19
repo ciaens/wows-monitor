@@ -59,15 +59,13 @@
 
   <div class="p-field col-12 md:col-3" *ngIf="isClan">
     <label>{{'clanwars.filters.team.label' | translate}}</label>
-    <p-dropdown appendTo="body" [options]="clanwars.teamOptions" [formControl]="service.form.team"
-                [placeholder]="'clanwars.filters.team.empty' | translate" [showClear]="true">
+    <p-dropdown appendTo="body" [options]="clanwars.teamOptions" [formControl]="service.form.team" [placeholder]="'clanwars.filters.team.empty' | translate" [showClear]="true" ngSkipHydration>
     </p-dropdown>
   </div>
 
   <div class="p-field col-12 md:col-3" *ngIf="isHistory">
     <label>{{'clanwars.filters.season.label' | translate}}</label>
-    <p-dropdown appendTo="body" [options]="clanwars.seasonOptions$ | async" [formControl]="service.form.season"
-                [placeholder]="'clanwars.filters.season.empty' | translate" [showClear]="true">
+    <p-dropdown appendTo="body" [options]="clanwars.seasonOptions$ | async" [formControl]="service.form.season" [placeholder]="'clanwars.filters.season.empty' | translate" [showClear]="true" ngSkipHydration>
     </p-dropdown>
   </div>
 </div>

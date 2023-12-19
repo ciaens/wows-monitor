@@ -26,6 +26,8 @@ export class RomanPipe implements PipeTransform {
         return 'IX';
       case 10:
         return 'X';
+      default:
+        return '';
     }
   }
 }

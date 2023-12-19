@@ -72,7 +72,7 @@ export class Primetime2RegionPipe implements PipeTransform {
     this.seasonInfo = Primetime2RegionPipe._seasonInfo;
   }
 
-  transform(primetimeId: number, seasonId: number): Region {
+  transform(primetimeId: number, seasonId: number): Region | null {
     let season = this.seasonInfo.find(s => s.seasons.includes(seasonId));
     if (!season) {
       season = this.seasonInfo[0];

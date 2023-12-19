@@ -5,7 +5,7 @@ import * as fs from 'fs';
 
 export const ElectronServiceToken = new InjectionToken('electron-service');
 
-export class ElectronService {
+export interface ElectronService {
 
   ipcRenderer: IpcRenderer;
   ipcMain: IpcMain;

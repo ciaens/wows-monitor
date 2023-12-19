@@ -5,7 +5,7 @@ import { AnalyticsService } from '@interfaces/analytics.service';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
-import { AUTHSERVICETOKEN } from '@stewie/framework';
+import { AUTH_SERVICE } from '@stewie/framework';
 import { from, interval } from 'rxjs';
 import { switchMap, tap } from 'rxjs/operators';
 import ua from 'universal-analytics';
@@ -24,7 +24,7 @@ export class DesktopGoogleAnalyticsService implements AnalyticsService {
 
   constructor(private settingsService: SettingsService,
               @Inject(ElectronServiceToken) private electronService: ElectronService,
-              @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService) {
+              @Inject(AUTH_SERVICE) private authService: JwtAuthService) {
     from(this.settingsService.waitForInitialized()).pipe(
       switchMap(() => this.authService.userInfo$),
       tap(userInfo => {

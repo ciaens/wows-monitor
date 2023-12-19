@@ -25,7 +25,7 @@ export function isMatchGroup(infoGroup: MatchGroup, check: MatchGroup) {
 export class TopbarComponent implements OnInit {
 
   @ViewChild(MenuComponent, { static: true })
-  appMenu: MenuComponent;
+  appMenu?: MenuComponent;
 
   menuIcon = faBars;
   expandIcon = faExpand;
@@ -90,8 +90,8 @@ export class TopbarComponent implements OnInit {
       const info = arr[1] as MatchAppModel;
       if (status === Status.Fetching || !info) {
         this.settingsService.form.forcePVP.disable({ emitEvent: false });
-      } else if (info && !isMatchGroup(info.matchGroup, MatchGroup.PVP) && !isMatchGroup(info.matchGroup, MatchGroup.CLAN)
-        && !isMatchGroup(info.matchGroup, MatchGroup.BRAWL)) {
+      } else if (info && !isMatchGroup(info.matchGroup, MatchGroup.Pvp) && !isMatchGroup(info.matchGroup, MatchGroup.Clan)
+        && !isMatchGroup(info.matchGroup, MatchGroup.Brawl)) {
         this.settingsService.form.forcePVP.enable({ emitEvent: false });
       }
       this.cd.detectChanges();

@@ -2,7 +2,10 @@
   <div class="history-filter-card p-fluid">
     <div class="flex align-items-center justify-content-between mb-2">
       <h2 class="mb-0">{{ 'clanwars.history.title' | translate }}</h2>
-      <button pButton class="p-button-primary p-button-rounded p-button-xl" icon="pi pi-refresh" (click)="service.reload()"></button>
+      <p-button [rounded]="true"
+                size="large"
+                icon="pi pi-refresh"
+                (click)="service.reload()"></p-button>
     </div>
     <app-general-filter [isHistory]="true"></app-general-filter>
     <div class="grid mb-2">

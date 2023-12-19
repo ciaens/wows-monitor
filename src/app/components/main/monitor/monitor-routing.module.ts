@@ -1,14 +1,16 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { RouterModule } from '@angular/router';
+import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { StRoutes } from '@stewie/framework';
 import { MonitorComponent } from './monitor.component';
 
-const routes: Routes = [
+const routes: StRoutes = [
   {
     path: '',
     component: MonitorComponent,
     data: {
-      meta: {
-        title: 'meta.monitor.title'
+      translateMeta: {
+        title: marker('meta.monitor.title')
       }
     }
   }

@@ -1,9 +1,11 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { RouterModule } from '@angular/router';
+import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 import { ProfileResolver } from '@components/main/profile/profile.resolver';
+import { StRoutes } from '@stewie/framework';
 import { ProfileComponent } from './profile.component';
 
-const routes: Routes = [{
+const routes: StRoutes = [{
   path: '',
   component: ProfileComponent,
   resolve: {
@@ -11,8 +13,8 @@ const routes: Routes = [{
   },
   runGuardsAndResolvers: 'always',
   data: {
-    meta: {
-      title: 'meta.profile.title'
+    translateMeta: {
+      title: marker('meta.profile.title')
     }
   }
 }];

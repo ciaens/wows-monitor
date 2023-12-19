@@ -7,7 +7,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { GatewayService } from '@services/gateway.service';
 import { ResizeService } from '@services/resize.service';
 import { ShowOnDirective } from '@shared/directives/show-on.directive';
-import { BaseService } from '@stewie/framework';
 import { DialogService } from 'primeng/dynamicdialog';
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { map } from 'rxjs/operators';
@@ -30,7 +29,7 @@ export class ConnectionComponent {
   qrIcon = faQrcode;
 
   @ViewChild('qrErrorDetails', { static: true })
-  qrErrorDetails: OverlayPanel;
+  qrErrorDetails?: OverlayPanel;
 
   isBrowser = environment.browser;
 
@@ -56,8 +55,7 @@ export class ConnectionComponent {
     public signalrService: GatewayService,
     private dialogService: DialogService,
     private resizeService: ResizeService,
-    private translateService: TranslateService,
-    public base: BaseService
+    private translateService: TranslateService
   ) {
 
   }
@@ -71,7 +69,7 @@ export class ConnectionComponent {
     await this.connect();
   }
 
-  openQrDialog(event) {
+  openQrDialog(event?: MouseEvent) {
     if (!environment.browser) {
       this.dialogService.open(QrComponent, {
         styleClass: 'qrPopup custom-popup desktop',

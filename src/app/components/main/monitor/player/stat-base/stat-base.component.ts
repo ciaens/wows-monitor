@@ -1,8 +1,8 @@
-import { Component, Inject, InjectionToken, Input, Optional } from '@angular/core';
+import { Component, inject, Inject, InjectionToken, Input, Optional } from '@angular/core';
 import { PlayerAppModel, StatsAppModel } from '@generated/models';
 import { StatType } from '@generated/enums/stat-type';
 import { SettingsService } from '@services/settings.service';
-import { InputObservable, LocatorService } from '@stewie/framework';
+import { InputObservable } from '@stewie/framework';
 import { Observable, of,combineLatest } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 
@@ -16,13 +16,13 @@ export class StatBaseComponent {
 
   @Input()
   @InputObservable()
-  player: PlayerAppModel;
+  player?: PlayerAppModel;
   player$!: Observable<PlayerAppModel>;
 
   @Input()
-  public cw: boolean;
+  public cw?: boolean;
 
-  protected settings = LocatorService.Injector.get(SettingsService) as SettingsService;
+  protected settings = inject(SettingsService);
 
   soloStats$ = this.statType != null ? this.settings.form.monitorConfig.soloStats.valueChanges
     .pipe(startWith(this.settings.form.monitorConfig.soloStats.value),

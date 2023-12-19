@@ -1,8 +1,9 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { SettingsService } from '@services/settings.service';
 import { GatewayService } from '@services/gateway.service';
-import { BaseService } from '@stewie/framework';
+import { MESSAGING } from '@stewie/framework';
 import { LivefeedAppModel } from '../generated/models';
+import { messagingKeys } from '../messaging-keys';
 
 @Injectable()
 export class LivefeedService {
@@ -19,12 +20,13 @@ export class LivefeedService {
 
   showFilters = true;
 
+  private  messaging = inject(MESSAGING);
+
   constructor(
     private settingsService: SettingsService,
-    private signalrService: GatewayService,
-    private base: BaseService) {
+    private signalrService: GatewayService) {
 
-    this.form.liveUpdate.valueChanges.subscribe(value => this.signalrService.sendSettings({ liveUpdate: value }));
+    this.form.liveUpdate.valueChanges.subscribe(value => this.signalrService.sendSettings({ liveUpdate: value! }));
 
     this.signalrService.livefeedUpdate$.subscribe(items => this.addItems(items));
   }
@@ -38,35 +40,35 @@ export class LivefeedService {
     const clanwarsConfig = this.settingsService.form.clanWarsConfig.value;
 
     if (clanwarsConfig.onlyShowFavs && clanwarsConfig.favClanIds) {
-      items = items.filter(item => clanwarsConfig.favClanIds.includes(item.winnerClanId) || clanwarsConfig.favClanIds.includes(item.looserClanId));
+      items = items.filter(item => clanwarsConfig.favClanIds.includes(item.winnerClanId!) || clanwarsConfig.favClanIds.includes(item.looserClanId!));
     } else {
       if (clanwarsConfig.divisions.length > 0) {
-        items = items.filter(item => clanwarsConfig.divisions.includes(item.winnerDivision) || clanwarsConfig.divisions.includes(item.looserDivision));
+        items = items.filter(item => clanwarsConfig.divisions.includes(item.winnerDivision!) || clanwarsConfig.divisions.includes(item.looserDivision!));
       }
 
       if (clanwarsConfig.leagues.length > 0) {
-        items = items.filter(item => clanwarsConfig.leagues.includes(item.winnerLeague) || clanwarsConfig.leagues.includes(item.looserLeague));
+        items = items.filter(item => clanwarsConfig.leagues.includes(item.winnerLeague!) || clanwarsConfig.leagues.includes(item.looserLeague!));
       }
 
       if (clanwarsConfig.regions.length > 0) {
-        items = items.filter(item => clanwarsConfig.regions.includes(item.winnerRegion) || clanwarsConfig.regions.includes(item.looserRegion));
+        items = items.filter(item => clanwarsConfig.regions.includes(item.winnerRegion!) || clanwarsConfig.regions.includes(item.looserRegion!));
       }
     }
 
     if (livefeedConfig.notification) {
       let count = items.length;
       if (livefeedConfig.notificationFavsOnly) {
-        count = items.filter(item => clanwarsConfig.favClanIds.includes(item.winnerClanId) || clanwarsConfig.favClanIds.includes(item.looserClanId)).length;
+        count = items.filter(item => clanwarsConfig.favClanIds.includes(item.winnerClanId!) || clanwarsConfig.favClanIds.includes(item.looserClanId!)).length;
       }
       if (count > 0) {
-        this.base.uiSuccess('cwFeedUpdated', 1500);
+        this.messaging.success(messagingKeys.cwFeedUpdated, 1500);
       }
     }
 
     const newLength = this._items.length + items.length;
-    if (newLength >= livefeedConfig.entries) {
-      const toDelete = newLength - livefeedConfig.entries;
-      this._items.splice(livefeedConfig.entries, toDelete);
+    if (newLength >= livefeedConfig.entries!) {
+      const toDelete = newLength - livefeedConfig.entries!;
+      this._items.splice(livefeedConfig.entries!, toDelete);
     }
 
     this._items.unshift(...items);

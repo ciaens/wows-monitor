@@ -8,7 +8,7 @@
       <label>{{ 'webConnect.browser.chooseVideo' | translate  }}</label>
     </div>
     <div class="col-12 md:col-8">
-      <p-dropdown [options]="devices" [(ngModel)]="selectedDevice" [style]="{'width':'100%'}"></p-dropdown>
+      <p-dropdown [options]="devices" [(ngModel)]="selectedDevice" [style]="{'width':'100%'}" ngSkipHydration></p-dropdown>
     </div>
   </div>
 

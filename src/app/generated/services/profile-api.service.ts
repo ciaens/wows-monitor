@@ -5,7 +5,7 @@ import { StrictHttpResponse } from '../strict-http-response';
 import { RequestBuilder, RequestOptions } from '../request-builder';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
-import { ProblemDetails, ProfileAppModel } from '../models';
+import { ProfileAppModel } from '../models';
 
 @Injectable()
 export class ProfileApiService {
@@ -151,7 +151,7 @@ export class ProfileApiService {
 
   deleteWgAccount$Response(params: {
     accountId: number  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<ProblemDetails>> {
+  }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, ProfileApiService.DeleteWgAccountPath, 'post');
     if (params) {
@@ -167,17 +167,17 @@ export class ProfileApiService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<ProblemDetails>;
+        return r as StrictHttpResponse<void>;
       })
     );
   }
 
   deleteWgAccount(params: {
     accountId: number  
-  }, options?: RequestOptions): Observable<ProblemDetails> {
+  }, options?: RequestOptions): Observable<void> {
 
     return this.deleteWgAccount$Response(params, options).pipe(
-      map((r: StrictHttpResponse<ProblemDetails>) => r.body as ProblemDetails)
+      map((r: StrictHttpResponse<void>) => r.body as void)
     );
   }
   static readonly DeletePatreonAccountPath = '/profile/deletePatreonAccount';

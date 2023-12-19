@@ -5,7 +5,6 @@ import { faCheckCircle, faSync } from '@fortawesome/free-solid-svg-icons';
 import { Status } from '@interfaces/signalr';
 import { ApiService } from '@services/api.service';
 import { GatewayService } from '@services/gateway.service';
-import { BaseService } from '@stewie/framework';
 import { map } from 'rxjs/operators';
 
 marker('service.status.idle');
@@ -37,8 +36,7 @@ export class StatusComponent implements OnInit {
 
   constructor(
     public signalrService: GatewayService,
-    public apiService: ApiService,
-    public base: BaseService
+    public apiService: ApiService
   ) {
 
   }

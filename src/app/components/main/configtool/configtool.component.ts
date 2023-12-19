@@ -28,7 +28,7 @@ export class ConfigtoolComponent {
   async start() {
     this.lines = [];
     const combinedPaths = [...this.settingsService.form.configtoolConfig.clientPaths.value];
-    combinedPaths.unshift(this.settingsService.form.selectedDirectory.value);
+    combinedPaths.unshift(this.settingsService.form.selectedDirectory.value!);
 
     for (let i = 0; i < combinedPaths.length; i++) {
       const path = combinedPaths[i];
@@ -106,9 +106,9 @@ export class ConfigtoolComponent {
       const builder = new XMLBuilder({ indentBy: '  ', format: true });
       await this.electronService.fs.writeFile(path, builder.build(json));
       this.writeInfo(`Config ${path} saved.`);
-    } catch (err) {
+    } catch (err: any) {
       this.writeError(`Couldn't read/write file ${path}`);
-      this.writeError(err.message.replace('TypeError: ', '').replace(' of undefined', ''));
+      this.writeError(err?.message.replace('TypeError: ', '').replace(' of undefined', ''));
     }
   }
 

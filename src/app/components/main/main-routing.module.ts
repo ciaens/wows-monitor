@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { environment } from '@environments/environment';
-import { AuthGuard } from '@stewie/framework';
+import { authGuardFn } from '@stewie/framework';
 import { MainComponent } from './main.component';
 
-const routes: Routes = [
+const routes: StRoutes = [
   {
     path: '',
     component: MainComponent,
@@ -36,20 +36,20 @@ const routes: Routes = [
       },
       {
         path: 'profile',
-        canActivate: [AuthGuard],
+        canActivate: [authGuardFn],
         loadChildren: () => import('./profile/profile.module').then(m => m.ProfileModule)
       },
       {
         path: 'match-history',
         loadChildren: () => import('./match-history/match-history.module').then(m => m.MatchHistoryModule),
-        canActivate: [AuthGuard],
+        canActivate: [authGuardFn],
       }
     ]
   },
 ];
 
 if (environment.browser) {
-  routes[0].children.splice(routes[0].children.length);
+  routes[0].children!.splice(routes[0].children!.length);
 }
 
 @NgModule({

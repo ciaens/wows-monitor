@@ -24,7 +24,7 @@ export class CwHistoryListService extends BaseListService<CWMatchAppModel, Histo
         leagues: settingsService.form.clanWarsConfig.leagues.value,
         season: settingsService.form.clanWarsConfig.season.value,
         clanIds: settingsService.form.clanWarsConfig.favClanIds.value,
-        filterClanIds: settingsService.form.clanWarsConfig.onlyShowFavs.value
+        filterClanIds: settingsService.form.clanWarsConfig.onlyShowFavs.value ?? false
       }));
 
       return form;
@@ -34,19 +34,19 @@ export class CwHistoryListService extends BaseListService<CWMatchAppModel, Histo
     });
 
     this.form.regions.valueChanges.pipe(takeUntil(this.unsubscribeSubject))
-      .subscribe(v => settingsService.form.clanWarsConfig.regions.setValue(v));
+      .subscribe(v => settingsService.form.clanWarsConfig.regions.setValue(v!));
 
     this.form.divisions.valueChanges.pipe(takeUntil(this.unsubscribeSubject))
-      .subscribe(v => settingsService.form.clanWarsConfig.divisions.setValue(v));
+      .subscribe(v => settingsService.form.clanWarsConfig.divisions.setValue(v!));
 
     this.form.leagues.valueChanges.pipe(takeUntil(this.unsubscribeSubject))
-      .subscribe(v => settingsService.form.clanWarsConfig.leagues.setValue(v));
+      .subscribe(v => settingsService.form.clanWarsConfig.leagues.setValue(v!));
 
     this.form.season.valueChanges.pipe(takeUntil(this.unsubscribeSubject))
       .subscribe(v => settingsService.form.clanWarsConfig.season.setValue(v));
 
     this.form.clanIds.valueChanges.pipe(takeUntil(this.unsubscribeSubject))
-      .subscribe(v => settingsService.form.clanWarsConfig.favClanIds.setValue(v));
+      .subscribe(v => settingsService.form.clanWarsConfig.favClanIds.setValue(v!));
 
     this.form.filterClanIds.valueChanges.pipe(takeUntil(this.unsubscribeSubject), startWith(this.form.filterClanIds.value))
       .subscribe(v => {

@@ -8,7 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { MatchHistoryListService } from '@services/match-history-list.service';
 import { ScrollService } from '@services/scroll.service';
-import { AUTHSERVICETOKEN } from '@stewie/framework';
+import { AUTH_SERVICE, getEnumSelectItems, getEnumValueSelectItems } from '@stewie/framework';
 import { MenuItem } from 'primeng/api';
 import { map } from 'rxjs/operators';
 
@@ -20,20 +20,21 @@ export class MatchHistoryComponent {
   faLock = faUserLock;
   faChevronUp = faChevronUp;
 
-  maps = this.route.data.pipe(map(d => d.maps as SelectItem[]));
-  ships = this.route.data.pipe(map(d => d.ships as SelectItem[]));
+  maps = this.route.data.pipe(map(d => d['maps'] as SelectItem[]));
+  ships = this.route.data.pipe(map(d => d['ships'] as SelectItem[]));
 
-  matchGroups = Object.keys(MatchGroup).map(m => ({ label: m, value: MatchGroup[m] } as SelectItem));
-  regions = Object.keys(Region).filter(r => Region[r] != Region.NONE && Number.isNaN(+r)).map(m => ({ label: m, value: Region[m] } as SelectItem));
+  // TODO
+  matchGroups = []; // getEnumValueSelectItems(() => MatchGroup);
+  regions = getEnumSelectItems(() => Region);
 
   get canExport() {
-    return this.authService.userInfo.patreonTier == PatreonTier.Tier2;
+    return this.authService.userInfo?.patreonTier == PatreonTier.Tier2;
   }
 
   downloading = false;
 
   constructor(private route: ActivatedRoute, public listService: MatchHistoryListService,
-              @Inject(AUTHSERVICETOKEN) private authService: JwtAuthService,
+              @Inject(AUTH_SERVICE) private authService: JwtAuthService,
               private matchHistoryService: MatchHistoryApiService,
               private translate: TranslateService,
               public scrollService: ScrollService) {
@@ -48,7 +49,7 @@ export class MatchHistoryComponent {
     this.downloading = true;
     this.matchHistoryService.export$Response({ exportMode: exportMode, body: this.listService.form.value })
       .subscribe(x => {
-        window['saveAs'](x.body, this.getFileName(x.headers.get('content-disposition')));
+        (window as any)['saveAs'](x.body, this.getFileName(x.headers.get('content-disposition')!));
       }, error => {
       }, () => this.downloading = false);
   }

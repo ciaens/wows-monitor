@@ -14,7 +14,6 @@ import { IsDesktopDirective } from './directives/is-desktop.directive';
 import { IsWindowsDirective } from './directives/is-windows.directive';
 import { ShowMenuEntryDirective } from './directives/show-menu-entry.directive';
 import { ShowOnScrollDirective } from './directives/show-on-scroll.directive';
-import { ShowOnDirective } from './directives/show-on.directive';
 import { AddPlusPipe } from './pipes/add-plus.pipe';
 import { AppDatePipe } from './pipes/date.pipe';
 import { JoinPipe } from './pipes/join.pipe';
@@ -36,7 +35,6 @@ import { WowsNumbersPipe } from './pipes/wows-numbers.pipe';
     IsBrowserDirective,
     IsWindowsDirective,
     ShowMenuEntryDirective,
-    ShowOnDirective,
     ExternalLinkDirective,
     ShowOnScrollDirective,
     JoinPipe,
@@ -62,7 +60,6 @@ import { WowsNumbersPipe } from './pipes/wows-numbers.pipe';
     IsBrowserDirective,
     IsWindowsDirective,
     ShowMenuEntryDirective,
-    ShowOnDirective,
     ExternalLinkDirective,
     ShowOnScrollDirective,
     JoinPipe,

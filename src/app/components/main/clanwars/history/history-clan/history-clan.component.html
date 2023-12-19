@@ -8,18 +8,21 @@
         </a>
         <h2 class="mb-0"><span [style.color]="clan.color | sanitizeCss">[{{clan.tag}}]</span>&nbsp;{{clan.name}}</h2>
       </div>
-      <button pButton class="p-button-primary p-button-rounded p-button-xl" icon="pi pi-refresh" (click)="service.reload()"></button>
+      <p-button [rounded]="true"
+                icon="pi pi-refresh"
+                size="large"
+                (click)="service.reload()"></p-button>
     </div>
     <app-general-filter [isHistory]="true" [isClan]="true"></app-general-filter>
 
     <div class="grid">
       <div class="col-12 mb-1 flex align-items-center justify-content-start">
         <div id="global" class="info-row align-items-center mr-2" *ngIf="clan.leadingRating?.globalRank">
-          <img class="globe" src="assets/globe.svg"/>
+          <img class="globe" src="assets/globe.svg">
           <span>#{{ clan.leadingRating?.globalRank }}</span>
         </div>
         <div id="region" class="info-row align-items-center" *ngIf="clan.leadingRating?.rank > 0 || clan.rank > 0">
-          <img class="region" src="assets/region-{{clan.region}}.svg"/>
+          <img class="region" src="assets/region-{{clan.region}}.svg">
           <span>#{{ clan.leadingRating?.rank ? clan.leadingRating?.rank : clan.rank}}</span>
         </div>
       </div>

@@ -1,5 +1,6 @@
-import { Component, Inject, Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, NavigationEnd, RouterStateSnapshot } from '@angular/router';
+import { Component, Inject, Injectable, NgZone } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRouteSnapshot, CanActivate, NavigationEnd, Router, RouterStateSnapshot } from '@angular/router';
 import { environment } from '@environments/environment';
 import { AnalyticsService, AnalyticsServiceToken } from '@interfaces/analytics.service';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
@@ -8,7 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { AppInitService } from '@services/app-init.service';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
-import { AUTHSERVICETOKEN, BaseService } from '@stewie/framework';
+import { AUTH_SERVICE } from '@stewie/framework';
 import { AuthService } from '@stewie/framework/lib/auth/auth.service';
 import { PrimeNGConfig } from 'primeng/api';
 import { forkJoin, from, interval, Observable, of } from 'rxjs';
@@ -16,8 +17,7 @@ import { first, map, skip, switchMap, take, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app-wrapper.component.html',
-  providers: [BaseService]
+  templateUrl: './app-wrapper.component.html'
 })
 export class AppWrapperComponent {
 
@@ -38,40 +38,39 @@ export class AppWrapperComponent {
               @Inject(ElectronServiceToken) private electronService: ElectronService,
               @Inject(UpdateServiceToken) private updateService: UpdateService,
               @Inject(AnalyticsServiceToken) private analyticsService: AnalyticsService,
-              private base: BaseService) {
-  }
+              private router: Router,
+              private ngZone: NgZone) {
 
-  ngOnInit() {
     this.translate.addLangs(['en']);
     this.translate.setDefaultLang('en');
-    this.translate.use(this.translate.getBrowserLang());
+    this.translate.use(this.translate.getBrowserLang()!);
 
-    this.base.router.events.subscribe(event => {
+    this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         this.analyticsService.config(event.urlAfterRedirects);
       }
     });
 
     if (environment.desktop) {
-      this.updateService.$updateAvailable.pipe(this.base.untilDestroy(), skip(1)).subscribe(available => this.handleUpdate(available));
+      this.updateService.$updateAvailable.pipe(takeUntilDestroyed(), skip(1)).subscribe(available => this.handleUpdate(available));
       this.updateService.checkForUpdate();
     } else {
       this.appInit.initialized();
     }
 
-    interval(10000).pipe(this.base.untilDestroy(), take(1)).subscribe(() => {
+    interval(10000).pipe(takeUntilDestroyed(), take(1)).subscribe(() => {
       this.showReset = true;
     });
   }
 
-  private handleUpdate(available) {
+  private handleUpdate(available?: boolean | null) {
     if (available) {
-      this.base.ngZone.run(() => {
+      this.ngZone.run(() => {
         this.isUpdating = true;
       });
       setTimeout(() => this.updateService.quitAndInstall(), 2000);
     } else {
-      this.base.ngZone.run(() => {
+      this.ngZone.run(() => {
         this.appInit.initialized();
       });
     }
@@ -98,14 +97,14 @@ export class AppComponent {
 }
 
 @Injectable()
-export class AppActivator  {
+export class AppActivator implements CanActivate {
 
   constructor(private primeNgConfig: PrimeNGConfig,
               private translate: TranslateService,
               private appInit: AppInitService,
               private settingsService: SettingsService,
               private signalrService: GatewayService,
-              @Inject(AUTHSERVICETOKEN) private authService: AuthService
+              @Inject(AUTH_SERVICE) private authService: AuthService
   ) {
 
   }
@@ -120,7 +119,7 @@ export class AppActivator  {
 
   private activate() {
     return forkJoin([
-      this.translate.use(this.translate.getBrowserLang()),
+      this.translate.use(this.translate.getBrowserLang()!),
       this.authService.isLoaded$.pipe(first(v => v))
     ])
       .pipe(

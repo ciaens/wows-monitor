@@ -22,6 +22,8 @@ export class WowsKarmaPipe implements PipeTransform {
         return 'https://ru.wows-karma.com/';
       case Region.APAC:
         return 'https://asia.wows-karma.com/';
+      default:
+        return '';
     }
   }
 }

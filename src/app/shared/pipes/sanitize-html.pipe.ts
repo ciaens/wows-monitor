@@ -8,7 +8,7 @@ export class SanitizeHtmlPipe implements PipeTransform {
 
   constructor(private sanitizer: DomSanitizer) { }
 
-  transform(html: string): string {
+  transform(html: string): string | null {
     return this.sanitizer.sanitize(SecurityContext.HTML, html);
   }
 }

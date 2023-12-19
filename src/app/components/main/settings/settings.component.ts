@@ -1,20 +1,20 @@
-import { AfterViewInit, Component, Inject, OnInit, Optional } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { AfterViewInit, Component, inject, Inject, OnInit, Optional } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { environment } from '@environments/environment';
 import { faDesktop } from '@fortawesome/free-solid-svg-icons';
 import { FontSize, LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, StatType, TeamWinrate } from '@generated/enums';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ScrollService } from '@services/scroll.service';
 import { SettingsService } from '@services/settings.service';
-import { BaseService } from '@stewie/framework';
 import { Observable } from 'rxjs';
 
 declare type ExtSelectItem = { label$: Observable<string>; value: any };
 
 @Component({
   selector: 'app-settings',
-  templateUrl: './settings.component.html',
-  providers: [BaseService]
+  templateUrl: './settings.component.html'
 })
 export class SettingsComponent implements OnInit, AfterViewInit {
 
@@ -159,14 +159,15 @@ export class SettingsComponent implements OnInit, AfterViewInit {
     }
   ];
 
-  public monitorConfig = this.settingsService.form.monitorConfig;
+  public monitorConfig = this.settingsService.form!.monitorConfig;
+
+  private document = inject(DOCUMENT);
 
   constructor(public settingsService: SettingsService,
               private translate: TranslateService,
               @Inject(ElectronServiceToken) private electronService: ElectronService,
               private activatedRoute: ActivatedRoute,
               private scrollService: ScrollService,
-              private base: BaseService,
               @Optional() @Inject('fs-separator') private fsSeparator: string,
               @Optional() @Inject('platform') public platform: string) {
 
@@ -176,18 +177,14 @@ export class SettingsComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.activatedRoute.params
-      .pipe(this.base.untilDestroy())
-      .subscribe(params => {
-        if (params.goto) {
-          this.scrollService.scrollToAnchor(params.goto);
-        }
-      });
+    if(environment.browser && this.document.location.hash) {
+      this.scrollService.scrollToAnchor(this.document.location.hash);
+    }
   }
 
 
   openLogs() {
-    const path = [process.env.APPDATA, '@wows-monitor', 'app', 'logs', 'main.log'].join(this.fsSeparator);
+    const path = [process.env['APPDATA'], '@wows-monitor', 'app', 'logs', 'main.log'].join(this.fsSeparator);
     this.electronService.shell.showItemInFolder(path);
   }
 }

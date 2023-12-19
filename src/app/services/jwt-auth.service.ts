@@ -1,4 +1,4 @@
-import { Inject, Injectable, Renderer2 } from '@angular/core';
+import { inject, Inject, Injectable, Renderer2 } from '@angular/core';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 import { environment } from '@environments/environment';
 import { Region } from '@generated/enums/region';
@@ -6,7 +6,7 @@ import { TokenAppModel } from '@generated/models';
 import { CustomUserInfoResult } from '@generated/models/custom-user-info-result';
 import { IdentityApiService } from '@generated/services/identity-api.service';
 import { DeviceUuidService, DeviceUuidServiceToken } from '@services/device-uuid.service';
-import { BaseService } from '@stewie/framework';
+import { MESSAGING } from '@stewie/framework';
 import { AuthService } from '@stewie/framework/lib/auth/auth.service';
 import { BehaviorSubject, Observable, of, Subscription } from 'rxjs';
 import { map, switchMap, tap } from 'rxjs/operators';
@@ -22,8 +22,9 @@ export class JwtAuthService implements AuthService {
   private _userinfo$ = new BehaviorSubject<CustomUserInfoResult | null>(null);
   private _isLoaded$ = new BehaviorSubject(false);
 
+  private messaging = inject(MESSAGING);
+
   constructor(private identityService: IdentityApiService,
-              private base: BaseService,
               @Inject(DeviceUuidServiceToken) private uuid: DeviceUuidService) {
     this.getRefreshToken().subscribe(() => {
       this.loadUserInfo();
@@ -54,11 +55,11 @@ export class JwtAuthService implements AuthService {
   }
 
   get isAuthenticated() {
-    return this._userinfo$.value?.isAuthenticated;
+    return this._userinfo$.value?.isAuthenticated ?? false;
   }
 
   get isAuthenticated$() {
-    return this._userinfo$.pipe(map(u => u.isAuthenticated));
+    return this._userinfo$.pipe(map(u => u?.isAuthenticated ?? false));
   }
 
   get userInfo() {
@@ -78,24 +79,24 @@ export class JwtAuthService implements AuthService {
   }
 
   set token(value) {
-    sessionStorage.setItem('token', value);
+    sessionStorage.setItem('token', value!);
   }
 
   set refreshToken(value) {
-    localStorage.setItem('refreshToken', value);
+    localStorage.setItem('refreshToken', value!);
   }
 
-  userInfo$: Observable<CustomUserInfoResult> = this._userinfo$.asObservable();
+  userInfo$ = this._userinfo$.asObservable();
 
 
   isInRole(role: string): boolean {
-    return this._userinfo$.value?.roles?.includes(role.toLowerCase());
+    return this._userinfo$.value?.roles?.includes(role.toLowerCase()) ?? false;
   }
 
 
-  private windowRef: Window;
-  private listener: () => void;
-  private lastUrl: string = null;
+  private windowRef?: Window | null;
+  private listener?: () => void;
+  private lastUrl?: string | null = null;
 
   login(model: { renderer: Renderer2, region: Region }): Observable<any> {
     let url = environment.apiUrl + `/identity/login/${model.region}?opener=` + window.location.origin;
@@ -103,7 +104,7 @@ export class JwtAuthService implements AuthService {
 
     const refreshObs = !this.isAuthenticated
       ? of(null)
-      : this.getRefreshToken(this.refreshToken).pipe(tap(() => {
+      : this.getRefreshToken(this.refreshToken!).pipe(tap(() => {
         url += '&Authorization=' + this.token;
       }));
 
@@ -119,11 +120,11 @@ export class JwtAuthService implements AuthService {
           return;
         }
 
-        this.windowRef.close();
+        this.windowRef?.close();
         this.windowRef = null;
 
         if (event.data.error) {
-          this.base.uiError(event.data.error);
+          this.messaging.error(event.data.error);
         } else {
           const tokenResponse = event.data as TokenAppModel;
           this.token = tokenResponse.token;
@@ -141,9 +142,9 @@ export class JwtAuthService implements AuthService {
       } else if (this.lastUrl !== url) {
         this.lastUrl = url;
         this.windowRef = window.open(url, 'monitor-auth', features);
-        this.windowRef.focus();
+        this.windowRef?.focus();
       } else {
-        this.windowRef.focus();
+        this.windowRef?.focus();
       }
     });
 
@@ -160,7 +161,7 @@ export class JwtAuthService implements AuthService {
       return of().subscribe();
     }
 
-    return this.identityService.logout({ deviceId: this.uuid.getUuid() }).subscribe(() => {
+    return this.identityService.logoutDevice({ deviceId: this.uuid.getUuid() }).subscribe(() => {
       sessionStorage.removeItem('token');
       localStorage.removeItem('refreshToken');
       this.loadUserInfo();
@@ -185,11 +186,11 @@ export class JwtAuthService implements AuthService {
           return;
         }
 
-        this.windowRef.close();
+        this.windowRef?.close();
         this.windowRef = null;
 
         if (event.data.error) {
-          this.base.uiError(event.data.error);
+          this.messaging.error(event.data.error);
         }
 
         sub.next();
@@ -201,14 +202,14 @@ export class JwtAuthService implements AuthService {
       } else if (this.lastUrl !== url) {
         this.lastUrl = url;
         this.windowRef = window.open(url, 'patreon-auth', features);
-        this.windowRef.focus();
+        this.windowRef?.focus();
       } else {
-        this.windowRef.focus();
+        this.windowRef?.focus();
       }
     });
   }
 
-  public getRefreshToken(refreshToken?: string): Observable<TokenAppModel> {
+  public getRefreshToken(refreshToken?: string | null): Observable<TokenAppModel | null> {
     if (!refreshToken) {
       refreshToken = this.refreshToken;
     }

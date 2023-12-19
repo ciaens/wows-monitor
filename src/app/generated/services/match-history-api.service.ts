@@ -6,7 +6,7 @@ import { RequestBuilder, RequestOptions } from '../request-builder';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 import { MatchHistoryExportMode } from '../enums';
-import { MatchListRequest, ProblemDetails, SelectItem } from '../models';
+import { MatchListAppModel, MatchListRequest, PagedResult, SelectItem } from '../models';
 
 @Injectable()
 export class MatchHistoryApiService {
@@ -20,7 +20,7 @@ export class MatchHistoryApiService {
 
   list$Response(params: {
     body: MatchListRequest  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<ProblemDetails>> {
+  }, options?: RequestOptions): Observable<StrictHttpResponse<PagedResult<MatchListAppModel>>> {
 
     const rb = new RequestBuilder(this.rootUrl, MatchHistoryApiService.ListPath, 'post');
     if (params) {
@@ -36,17 +36,17 @@ export class MatchHistoryApiService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<ProblemDetails>;
+        return r as StrictHttpResponse<PagedResult<MatchListAppModel>>;
       })
     );
   }
 
   list(params: {
     body: MatchListRequest  
-  }, options?: RequestOptions): Observable<ProblemDetails> {
+  }, options?: RequestOptions): Observable<PagedResult<MatchListAppModel>> {
 
     return this.list$Response(params, options).pipe(
-      map((r: StrictHttpResponse<ProblemDetails>) => r.body as ProblemDetails)
+      map((r: StrictHttpResponse<PagedResult<MatchListAppModel>>) => r.body as PagedResult<MatchListAppModel>)
     );
   }
   static readonly ExportPath = '/match-history/export';
@@ -54,7 +54,7 @@ export class MatchHistoryApiService {
   export$Response(params: {
     body: MatchListRequest  
     exportMode: MatchHistoryExportMode  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<ProblemDetails>> {
+  }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, MatchHistoryApiService.ExportPath, 'post');
     if (params) {
@@ -71,7 +71,7 @@ export class MatchHistoryApiService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<ProblemDetails>;
+        return r as StrictHttpResponse<void>;
       })
     );
   }
@@ -79,10 +79,10 @@ export class MatchHistoryApiService {
   export(params: {
     body: MatchListRequest  
     exportMode: MatchHistoryExportMode  
-  }, options?: RequestOptions): Observable<ProblemDetails> {
+  }, options?: RequestOptions): Observable<void> {
 
     return this.export$Response(params, options).pipe(
-      map((r: StrictHttpResponse<ProblemDetails>) => r.body as ProblemDetails)
+      map((r: StrictHttpResponse<void>) => r.body as void)
     );
   }
   static readonly MapsPath = '/match-history/maps';

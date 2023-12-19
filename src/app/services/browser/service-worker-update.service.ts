@@ -1,14 +1,16 @@
-import { Inject } from '@angular/core';
+import { inject, Inject } from '@angular/core';
 import { SwUpdate } from '@angular/service-worker';
 import { environment } from '@environments/environment';
 import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
 import { UpdateService } from '@interfaces/update.service';
-import { BaseService } from '@stewie/framework';
+import { MESSAGING } from '@stewie/framework';
 import { BehaviorSubject } from 'rxjs';
+import { filter } from 'rxjs/operators';
+import { messagingKeys } from '../../messaging-keys';
 
 export class ServiceWorkerUpdateService implements UpdateService {
 
-  private _$updateAvailable = new BehaviorSubject<boolean>(null);
+  private _$updateAvailable = new BehaviorSubject<boolean | null>(null);
   private _$updateProgress = new BehaviorSubject<number>(0);
 
   updateChecked = false;
@@ -21,13 +23,15 @@ export class ServiceWorkerUpdateService implements UpdateService {
     return this._$updateProgress.asObservable();
   }
 
+  private messaging = inject(MESSAGING);
+
   constructor(
     private swUpdate: SwUpdate,
-    @Inject(LoggerServiceToken) private logger: LoggerService,
-    private base: BaseService) {
-    this.swUpdate.available.subscribe(event => {
+    @Inject(LoggerServiceToken) private logger: LoggerService) {
+
+    this.swUpdate.versionUpdates.pipe(filter(e => e.type === 'VERSION_READY')).subscribe(event => {
       if (environment.browser) {
-        this.base.uiWarn('restartForUpdate');
+        this.messaging.warn(messagingKeys.restartForUpdate);
         setTimeout(() => this.quitAndInstall(), 3000);
       } else {
         this._$updateAvailable.next(true);

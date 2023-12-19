@@ -1,11 +1,11 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
+import { StatType } from '@generated/enums/stat-type';
 import { TeamWinrate } from '@generated/enums/team-winrate';
 import { TeamAverageAppModel } from '@generated/models';
-import { StatType } from '@generated/enums/stat-type';
 import { SettingsService } from '@services/settings.service';
-import { InputObservable, LocatorService } from '@stewie/framework';
-import { BehaviorSubject, combineLatest, Observable, of } from 'rxjs';
-import { map, startWith, switchMap } from 'rxjs/operators';
+import { InputObservable } from '@stewie/framework';
+import { combineLatest, Observable, of } from 'rxjs';
+import { map, startWith } from 'rxjs/operators';
 
 @Component({
   template: ''
@@ -14,10 +14,10 @@ export class TeamStatBaseComponent {
 
   @Input()
   @InputObservable()
-  teamAverages: TeamAverageAppModel[];
+  teamAverages?: TeamAverageAppModel[];
   teamAverages$!: Observable<TeamAverageAppModel[]>;
 
-  private settings = LocatorService.Injector.get(SettingsService) as SettingsService;
+  private settings = inject(SettingsService);
 
 
   soloStats$ = this.statType != null ? this.settings.form.monitorConfig.soloStats.valueChanges

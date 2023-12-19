@@ -4,7 +4,7 @@ marker('appTitle');
 
 export const staticValues = {
   applicationName: 'WoWs Monitor',
-  defaultTitle: 'appTitle',
+  defaulttitle: marker('appTitle'),
   version: '1.2.8',
   hub: '/hub'
 };

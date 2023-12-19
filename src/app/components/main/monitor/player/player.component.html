@@ -23,8 +23,8 @@
      'compact': config.layoutMode === 2
       }">
       <div class="player-name" *ngIf="!(settings.form.monitorConfig.anonymScreenshot.value && screenshotService?.takingScreenshot)">
-        <img *ngIf="!config.highContrastMode && player.account.monitorUser" src="assets/logo-white.svg" />
-        <img *ngIf="config.highContrastMode && player.account.monitorUser" src="assets/logo-black.svg" />
+        <img *ngIf="!config.highContrastMode && player.account.monitorUser" src="assets/logo-white.svg" >
+        <img *ngIf="config.highContrastMode && player.account.monitorUser" src="assets/logo-black.svg" >
         <strong>
       <span *ngIf="player.clanId"
             [style.color]="player.clanColor | sanitizeCss">[{{player.clanTag}}]&nbsp;</span>
