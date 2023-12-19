@@ -11,7 +11,11 @@ export class MatchHistoryListService extends BaseListService<MatchListAppModel, 
   constructor(private settingsService: SettingsService,
               private matchHistoryService: MatchHistoryApiService) {
     super(request => matchHistoryService.list({ body: request }), () => new MatchListRequestForm(MatchListRequest.create()), {
-      compareBeforePost: true
+      compareBeforePost: true,
+      loadingStartWith: true
     });
+
+
+    this.firstLazyLoad = false;
   }
 }

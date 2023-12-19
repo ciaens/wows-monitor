@@ -1,7 +1,4 @@
 {
-  "name": "@wows-monitor/app",
-  "main": "app/main.js",
-  "version": "1.2.8",
   "packageManager": "npm",
   "scripts": {
     "postinstall": "electron-builder install-app-deps",

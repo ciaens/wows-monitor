@@ -1,143 +1,104 @@
 {
-  "matchGroup": "cooperative",
+  "matchGroup": "ranked",
   "gameMode": 7,
-  "clientVersionFromExe": "0,10,6,4181350",
-  "scenarioUiCategoryId": 2,
-  "mapDisplayName": "18_NE_ice_islands",
-  "mapId": 11,
-  "clientVersionFromXml": "0,10,6,4181350",
+  "clientVersionFromExe": "12,5,0,7163377",
+  "scenarioUiCategoryId": 0,
+  "eventType": "PCVE020",
+  "mapDisplayName": "22_tierra_del_fuego",
+  "mapId": 14,
+  "clientVersionFromXml": "12,5,0,7163377",
   "weatherParams": {
     "0": [
-      "PCOW003_Cloudy"
-    ],
-    "1": [
-      "PCOW008_Morning"
+      "PCOW001_Sunny"
     ]
   },
-  "playersPerTeam": 9,
+  "disabledShipClasses": [],
+  "playersPerTeam": 6,
   "duration": 1200,
-  "gameLogic": "Domination",
-  "name": "9x9",
-  "scenario": "Domination_3point_Coop",
+  "name": "6x6",
+  "scenario": "ranked_domination",
   "playerID": 0,
   "vehicles": [
     {
-      "shipId": 4180588304,
+      "shipId": 4074714928,
       "relation": 0,
-      "id": 268604257,
-      "name": "ObnoxiousPotato"
+      "id": 939919395,
+      "name": "El_Snackman"
     },
     {
-      "shipId": 3752769328,
+      "shipId": 3760142320,
+      "relation": 2,
+      "id": 805673219,
+      "name": "warswallow"
+    },
+    {
+      "shipId": 3550394352,
+      "relation": 2,
+      "id": 805719109,
+      "name": "Demon_1_sniper"
+    },
+    {
+      "shipId": 4282267344,
       "relation": 1,
-      "id": 402736933,
-      "name": "Yak15g"
+      "id": 939653607,
+      "name": "EndorphineMachine"
     },
     {
-      "shipId": 4292818736,
+      "shipId": 4074649296,
+      "relation": 2,
+      "id": 805703756,
+      "name": "Fear_ata"
+    },
+    {
+      "shipId": 3655284688,
       "relation": 1,
-      "id": 268454407,
-      "name": "Deathtone13"
+      "id": 939790219,
+      "name": "UKDavid"
     },
     {
-      "shipId": 4182718192,
+      "shipId": 3760142320,
       "relation": 1,
-      "id": 402712744,
-      "name": "_IronPig_"
+      "id": 939690892,
+      "name": "Cyraxinainen"
     },
     {
-      "shipId": 4065212112,
+      "shipId": 4179539696,
+      "relation": 2,
+      "id": 805481134,
+      "name": "RenamedUser_22876662"
+    },
+    {
+      "shipId": 4179539920,
       "relation": 1,
-      "id": 402779177,
-      "name": "Nova4g"
+      "id": 939791875,
+      "name": "SergIQ220"
     },
     {
-      "shipId": 4181637104,
+      "shipId": 4074682352,
       "relation": 1,
-      "id": 402695627,
-      "name": "maryleftover"
+      "id": 805629428,
+      "name": "_Sanya_Ray_UA_"
     },
     {
-      "shipId": 4272830448,
-      "relation": 1,
-      "id": 268595506,
-      "name": "7DeadlySlins"
-    },
-    {
-      "shipId": 4180588304,
+      "shipId": 3760142160,
       "relation": 2,
-      "id": 268625135,
-      "name": ":Wright:"
+      "id": 939741468,
+      "name": "RudeI"
     },
     {
-      "shipId": 4272830448,
+      "shipId": 4074715088,
       "relation": 2,
-      "id": 268625136,
-      "name": ":Buchan:"
-    },
-    {
-      "shipId": 4264441840,
-      "relation": 1,
-      "id": 268506417,
-      "name": "RJ_LH"
-    },
-    {
-      "shipId": 4264441840,
-      "relation": 2,
-      "id": 268625138,
-      "name": ":Knight:"
-    },
-    {
-      "shipId": 4181637072,
-      "relation": 2,
-      "id": 268625139,
-      "name": ":Zenker:"
-    },
-    {
-      "shipId": 4065212112,
-      "relation": 2,
-      "id": 268625140,
-      "name": ":Goltz:"
-    },
-    {
-      "shipId": 4292818736,
-      "relation": 2,
-      "id": 268625141,
-      "name": ":Tourville:"
-    },
-    {
-      "shipId": 3752769328,
-      "relation": 2,
-      "id": 268625142,
-      "name": ":Warrender:"
-    },
-    {
-      "shipId": 4182718192,
-      "relation": 2,
-      "id": 268625143,
-      "name": ":Tegetthoff:"
-    },
-    {
-      "shipId": 4281284304,
-      "relation": 1,
-      "id": 268568954,
-      "name": "FTAKamikaze"
-    },
-    {
-      "shipId": 4181669872,
-      "relation": 2,
-      "id": 268625137,
-      "name": ":Scheer:"
+      "id": 939626846,
+      "name": "Zaralis"
     }
   ],
-  "gameType": "CooperativeBattle",
-  "dateTime": "26.07.2021 19:50:15",
-  "mapName": "spaces/18_NE_ice_islands",
-  "playerName": "ObnoxiousPotato",
-  "scenarioConfigId": 86,
+  "gameType": "RankedBattle",
+  "dateTime": "27.06.2023 19:24:00",
+  "mapName": "spaces/22_tierra_del_fuego",
+  "playerName": "El_Snackman",
+  "scenarioConfigId": 131,
   "teamsCount": 2,
-  "logic": "Domination",
-  "playerVehicle": "PHSC109-Johan-de-Witt",
+  "playerVehicle": "PGSB210-Schlieffen",
   "battleDuration": 1200,
   "mapBorder": null
 }

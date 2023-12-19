@@ -29,6 +29,8 @@ if (isDebug) {
 
 autoUpdater.logger = logger;
 
+app.commandLine.appendSwitch('lang', 'en-US');
+
 async function appReady() {
   let isQuitting = false;
 

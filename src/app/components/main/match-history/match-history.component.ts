@@ -37,8 +37,6 @@ export class MatchHistoryComponent {
               private matchHistoryService: MatchHistoryApiService,
               private translate: TranslateService,
               public scrollService: ScrollService) {
-
-
   }
 
   exportItems: MenuItem[] = [{
