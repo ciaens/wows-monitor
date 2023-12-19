@@ -10,6 +10,8 @@
     "build:web": "npm run build -- -c web",
     "watch:dev": "ng run app:build:dev --watch",
     "serve:web": "ng serve -c dev-web -o",
+    "watch:browser": "ng run app:browser:development --watch",
+    "watch:server": "ng run app:server:development --watch",
     "electron:serve-tsc": "tsc -p tsconfig.serve.json",
     "electron:serve": "npm run electron:serve-tsc && npx electron . --serve",
     "electron:local": "npm run build:prod && npx electron .",
@@ -43,6 +45,7 @@
     "@ngx-loading-bar/http-client": "^6.0.2",
     "@ngx-loading-bar/router": "~6.0.2",
     "@stewie/framework": "^16.0.13",
+    "@stewie/framework-server": "^16.0.13",
     "@zxing/ngx-scanner": "~3.8.0",
     "@microsoft/signalr": "^8.0.0",
     "device-uuid": "^1.0.4",
@@ -62,6 +65,7 @@
     "@angular-devkit/build-angular": "16.2.10",
     "@angular-devkit/schematics": "^16.2.10",
     "@angular/animations": "16.2.12",
+    "@angular/platform-server": "16.2.12",
     "@angular/cdk": "^15.0.4",
     "@angular/cli": "^16.2.10",
     "@biesbjerg/ngx-translate-extract-marker": "~1.0.0",
@@ -80,7 +84,7 @@
     "showdown": "^2.1.0",
     "ts-node": "8.2.0",
     "tslint": "~6.1.0",
-    "typescript": "^5.1.6",
+    "typescript": "5.1.6",
     "uuid": "^8.3.2",
     "zone.js": "~0.13.3"
   }

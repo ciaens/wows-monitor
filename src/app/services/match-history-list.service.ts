@@ -14,8 +14,5 @@ export class MatchHistoryListService extends BaseListService<MatchListAppModel, 
       compareBeforePost: true,
       loadingStartWith: true
     });
-
-
-    this.firstLazyLoad = false;
   }
 }

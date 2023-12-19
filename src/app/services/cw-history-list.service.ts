@@ -30,21 +30,24 @@ export class CwHistoryListService extends BaseListService<CWMatchAppModel, Histo
       return form;
     }, {
       compareBeforePost: true,
-      loadingStartWith: true
+      loadingStartWith: true,
     });
-
-    this.firstLazyLoad = false;
 
     this.form.regions.valueChanges.pipe(takeUntil(this.unsubscribeSubject))
       .subscribe(v => settingsService.form.clanWarsConfig.regions.setValue(v));
+
     this.form.divisions.valueChanges.pipe(takeUntil(this.unsubscribeSubject))
       .subscribe(v => settingsService.form.clanWarsConfig.divisions.setValue(v));
+
     this.form.leagues.valueChanges.pipe(takeUntil(this.unsubscribeSubject))
       .subscribe(v => settingsService.form.clanWarsConfig.leagues.setValue(v));
+
     this.form.season.valueChanges.pipe(takeUntil(this.unsubscribeSubject))
       .subscribe(v => settingsService.form.clanWarsConfig.season.setValue(v));
+
     this.form.clanIds.valueChanges.pipe(takeUntil(this.unsubscribeSubject))
       .subscribe(v => settingsService.form.clanWarsConfig.favClanIds.setValue(v));
+
     this.form.filterClanIds.valueChanges.pipe(takeUntil(this.unsubscribeSubject), startWith(this.form.filterClanIds.value))
       .subscribe(v => {
         if (v) {
