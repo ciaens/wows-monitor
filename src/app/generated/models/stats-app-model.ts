@@ -3,9 +3,9 @@
 export interface StatsAppModel {
   wins: number;
   battles: number;
-  battlesColor: string;
+  battlesColor?: string | null;
   winrate: number;
-  winrateColor: string;
+  winrateColor?: string | null;
   averageXp: number;
   averageDamage: number;
   averageDamageColor: string;

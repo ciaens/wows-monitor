@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, Resolve, RouterStateSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { MatchAppModel } from '@generated/models/match-app-model';
 import { MatchHistoryApiService } from '@generated/services/match-history-api.service';
 import { Observable } from 'rxjs';
 
 @Injectable()
-export class MatchHistoryDetailResolver implements Resolve<MatchAppModel> {
+export class MatchHistoryDetailResolver  {
 
   constructor(private service: MatchHistoryApiService) {
   }

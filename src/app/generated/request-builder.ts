@@ -358,7 +358,8 @@ export class RequestBuilder {
 
     if (options.extraHeaders) {
       for (const key of Object.keys(options.extraHeaders)) {
-        httpHeaders = httpHeaders.set(key, options.extraHeaders[key].toString());
+        if(options.extraHeaders[key])
+          httpHeaders = httpHeaders.set(key, options.extraHeaders[key].toString());
       }
     }
 

@@ -1,5 +1,5 @@
 import { Component, Inject, Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivate, CanActivateChild, NavigationEnd, RouterStateSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot, NavigationEnd, RouterStateSnapshot } from '@angular/router';
 import { environment } from '@environments/environment';
 import { AnalyticsService, AnalyticsServiceToken } from '@interfaces/analytics.service';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
@@ -98,7 +98,7 @@ export class AppComponent {
 }
 
 @Injectable()
-export class AppActivator implements CanActivate, CanActivateChild {
+export class AppActivator  {
 
   constructor(private primeNgConfig: PrimeNGConfig,
               private translate: TranslateService,

@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
-import { CanDeactivate } from '@angular/router';
+
 import { AppComponent } from '../app.component';
 
 @Injectable()
-export class BackButtonGuard implements CanDeactivate<any> {
+export class BackButtonGuard  {
   constructor() { }
   canDeactivate(component: any) {
     // will prevent user from going back

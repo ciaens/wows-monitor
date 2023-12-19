@@ -1,9 +1,8 @@
-import { APP_BASE_HREF } from '@angular/common';
-import { Injectable, Inject, Optional } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
+import { API_URL, apiUrlKey, injectState } from '@stewie/framework';
 import { StrictHttpResponse } from '../strict-http-response';
 import { RequestBuilder, RequestOptions } from '../request-builder';
-import { API_URL } from '../api-url.token';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 import { Region } from '../enums';
@@ -12,147 +11,153 @@ import { CustomUserInfoResult, TokenAppModel } from '../models';
 @Injectable()
 export class IdentityApiService {
   
-  private rootUrl: string;
+  private apiUrl = injectState(API_URL, apiUrlKey);
+  private rootUrl = this.apiUrl ?? '';
 
-  constructor(@Optional() @Inject(APP_BASE_HREF) baseHref: string | undefined,
-              @Inject(API_URL) apiUrl: string, 
-              private http: HttpClient) {
-    this.rootUrl = apiUrl ?? baseHref ?? ''
-  }
+  constructor(private http: HttpClient) { }
 
-  static readonly LoginPath = '/identity/login/{region}';
+  static readonly WargamingConnectPath = '/identity/connect/wargaming/{region}';
 
-  login$Response(params: {
+  wargamingConnect$Response(params: {
     region: Region  
-    device_id: string  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<Blob>> {
+    deviceId: string  
+    opener?: string | null  
+    authorization?: string | null  
+  }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
-    const rb = new RequestBuilder(this.rootUrl, IdentityApiService.LoginPath, 'get');
+    const rb = new RequestBuilder(this.rootUrl, IdentityApiService.WargamingConnectPath, 'get');
     if (params) {
       rb.path('region', params['region'], {});
-      rb.query('device_id', params['device_id'], {});
+      rb.query('deviceId', params['deviceId'], {});
+      rb.query('opener', params['opener'], {});
+      rb.query('authorization', params['authorization'], {});
     }
 
     return this.http.request(rb.build({
-      responseType: 'blob',
-      accept: 'application/octet-stream',
+      responseType: 'json',
+      accept: 'application/json',
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       extraHeaders: options?.extraHeaders
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<Blob>;
+        return r as StrictHttpResponse<void>;
       })
     );
   }
 
-  login(params: {
+  wargamingConnect(params: {
     region: Region  
-    device_id: string  
-  }, options?: RequestOptions): Observable<Blob> {
+    deviceId: string  
+    opener?: string | null  
+    authorization?: string | null  
+  }, options?: RequestOptions): Observable<void> {
 
-    return this.login$Response(params, options).pipe(
-      map((r: StrictHttpResponse<Blob>) => r.body as Blob)
+    return this.wargamingConnect$Response(params, options).pipe(
+      map((r: StrictHttpResponse<void>) => r.body as void)
     );
   }
-  static readonly ConnectWithWargamingPath = '/identity/redirect/wargaming';
+  static readonly WargamingRedirectPath = '/identity/wargaming/redirect';
 
-  connectWithWargaming$Response(params: {
-    device_id: string  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<Blob>> {
+  wargamingRedirect$Response(params: {
+    deviceId: string  
+    opener?: string | null  
+  }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
-    const rb = new RequestBuilder(this.rootUrl, IdentityApiService.ConnectWithWargamingPath, 'get');
+    const rb = new RequestBuilder(this.rootUrl, IdentityApiService.WargamingRedirectPath, 'get');
     if (params) {
-      rb.query('device_id', params['device_id'], {});
+      rb.query('deviceId', params['deviceId'], {});
+      rb.query('opener', params['opener'], {});
     }
 
     return this.http.request(rb.build({
-      responseType: 'blob',
-      accept: 'application/octet-stream',
+      responseType: 'json',
+      accept: 'application/json',
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       extraHeaders: options?.extraHeaders
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<Blob>;
+        return r as StrictHttpResponse<void>;
       })
     );
   }
 
-  connectWithWargaming(params: {
-    device_id: string  
-  }, options?: RequestOptions): Observable<Blob> {
+  wargamingRedirect(params: {
+    deviceId: string  
+    opener?: string | null  
+  }, options?: RequestOptions): Observable<void> {
 
-    return this.connectWithWargaming$Response(params, options).pipe(
-      map((r: StrictHttpResponse<Blob>) => r.body as Blob)
+    return this.wargamingRedirect$Response(params, options).pipe(
+      map((r: StrictHttpResponse<void>) => r.body as void)
     );
   }
-  static readonly LoginPatreonPath = '/identity/external/login-patreon';
+  static readonly PatreonConnectPath = '/identity/patreon/connect';
 
-  loginPatreon$Response(params: {
-    returnUrl?: string  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<Blob>> {
+  patreonConnect$Response(params: {
+    authorization: string  
+  }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
-    const rb = new RequestBuilder(this.rootUrl, IdentityApiService.LoginPatreonPath, 'get');
+    const rb = new RequestBuilder(this.rootUrl, IdentityApiService.PatreonConnectPath, 'get');
     if (params) {
-      rb.query('returnUrl', params['returnUrl'], {});
+      rb.query('authorization', params['authorization'], {});
     }
 
     return this.http.request(rb.build({
-      responseType: 'blob',
-      accept: 'application/octet-stream',
+      responseType: 'json',
+      accept: 'application/json',
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       extraHeaders: options?.extraHeaders
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<Blob>;
+        return r as StrictHttpResponse<void>;
       })
     );
   }
 
-  loginPatreon(params: {
-    returnUrl?: string  
-  }, options?: RequestOptions): Observable<Blob> {
+  patreonConnect(params: {
+    authorization: string  
+  }, options?: RequestOptions): Observable<void> {
 
-    return this.loginPatreon$Response(params, options).pipe(
-      map((r: StrictHttpResponse<Blob>) => r.body as Blob)
+    return this.patreonConnect$Response(params, options).pipe(
+      map((r: StrictHttpResponse<void>) => r.body as void)
     );
   }
-  static readonly LoginWithPatreonPath = '/identity/external/patreon';
+  static readonly PatreonRedirectPath = '/identity/patreon/redirect';
 
-  loginWithPatreon$Response(params: {
-    returnUrl?: string  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<Blob>> {
+  patreonRedirect$Response(params: {
+    opener: string  
+  }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
-    const rb = new RequestBuilder(this.rootUrl, IdentityApiService.LoginWithPatreonPath, 'get');
+    const rb = new RequestBuilder(this.rootUrl, IdentityApiService.PatreonRedirectPath, 'get');
     if (params) {
-      rb.query('returnUrl', params['returnUrl'], {});
+      rb.query('opener', params['opener'], {});
     }
 
     return this.http.request(rb.build({
-      responseType: 'blob',
-      accept: 'application/octet-stream',
+      responseType: 'json',
+      accept: 'application/json',
       reportProgress: options?.reportProgress,
       withCredentials: options?.withCredentials,
       extraHeaders: options?.extraHeaders
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<Blob>;
+        return r as StrictHttpResponse<void>;
       })
     );
   }
 
-  loginWithPatreon(params: {
-    returnUrl?: string  
-  }, options?: RequestOptions): Observable<Blob> {
+  patreonRedirect(params: {
+    opener: string  
+  }, options?: RequestOptions): Observable<void> {
 
-    return this.loginWithPatreon$Response(params, options).pipe(
-      map((r: StrictHttpResponse<Blob>) => r.body as Blob)
+    return this.patreonRedirect$Response(params, options).pipe(
+      map((r: StrictHttpResponse<void>) => r.body as void)
     );
   }
   static readonly RefreshTokenPath = '/identity/refresh-token';
@@ -191,13 +196,13 @@ export class IdentityApiService {
       map((r: StrictHttpResponse<TokenAppModel>) => r.body as TokenAppModel)
     );
   }
-  static readonly LogoutPath = '/identity/logout';
+  static readonly LogoutDevicePath = '/identity/logout-device';
 
-  logout$Response(params: {
+  logoutDevice$Response(params: {
     deviceId: string  
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
-    const rb = new RequestBuilder(this.rootUrl, IdentityApiService.LogoutPath, 'get');
+    const rb = new RequestBuilder(this.rootUrl, IdentityApiService.LogoutDevicePath, 'get');
     if (params) {
       rb.query('deviceId', params['deviceId'], {});
     }
@@ -216,11 +221,11 @@ export class IdentityApiService {
     );
   }
 
-  logout(params: {
+  logoutDevice(params: {
     deviceId: string  
   }, options?: RequestOptions): Observable<void> {
 
-    return this.logout$Response(params, options).pipe(
+    return this.logoutDevice$Response(params, options).pipe(
       map((r: StrictHttpResponse<void>) => r.body as void)
     );
   }

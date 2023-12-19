@@ -12,8 +12,8 @@ export interface MatchListAppModel {
   region: Region;
   rankedSeason?: number | null;
   clanSeasonId?: number | null;
-  clanSeasonName: string;
+  clanSeasonName?: string | null;
   notEligable: boolean;
-  shipName: string;
+  shipName?: string | null;
 }
 

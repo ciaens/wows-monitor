@@ -1,7 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-import { ChangelogApiService, ClansApiService, ConfigApiService, DownloadsApiService, GameVersionApiService, IdentityApiService, MatchHistoryApiService, ProfileApiService, SignalRApiService, StatsApiService, WebConnectApiService } from './services';
-import { API_URL } from './api-url.token';
+import { ChangelogApiService, ClansApiService, ConfigApiService, GameVersionApiService, IdentityApiService, MatchHistoryApiService, ProfileApiService } from './services';
 import { ModuleWithProviders, NgModule } from '@angular/core';
 
 @NgModule({
@@ -14,23 +13,10 @@ import { ModuleWithProviders, NgModule } from '@angular/core';
     ChangelogApiService,
     ClansApiService,
     ConfigApiService,
-    DownloadsApiService,
     GameVersionApiService,
     IdentityApiService,
     MatchHistoryApiService,
     ProfileApiService,
-    SignalRApiService,
-    StatsApiService,
-    WebConnectApiService,
   ],
 })
-export class ApiModule {
-  static forRoot(apiUrl: string): ModuleWithProviders<ApiModule> {
-    return {
-      ngModule: ApiModule,
-      providers: [
-        { provide: API_URL, useValue: apiUrl }
-      ]
-    };
-  }
-}
+export class ApiModule { }

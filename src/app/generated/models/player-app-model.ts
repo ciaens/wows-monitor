@@ -20,6 +20,6 @@ export interface PlayerAppModel {
   soloOverallStats: StatsAppModel;
   soloShipStats: StatsAppModel;
   shipInfo: ShipAppModel;
-  account: PlayerAccountAppModel;
+  account?: PlayerAccountAppModel | null;
 }
 

@@ -1,30 +1,26 @@
-import { APP_BASE_HREF } from '@angular/common';
-import { Injectable, Inject, Optional } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
+import { API_URL, apiUrlKey, injectState } from '@stewie/framework';
 import { StrictHttpResponse } from '../strict-http-response';
 import { RequestBuilder, RequestOptions } from '../request-builder';
-import { API_URL } from '../api-url.token';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 import { MatchHistoryExportMode } from '../enums';
-import { MatchAppModel, MatchListAppModel, MatchListRequest, PagedResult, SelectItem } from '../models';
+import { MatchListRequest, ProblemDetails, SelectItem } from '../models';
 
 @Injectable()
 export class MatchHistoryApiService {
   
-  private rootUrl: string;
+  private apiUrl = injectState(API_URL, apiUrlKey);
+  private rootUrl = this.apiUrl ?? '';
 
-  constructor(@Optional() @Inject(APP_BASE_HREF) baseHref: string | undefined,
-              @Inject(API_URL) apiUrl: string, 
-              private http: HttpClient) {
-    this.rootUrl = apiUrl ?? baseHref ?? ''
-  }
+  constructor(private http: HttpClient) { }
 
-  static readonly ListPath = '/matchhistory/list';
+  static readonly ListPath = '/match-history/list';
 
   list$Response(params: {
     body: MatchListRequest  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<PagedResult<MatchListAppModel>>> {
+  }, options?: RequestOptions): Observable<StrictHttpResponse<ProblemDetails>> {
 
     const rb = new RequestBuilder(this.rootUrl, MatchHistoryApiService.ListPath, 'post');
     if (params) {
@@ -40,64 +36,30 @@ export class MatchHistoryApiService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<PagedResult<MatchListAppModel>>;
+        return r as StrictHttpResponse<ProblemDetails>;
       })
     );
   }
 
   list(params: {
     body: MatchListRequest  
-  }, options?: RequestOptions): Observable<PagedResult<MatchListAppModel>> {
+  }, options?: RequestOptions): Observable<ProblemDetails> {
 
     return this.list$Response(params, options).pipe(
-      map((r: StrictHttpResponse<PagedResult<MatchListAppModel>>) => r.body as PagedResult<MatchListAppModel>)
+      map((r: StrictHttpResponse<ProblemDetails>) => r.body as ProblemDetails)
     );
   }
-  static readonly ExportPath = '/matchhistory/export';
+  static readonly ExportPath = '/match-history/export';
 
   export$Response(params: {
     body: MatchListRequest  
     exportMode: MatchHistoryExportMode  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<Blob>> {
+  }, options?: RequestOptions): Observable<StrictHttpResponse<ProblemDetails>> {
 
     const rb = new RequestBuilder(this.rootUrl, MatchHistoryApiService.ExportPath, 'post');
     if (params) {
       rb.body(params['body'], 'application/json');
       rb.query('exportMode', params['exportMode'], {});
-    }
-
-    return this.http.request(rb.build({
-      responseType: 'blob',
-      accept: 'application/octet-stream',
-      reportProgress: options?.reportProgress,
-      withCredentials: options?.withCredentials,
-      extraHeaders: options?.extraHeaders
-    })).pipe(
-      filter((r: any) => r instanceof HttpResponse),
-      map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<Blob>;
-      })
-    );
-  }
-
-  export(params: {
-    body: MatchListRequest  
-    exportMode: MatchHistoryExportMode  
-  }, options?: RequestOptions): Observable<Blob> {
-
-    return this.export$Response(params, options).pipe(
-      map((r: StrictHttpResponse<Blob>) => r.body as Blob)
-    );
-  }
-  static readonly DetailPath = '/matchhistory/detail/{id}';
-
-  detail$Response(params: {
-    id: number  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<MatchAppModel>> {
-
-    const rb = new RequestBuilder(this.rootUrl, MatchHistoryApiService.DetailPath, 'post');
-    if (params) {
-      rb.path('id', params['id'], {});
     }
 
     return this.http.request(rb.build({
@@ -109,20 +71,21 @@ export class MatchHistoryApiService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<MatchAppModel>;
+        return r as StrictHttpResponse<ProblemDetails>;
       })
     );
   }
 
-  detail(params: {
-    id: number  
-  }, options?: RequestOptions): Observable<MatchAppModel> {
+  export(params: {
+    body: MatchListRequest  
+    exportMode: MatchHistoryExportMode  
+  }, options?: RequestOptions): Observable<ProblemDetails> {
 
-    return this.detail$Response(params, options).pipe(
-      map((r: StrictHttpResponse<MatchAppModel>) => r.body as MatchAppModel)
+    return this.export$Response(params, options).pipe(
+      map((r: StrictHttpResponse<ProblemDetails>) => r.body as ProblemDetails)
     );
   }
-  static readonly MapsPath = '/matchhistory/maps';
+  static readonly MapsPath = '/match-history/maps';
 
   maps$Response(params?: {
   }, options?: RequestOptions): Observable<StrictHttpResponse<SelectItem[]>> {
@@ -152,7 +115,7 @@ export class MatchHistoryApiService {
       map((r: StrictHttpResponse<SelectItem[]>) => r.body as SelectItem[])
     );
   }
-  static readonly ShipsPath = '/matchhistory/ships';
+  static readonly ShipsPath = '/match-history/ships';
 
   ships$Response(params?: {
   }, options?: RequestOptions): Observable<StrictHttpResponse<SelectItem[]>> {

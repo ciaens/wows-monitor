@@ -1,9 +1,9 @@
 export enum MatchGroup {
-  PVE = 'PVE',
-  PVP = 'PVP',
-  COOPERATIVE = 'COOPERATIVE',
-  RANKED = 'RANKED',
-  CLAN = 'CLAN',
-  BRAWL = 'BRAWL',
-  EVENT = 'EVENT',
+  Pve = 'Pve',
+  Pvp = 'Pvp',
+  Cooperative = 'Cooperative',
+  Ranked = 'Ranked',
+  Clan = 'Clan',
+  Brawl = 'Brawl',
+  Event = 'Event',
 }

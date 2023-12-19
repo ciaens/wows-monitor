@@ -13,9 +13,9 @@ export interface MatchAppModel {
   date: string;
   region: Region;
   rankedSeason?: number | null;
-  rankedSeasonName: string;
+  rankedSeasonName?: string | null;
   clanSeasonId?: number | null;
-  clanSeasonName: string;
+  clanSeasonName?: string | null;
   friendlyClan: ClanInfoAppModel;
   enemyClan: ClanInfoAppModel;
   friendlyTeam: TeamAverageAppModel;

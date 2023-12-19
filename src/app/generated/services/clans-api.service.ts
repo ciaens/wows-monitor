@@ -1,9 +1,8 @@
-import { APP_BASE_HREF } from '@angular/common';
-import { Injectable, Inject, Optional } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
+import { API_URL, apiUrlKey, injectState } from '@stewie/framework';
 import { StrictHttpResponse } from '../strict-http-response';
 import { RequestBuilder, RequestOptions } from '../request-builder';
-import { API_URL } from '../api-url.token';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 import { ClanInfoAppModel, ClanSeasonAppModel, CWClanSearchAppModel, CWMatchAppModel, HistoryListRequest, PagedResult } from '../models';
@@ -11,13 +10,10 @@ import { ClanInfoAppModel, ClanSeasonAppModel, CWClanSearchAppModel, CWMatchAppM
 @Injectable()
 export class ClansApiService {
   
-  private rootUrl: string;
+  private apiUrl = injectState(API_URL, apiUrlKey);
+  private rootUrl = this.apiUrl ?? '';
 
-  constructor(@Optional() @Inject(APP_BASE_HREF) baseHref: string | undefined,
-              @Inject(API_URL) apiUrl: string, 
-              private http: HttpClient) {
-    this.rootUrl = apiUrl ?? baseHref ?? ''
-  }
+  constructor(private http: HttpClient) { }
 
   static readonly AutocompletePath = '/clans/autocomplete';
 
@@ -52,7 +48,7 @@ export class ClansApiService {
       map((r: StrictHttpResponse<CWClanSearchAppModel[]>) => r.body as CWClanSearchAppModel[])
     );
   }
-  static readonly ResolveIdsPath = '/clans/resolveIds';
+  static readonly ResolveIdsPath = '/clans/resolve-ids';
 
   resolveIds$Response(params: {
     ids: string  
@@ -122,7 +118,7 @@ export class ClansApiService {
     seasonId?: number | null  
   }, options?: RequestOptions): Observable<StrictHttpResponse<ClanInfoAppModel>> {
 
-    const rb = new RequestBuilder(this.rootUrl, ClansApiService.DetailPath, 'post');
+    const rb = new RequestBuilder(this.rootUrl, ClansApiService.DetailPath, 'get');
     if (params) {
       rb.path('id', params['id'], {});
       rb.query('seasonId', params['seasonId'], {});

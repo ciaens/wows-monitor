@@ -7,7 +7,7 @@ import { getEnumValueLabel } from '@stewie/framework';
 export class RegionPipe implements PipeTransform {
 
   transform(value: Region | undefined | null): string {
-    return value != undefined ? getEnumValueLabel(value, () => Region) : ''
+    return value != undefined ? getEnumValueLabel(value, () => Region, 'enums.', false) : ''
   }
 }
 
