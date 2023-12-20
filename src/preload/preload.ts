@@ -1,15 +1,26 @@
-import { contextBridge, ipcRenderer } from 'electron';
+import { contextBridge, ipcRenderer, type OpenDialogOptions, type OpenDialogReturnValue } from 'electron';
 import { type ProgressInfo, type UpdateDownloadedEvent } from 'electron-updater';
 import { type WindowState } from '../main/window-state-manager';
+import { type CurrentWindowState } from './models/current-window-state';
+import { LogEvent } from './models/log-event';
+import { type ScreenshotArgs } from './models/screenshot-args';
 
 const electronApi = {
   actions: {
     setPosition: (state: WindowState) => ipcRenderer.send('setPosition', state),
     checkForUpdate: () => ipcRenderer.send('checkForUpdate'),
-    quitAndInstall: () => ipcRenderer.send('quitAndInstall')
+    quitAndInstall: () => ipcRenderer.send('quitAndInstall'),
+    takeScreenshot: (args: ScreenshotArgs) => ipcRenderer.send('takeScreenshot', args),
+    minimizeWindow: () => ipcRenderer.send('minimizeWindow'),
+    maximizeWindow: () => ipcRenderer.send('maximizeWindow'),
+    restoreWindow: () => ipcRenderer.send('restoreWindow'),
+    closeWindow: () => ipcRenderer.send('closeWindow'),
+    log: (logEvent: LogEvent) => ipcRenderer.send('log', logEvent)
   },
   functions: {
-    getTranslation: (lang: string) => ipcRenderer.invoke('getTranslation', lang) as Promise<Object>
+    getTranslation: (lang: string) => ipcRenderer.invoke('getTranslation', lang) as Promise<Object>,
+    getWindowState: () => ipcRenderer.invoke('getWindowState') as Promise<CurrentWindowState>,
+    openFileDialog: (options: OpenDialogOptions) => ipcRenderer.invoke('openFileDialog', options) as Promise<OpenDialogReturnValue>
   },
   events: {
     updateNotAvailable: (listener: () => void) => ipcRenderer.on('updateNotAvailable', () => listener()),
@@ -17,7 +28,14 @@ const electronApi = {
     updateAvailable: (listener: () => void) => ipcRenderer.on('updateAvailable', () => listener()),
     updateError: (listener: (error: Error) => void) => ipcRenderer.on('updateError', (_, error) => listener(error)),
     downloadProgress: (listener: (progress: ProgressInfo) => void) => ipcRenderer.on('downloadProgress', (_, progress) => listener(progress)),
-    updateDownloaded: (listener: (event: UpdateDownloadedEvent) => void) => ipcRenderer.on('updateDownloaded', (_, event) => listener(event))
+    updateDownloaded: (listener: (event: UpdateDownloadedEvent) => void) => ipcRenderer.on('updateDownloaded', (_, event) => listener(event)),
+    windowShowed: (listener: () => void) => ipcRenderer.on('windowShowed', () => listener()),
+    windowMaximized: (listener: () => void) => ipcRenderer.on('windowMaximized', () => listener()),
+    windowUnmaximized: (listener: () => void) => ipcRenderer.on('windowUnmaximized', () => listener()),
+    windowMinimized: (listener: () => void) => ipcRenderer.on('windowMinimized', () => listener()),
+    windowRestored: (listener: () => void) => ipcRenderer.on('windowRestored', () => listener()),
+    windowResized: (listener: () => void) => ipcRenderer.on('windowResized', () => listener()),
+    windowMoved: (listener: () => void) => ipcRenderer.on('windowMoved', () => listener()),
   }
 };
 

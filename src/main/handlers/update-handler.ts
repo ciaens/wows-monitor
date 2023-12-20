@@ -8,58 +8,52 @@ const logger = mainLogger.child({
   logger: 'UpdateHandler'
 });
 
-export class UpdateHandler {
+export async function handleUpdates(windowManager: WindowManager, apiProxy: ElectronApiProxy) {
+  autoUpdater.autoDownload = false;
+  autoUpdater.autoInstallOnAppQuit = false;
 
-  constructor(private windowManager: WindowManager,
-              private apiProxy: ElectronApiProxy) {
-    autoUpdater.autoDownload = false;
-    autoUpdater.autoInstallOnAppQuit = false;
-  }
+  const config = await windowManager.getConfig();
+  autoUpdater.channel = config.monitorConfig?.allowBeta ? 'beta' : 'latest';
 
-  async initialize() {
-    const config = await this.windowManager.getConfig();
-    autoUpdater.channel = config.monitorConfig?.allowBeta ? 'beta' : 'latest';
+  const isPortable = process.env.PORTABLE_EXECUTABLE_DIR != null;
+  logger.debug('Portable app detected');
 
-    const isPortable = process.env.PORTABLE_EXECUTABLE_DIR != null;
-    logger.debug('Portable app detected');
+  apiProxy.actions.checkForUpdate$.subscribe(() => {
+    logger.trace('checkForUpdate called');
+    if (isDevelopment || isPortable) {
+      apiProxy.sendEvent('updateNotAvailable');
+    } else {
+      autoUpdater.checkForUpdates();
+    }
+  });
 
-    this.apiProxy.actions.checkForUpdate$.subscribe(() => {
-      logger.trace('checkForUpdate called');
-      if (isDevelopment || isPortable) {
-        this.apiProxy.sendEvent('updateNotAvailable');
-      } else {
-        autoUpdater.checkForUpdates();
-      }
-    });
+  apiProxy.actions.quitAndInstall$.subscribe(() => {
+    logger.trace('quitAndInstall called');
+    autoUpdater.downloadUpdate();
+  });
 
-    this.apiProxy.actions.quitAndInstall$.subscribe(() => {
-      logger.trace('quitAndInstall called');
-      autoUpdater.downloadUpdate();
-    });
+  autoUpdater.on('checking-for-update', () => {
+    apiProxy.sendEvent('checkingForUpdate');
+  });
 
-    autoUpdater.on('checking-for-update', () => {
-      this.apiProxy.sendEvent('checkingForUpdate');
-    });
+  autoUpdater.on('update-available', (info) => {
+    apiProxy.sendEvent('updateAvailable');
+  });
 
-    autoUpdater.on('update-available', (info) => {
-      this.apiProxy.sendEvent('updateAvailable');
-    });
+  autoUpdater.on('update-not-available', (info) => {
+    apiProxy.sendEvent('updateNotAvailable');
+  });
 
-    autoUpdater.on('update-not-available', (info) => {
-      this.apiProxy.sendEvent('updateNotAvailable');
-    });
+  autoUpdater.on('error', (err) => {
+    apiProxy.sendEvent('updateError', err);
+  });
 
-    autoUpdater.on('error', (err) => {
-      this.apiProxy.sendEvent('updateError', err);
-    });
+  autoUpdater.on('download-progress', (progress) => {
+    apiProxy.sendEvent('downloadProgress', progress);
+  });
 
-    autoUpdater.on('download-progress', (progress) => {
-      this.apiProxy.sendEvent('downloadProgress', progress);
-    });
-
-    autoUpdater.on('update-downloaded', (info) => {
-      this.apiProxy.sendEvent('updateDownloaded', info);
-      autoUpdater.quitAndInstall();
-    });
-  }
+  autoUpdater.on('update-downloaded', (info) => {
+    apiProxy.sendEvent('updateDownloaded', info);
+    autoUpdater.quitAndInstall();
+  });
 }

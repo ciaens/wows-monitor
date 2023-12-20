@@ -1,4 +1,5 @@
-import { app, BrowserWindow, type HandlerDetails, Menu, Tray, type WebContents } from 'electron';
+import { app, BrowserWindow, type HandlerDetails, ipcMain, Menu, Tray, type WebContents } from 'electron';
+import { Observable, OperatorFunction, Subject, takeUntil } from 'rxjs';
 import { type AppConfig } from '../renderer/app/generated/models/app-config';
 import { isDevelopment, isWindows } from './consts';
 import { ElectronApiProxy } from './electron-api-proxy';
@@ -98,6 +99,29 @@ export class WindowManager {
     this.window.webContents.on('did-create-window', (childWindow) => childWindow.removeMenu());
     this.window.webContents.setWindowOpenHandler(windowOpenHandler);
 
+    proxy.handleFunction('getWindowState', async () => {
+      return {
+        maximizable: this.window.maximizable,
+        isMaximized: this.window.isMaximized(),
+        minimizable: this.window.minimizable,
+        closable: this.window.closable
+      }
+    });
+
+    proxy.actions.minimizeWindow$.subscribe(() => this.window.minimize());
+    proxy.actions.maximizeWindow$.subscribe(() => this.window.minimize());
+    proxy.actions.restoreWindow$.subscribe(() => this.window.minimize());
+    proxy.actions.closeWindow$.subscribe(() => this.window.minimize());
+
+    this.window
+      .on('show', () => proxy.sendEvent('windowShowed'))
+      .on('maximize', () => proxy.sendEvent('windowMaximized'))
+      .on('unmaximize', () => proxy.sendEvent('windowUnmaximized'))
+      .on('minimize', () => proxy.sendEvent('windowMinimized'))
+      .on('restore', () => proxy.sendEvent('windowRestored'))
+      .on('resized', () => proxy.sendEvent('windowResized'))
+      .on('move', () => proxy.sendEvent('windowMoved'));
+
     proxy.actions.setPosition$.subscribe(([state]) => {
       if (this.window.isMaximized())
         return;
@@ -118,7 +142,10 @@ export class WindowManager {
     this.window.on('closed', () => {
       this.tray?.destroy();
       this.tray = undefined;
+      this.mainWindow = undefined;
     });
+
+    app.on('window-all-closed', () => app.quit());
   }
 
   private async closeApp() {

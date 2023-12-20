@@ -1,6 +1,9 @@
 import { app } from 'electron';
+import { handleFileSystem } from './handlers/file-system-handler';
+import { handleLogging } from './handlers/logging-handler';
+import { handleScreenshots } from './handlers/screenshots-handler';
 import { handleTranslations } from './handlers/translation-handler';
-import paths from './paths';
+import { handleUpdates } from './handlers/update-handler';
 import mainLogger from './setup-logging';
 import { WindowManager } from './window-manager';
 
@@ -30,6 +33,11 @@ async function bootstrapInternal() {
   const windowManager = new WindowManager();
   const apiProxy = await windowManager.createWindow();
 
-  await handleTranslations(paths.i18n, ['en'], apiProxy);
+  handleLogging(apiProxy);
+  await handleUpdates(windowManager, apiProxy);
+  await handleTranslations(['en'], apiProxy);
+  handleScreenshots(windowManager, apiProxy);
+  handleFileSystem(windowManager, apiProxy);
+
   await windowManager.openWindow();
 }
