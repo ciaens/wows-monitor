@@ -13,7 +13,7 @@ export class AppWrapperComponent {
   protected showReset = false;
 
   constructor() {
-
+    this.appInit.initialized();
 
     // if (environment.desktop) {
     //   this.updateService.$updateAvailable.pipe(takeUntilDestroyed(), skip(1)).subscribe(available => this.handleUpdate(available));

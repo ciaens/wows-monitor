@@ -1,15 +1,15 @@
 {
   "extraMetadata": {
-    "name": "WoWs Monitor"
+    "name": "wows-monitor"
   },
-  "productName": "WoWs Monitor",
+  "productName": "wows-monitor",
   "appId": "com.wows-monitor.app",
   "buildDependenciesFromSource": true,
-  "electronVersion": "26.0.0",
+  "electronVersion": "26.6.2",
   "copyright": "Copyright © 2024 WoWs Monitor",
   "directories": {
     "app": "release/app",
-    "buildResources": "assets",
+//    "buildResources": "assets",
     "output": "release/build"
   },
   "files": [
@@ -20,7 +20,7 @@
   "asar": false,
   "asarUnpack": "**\\*.{node,dll}",
   "extraResources": [
-    "./assets/**"
+
   ],
   "generateUpdatesFilesForAllChannels": true,
   "win": {
@@ -28,7 +28,7 @@
     "publisherName": [
       "stewie"
     ],
-    "icon": "dist/desktop/assets/icons",
+    "icon": "assets/icons",
     "target": [
       {
         "target": "nsis-web",
@@ -49,19 +49,19 @@
   "portable": {
     "artifactName": "wows-monitor-${version}.${ext}",
     "useZip": true
-  },
-  "nsisWeb": {
-    "artifactName": "wows-monitor-setup-${version}.${ext}"
-  },
-  "linux": {
-    "executableName": "wows-monitor",
-    "artifactName": "wows-monitor-setup-${version}.${ext}",
-    "category": "Utility.Monitor",
-    "icon": "dist/desktop/assets/icons",
-    "target": [
-      "deb",
-      "pacman",
-      "flatpak"
-    ]
   }
+//  "nsisWeb": {
+//    "artifactName": "wows-monitor-setup-${version}.${ext}"
+//  },
+//  "linux": {
+//    "executableName": "wows-monitor",
+//    "artifactName": "wows-monitor-setup-${version}.${ext}",
+//    "category": "Utility.Monitor",
+//    "icon": "dist/desktop/assets/icons",
+//    "target": [
+//      "deb",
+//      "pacman",
+//      "flatpak"
+//    ]
+//  }
 }

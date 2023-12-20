@@ -1,9 +1,12 @@
 import { Component } from '@angular/core';
+import { isDesktopEnvironment } from '../../functions';
 
 @Component({
   templateUrl: './main.component.html'
 })
 export class MainComponent {
+
+  isDesktop = isDesktopEnvironment();
 
   // constructor(
   //   private translateService: TranslateService,

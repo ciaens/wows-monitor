@@ -13,7 +13,7 @@
     "allowJs": true,
   },
   "files": [
-    "webpack.config.main.prod.ts",
-    "webpack.config.preload.dev.ts"
+    "webpack/webpack.config.prod.ts",
+    "webpack/webpack.config.preload.dev.ts",
   ]
 }

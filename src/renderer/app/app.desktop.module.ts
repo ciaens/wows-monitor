@@ -1,4 +1,7 @@
 import { NgModule } from '@angular/core';
+import { ElectronApiService } from '@services/desktop/electron-api.service';
+import { ElectronTranslateLoader } from '@services/desktop/electron-translate.loader';
+import { DefaultTranslateModule } from '@stewie/framework';
 import { AppWrapperComponent } from './app.component';
 import { AppModule } from './app.module';
 
@@ -25,9 +28,17 @@ import { AppModule } from './app.module';
 @NgModule({
   declarations: [],
   imports: [
-    AppModule
+    AppModule,
+    DefaultTranslateModule.forRoot({
+      useDefaultLang: true,
+      defaultLanguage: 'en',
+      loader: ElectronTranslateLoader
+    })
   ],
-  bootstrap: [AppWrapperComponent]
+  bootstrap: [AppWrapperComponent],
+  providers: [
+    ElectronApiService
+  ]
 })
 export class AppDesktopModule {
 }

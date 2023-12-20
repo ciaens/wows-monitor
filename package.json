@@ -2,10 +2,15 @@
   "packageManager": "npm",
   "main": "./src/main/entry.ts",
   "scripts": {
-    "start:main": "cross-env NODE_ENV=development electronmon -r ts-node/register/transpile-only .",
-
+    "electron:start:main": "cross-env NODE_ENV=development electronmon -r ts-node/register/transpile-only .",
+    "electron:start:preload": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack --config ./webpack/webpack.config.preload.dev.ts",
+    "electron:build:main": "cross-env NODE_ENV=production TS_NODE_TRANSPILE_ONLY=true webpack --config ./webpack/webpack.config.prod.ts",
+    "serve": "ng serve",
+    "watch:desktop": "ng run app:browser:desktop-dev --watch",
     "watch:web": "ng run app:browser:web-dev --watch",
-    "watch:server": "ng run app:server:development --watch"
+    "watch:server": "ng run app:server:development --watch",
+    "build:renderer": "ng run app:browser:desktop-prod",
+    "package:onlybuild": "electron-builder build --publish never"
   },
   "scriptss": {
     "postinstall": "electron-builder install-app-deps",
@@ -44,6 +49,7 @@
     "electron-updater": "^6.1.7"
   },
   "devDependencies": {
+    "tsconfig-paths-webpack-plugin": "^4.1.0",
     "@angular-devkit/build-angular": "16.2.10",
     "@angular-devkit/schematics": "^16.2.10",
     "@angular/animations": "16.2.12",
@@ -74,19 +80,19 @@
     "@ngx-loading-bar/router": "~6.0.2",
     "@ngx-translate/core": "^15.0.0",
     "@ngx-translate/http-loader": "^8.0.0",
-    "@stewie/electron": "^0.0.3",
-    "@stewie/framework": "^16.0.14",
-    "@stewie/framework-server": "^16.0.14",
+    "@stewie/framework": "^16.0.15",
+    "@stewie/framework-server": "^16.0.15",
     "@stewieoo/ngx-translate-extract": "~8.0.0",
     "@types/device-uuid": "^1.0.3",
-    "@types/node": "~18.11.18",
+    "@types/node": "~18.11.19",
     "@types/showdown": "^2.0.6",
-    "@zxing/ngx-scanner": "~3.8.0",
+    "@zxing/ngx-scanner": "^16.1.0",
+    "cross-env": "^7.0.3",
     "device-uuid": "^1.0.4",
     "electron": "26.6.2",
     "electron-builder": "^24.9.1",
     "electronmon": "^2.0.2",
-    "fast-xml-parser": "4.0.8",
+    "fast-xml-parser": "4.3.2",
     "file-saver": "^2.0.5",
     "node-machine-id": "^1.1.12",
     "normalize.css": "^8.0.1",
@@ -95,11 +101,12 @@
     "primeng": "16.9.2-lts",
     "rxjs": "^7.8.1",
     "showdown": "^2.1.0",
+    "ts-loader": "^9.5.1",
     "ts-node": "8.2.0",
     "tslib": "^2.6.2",
     "typescript": "~4.9.5",
     "uuid": "^8.3.2",
-    "webpack": "^5.89.0",
+    "webpack": "5.88.2",
     "webpack-cli": "^5.1.4",
     "zone.js": "~0.13.3"
   }

@@ -38,6 +38,11 @@
               "src/renderer/manifest.json",
               {
                 "glob": "**/*",
+                "input": "assets/icons",
+                "output": "./icons"
+              },
+              {
+                "glob": "**/*",
                 "input": "./node_modules/@stewie/framework/assets/i18n",
                 "output": "./i18n/"
               }
@@ -55,6 +60,8 @@
           },
           "configurations": {
             "desktop-dev": {
+              "baseHref": "/",
+              "outputPath": "dist/desktop",
               "buildOptimizer": false,
               "optimization": false,
               "vendorChunk": true,
@@ -62,17 +69,20 @@
               "sourceMap": true,
               "namedChunks": true
             },
-            "desktop-prod": {},
+            "desktop-prod": {
+              "baseHref": "/",
+              "outputPath": "release/app/dist/renderer"
+            },
             "web-dev": {
               "main": "src/renderer/main.web.ts",
               "tsConfig": "src/renderer/tsconfig.web.json",
+              "outputPath": "dist/browser",
               "buildOptimizer": false,
               "optimization": false,
               "vendorChunk": true,
               "extractLicenses": false,
               "sourceMap": true,
-              "namedChunks": true,
-              "outputPath": "dist/browser"
+              "namedChunks": true
             },
             "web-prod": {
               "outputPath": "dist/browser"
@@ -83,10 +93,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "desktop-dev": {
-              "browserTarget": "app:build:desktop-dev"
+              "browserTarget": "app:browser:desktop-dev"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "desktop-dev"
         },
         "server": {
           "builder": "@angular-devkit/build-angular:server",

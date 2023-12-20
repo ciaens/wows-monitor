@@ -6,9 +6,9 @@
     "types": []
   },
   "files": [
-    "src/renderer/main.desktop.ts"
+    "main.desktop.ts"
   ],
   "include": [
-    "src/renderer/**/*.d.ts"
+    "**/*.d.ts"
   ]
 }
