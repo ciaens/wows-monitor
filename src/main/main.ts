@@ -1,36 +1,35 @@
-import { app, BrowserWindow } from 'electron';
-import * as path from 'path';
-import { ElectronApiProxy } from './electron-api-proxy';
-import { isDevelopment } from './functions';
-import { handleTranslations } from './handlers/translation.handler';
+import { app } from 'electron';
+import { handleTranslations } from './handlers/translation-handler';
 import paths from './paths';
+import mainLogger from './setup-logging';
+import { WindowManager } from './window-manager';
 
-function createWindow(){
-  return new BrowserWindow({
-    show: false,
-    width: 1024,
-    height: 728,
-    // icon: getAssetPath('icon.png'),
-    webPreferences: {
-      preload: path.join(__dirname, paths.preloadJs)
-    },
-  });
+const logger = mainLogger.child({
+  logger: 'bootstrap'
+});
+
+app.commandLine.appendSwitch('lang', 'en-US');
+app.setAppUserModelId('com.wows-monitor.app');
+
+export async function bootstrap() {
+  try {
+    app.whenReady()
+      .then(() => bootstrapInternal())
+      .catch(error => {
+        logger.error(error, 'Error during app ready handler');
+      });
+
+  } catch (error) {
+    logger.error(error, 'Error during app bootstrapping');
+    app.exit();
+  }
+
 }
 
-async function openWindow(window: BrowserWindow){
-  await window.loadURL(paths.html);
-  window.show();
+async function bootstrapInternal() {
+  const windowManager = new WindowManager();
+  const apiProxy = await windowManager.createWindow();
 
-  if(isDevelopment())
-    window.webContents.openDevTools();
-}
-
-export function bootstrap() {
-  app.on('ready', async () => {
-    const mainWindow = createWindow();
-    const api = new ElectronApiProxy(mainWindow);
-
-    await handleTranslations(path.join(__dirname, paths.i18n), ['en'], api)
-    await openWindow(mainWindow);
-  });
+  await handleTranslations(paths.i18n, ['en'], apiProxy);
+  await windowManager.openWindow();
 }

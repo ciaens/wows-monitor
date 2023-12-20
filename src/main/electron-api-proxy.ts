@@ -3,7 +3,7 @@ import { Observable, share } from 'rxjs';
 import type {
   ElectronApi,
   EventChannels,
-  // EventParams,
+  EventParams,
   ActionChannels,
   ActionParams,
   FunctionChannels,
@@ -20,10 +20,13 @@ function createActionObservable(channel: ActionChannels) {
 export class ElectronApiProxy {
 
   actions = {
-
+    setPosition$: createActionObservable('setPosition'),
+    checkForUpdate$: createActionObservable('checkForUpdate'),
+    quitAndInstall$: createActionObservable('quitAndInstall'),
   }
 
   constructor(private window: BrowserWindow) {
+
   }
 
   handleFunction<TChannel extends FunctionChannels>(channel: TChannel, listener: ElectronApi['functions'][TChannel]) {
@@ -31,7 +34,7 @@ export class ElectronApiProxy {
     ipcMain.handle(channel, (event, ...args) => listener(...args));
   }
 
-  // sendEvent<TChannel extends EventChannels>(channel: TChannel, ...args: EventParams<TChannel>) {
-  //   this.window.webContents.send(channel, ...args);
-  // }
+  sendEvent<TChannel extends EventChannels>(channel: TChannel, ...args: EventParams<TChannel>) {
+    this.window.webContents.send(channel, ...args);
+  }
 }

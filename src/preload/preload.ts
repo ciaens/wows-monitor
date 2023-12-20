@@ -1,17 +1,23 @@
 import { contextBridge, ipcRenderer } from 'electron';
+import { type ProgressInfo, type UpdateDownloadedEvent } from 'electron-updater';
+import { type WindowState } from '../main/window-state-manager';
 
 const electronApi = {
   actions: {
-    // send: (test: string) => ipcRenderer.send('send', test),
-    // send2: (test: string, num: number) => ipcRenderer.send('send', test)
+    setPosition: (state: WindowState) => ipcRenderer.send('setPosition', state),
+    checkForUpdate: () => ipcRenderer.send('checkForUpdate'),
+    quitAndInstall: () => ipcRenderer.send('quitAndInstall')
   },
   functions: {
-    getTranslation: (lang: string) => ipcRenderer.invoke('getTranslation', lang) as Promise<Object>,
-    // anotherMethod: (id: number, name: string) => ipcRenderer.invoke('anotherMethod', id, name) as Promise<number>,
+    getTranslation: (lang: string) => ipcRenderer.invoke('getTranslation', lang) as Promise<Object>
   },
   events: {
-    // fromMain: (listener: (v: string) => void) => ipcRenderer.on('fromMain', (e, v) => listener(v)),
-    // fromMain2: (listener: (v: string, n: number) => void) => ipcRenderer.on('fromMain2', (e, v, n) => listener(v, n))
+    updateNotAvailable: (listener: () => void) => ipcRenderer.on('updateNotAvailable', () => listener()),
+    checkingForUpdate: (listener: () => void) => ipcRenderer.on('checkingForUpdate', () => listener()),
+    updateAvailable: (listener: () => void) => ipcRenderer.on('updateAvailable', () => listener()),
+    updateError: (listener: (error: Error) => void) => ipcRenderer.on('updateError', (_, error) => listener(error)),
+    downloadProgress: (listener: (progress: ProgressInfo) => void) => ipcRenderer.on('downloadProgress', (_, progress) => listener(progress)),
+    updateDownloaded: (listener: (event: UpdateDownloadedEvent) => void) => ipcRenderer.on('updateDownloaded', (_, event) => listener(event))
   }
 };
 
@@ -22,6 +28,6 @@ export type ActionChannels = keyof ElectronApi['actions'];
 export type FunctionChannels = keyof ElectronApi['functions'];
 export type EventChannels = keyof ElectronApi['events'];
 export type ActionParams<T extends ActionChannels> = Parameters<ElectronApi['actions'][T]>;
-// export type EventParams<T extends EventChannels> = Parameters<Parameters<ElectronApi['events'][T]>[0]>;
+export type EventParams<T extends EventChannels> = Parameters<Parameters<ElectronApi['events'][T]>[0]>;
 export type FunctionParams<T extends FunctionChannels> = Parameters<ElectronApi['functions'][T]>;
 export type FunctionReturnTypes<T extends FunctionChannels> = ReturnType<ElectronApi['functions'][T]>;
