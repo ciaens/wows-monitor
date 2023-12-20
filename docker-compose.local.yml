@@ -10,6 +10,7 @@ services:
       target: debug
     volumes:
       - ./dist:/app
+      - ./configuration:/app/configuration
     environment:
       - NODE_ENVIRONMENT=Development
     ports:

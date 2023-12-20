@@ -39,7 +39,7 @@
               {
                 "glob": "**/*",
                 "input": "assets/icons",
-                "output": "./icons"
+                "output": "./assets/icons"
               },
               {
                 "glob": "**/*",
@@ -48,7 +48,7 @@
               }
             ],
             "styles": [
-              "src/renderer/styles.scss"
+              "src/renderer/styles/styles.scss"
             ],
             "allowedCommonJsDependencies": [
               "showdown",
@@ -67,7 +67,13 @@
               "vendorChunk": true,
               "extractLicenses": false,
               "sourceMap": true,
-              "namedChunks": true
+              "namedChunks": true,
+              "fileReplacements": [
+                {
+                  "replace": "configuration/appsettings.json",
+                  "with": "configuration/appsettings.development.json"
+                }
+              ]
             },
             "desktop-prod": {
               "baseHref": "/",
