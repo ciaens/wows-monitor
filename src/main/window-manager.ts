@@ -1,10 +1,10 @@
-import { app, BrowserWindow, type HandlerDetails, ipcMain, Menu, Tray, type WebContents } from 'electron';
-import { Observable, OperatorFunction, Subject, takeUntil } from 'rxjs';
+import { app, BrowserWindow, type HandlerDetails, Menu, Tray, type WebContents } from 'electron';
+import { Subject } from 'rxjs';
 import { type AppConfig } from '../renderer/app/generated/models/app-config';
 import { isDevelopment, isWindows } from './consts';
 import { ElectronApiProxy } from './electron-api-proxy';
+import mainLogger from './logging/setup-logging';
 import paths from './paths';
-import mainLogger from './setup-logging';
 import { WindowStateManager } from './window-state-manager';
 
 const logger = mainLogger.child({
@@ -17,12 +17,17 @@ export class WindowManager {
   private tray?: Tray;
   private stateManager = new WindowStateManager();
   private isQuitting = false;
+  private windowOpenedSubject = new Subject<any>();
 
   get window(): BrowserWindow {
     if (!this.mainWindow)
       throw new Error('Window has not been created');
 
     return this.mainWindow;
+  }
+
+  get windowOpened$() {
+    return this.windowOpenedSubject.asObservable();
   }
 
   async createWindow(): Promise<ElectronApiProxy> {
@@ -40,7 +45,9 @@ export class WindowManager {
       frame: !isWindows,
       icon: iconPath,
       webPreferences: {
-        preload: paths.preloadJs
+        preload: paths.preloadJs,
+        contextIsolation: true,
+        allowRunningInsecureContent: false
       }
     });
 
@@ -65,6 +72,8 @@ export class WindowManager {
   async openWindow() {
     await this.window.loadURL(paths.html);
     this.window.show();
+
+    this.windowOpenedSubject.next(null);
 
     if (isDevelopment)
       this.window.webContents.openDevTools();
@@ -105,7 +114,7 @@ export class WindowManager {
         isMaximized: this.window.isMaximized(),
         minimizable: this.window.minimizable,
         closable: this.window.closable
-      }
+      };
     });
 
     proxy.actions.minimizeWindow$.subscribe(() => this.window.minimize());

@@ -1,6 +1,6 @@
 import { LogLevel } from 'bunyan';
 import { ElectronApiProxy } from '../electron-api-proxy';
-import mainLogger from '../setup-logging';
+import mainLogger from '../logging/setup-logging';
 
 const logger = mainLogger.child({ logger: 'Renderer' });
 
@@ -9,6 +9,8 @@ export function handleLogging(apiProxy: ElectronApiProxy) {
     const logMethod = getLogMethod(logEvent.level);
     logMethod({ ...logEvent.params, err: logEvent.error, source: logEvent.source }, logEvent.message);
   });
+
+  logger.child({ logger: 'LoggingHandler' }).trace('Setup done');
 }
 
 function getLogMethod(logLevel: LogLevel): (obj: Object, ...params: any[]) => void {

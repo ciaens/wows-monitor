@@ -2,7 +2,7 @@ import { BrowserWindow, clipboard } from 'electron';
 import { writeFile } from 'fs/promises';
 import { type ScreenshotArgs } from '../../preload/models/screenshot-args';
 import { ElectronApiProxy } from '../electron-api-proxy';
-import mainLogger from '../setup-logging';
+import mainLogger from '../logging/setup-logging';
 import { WindowManager } from '../window-manager';
 
 const logger = mainLogger.child({
@@ -13,6 +13,8 @@ export function handleScreenshots(windowManager: WindowManager, apiProxy: Electr
   apiProxy.actions.takeScreenshot$.subscribe(async ([args]) => {
     await takeScreenshot(windowManager.window, args);
   });
+
+  logger.trace('Setup done');
 }
 
 async function takeScreenshot(window: BrowserWindow, args: ScreenshotArgs) {

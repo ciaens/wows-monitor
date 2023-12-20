@@ -4,7 +4,7 @@ import { handleLogging } from './handlers/logging-handler';
 import { handleScreenshots } from './handlers/screenshots-handler';
 import { handleTranslations } from './handlers/translation-handler';
 import { handleUpdates } from './handlers/update-handler';
-import mainLogger from './setup-logging';
+import mainLogger from './logging/setup-logging';
 import { WindowManager } from './window-manager';
 
 const logger = mainLogger.child({
@@ -34,6 +34,7 @@ async function bootstrapInternal() {
   const apiProxy = await windowManager.createWindow();
 
   handleLogging(apiProxy);
+
   await handleUpdates(windowManager, apiProxy);
   await handleTranslations(['en'], apiProxy);
   handleScreenshots(windowManager, apiProxy);

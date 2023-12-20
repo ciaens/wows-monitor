@@ -2,7 +2,6 @@ import { type BrowserWindow, ipcMain } from 'electron';
 import { Observable, share, Subject, takeUntil } from 'rxjs';
 import type { ActionChannels, ActionParams, ElectronApi, EventChannels, EventParams, FunctionChannels } from '../preload/preload';
 
-
 export class ElectronApiProxy {
 
   private windowClosed$ = new Subject();

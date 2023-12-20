@@ -1,7 +1,8 @@
 import { app, BrowserWindow, screen } from 'electron';
 import { join } from 'path';
+import {existsSync} from 'fs';
 import { readJson, writeJson } from './helper-functions/file-helpers';
-import mainLogger from './setup-logging';
+import mainLogger from './logging/setup-logging';
 
 const logger = mainLogger.child({
   logger: 'WindowStateManager'
@@ -33,19 +34,26 @@ export class WindowStateManager {
   async initialize() {
     this.path = join(app.getPath('userData'), 'windowstate.json');
     try {
-      this.state = await readJson<WindowState>(this.path);
-      logger.debug({ state: this.state }, 'Loading window state');
+
+      if(existsSync(this.path))
+      {
+        this.state = await readJson<WindowState>(this.path);
+        logger.debug({ state: this.state }, 'Loaded window state from file');
+        return;
+      }
     } catch (error) {
-      logger.debug(error, 'Error when reading window state');
-      const display = screen.getPrimaryDisplay();
-      this.state = {
-        x: display.bounds.x,
-        y: display.bounds.y,
-        width: display.bounds.width,
-        height: display.bounds.height,
-        maximized: true
-      };
+      logger.warn(error, 'Error when reading window state');
     }
+
+    const display = screen.getPrimaryDisplay();
+    this.state = {
+      x: display.bounds.x,
+      y: display.bounds.y,
+      width: display.bounds.width,
+      height: display.bounds.height,
+      maximized: true
+    };
+    logger.debug({ state: this.state }, 'Loaded window state from display defaults');
   }
 
   async saveState(window: BrowserWindow, isWindows: boolean) {

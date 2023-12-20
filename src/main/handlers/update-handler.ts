@@ -1,7 +1,7 @@
 import { autoUpdater } from 'electron-updater';
-import { isDevelopment } from '../consts';
+import { isDevelopment, isPortable } from '../consts';
 import { ElectronApiProxy } from '../electron-api-proxy';
-import mainLogger from '../setup-logging';
+import mainLogger from '../logging/setup-logging';
 import { WindowManager } from '../window-manager';
 
 const logger = mainLogger.child({
@@ -11,12 +11,23 @@ const logger = mainLogger.child({
 export async function handleUpdates(windowManager: WindowManager, apiProxy: ElectronApiProxy) {
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = false;
+  autoUpdater.channel = 'latest';
 
-  const config = await windowManager.getConfig();
-  autoUpdater.channel = config.monitorConfig?.allowBeta ? 'beta' : 'latest';
+  if(!isPortable) {
+    windowManager.windowOpened$.subscribe(async () => {
+      try {
+        const config = await windowManager.getConfig();
+        autoUpdater.channel = config?.monitorConfig?.allowBeta ? 'beta' : 'latest';
+      } catch (error) {
+        logger.warn(error, 'Error when setting update channel');
+      }
+    });
+  } else {
+    logger.debug('Portable app detected');
+  }
 
-  const isPortable = process.env.PORTABLE_EXECUTABLE_DIR != null;
-  logger.debug('Portable app detected');
+
+
 
   apiProxy.actions.checkForUpdate$.subscribe(() => {
     logger.trace('checkForUpdate called');
@@ -56,4 +67,6 @@ export async function handleUpdates(windowManager: WindowManager, apiProxy: Elec
     apiProxy.sendEvent('updateDownloaded', info);
     autoUpdater.quitAndInstall();
   });
+
+  logger.trace('Setup done');
 }
