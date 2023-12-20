@@ -1,0 +1,53 @@
+import { Component, inject } from '@angular/core';
+import { AppInitService } from '@stewie/framework';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app-wrapper.component.html'
+})
+export class AppWrapperComponent {
+
+  protected appInit = inject(AppInitService);
+
+  protected isUpdating = false;
+  protected showReset = false;
+
+  constructor() {
+
+
+    // if (environment.desktop) {
+    //   this.updateService.$updateAvailable.pipe(takeUntilDestroyed(), skip(1)).subscribe(available => this.handleUpdate(available));
+    //   this.updateService.checkForUpdate();
+    // } else {
+    //   this.appInit.initialized();
+    // }
+    //
+    // interval(10000).pipe(takeUntilDestroyed(), take(1)).subscribe(() => {
+    //   this.showReset = true;
+    // });
+  }
+
+  // private handleUpdate(available?: boolean | null) {
+  //   if (available) {
+  //     this.ngZone.run(() => {
+  //       this.isUpdating = true;
+  //     });
+  //     setTimeout(() => this.updateService.quitAndInstall(), 2000);
+  //   } else {
+  //     this.ngZone.run(() => {
+  //       this.appInit.initialized();
+  //     });
+  //   }
+  // }
+  //
+  // async resetAndRestart() {
+  //   await this.settingsService.reset();
+  //   await this.electronService.ipcRenderer.invoke('restart');
+  // }
+}
+
+@Component({
+  templateUrl: './app.component.html'
+})
+export class AppComponent {
+}

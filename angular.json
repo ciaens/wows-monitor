@@ -5,152 +5,95 @@
   "projects": {
     "app": {
       "root": "",
-      "sourceRoot": "src",
+      "sourceRoot": "src/renderer",
       "projectType": "application",
       "prefix": "app",
       "schematics": {
         "@schematics/angular:component": {
-          "style": "sass"
+          "style": "sass",
+          "inlineStyle": false,
+          "inlineTemplate": false,
+          "skipTests": true,
+          "changeDetection": "OnPush"
+        },
+        "@schematics/angular:application": {
+          "strict": true
         }
       },
       "architect": {
-        "build": {
-          "builder": "@angular-builders/custom-webpack:browser",
+        "browser": {
+          "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/desktop",
-            "index": "src/index.html",
-            "main": "src/main.ts",
-            "polyfills": "src/polyfills.ts",
-            "tsConfig": "tsconfig.app.json",
-            "optimization": false,
-            "outputHashing": "none",
-            "sourceMap": true,
-            "namedChunks": true,
-            "extractLicenses": true,
-            "vendorChunk": false,
-            "buildOptimizer": false,
+            "baseHref": "./",
+            "outputPath": "release/app/dist/renderer",
+            "index": "src/renderer/index.html",
+            "main": "src/renderer/main.desktop.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "src/renderer/tsconfig.desktop.json",
             "assets": [
-              "src/assets",
-              "src/manifest.json",
+              "src/renderer/assets",
+              "src/renderer/i18n",
+              "src/renderer/manifest.json",
               {
                 "glob": "**/*",
                 "input": "./node_modules/@stewie/framework/assets/i18n",
-                "output": "./assets/i18n"
+                "output": "./i18n/"
               }
             ],
             "styles": [
-                "src/styles.scss"
+              "src/renderer/styles.scss"
             ],
             "allowedCommonJsDependencies": [
-              "node-machine-id",
-              "fast-xml-parser",
-              "path",
-              "showndown",
-              "rxjs",
-              "rxjs/operators",
+              "showdown",
               "@fortawesome/free-solid-svg-icons"
             ],
             "scripts": [
               "node_modules/file-saver/dist/FileSaver.js"
-            ],
-            "customWebpackConfig": {
-              "path": "./angular.webpack.js"
-            }
+            ]
           },
           "configurations": {
-            "dev": {
-              "baseHref": "./",
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.desktop.ts"
-                }
-              ]
+            "desktop-dev": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
             },
-            "dev-web": {
-              "outputPath": "dist/browser",
-              "tsConfig": "tsconfig.browser.json",
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.browser.ts"
-                },
-                {
-                  "replace": "src/main.ts",
-                  "with": "src/main.browser.ts"
-                }
-              ]
+            "desktop-prod": {},
+            "web-dev": {
+              "main": "src/renderer/main.web.ts",
+              "tsConfig": "src/renderer/tsconfig.web.json",
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true,
+              "outputPath": "dist/browser"
             },
-            "web": {
-              "outputPath": "dist/app-browser",
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.browser.prod.ts"
-                },
-                {
-                  "replace": "src/main.ts",
-                  "with": "src/main.browser.ts"
-                }
-              ],
-              "optimization": true,
-              "outputHashing": "all",
-              "sourceMap": false,
-              "namedChunks": false,
-              "extractLicenses": true,
-              "vendorChunk": false,
-              "buildOptimizer": true,
-              "baseHref": "/",
-              "serviceWorker": true
-            },
-            "production": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.desktop.prod.ts"
-                }
-              ],
-              "optimization": true,
-              "outputHashing": "all",
-              "sourceMap": false,
-              "namedChunks": false,
-              "extractLicenses": true,
-              "vendorChunk": false,
-              "buildOptimizer": true,
-              "baseHref": "./"
-            }
-          },
-          "defaultConfiguration": ""
-        },
-        "serve": {
-          "builder": "@angular-builders/custom-webpack:dev-server",
-          "options": {
-            "browserTarget": "app:build-browser:build",
-            "port": 4200
-          },
-          "configurations": {
-            "dev": {
-              "browserTarget": "app:build:dev"
-            },
-            "dev-web": {
-              "browserTarget": "app:build:dev-web",
-              "port": 4201
-            },
-            "web": {
-              "browserTarget": "app:build:web"
-            },
-            "production": {
-              "browserTarget": "app:build:production"
+            "web-prod": {
+              "outputPath": "dist/browser"
             }
           }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "desktop-dev": {
+              "browserTarget": "app:build:desktop-dev"
+            }
+          },
+          "defaultConfiguration": "development"
         },
         "server": {
           "builder": "@angular-devkit/build-angular:server",
           "options": {
             "outputPath": "dist/server",
-            "main": "server.ts",
-            "tsConfig": "tsconfig.server.json",
-            "inlineStyleLanguage": "scss"
+            "main": "src/server/server.ts",
+            "tsConfig": "src/server/tsconfig.json"
           },
           "configurations": {
             "production": {

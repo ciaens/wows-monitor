@@ -1,38 +1,32 @@
 {
-  "productName": "wows-monitor",
+  "extraMetadata": {
+    "name": "WoWs Monitor"
+  },
+  "productName": "WoWs Monitor",
+  "appId": "com.wows-monitor.app",
+  "buildDependenciesFromSource": true,
+  "electronVersion": "26.0.0",
+  "copyright": "Copyright © 2024 WoWs Monitor",
   "directories": {
-    "output": "release"
+    "app": "release/app",
+    "buildResources": "assets",
+    "output": "release/build"
   },
   "files": [
-    "**/*",
-    "!**/*.ts",
-    "!*.map",
-    "!package.json",
-    "!package-lock.json",
-    "!pnpm-lock.json"
+    "dist",
+    "node_modules",
+    "package.json"
   ],
+  "asar": false,
+  "asarUnpack": "**\\*.{node,dll}",
   "extraResources": [
-    {
-      "from": "dist/desktop",
-      "to": "dist/desktop",
-      "filter": [
-        "**/*"
-      ]
-    },
-    {
-      "from": "favicon-tray.ico",
-      "to": ""
-    },
-    {
-      "from": "favicon-tray.png",
-      "to": ""
-    }
+    "./assets/**"
   ],
   "generateUpdatesFilesForAllChannels": true,
   "win": {
     "verifyUpdateCodeSignature": false,
     "publisherName": [
-      "Benjamin Heilmann"
+      "stewie"
     ],
     "icon": "dist/desktop/assets/icons",
     "target": [
