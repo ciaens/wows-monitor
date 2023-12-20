@@ -1,24 +1,23 @@
-import { Directive, OnInit, TemplateRef, ViewContainerRef, Inject } from '@angular/core';
-import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
+import { Directive, inject, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
+import { IS_WINDOWS } from '../../tokens';
 
 @Directive({
-  selector: '[isWindows]'
+  selector: '[isWindows]',
+  standalone: true
 })
 export class IsWindowsDirective implements OnInit {
 
-  constructor(
-    private templateRef: TemplateRef<any>,
-    private viewContainer: ViewContainerRef,
-    @Inject(ElectronServiceToken) private electronService: ElectronService
-  ) { }
+  private templateRef = inject(TemplateRef<any>);
+  private viewContainerRef = inject(ViewContainerRef);
+  private isWindows = inject(IS_WINDOWS);
 
   ngOnInit() {
-    if (this.electronService.isWindows()) {
-      if (this.viewContainer.length === 0) {
-        this.viewContainer.createEmbeddedView(this.templateRef);
+    if (this.isWindows) {
+      if (this.viewContainerRef.length === 0) {
+        this.viewContainerRef.createEmbeddedView(this.templateRef);
       }
     } else {
-      this.viewContainer.clear();
+      this.viewContainerRef.clear();
     }
   }
 }

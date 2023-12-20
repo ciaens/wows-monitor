@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer, type OpenDialogOptions, type OpenDialogReturnValue } from 'electron';
-import { type ProgressInfo, type UpdateDownloadedEvent } from 'electron-updater';
+import { type ProgressInfo, type UpdateDownloadedEvent, type UpdateInfo } from 'electron-updater';
 import { type WindowState } from '../main/window-state-manager';
 import { type CurrentWindowState } from './models/current-window-state';
 import { LogEvent } from './models/log-event';
@@ -18,14 +18,15 @@ const electronApi = {
     log: (logEvent: LogEvent) => ipcRenderer.send('log', logEvent)
   },
   functions: {
+    isWindows: () => ipcRenderer.invoke('isWindows') as Promise<boolean>,
     getTranslation: (lang: string) => ipcRenderer.invoke('getTranslation', lang) as Promise<Object>,
     getWindowState: () => ipcRenderer.invoke('getWindowState') as Promise<CurrentWindowState>,
     openFileDialog: (options: OpenDialogOptions) => ipcRenderer.invoke('openFileDialog', options) as Promise<OpenDialogReturnValue>
   },
   events: {
-    updateNotAvailable: (listener: () => void) => ipcRenderer.on('updateNotAvailable', () => listener()),
+    updateNotAvailable: (listener: (info?: UpdateInfo | null) => void) => ipcRenderer.on('updateNotAvailable', (_, info) => listener(info)),
     checkingForUpdate: (listener: () => void) => ipcRenderer.on('checkingForUpdate', () => listener()),
-    updateAvailable: (listener: () => void) => ipcRenderer.on('updateAvailable', () => listener()),
+    updateAvailable: (listener: (info: UpdateInfo) => void) => ipcRenderer.on('updateAvailable', (_, info) => listener(info)),
     updateError: (listener: (error: Error) => void) => ipcRenderer.on('updateError', (_, error) => listener(error)),
     downloadProgress: (listener: (progress: ProgressInfo) => void) => ipcRenderer.on('downloadProgress', (_, progress) => listener(progress)),
     updateDownloaded: (listener: (event: UpdateDownloadedEvent) => void) => ipcRenderer.on('updateDownloaded', (_, event) => listener(event)),

@@ -5,9 +5,10 @@ import mainLogger from '../logging/setup-logging';
 const logger = mainLogger.child({ logger: 'Renderer' });
 
 export function handleLogging(apiProxy: ElectronApiProxy) {
-  apiProxy.actions.log$.subscribe(([logEvent]) => {
+
+  apiProxy.actions.log$.subscribe(logEvent => {
     const logMethod = getLogMethod(logEvent.level);
-    logMethod({ ...logEvent.params, err: logEvent.error, source: logEvent.source }, logEvent.message);
+    logMethod({ ...logEvent.params, err: logEvent.error, source: logEvent.source }, ...logEvent.message);
   });
 
   logger.child({ logger: 'LoggingHandler' }).trace('Setup done');
@@ -16,18 +17,18 @@ export function handleLogging(apiProxy: ElectronApiProxy) {
 function getLogMethod(logLevel: LogLevel): (obj: Object, ...params: any[]) => void {
   switch (logLevel) {
     case 'trace':
-      return logger.trace;
+      return logger.trace.bind(logger);
     case 'debug':
-      return logger.debug;
+      return logger.debug.bind(logger);
     case 'info':
-      return logger.info;
+      return logger.info.bind(logger);
     case 'warn':
-      return logger.warn;
+      return logger.warn.bind(logger);
     case 'error':
-      return logger.error;
+      return logger.error.bind(logger);
     case 'fatal':
-      return logger.fatal;
+      return logger.fatal.bind(logger);
     default:
-      return logger.fatal;
+      return logger.fatal.bind(logger);
   }
 }

@@ -32,7 +32,7 @@ export async function handleUpdates(windowManager: WindowManager, apiProxy: Elec
   apiProxy.actions.checkForUpdate$.subscribe(() => {
     logger.trace('checkForUpdate called');
     if (isDevelopment || isPortable) {
-      apiProxy.sendEvent('updateNotAvailable');
+      apiProxy.sendEvent('updateNotAvailable', null);
     } else {
       autoUpdater.checkForUpdates();
     }
@@ -48,11 +48,11 @@ export async function handleUpdates(windowManager: WindowManager, apiProxy: Elec
   });
 
   autoUpdater.on('update-available', (info) => {
-    apiProxy.sendEvent('updateAvailable');
+    apiProxy.sendEvent('updateAvailable', info);
   });
 
   autoUpdater.on('update-not-available', (info) => {
-    apiProxy.sendEvent('updateNotAvailable');
+    apiProxy.sendEvent('updateNotAvailable', info);
   });
 
   autoUpdater.on('error', (err) => {

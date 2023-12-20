@@ -1,4 +1,5 @@
 import { app } from 'electron';
+import { isWindows } from './consts';
 import { handleFileSystem } from './handlers/file-system-handler';
 import { handleLogging } from './handlers/logging-handler';
 import { handleScreenshots } from './handlers/screenshots-handler';
@@ -32,6 +33,8 @@ export async function bootstrap() {
 async function bootstrapInternal() {
   const windowManager = new WindowManager();
   const apiProxy = await windowManager.createWindow();
+
+  apiProxy.handleFunction('isWindows', async () => isWindows);
 
   handleLogging(apiProxy);
 

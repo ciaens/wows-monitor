@@ -1,10 +1,9 @@
 import { HttpClientModule } from '@angular/common/http';
-import { Inject, Injectable, NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ConnectComponent } from '@components/connect/connect.component';
 import { ApiModule } from '@generated/api.module';
-import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
 import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
 import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
 import { AppInitService, CoreModule, DefaultTranslateMetaLoader, TranslateMetaModule } from '@stewie/framework';
@@ -12,13 +11,6 @@ import { ProgressBarModule } from 'primeng/progressbar';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent, AppWrapperComponent } from './app.component';
 import { provideLoadingBarConfiguration, translateMetaSettings } from './app.module.extensions';
-
-
-@Injectable()
-export class LoggerServiceDepHolder {
-  constructor(@Inject(LoggerServiceToken) public loggerService: LoggerService) {
-  }
-}
 
 @NgModule({
   declarations: [

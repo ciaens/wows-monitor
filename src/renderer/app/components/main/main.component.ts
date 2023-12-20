@@ -1,12 +1,19 @@
-import { Component } from '@angular/core';
-import { isDesktopEnvironment } from '../../functions';
+import { Component, inject } from '@angular/core';
+import { injectLogger } from '@services/interfaces/logger';
+import { IS_DESKTOP } from '../../tokens';
 
 @Component({
   templateUrl: './main.component.html'
 })
 export class MainComponent {
 
-  isDesktop = isDesktopEnvironment();
+  isDesktop = inject(IS_DESKTOP);
+
+
+  constructor() {
+    const logger = injectLogger('test');
+    logger.error({ myProp: 'asd' }, 'Test');
+  }
 
   // constructor(
   //   private translateService: TranslateService,

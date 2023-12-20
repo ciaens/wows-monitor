@@ -1,13 +1,15 @@
-import { Inject, Injectable } from '@angular/core';
+import { inject, Inject, Injectable } from '@angular/core';
 import { WebConnectApiService } from '@generated/services/web-connect-api.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
 import { AUTH_SERVICE } from '@stewie/framework';
 import { firstValueFrom, Subject } from 'rxjs';
-import { isDesktopEnvironment } from '../functions';
+import { IS_DESKTOP } from '../tokens';
 
 @Injectable()
 export class GatewayTokenService {
+
+  private isDesktop = inject(IS_DESKTOP);
 
   private _tokenChanged$ = new Subject<string>();
   tokenChanged$ = this._tokenChanged$.asObservable();
@@ -24,9 +26,7 @@ export class GatewayTokenService {
     await this.settings.waitForInitialized();
     let token = this.settings.form.signalRToken.value;
 
-    const isDesktop = isDesktopEnvironment();
-
-    if (!token || (isDesktop && this.authService.isAuthenticated) || (!isDesktop && this.authService.isAuthenticated && !token)) {
+    if (!token || (this.isDesktop && this.authService.isAuthenticated) || (!this.isDesktop && this.authService.isAuthenticated && !token)) {
       token = await firstValueFrom(this.webConnect.token());
       if (this.settings.form.signalRToken.value != token) {
         this.settings.form.signalRToken.setValue(token);

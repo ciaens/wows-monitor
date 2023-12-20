@@ -5,5 +5,5 @@ export interface LogEvent {
   source: string,
   error?: Error,
   message: any[],
-  params: any
+  params?: any | null
 }

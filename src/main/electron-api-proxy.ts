@@ -1,6 +1,11 @@
 import { type BrowserWindow, ipcMain } from 'electron';
-import { Observable, share, Subject, takeUntil } from 'rxjs';
+import { Observable, OperatorFunction, share, Subject, takeUntil } from 'rxjs';
+import { map } from 'rxjs/operators';
 import type { ActionChannels, ActionParams, ElectronApi, EventChannels, EventParams, FunctionChannels } from '../preload/preload';
+
+function flatten<T extends any[], X extends T[0]>(): OperatorFunction<T, X> {
+  return (source$: Observable<T>) => source$.pipe(map(([input]) => input as X));
+}
 
 export class ElectronApiProxy {
 
@@ -35,6 +40,6 @@ export class ElectronApiProxy {
     return new Observable<ActionParams<TChannel>>(
       subscriber => {
         ipcMain.on(channel, (_, ...args) => subscriber.next(args as ActionParams<TChannel>));
-      }).pipe(share({ resetOnError: true }), takeUntil(this.windowClosed$));
+      }).pipe(flatten(), share({ resetOnError: true }), takeUntil(this.windowClosed$));
   }
 }

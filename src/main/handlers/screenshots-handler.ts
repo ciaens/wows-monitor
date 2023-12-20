@@ -10,7 +10,7 @@ const logger = mainLogger.child({
 });
 
 export function handleScreenshots(windowManager: WindowManager, apiProxy: ElectronApiProxy) {
-  apiProxy.actions.takeScreenshot$.subscribe(async ([args]) => {
+  apiProxy.actions.takeScreenshot$.subscribe(async args => {
     await takeScreenshot(windowManager.window, args);
   });
 

@@ -1,73 +1,69 @@
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { staticValues } from '@environments/static-values';
+import { Component, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { faWindowClose, faWindowMaximize, faWindowMinimize, faWindowRestore } from '@fortawesome/free-solid-svg-icons';
-import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
-import { Subject } from 'rxjs';
+import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
+import { firstValueFrom, from, merge, Observable, switchMap } from 'rxjs';
+import { debounceTime, shareReplay, startWith } from 'rxjs/operators';
+import { type CurrentWindowState } from '../../../../../preload/models/current-window-state';
 
-declare type WindowState = {
-  maximizable: boolean;
-  isMaximized: boolean;
-  minimizable: boolean;
-  closable: boolean;
-}
 
 @Component({
   selector: 'app-titlebar',
   templateUrl: './titlebar.component.html'
 })
-export class TitlebarComponent implements OnInit {
+export class TitlebarComponent {
 
-  closeIcon = faWindowClose;
-  maximizeIcon = faWindowMaximize;
-  restoreIcon = faWindowRestore;
-  minimizeIcon = faWindowMinimize;
+  protected closeIcon = faWindowClose;
+  protected maximizeIcon = faWindowMaximize;
+  protected restoreIcon = faWindowRestore;
+  protected minimizeIcon = faWindowMinimize;
+  protected windowState$: Observable<CurrentWindowState>;
 
-  title = staticValues.applicationName;
+  private electronApi = inject(ELECTRON_API);
 
-  constructor(@Inject(ElectronServiceToken) private electronService: ElectronService) {
-
+  constructor() {
+    this.windowState$ = merge(
+      this.electronApi.events.windowShowed,
+      this.electronApi.events.windowShowed,
+      this.electronApi.events.windowMaximized,
+      this.electronApi.events.windowUnmaximized,
+      this.electronApi.events.windowMinimized,
+      this.electronApi.events.windowRestored,
+      this.electronApi.events.windowResized,
+      this.electronApi.events.windowMoved,
+    ).pipe(
+      startWith(null),
+      switchMap(() => from(this.electronApi.invoke('getWindowState'))),
+      takeUntilDestroyed(),
+      debounceTime(10),
+      shareReplay(1)
+    );
   }
 
-  private checkState = new Subject();
-  public windowState: WindowState;
-
-  ngOnInit() {
-    this.electronService.ipcRenderer
-      .on('win-show', () => this.checkState.next(true))
-      .on('win-maximize', () => this.checkState.next(true))
-      .on('win-unmaximize', () => this.checkState.next(true))
-      .on('win-minimize', () => this.checkState.next(true))
-      .on('win-restore', () => this.checkState.next(true))
-      .on('win-resized', () => this.checkState.next(true))
-      .on('win-move', () => this.checkState.next(true));
-
-    this.checkState
-      //.pipe(debounceTime(10))
-      .subscribe(() => this.resolveState());
-    this.checkState.next(true);
-  }
-
-  private async resolveState() {
-    this.windowState = await this.electronService.ipcRenderer.invoke('get-win-state');
+  private async getState() {
+    return await firstValueFrom(this.windowState$);
   }
 
   async minimize() {
-    if (this.windowState.minimizable) {
-      await this.electronService.ipcRenderer.invoke('minimize-win');
+    const state = await this.getState();
+    if (state.minimizable) {
+      this.electronApi.actions.minimizeWindow();
     }
   }
 
   async maximize() {
-    if (this.windowState.maximizable && !this.windowState.isMaximized) {
-      await this.electronService.ipcRenderer.invoke('maximize-win');
+    const state = await this.getState();
+    if (state.maximizable && !state.isMaximized) {
+      this.electronApi.actions.maximizeWindow();
     } else {
-      await this.electronService.ipcRenderer.invoke('restore-win');
+      this.electronApi.actions.restoreWindow();
     }
   }
 
   async close() {
-    if (this.windowState.closable) {
-      await this.electronService.ipcRenderer.invoke('close-win');
+    const state = await this.getState();
+    if (state.closable) {
+      this.electronApi.actions.closeWindow();
     }
   }
 }

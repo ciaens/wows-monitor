@@ -1,10 +1,6 @@
-<main>
-  {{ 'appTitle' | translate }} {{isDesktop}}
-</main>
-
-<!--<ng-container *isDesktop>-->
-<!--  <app-titlebar *isWindows></app-titlebar>-->
-<!--</ng-container>-->
+<ng-container *isDesktop>
+  <app-titlebar *isWindows></app-titlebar>
+</ng-container>
 
 <!--<app-topbar class="flex align-items-center justify-content-between p-2"></app-topbar>-->
 

@@ -1,16 +1,16 @@
 <div class="app-titlebar-draggable flex align-items-center justify-content-between">
   <div class="flex flex-row align-items-center">
     <img class="titlebar-icon ml-2 mr-2" src="assets/icons/favicon-light.ico" >
-    <span class="titlebar-title mr-4"> {{title}}</span>
+    <span class="titlebar-title mr-4"> {{ 'appTitle' | translate }}</span>
   </div>
-  <div class="icon-wrapper">
+  <div class="icon-wrapper" *ngIf="windowState$ | async as windowState">
     <div class="title-icon" (click)="minimize()">
       <fa-icon [icon]="minimizeIcon"></fa-icon>
     </div>
 
     <div class="title-icon" (click)="maximize()">
-      <fa-icon *ngIf="windowState?.maximizable && !windowState?.isMaximized" [icon]="maximizeIcon"></fa-icon>
-      <fa-icon *ngIf="windowState?.isMaximized" [icon]="restoreIcon"></fa-icon>
+      <fa-icon *ngIf="windowState.maximizable && !windowState.isMaximized" [icon]="maximizeIcon"></fa-icon>
+      <fa-icon *ngIf="windowState.isMaximized" [icon]="restoreIcon"></fa-icon>
     </div>
 
     <div class="title-icon close" (click)="close()">

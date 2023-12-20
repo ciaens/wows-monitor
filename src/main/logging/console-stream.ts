@@ -40,16 +40,20 @@ export class ConsoleStream {
 
 
   write(data1: any) {
-    const { name, hostname, pid, logger, level, err, msg, time, v, ...params } = data1;
+    const { name, hostname, pid, logger, level, err, msg, time, v, source, ...params } = data1;
 
     const writer = ColorWriters[level];
     const levelStr = LevelNameMapping[level] + ':';
     const levelSpacer = ''.padStart(levelStr.length, ' ') + '\t';
 
+    let loggerName = logger ?? name;
+    if(source){
+      loggerName += ` (${source})`;
+    }
 
     process.stdout.write(writer(levelStr));
     process.stdout.write('\t');
-    process.stdout.write(logger ?? name);
+    process.stdout.write(loggerName);
     process.stdout.write(' - ');
     process.stdout.write(parseMsg(msg, params));
     process.stdout.write('\n');

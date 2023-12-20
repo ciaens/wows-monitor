@@ -29,63 +29,43 @@ import { SanitizeHtmlPipe } from './pipes/sanitize-html.pipe';
 import { WowsKarmaPipe } from './pipes/wows-karma.pipe';
 import { WowsNumbersPipe } from './pipes/wows-numbers.pipe';
 
+export function declarations() {
+  return [
+    IsDesktopDirective,
+    IsBrowserDirective,
+    IsWindowsDirective,
+    ShowMenuEntryDirective,
+    ExternalLinkDirective,
+    ShowOnScrollDirective,
+    JoinPipe,
+    MatchGroupPipe,
+    SanitizeCssPipe,
+    SanitizeHtmlPipe,
+    RegionPipe,
+    ReplaceWhitespacePipe,
+    RomanPipe,
+    WowsNumbersPipe,
+    WowsKarmaPipe,
+    AddPlusPipe,
+    ResolveClansPipe,
+    Primetime2RegionPipe,
+    ShowdownComponent,
+    FilePickerComponent,
+    DeviceNamePipe,
+    MatchGroupEqualsPipe,
+    AppDatePipe
+  ]
+}
+
 @NgModule({
-  declarations: [
-    IsDesktopDirective,
-    IsBrowserDirective,
-    IsWindowsDirective,
-    ShowMenuEntryDirective,
-    ExternalLinkDirective,
-    ShowOnScrollDirective,
-    JoinPipe,
-    MatchGroupPipe,
-    SanitizeCssPipe,
-    SanitizeHtmlPipe,
-    RegionPipe,
-    ReplaceWhitespacePipe,
-    RomanPipe,
-    WowsNumbersPipe,
-    WowsKarmaPipe,
-    AddPlusPipe,
-    ResolveClansPipe,
-    Primetime2RegionPipe,
-    ShowdownComponent,
-    FilePickerComponent,
-    DeviceNamePipe,
-    MatchGroupEqualsPipe,
-    AppDatePipe
-  ],
-  exports: [
-    IsDesktopDirective,
-    IsBrowserDirective,
-    IsWindowsDirective,
-    ShowMenuEntryDirective,
-    ExternalLinkDirective,
-    ShowOnScrollDirective,
-    JoinPipe,
-    MatchGroupPipe,
-    SanitizeCssPipe,
-    SanitizeHtmlPipe,
-    RegionPipe,
-    ReplaceWhitespacePipe,
-    RomanPipe,
-    WowsNumbersPipe,
-    WowsKarmaPipe,
-    AddPlusPipe,
-    ResolveClansPipe,
-    Primetime2RegionPipe,
-    ShowdownComponent,
-    FilePickerComponent,
-    DeviceNamePipe,
-    MatchGroupEqualsPipe,
-    AppDatePipe
-  ],
+  // declarations: [...declarations()],
+  // exports: [...declarations()],
   imports: [
-    PipesModule,
-    ReactiveFormsModule,
-    InputTextModule,
-    ButtonModule,
-    CommonModule
+    // CommonModule,
+    // PipesModule,
+    // ReactiveFormsModule,
+    // InputTextModule,
+    // ButtonModule,
   ],
   providers: []
 })

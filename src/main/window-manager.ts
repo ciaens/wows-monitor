@@ -118,9 +118,9 @@ export class WindowManager {
     });
 
     proxy.actions.minimizeWindow$.subscribe(() => this.window.minimize());
-    proxy.actions.maximizeWindow$.subscribe(() => this.window.minimize());
-    proxy.actions.restoreWindow$.subscribe(() => this.window.minimize());
-    proxy.actions.closeWindow$.subscribe(() => this.window.minimize());
+    proxy.actions.maximizeWindow$.subscribe(() => this.window.maximize());
+    proxy.actions.restoreWindow$.subscribe(() => this.window.restore());
+    proxy.actions.closeWindow$.subscribe(() => this.window.close());
 
     this.window
       .on('show', () => proxy.sendEvent('windowShowed'))
@@ -131,7 +131,7 @@ export class WindowManager {
       .on('resized', () => proxy.sendEvent('windowResized'))
       .on('move', () => proxy.sendEvent('windowMoved'));
 
-    proxy.actions.setPosition$.subscribe(([state]) => {
+    proxy.actions.setPosition$.subscribe((state) => {
       if (this.window.isMaximized())
         return;
 
