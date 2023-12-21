@@ -28,10 +28,10 @@
       <div id="matchInfoWrapper" class="iconWrapper">
         <span style="display: inline-block">
           <span>{{ matchInfo.matchGroup | matchGroup | translate }}</span>
-          @if(matchInfo.matchGroup | matchGroupEquals:'CLAN') {
+          @if(matchInfo.matchGroup === MatchGroup.Clan) {
             <span>&nbsp;({{ 'monitor.season' | translate }} {{ matchInfo.clanSeasonId }})</span>
           }
-          @if(matchInfo.matchGroup | matchGroupEquals:'RANKED') {
+          @if(matchInfo.matchGroup === MatchGroup.Ranked) {
             <span>&nbsp;({{ 'monitor.season' | translate }} {{ matchInfo.rankedSeason }})</span>
           }
           <span>,&nbsp;{{ matchInfo.map.name }}</span>

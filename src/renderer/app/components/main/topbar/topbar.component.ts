@@ -22,6 +22,8 @@ export function isMatchGroup(infoGroup: MatchGroup, check: MatchGroup) {
 })
 export class TopbarComponent {
 
+  protected readonly MatchGroup = MatchGroup;
+
   menuIcon = faBars;
   expandIcon = faExpand;
   compressIcon = faCompress;

@@ -1,15 +1,14 @@
-import { AsyncPipe, CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { EnumPipesModule } from '@generated/enum-pipes.module';
 import { LoadingBarModule } from '@ngx-loading-bar/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
 import { IsWindowsDirective } from '@shared/directives/is-windows.directive';
 import { ShowMenuEntryDirective } from '@shared/directives/show-menu-entry.directive';
-import { MatchGroupEqualsPipe } from '@shared/pipes/match-group-equals.pipe';
-import { MatchGroupPipe } from '@shared/pipes/match-group.pipe';
 import { DirectivesModule, PipesModule } from '@stewie/framework';
 import { BlockUIModule } from 'primeng/blockui';
 import { ButtonModule } from 'primeng/button';
@@ -56,8 +55,6 @@ import { TopbarComponent } from './topbar/topbar.component';
     SidebarModule,
     TooltipModule,
     DirectivesModule,
-    MatchGroupPipe,
-    MatchGroupEqualsPipe,
     AsyncPipe,
     ShowMenuEntryDirective,
     ButtonModule,
@@ -65,7 +62,8 @@ import { TopbarComponent } from './topbar/topbar.component';
     MenuModule,
     InputSwitchModule,
     ReactiveFormsModule,
-    InputNumberModule
+    InputNumberModule,
+    EnumPipesModule
   ]
 })
 export class MainModule {
