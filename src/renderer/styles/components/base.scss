@@ -6,6 +6,7 @@ html {
   font-family: var(--font-family);
   color: var(--text-color);
   font-size: var(--font-size);
+  line-height: normal;
 }
 
 //a,span{
@@ -208,12 +209,11 @@ input[readonly].file-input {
   }
 }
 
-.custom-contextmenu {
-}
+.custom-contextmenu {}
 
 ngx-loading-bar.desktop {
-  #loading-bar .bar {
-    top: 25px
+  .ngx-bar {
+    top: 25px!important;
   }
 }
 

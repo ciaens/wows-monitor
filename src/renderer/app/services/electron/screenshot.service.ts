@@ -11,15 +11,15 @@ import { ELECTRON_API } from '../interfaces/electron-api.interface';
 @Injectable()
 export class ScreenshotService {
 
-  private spaceRegex = new RegExp('\w', 'g');
+  private readonly spaceRegex = new RegExp('\w', 'g');
+
+  private readonly electronApi = inject(ELECTRON_API);
+  private readonly settingsService = inject(SettingsService);
+  private readonly gateway = inject(GatewayService);
+  private readonly router = inject(Router);
+  private readonly messaging = inject(MESSAGING);
 
   takingScreenshot = false;
-
-  private electronApi = inject(ELECTRON_API);
-  private settingsService = inject(SettingsService);
-  private gateway = inject(GatewayService);
-  private router = inject(Router);
-  private messaging = inject(MESSAGING);
 
   async screenshot() {
     const screenshotPath = this.settingsService.form.monitorConfig?.screenshotPath?.value;

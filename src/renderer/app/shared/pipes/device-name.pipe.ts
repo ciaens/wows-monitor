@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import {DeviceUUID} from 'device-uuid';
+import { DeviceUUID } from 'device-uuid';
 
 @Pipe({
   name: 'deviceName'

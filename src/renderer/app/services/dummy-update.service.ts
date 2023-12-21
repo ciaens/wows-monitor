@@ -1,5 +1,5 @@
-import { Observable, of } from 'rxjs';
 import { UpdateService } from '@interfaces/update.service';
+import { Observable, of } from 'rxjs';
 
 export class DummyUpdateService implements UpdateService {
 

@@ -5,8 +5,6 @@ import { tap } from 'rxjs/operators';
 import { ApiService } from './api.service';
 
 
-
-
 @Injectable()
 export class RegionRequestInterceptor implements HttpInterceptor {
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {

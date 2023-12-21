@@ -1,10 +1,9 @@
 /* tslint:disable */
+import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
+import { DateFormControl, FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
 /* eslint-disable */
 import { ClanWarsConfigForm, ConfigtoolConfigForm, LivefeedConfigForm, MonitorConfigForm } from '../forms';
 import { AppConfig } from '../models';
-import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn, Validators } from '@angular/forms';
-import { DateFormControl, FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
-
 
 
 export interface AppConfigFormControls {
@@ -72,20 +71,20 @@ export class AppConfigForm extends FormGroup<AppConfig> implements AppConfigForm
 
   override reset(model?: AppConfig | null, options?: Parameters<AbstractControl['reset']>[1]) {
     model = model ?? {} as AppConfig
-    this.monitorConfig?.reset(model?.monitorConfig, options);    
-    this.analyticsInfoSeen?.reset(model.analyticsInfoSeen, options);    
-    this.signalRToken?.reset(model.signalRToken, options);    
-    this.selectedDirectory?.reset(model.selectedDirectory, options);    
-    this.mainClient?.reset(model.mainClient, options);    
-    this.seenChangelogs?.reset(model.seenChangelogs, options);    
-    this.uuid?.reset(model.uuid, options);    
-    this.configtoolConfig?.reset(model?.configtoolConfig, options);    
-    this.livefeedConfig?.reset(model?.livefeedConfig, options);    
-    this.clanWarsConfig?.reset(model?.clanWarsConfig, options);    
-    this.forcePVP?.reset(model.forcePVP, options);    
-    this.lastSave?.reset(model.lastSave, options);    
+    this.monitorConfig?.reset(model?.monitorConfig, options);
+    this.analyticsInfoSeen?.reset(model.analyticsInfoSeen, options);
+    this.signalRToken?.reset(model.signalRToken, options);
+    this.selectedDirectory?.reset(model.selectedDirectory, options);
+    this.mainClient?.reset(model.mainClient, options);
+    this.seenChangelogs?.reset(model.seenChangelogs, options);
+    this.uuid?.reset(model.uuid, options);
+    this.configtoolConfig?.reset(model?.configtoolConfig, options);
+    this.livefeedConfig?.reset(model?.livefeedConfig, options);
+    this.clanWarsConfig?.reset(model?.clanWarsConfig, options);
+    this.forcePVP?.reset(model.forcePVP, options);
+    this.lastSave?.reset(model.lastSave, options);
   }
-  
+
   override setValue(model?: AppConfig | null, options?: Parameters<AbstractControl['setValue']>[1]) {
     model = model ?? {} as AppConfig
     this.monitorConfig?.setValue(model?.monitorConfig, options);
@@ -124,7 +123,7 @@ export class AppConfigForm extends FormGroup<AppConfig> implements AppConfigForm
       forcePVP: this.forcePVP.value,
       lastSave: this.lastSave.value,
     } as Partial<AppConfig>;
-    
+
     return { ...this.originalModel, ...model };
   }
 
@@ -143,7 +142,7 @@ export class AppConfigForm extends FormGroup<AppConfig> implements AppConfigForm
       forcePVP: this.forcePVP.getRawValue(),
       lastSave: this.lastSave.getRawValue(),
     } as Partial<AppConfig>;
-    
+
     return { ...this.originalModel, ...model };
   }
 }

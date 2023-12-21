@@ -1,13 +1,14 @@
-import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { API_URL, apiUrlKey, injectState } from '@stewie/framework';
-import { StrictHttpResponse } from '../strict-http-response';
-import { RequestBuilder, RequestOptions } from '../request-builder';
 import { Observable } from 'rxjs';
-import { map, filter } from 'rxjs/operators';
+import { filter, map } from 'rxjs/operators';
+import { RequestBuilder, RequestOptions } from '../request-builder';
+import { StrictHttpResponse } from '../strict-http-response';
+
 @Injectable()
 export class WebConnectApiService {
-  
+
   private apiUrl = injectState(API_URL, apiUrlKey);
   private rootUrl = this.apiUrl ?? '';
 
@@ -46,7 +47,7 @@ export class WebConnectApiService {
   static readonly TokenImagePath = '/qr/image/{token}.png';
 
   tokenImage$Response(params: {
-    token: string  
+    token: string
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, WebConnectApiService.TokenImagePath, 'get');
@@ -69,7 +70,7 @@ export class WebConnectApiService {
   }
 
   tokenImage(params: {
-    token: string  
+    token: string
   }, options?: RequestOptions): Observable<void> {
 
     return this.tokenImage$Response(params, options).pipe(

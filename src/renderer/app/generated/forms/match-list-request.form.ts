@@ -1,10 +1,9 @@
 /* tslint:disable */
+import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn, Validators } from '@angular/forms';
+import { DateFormControl, FormControl, FormGroup, SortOrder, ValidatorGetter } from '@stewie/framework';
 /* eslint-disable */
 import { MatchGroup, Region } from '../enums';
 import { MatchListRequest } from '../models';
-import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn, Validators } from '@angular/forms';
-import { DateFormControl, FormControl, FormGroup, SortOrder, ValidatorGetter } from '@stewie/framework';
-
 
 
 export interface MatchListRequestFormControls {
@@ -66,18 +65,18 @@ export class MatchListRequestForm extends FormGroup<MatchListRequest> implements
 
   override reset(model?: MatchListRequest | null, options?: Parameters<AbstractControl['reset']>[1]) {
     model = model ?? {} as MatchListRequest
-    this.start?.reset(model.start, options);    
-    this.end?.reset(model.end, options);    
-    this.mapIds?.reset(model.mapIds, options);    
-    this.matchGroups?.reset(model.matchGroups, options);    
-    this.shipIds?.reset(model.shipIds, options);    
-    this.region?.reset(model.region, options);    
-    this.page?.reset(model.page, options);    
-    this.pageSize?.reset(model.pageSize, options);    
-    this.sortColumn?.reset(model.sortColumn, options);    
-    this.sortDirection?.reset(model.sortDirection, options);    
+    this.start?.reset(model.start, options);
+    this.end?.reset(model.end, options);
+    this.mapIds?.reset(model.mapIds, options);
+    this.matchGroups?.reset(model.matchGroups, options);
+    this.shipIds?.reset(model.shipIds, options);
+    this.region?.reset(model.region, options);
+    this.page?.reset(model.page, options);
+    this.pageSize?.reset(model.pageSize, options);
+    this.sortColumn?.reset(model.sortColumn, options);
+    this.sortDirection?.reset(model.sortDirection, options);
   }
-  
+
   override setValue(model?: MatchListRequest | null, options?: Parameters<AbstractControl['setValue']>[1]) {
     model = model ?? {} as MatchListRequest
     this.start?.setValue(model.start, options);
@@ -112,7 +111,7 @@ export class MatchListRequestForm extends FormGroup<MatchListRequest> implements
       sortColumn: this.sortColumn.value,
       sortDirection: this.sortDirection.value,
     } as Partial<MatchListRequest>;
-    
+
     return { ...this.originalModel, ...model };
   }
 
@@ -129,7 +128,7 @@ export class MatchListRequestForm extends FormGroup<MatchListRequest> implements
       sortColumn: this.sortColumn.getRawValue(),
       sortDirection: this.sortDirection.getRawValue(),
     } as Partial<MatchListRequest>;
-    
+
     return { ...this.originalModel, ...model };
   }
 }

@@ -1,9 +1,9 @@
 import { Inject } from '@angular/core';
-import { SettingsService } from '@services/settings.service';
-import { BehaviorSubject } from 'rxjs';
 import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
 import { UpdateService } from '@interfaces/update.service';
+import { SettingsService } from '@services/settings.service';
+import { BehaviorSubject } from 'rxjs';
 
 export class ElectronUpdateService implements UpdateService {
 

@@ -1,16 +1,16 @@
-import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { API_URL, apiUrlKey, injectState } from '@stewie/framework';
-import { StrictHttpResponse } from '../strict-http-response';
-import { RequestBuilder, RequestOptions } from '../request-builder';
 import { Observable } from 'rxjs';
-import { map, filter } from 'rxjs/operators';
+import { filter, map } from 'rxjs/operators';
 import { Region } from '../enums';
 import { CustomUserInfoResult, TokenAppModel } from '../models';
+import { RequestBuilder, RequestOptions } from '../request-builder';
+import { StrictHttpResponse } from '../strict-http-response';
 
 @Injectable()
 export class IdentityApiService {
-  
+
   private apiUrl = injectState(API_URL, apiUrlKey);
   private rootUrl = this.apiUrl ?? '';
 
@@ -19,10 +19,10 @@ export class IdentityApiService {
   static readonly WargamingConnectPath = '/identity/connect/wargaming/{region}';
 
   wargamingConnect$Response(params: {
-    region: Region  
-    deviceId: string  
-    opener?: string | null  
-    authorization?: string | null  
+    region: Region
+    deviceId: string
+    opener?: string | null
+    authorization?: string | null
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, IdentityApiService.WargamingConnectPath, 'get');
@@ -48,10 +48,10 @@ export class IdentityApiService {
   }
 
   wargamingConnect(params: {
-    region: Region  
-    deviceId: string  
-    opener?: string | null  
-    authorization?: string | null  
+    region: Region
+    deviceId: string
+    opener?: string | null
+    authorization?: string | null
   }, options?: RequestOptions): Observable<void> {
 
     return this.wargamingConnect$Response(params, options).pipe(
@@ -61,8 +61,8 @@ export class IdentityApiService {
   static readonly WargamingRedirectPath = '/identity/wargaming/redirect';
 
   wargamingRedirect$Response(params: {
-    deviceId: string  
-    opener?: string | null  
+    deviceId: string
+    opener?: string | null
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, IdentityApiService.WargamingRedirectPath, 'get');
@@ -86,8 +86,8 @@ export class IdentityApiService {
   }
 
   wargamingRedirect(params: {
-    deviceId: string  
-    opener?: string | null  
+    deviceId: string
+    opener?: string | null
   }, options?: RequestOptions): Observable<void> {
 
     return this.wargamingRedirect$Response(params, options).pipe(
@@ -97,7 +97,7 @@ export class IdentityApiService {
   static readonly PatreonConnectPath = '/identity/patreon/connect';
 
   patreonConnect$Response(params: {
-    authorization: string  
+    authorization: string
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, IdentityApiService.PatreonConnectPath, 'get');
@@ -120,7 +120,7 @@ export class IdentityApiService {
   }
 
   patreonConnect(params: {
-    authorization: string  
+    authorization: string
   }, options?: RequestOptions): Observable<void> {
 
     return this.patreonConnect$Response(params, options).pipe(
@@ -130,7 +130,7 @@ export class IdentityApiService {
   static readonly PatreonRedirectPath = '/identity/patreon/redirect';
 
   patreonRedirect$Response(params: {
-    opener: string  
+    opener: string
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, IdentityApiService.PatreonRedirectPath, 'get');
@@ -153,7 +153,7 @@ export class IdentityApiService {
   }
 
   patreonRedirect(params: {
-    opener: string  
+    opener: string
   }, options?: RequestOptions): Observable<void> {
 
     return this.patreonRedirect$Response(params, options).pipe(
@@ -163,8 +163,8 @@ export class IdentityApiService {
   static readonly RefreshTokenPath = '/identity/refresh-token';
 
   refreshToken$Response(params: {
-    refreshToken: string  
-    deviceId: string  
+    refreshToken: string
+    deviceId: string
   }, options?: RequestOptions): Observable<StrictHttpResponse<TokenAppModel>> {
 
     const rb = new RequestBuilder(this.rootUrl, IdentityApiService.RefreshTokenPath, 'get');
@@ -188,8 +188,8 @@ export class IdentityApiService {
   }
 
   refreshToken(params: {
-    refreshToken: string  
-    deviceId: string  
+    refreshToken: string
+    deviceId: string
   }, options?: RequestOptions): Observable<TokenAppModel> {
 
     return this.refreshToken$Response(params, options).pipe(
@@ -199,7 +199,7 @@ export class IdentityApiService {
   static readonly LogoutDevicePath = '/identity/logout-device';
 
   logoutDevice$Response(params: {
-    deviceId: string  
+    deviceId: string
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, IdentityApiService.LogoutDevicePath, 'get');
@@ -222,7 +222,7 @@ export class IdentityApiService {
   }
 
   logoutDevice(params: {
-    deviceId: string  
+    deviceId: string
   }, options?: RequestOptions): Observable<void> {
 
     return this.logoutDevice$Response(params, options).pipe(

@@ -6,8 +6,8 @@ import { Logger, LOGGER_NAME } from '../interfaces/logger';
 @Injectable()
 export class ElectronLogger implements Logger {
 
-  private name = inject(LOGGER_NAME);
-  private electronApi = inject(ELECTRON_API);
+  private readonly name = inject(LOGGER_NAME);
+  private readonly electronApi = inject(ELECTRON_API);
 
   trace(error: Error, ...msg: any[]): void;
   trace(params: Object, ...msg: any[]): void;

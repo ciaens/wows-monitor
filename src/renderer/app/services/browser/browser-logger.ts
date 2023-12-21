@@ -3,7 +3,7 @@ import type { Logger } from '../interfaces/logger';
 
 export class BrowserLogger implements Logger {
 
-  constructor(private name: string) {
+  constructor(private readonly name: string) {
   }
 
   trace(error: Error, ...msg: any[]): void;

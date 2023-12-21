@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { SettingsService } from '@services/settings.service';
 import { GatewayService } from '@services/gateway.service';
+import { SettingsService } from '@services/settings.service';
 import { MESSAGING } from '@stewie/framework';
 import { LivefeedAppModel } from '../generated/models';
 import { messagingKeys } from '../messaging-keys';

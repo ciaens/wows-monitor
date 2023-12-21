@@ -19,11 +19,11 @@ function flatten<T extends any[], X extends T[0]>(): OperatorFunction<T, X> {
 export class ElectronApiService implements ElectronApiServiceInterface {
 
   private static api = (window as any)['electronApi'] as ElectronApi;
-  private ngZone = inject(NgZone);
+  private readonly ngZone = inject(NgZone);
 
-  actions = ElectronApiService.api.actions;
+  readonly actions = ElectronApiService.api.actions;
 
-  events = {
+  readonly events = {
     updateNotAvailable: this.createEventObservable('updateNotAvailable'),
     checkingForUpdate: this.createEventObservable('checkingForUpdate'),
     updateAvailable: this.createEventObservable('updateAvailable'),

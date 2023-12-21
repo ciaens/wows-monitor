@@ -1,7 +1,7 @@
 /* tslint:disable */
+import { NgModule } from '@angular/core';
 /* eslint-disable */
 import { MatchGroupPipe, RegionPipe } from './pipes';
-import { NgModule } from '@angular/core';
 
 @NgModule({
   imports: [],

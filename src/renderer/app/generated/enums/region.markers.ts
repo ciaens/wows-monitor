@@ -1,4 +1,5 @@
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+
 marker('enums.region.0');
 marker('enums.region.1');
 marker('enums.region.2');

@@ -6,7 +6,7 @@ import { ELECTRON_API } from '../interfaces/electron-api.interface';
 
 export class ElectronTranslateLoader implements TranslateLoader {
 
-    private electronApi = inject(ELECTRON_API);
+    private readonly electronApi = inject(ELECTRON_API);
 
     getTranslation(lang: string): Observable<any> {
         return fromPromise(this.electronApi.invoke('getTranslation', lang));

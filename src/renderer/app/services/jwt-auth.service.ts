@@ -19,19 +19,20 @@ marker('uimessages.apiError.wgError.details');
 @Injectable()
 export class JwtAuthService implements AuthService {
 
-  private _userinfo$ = new BehaviorSubject<CustomUserInfoResult | null>(null);
-  private _isLoaded$ = new BehaviorSubject(false);
+  private readonly userInfoSubject = new BehaviorSubject<CustomUserInfoResult | null>(null);
+  private readonly isLoadedSubject = new BehaviorSubject(false);
 
-  private apiUrl = inject(API_URL);
+  readonly userInfo$ = this.userInfoSubject.asObservable();
+
   private windowRef?: Window | null;
   private listener?: () => void;
   private lastUrl?: string | null = null;
 
-  userInfo$ = this._userinfo$.asObservable();
 
-  private messaging = inject(MESSAGING);
-  private identityApi = inject(IdentityApiService);
-  private uuid = inject(DEVICE_UUID_SERVICE);
+  private readonly apiUrl = inject(API_URL);
+  private readonly messaging = inject(MESSAGING);
+  private readonly identityApi = inject(IdentityApiService);
+  private readonly uuid = inject(DEVICE_UUID_SERVICE);
 
   constructor() {
     this.getRefreshToken().subscribe({
@@ -45,7 +46,7 @@ export class JwtAuthService implements AuthService {
   }
 
   loadUserInfo$(): Observable<any> {
-    this._isLoaded$.next(false);
+    this.isLoadedSubject.next(false);
     return this.identityApi.userInfo().pipe(
       tap({
         next: userInfo => {
@@ -53,31 +54,31 @@ export class JwtAuthService implements AuthService {
             userInfo.roles = userInfo.roles.map(role => role.toLowerCase());
           }
 
-          this._userinfo$.next(userInfo);
-          this._isLoaded$.next(true);
+          this.userInfoSubject.next(userInfo);
+          this.isLoadedSubject.next(true);
         },
         error: () => {
-          this._userinfo$.next(null);
-          this._isLoaded$.next(true);
+          this.userInfoSubject.next(null);
+          this.isLoadedSubject.next(true);
         }
       })
     );
   }
 
   get isAuthenticated() {
-    return this._userinfo$.value?.isAuthenticated ?? false;
+    return this.userInfoSubject.value?.isAuthenticated ?? false;
   }
 
   get isAuthenticated$() {
-    return this._userinfo$.pipe(map(u => u?.isAuthenticated ?? false));
+    return this.userInfoSubject.pipe(map(u => u?.isAuthenticated ?? false));
   }
 
   get userInfo() {
-    return this._userinfo$.value;
+    return this.userInfoSubject.value;
   }
 
   get isLoaded$() {
-    return this._isLoaded$.asObservable();
+    return this.isLoadedSubject.asObservable();
   }
 
   get token() {
@@ -97,7 +98,7 @@ export class JwtAuthService implements AuthService {
   }
 
   isInRole(role: string): boolean {
-    return this._userinfo$.value?.roles?.includes(role.toLowerCase()) ?? false;
+    return this.userInfoSubject.value?.roles?.includes(role.toLowerCase()) ?? false;
   }
 
   login(model: { renderer: Renderer2, region: Region }): Observable<any> {

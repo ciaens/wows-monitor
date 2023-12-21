@@ -1,4 +1,5 @@
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+
 marker('enums.matchGroup.0');
 marker('enums.matchGroup.1');
 marker('enums.matchGroup.2');

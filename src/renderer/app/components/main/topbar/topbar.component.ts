@@ -23,22 +23,22 @@ export function isMatchGroup(infoGroup: MatchGroup, check: MatchGroup) {
 export class TopbarComponent {
 
   protected readonly MatchGroup = MatchGroup;
+  protected readonly menuIcon = faBars;
+  protected readonly expandIcon = faExpand;
+  protected readonly compressIcon = faCompress;
+  protected readonly cameraIcon = faCamera;
+  protected readonly backIcon = faChevronLeft;
 
-  menuIcon = faBars;
-  expandIcon = faExpand;
-  compressIcon = faCompress;
-  cameraIcon = faCamera;
-  backIcon = faChevronLeft;
-  sidebarVisible = false;
-  isFullscreen = false;
+  protected sidebarVisible = false;
+  protected isFullscreen = false;
 
-  private gateway = inject(GatewayService);
+  private readonly gateway = inject(GatewayService);
   // private apiService = inject(ApiService);
-  private document = inject(DOCUMENT);
+  private readonly document = inject(DOCUMENT);
 
-  protected settingsService = inject(SettingsService);
-  protected topbarTitleService = inject(TopbarTitleService);
-  protected screenshotService = inject(ScreenshotService, { optional: true });
+  protected readonly settingsService = inject(SettingsService);
+  protected readonly topbarTitleService = inject(TopbarTitleService);
+  protected readonly screenshotService = inject(ScreenshotService, { optional: true });
 
   constructor() {
     this.document.documentElement.onfullscreenchange = () => {

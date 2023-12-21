@@ -1,6 +1,13 @@
 import { InjectionToken, Provider, Type } from '@angular/core';
 import { Observable } from 'rxjs';
-import type { EventChannels, EventParams, FunctionChannels, FunctionParams, FunctionReturnTypes, ElectronApi } from '../../../../preload/preload';
+import type {
+  ElectronApi,
+  EventChannels,
+  EventParams,
+  FunctionChannels,
+  FunctionParams,
+  FunctionReturnTypes
+} from '../../../../preload/preload';
 
 export const ELECTRON_API = new InjectionToken<ElectronApiService>('ELECTRON_API');
 

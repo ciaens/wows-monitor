@@ -1,16 +1,16 @@
-import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { API_URL, apiUrlKey, injectState } from '@stewie/framework';
-import { StrictHttpResponse } from '../strict-http-response';
-import { RequestBuilder, RequestOptions } from '../request-builder';
 import { Observable } from 'rxjs';
-import { map, filter } from 'rxjs/operators';
+import { filter, map } from 'rxjs/operators';
 import { Region } from '../enums';
 import { GameVersion } from '../models';
+import { RequestBuilder, RequestOptions } from '../request-builder';
+import { StrictHttpResponse } from '../strict-http-response';
 
 @Injectable()
 export class GameVersionApiService {
-  
+
   private apiUrl = injectState(API_URL, apiUrlKey);
   private rootUrl = this.apiUrl ?? '';
 
@@ -19,7 +19,7 @@ export class GameVersionApiService {
   static readonly GetPath = '/game-version/get';
 
   get$Response(params: {
-    region: Region  
+    region: Region
   }, options?: RequestOptions): Observable<StrictHttpResponse<GameVersion>> {
 
     const rb = new RequestBuilder(this.rootUrl, GameVersionApiService.GetPath, 'get');
@@ -42,7 +42,7 @@ export class GameVersionApiService {
   }
 
   get(params: {
-    region: Region  
+    region: Region
   }, options?: RequestOptions): Observable<GameVersion> {
 
     return this.get$Response(params, options).pipe(

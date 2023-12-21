@@ -1,4 +1,4 @@
-import { Component, inject, Inject, Input, OnInit, Renderer2 } from '@angular/core';
+import { Component, inject, Input, Renderer2 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   faCog,
@@ -28,18 +28,19 @@ import { map, startWith } from 'rxjs/operators';
 })
 export class MenuComponent {
 
-  usersIcon = faPodcast;
-  matchesIcon = faGavel;
+  readonly usersIcon = faPodcast;
+  readonly matchesIcon = faGavel;
+
+  private readonly changelogsBadgeSubject = new BehaviorSubject(false);
+  private readonly changelogsBadgeCountSubject = new BehaviorSubject(0);
 
   selectingRegion = false;
 
-  private $changelogsBadgeSubject = new BehaviorSubject(false);
-  private $changelogsBadgeCountSubject = new BehaviorSubject(0);
 
   @Input()
   menuClickAction?: () => void;
 
-  menu: MenuEntry[] = [
+  protected readonly menu: MenuEntry[] = [
     {
       key: 'meta.monitor.title',
       routerLink: '/',
@@ -72,8 +73,8 @@ export class MenuComponent {
       key: 'meta.changelogs.title',
       routerLink: '/changelogs',
       icon: faFileAlt,
-      badge$: this.$changelogsBadgeSubject,
-      badgeCount$: this.$changelogsBadgeCountSubject
+      badge$: this.changelogsBadgeSubject,
+      badgeCount$: this.changelogsBadgeCountSubject
     },
     {
       key: 'meta.settings.title',
@@ -87,23 +88,26 @@ export class MenuComponent {
     }
   ];
 
-  badge$ = combineLatest(this.menu.filter(e => e.badge$).map(e => e.badge$!))
+  readonly badge$ = combineLatest(this.menu.filter(e => e.badge$).map(e => e.badge$!))
     .pipe(map(arr => {
       return arr.some(b => b);
     }));
 
 
-  badgeCount$ = combineLatest(this.menu.filter(e => e.badgeCount$).map(e => e.badgeCount$!))
+  readonly badgeCount$ = combineLatest(this.menu.filter(e => e.badgeCount$).map(e => e.badgeCount$!))
     .pipe(map(arr => {
       return arr.reduce((a, b) => a + b);
     }));
 
-  private changelogApi = inject(ChangelogApiService);
-  private settingsService = inject(SettingsService);
-  private renderer = inject(Renderer2);
+  private readonly changelogApi = inject(ChangelogApiService);
+  private readonly settingsService = inject(SettingsService);
+  private readonly renderer = inject(Renderer2);
 
-  protected authService = inject<JwtAuthService>(AUTH_SERVICE);
-  protected gateway = inject(GatewayService);
+  protected readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
+  private readonly gateway = inject(GatewayService);
+
+  protected readonly matchCount$ = this.gateway.matchCount$.pipe(map(({ count }) => count));
+  protected readonly overallClientCount$ = this.gateway.overallClientCount$.pipe(map(({ count }) => count));
 
   constructor() {
 
@@ -113,8 +117,8 @@ export class MenuComponent {
     ]).pipe(takeUntilDestroyed())
       .subscribe(([ids, seenIds]) => {
         if (ids != null && seenIds != null) {
-          this.$changelogsBadgeSubject.next(ids.length > seenIds.length);
-          this.$changelogsBadgeCountSubject.next(ids.length - seenIds.length);
+          this.changelogsBadgeSubject.next(ids.length > seenIds.length);
+          this.changelogsBadgeCountSubject.next(ids.length - seenIds.length);
         }
       });
   }
@@ -124,7 +128,7 @@ export class MenuComponent {
       event.stopPropagation();
       event.cancelBubble = true;
       this.selectingRegion = true;
-    } else if(this.menuClickAction) {
+    } else if (this.menuClickAction) {
       this.menuClickAction();
     }
   }

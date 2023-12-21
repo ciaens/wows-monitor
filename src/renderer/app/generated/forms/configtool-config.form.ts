@@ -1,9 +1,8 @@
 /* tslint:disable */
+import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
+import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
 /* eslint-disable */
 import { ConfigtoolConfig } from '../models';
-import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn, Validators } from '@angular/forms';
-import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
-
 
 
 export interface ConfigtoolConfigFormControls {
@@ -65,18 +64,18 @@ export class ConfigtoolConfigForm extends FormGroup<ConfigtoolConfig> implements
 
   override reset(model?: ConfigtoolConfig | null, options?: Parameters<AbstractControl['reset']>[1]) {
     model = model ?? {} as ConfigtoolConfig
-    this.clientPaths?.reset(model.clientPaths, options);    
-    this.maxFrameRate?.reset(model.maxFrameRate, options);    
-    this.cacheEffectsEnabled?.reset(model.cacheEffectsEnabled, options);    
-    this.cacheEffects?.reset(model.cacheEffects, options);    
-    this.streamCacheSizeKBEnabled?.reset(model.streamCacheSizeKBEnabled, options);    
-    this.streamCacheSizeKB?.reset(model.streamCacheSizeKB, options);    
-    this.maxReplaysToSaveEnabled?.reset(model.maxReplaysToSaveEnabled, options);    
-    this.maxReplaysToSave?.reset(model.maxReplaysToSave, options);    
-    this.versionedReplaysEnabled?.reset(model.versionedReplaysEnabled, options);    
-    this.versionedReplays?.reset(model.versionedReplays, options);    
+    this.clientPaths?.reset(model.clientPaths, options);
+    this.maxFrameRate?.reset(model.maxFrameRate, options);
+    this.cacheEffectsEnabled?.reset(model.cacheEffectsEnabled, options);
+    this.cacheEffects?.reset(model.cacheEffects, options);
+    this.streamCacheSizeKBEnabled?.reset(model.streamCacheSizeKBEnabled, options);
+    this.streamCacheSizeKB?.reset(model.streamCacheSizeKB, options);
+    this.maxReplaysToSaveEnabled?.reset(model.maxReplaysToSaveEnabled, options);
+    this.maxReplaysToSave?.reset(model.maxReplaysToSave, options);
+    this.versionedReplaysEnabled?.reset(model.versionedReplaysEnabled, options);
+    this.versionedReplays?.reset(model.versionedReplays, options);
   }
-  
+
   override setValue(model?: ConfigtoolConfig | null, options?: Parameters<AbstractControl['setValue']>[1]) {
     model = model ?? {} as ConfigtoolConfig
     this.clientPaths?.setValue(model.clientPaths, options);
@@ -111,7 +110,7 @@ export class ConfigtoolConfigForm extends FormGroup<ConfigtoolConfig> implements
       versionedReplaysEnabled: this.versionedReplaysEnabled.value,
       versionedReplays: this.versionedReplays.value,
     } as Partial<ConfigtoolConfig>;
-    
+
     return { ...this.originalModel, ...model };
   }
 
@@ -128,7 +127,7 @@ export class ConfigtoolConfigForm extends FormGroup<ConfigtoolConfig> implements
       versionedReplaysEnabled: this.versionedReplaysEnabled.getRawValue(),
       versionedReplays: this.versionedReplays.getRawValue(),
     } as Partial<ConfigtoolConfig>;
-    
+
     return { ...this.originalModel, ...model };
   }
 }

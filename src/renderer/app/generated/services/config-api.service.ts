@@ -1,15 +1,15 @@
-import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { API_URL, apiUrlKey, injectState } from '@stewie/framework';
-import { StrictHttpResponse } from '../strict-http-response';
-import { RequestBuilder, RequestOptions } from '../request-builder';
 import { Observable } from 'rxjs';
-import { map, filter } from 'rxjs/operators';
+import { filter, map } from 'rxjs/operators';
 import { AppConfig } from '../models';
+import { RequestBuilder, RequestOptions } from '../request-builder';
+import { StrictHttpResponse } from '../strict-http-response';
 
 @Injectable()
 export class ConfigApiService {
-  
+
   private apiUrl = injectState(API_URL, apiUrlKey);
   private rootUrl = this.apiUrl ?? '';
 
@@ -78,7 +78,7 @@ export class ConfigApiService {
   static readonly SavePath = '/config/save';
 
   save$Response(params: {
-    body: AppConfig  
+    body: AppConfig
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, ConfigApiService.SavePath, 'post');
@@ -101,7 +101,7 @@ export class ConfigApiService {
   }
 
   save(params: {
-    body: AppConfig  
+    body: AppConfig
   }, options?: RequestOptions): Observable<void> {
 
     return this.save$Response(params, options).pipe(

@@ -19,7 +19,7 @@ export class QuickSwitchComponent {
   private settingsService = inject(SettingsService);
   private translate = inject(TranslateService);
 
-  items$ = this.settingsService.form$.pipe(
+  items$ = this.settingsService.formSubject.pipe(
     filterNotNull(),
     switchMap(f => f.monitorConfig.valueChanges.pipe(startWith(f.monitorConfig.value))),
     map(config => {

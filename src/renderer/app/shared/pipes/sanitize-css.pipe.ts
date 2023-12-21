@@ -1,4 +1,4 @@
-import { Pipe, PipeTransform, SecurityContext, Inject } from '@angular/core';
+import { Pipe, PipeTransform, SecurityContext } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
 @Pipe({

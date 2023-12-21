@@ -1,4 +1,4 @@
-import { inject, Inject, Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { AppConfigForm } from '@generated/forms/app-config.form';
 import { AppConfig } from '@generated/models/app-config';
 import { ConfigApiService } from '@generated/services/config-api.service';
@@ -6,7 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { AUTH_SERVICE, DynamicDialogService, MESSAGING, StDatePipe } from '@stewie/framework';
 import { BehaviorSubject, firstValueFrom, interval, Observable, of, Subject } from 'rxjs';
-import { debounceTime, skipWhile, startWith, switchMap, take } from 'rxjs/operators';
+import { debounceTime, skipWhile, startWith, switchMap } from 'rxjs/operators';
 import { messagingKeys } from '../messaging-keys';
 
 @Injectable()
@@ -19,15 +19,15 @@ export class SettingsService {
   }
   private initialized = false;
 
-  form$ = new BehaviorSubject<AppConfigForm | null>(null);
-  quickSwitchEnabled$ = new BehaviorSubject<boolean>(false);
-  settingsSaved$ = new Subject<void>();
+  readonly formSubject = new BehaviorSubject<AppConfigForm | null>(null);
+  readonly quickSwitchEnabledSubject = new BehaviorSubject<boolean>(false);
+  readonly settingsSavedSubject = new Subject<void>();
 
-  private messaging = inject(MESSAGING);
-  private configApi = inject(ConfigApiService);
-  private authService = inject<JwtAuthService>(AUTH_SERVICE);
-  private dynamicDialog = inject(DynamicDialogService);
-  private translate = inject(TranslateService);
+  private readonly messaging = inject(MESSAGING);
+  private readonly configApi = inject(ConfigApiService);
+  private readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
+  private readonly dynamicDialog = inject(DynamicDialogService);
+  private readonly translate = inject(TranslateService);
 
   public async loadConfig() {
     let localConfig: AppConfig | undefined;
@@ -96,7 +96,7 @@ export class SettingsService {
 
   private initForm(config: AppConfig) {
     this._form = new AppConfigForm(config);
-    this.form$.next(this._form);
+    this.formSubject.next(this._form);
 
     this._form.monitorConfig.valueChanges.pipe(debounceTime(300)).subscribe(() => {
       this.messaging.success(messagingKeys.settingsSaved);
@@ -109,9 +109,9 @@ export class SettingsService {
     this._form.monitorConfig.valueChanges.pipe(startWith(this._form.monitorConfig.value), debounceTime(300)).subscribe(value => {
       if (value.playerBackgroundsModeQuickSwitch || value.playerBackgroundsQuickSwitch
         || value.teamWinrateQuickSwitch || value.layoutModeQuickSwitch)
-        this.quickSwitchEnabled$.next(true);
+        this.quickSwitchEnabledSubject.next(true);
       else
-        this.quickSwitchEnabled$.next(false);
+        this.quickSwitchEnabledSubject.next(false);
     });
   }
 
@@ -123,7 +123,7 @@ export class SettingsService {
     const config = this._form?.value;
     localStorage.setItem('config', JSON.stringify(config));
     if (!fromGateway && !fromAuth) {
-      this.settingsSaved$.next();
+      this.settingsSavedSubject.next();
     }
     if (!fromGateway && this.authService.isAuthenticated) {
       return this.configApi.save({ body: config! });

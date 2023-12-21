@@ -1,8 +1,8 @@
 import { ApplicationRef, inject, NgZone } from '@angular/core';
 import { HubConnection, HubConnectionState } from '@microsoft/signalr';
 import { isBrowser } from '@stewie/framework';
-import { Subject, BehaviorSubject, firstValueFrom, timeout } from 'rxjs';
-import { shareReplay, first } from 'rxjs/operators';
+import { BehaviorSubject, firstValueFrom, Subject, timeout } from 'rxjs';
+import { first, shareReplay } from 'rxjs/operators';
 import { GatewayStatus } from '../enums';
 import { AppConfig, GatewaySettings, LivefeedAppModel, MatchAppModel } from '../models';
 

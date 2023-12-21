@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
 import { interval, Subject } from 'rxjs';
-import { skipWhile, first, debounceTime, share } from 'rxjs/operators';
+import { debounceTime, first, share, skipWhile } from 'rxjs/operators';
 
 @Injectable()
 export class ScrollService {

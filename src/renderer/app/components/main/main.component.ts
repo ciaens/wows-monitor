@@ -53,7 +53,7 @@ export class MainComponent {
       }
     });
 
-    this.settingsService.settingsSaved$.pipe(debounceTime(300)).subscribe(() => {
+    this.settingsService.settingsSavedSubject.pipe(debounceTime(300)).subscribe(() => {
       if (this.authService.isAuthenticated && this.authService.userInfo?.syncSettings) {
         this.gateway.sendConfigSave(this.settingsService.form.value);
       }

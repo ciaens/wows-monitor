@@ -9,7 +9,7 @@ import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
 import { filterNotNull } from '@stewie/framework';
 import { BehaviorSubject, interval, Observable, of, Subscription } from 'rxjs';
-import { filter, first, map, switchMap } from 'rxjs/operators';
+import { first, map, switchMap } from 'rxjs/operators';
 import { StatsApiService } from '../generated/services';
 
 @Injectable()
