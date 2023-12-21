@@ -21,7 +21,8 @@ const electronApi = {
     isWindows: () => ipcRenderer.invoke('isWindows') as Promise<boolean>,
     getTranslation: (lang: string) => ipcRenderer.invoke('getTranslation', lang) as Promise<Object>,
     getWindowState: () => ipcRenderer.invoke('getWindowState') as Promise<CurrentWindowState>,
-    openFileDialog: (options: OpenDialogOptions) => ipcRenderer.invoke('openFileDialog', options) as Promise<OpenDialogReturnValue>
+    openFileDialog: (options: OpenDialogOptions) => ipcRenderer.invoke('openFileDialog', options) as Promise<OpenDialogReturnValue>,
+    getDeviceId: () => ipcRenderer.invoke('getDeviceId') as Promise<string>
   },
   events: {
     updateNotAvailable: (listener: (info?: UpdateInfo | null) => void) => ipcRenderer.on('updateNotAvailable', (_, info) => listener(info)),

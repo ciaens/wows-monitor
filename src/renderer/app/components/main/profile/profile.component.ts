@@ -5,7 +5,7 @@ import { Region } from '@generated/enums/region';
 import { ProfileAppModel } from '@generated/models';
 import { IdentityApiService } from '@generated/services/identity-api.service';
 import { ProfileApiService } from '@generated/services/profile-api.service';
-import { DeviceUuidService, DeviceUuidServiceToken } from '@services/device-uuid.service';
+import { DeviceUuidService, DEVICE_UUID_SERVICE } from '@services/device-uuid.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { AUTH_SERVICE, DynamicDialogService, MESSAGING } from '@stewie/framework';
 import { of } from 'rxjs';
@@ -36,7 +36,7 @@ export class ProfileComponent {
               @Inject(AUTH_SERVICE) private authService: JwtAuthService,
               private dynamicDialog: DynamicDialogService,
               private identityService: IdentityApiService,
-              @Inject(DeviceUuidServiceToken) private uuidService: DeviceUuidService,
+              @Inject(DEVICE_UUID_SERVICE) private uuidService: DeviceUuidService,
               private router: Router) {
 
     this.ownUuid = this.uuidService.getUuid();

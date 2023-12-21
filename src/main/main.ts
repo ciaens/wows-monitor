@@ -1,4 +1,5 @@
 import { app } from 'electron';
+import { machineIdSync } from 'node-machine-id';
 import { isWindows } from './consts';
 import { handleFileSystem } from './handlers/file-system-handler';
 import { handleLogging } from './handlers/logging-handler';
@@ -35,6 +36,7 @@ async function bootstrapInternal() {
   const apiProxy = await windowManager.createWindow();
 
   apiProxy.handleFunction('isWindows', async () => isWindows);
+  apiProxy.handleFunction('getDeviceId', async () => machineIdSync(true))
 
   handleLogging(apiProxy);
 

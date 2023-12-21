@@ -3,38 +3,34 @@ import * as deviceUuid from 'device-uuid';
 
 export class BrowserDeviceUuidService implements DeviceUuidService {
 
-  private du: any;
+  private static readonly uuid = new deviceUuid.DeviceUUID().parse();
 
-  constructor() {
-    this.du = new deviceUuid.DeviceUUID().parse();
-  }
-
-  getUuid(): string {
-    const du = this.du;
+  async getUuid() {
+    const uuid = BrowserDeviceUuidService.uuid;
     const dua = [
-      du.language,
-      du.platform,
-      du.geoIp,
-      du.os,
-      du.cpuCores,
-      du.isAuthoritative,
-      du.silkAccelerated,
-      du.isKindleFire,
-      du.isDesktop,
-      du.isMobile,
-      du.isTablet,
-      du.isWindows,
-      du.isLinux,
-      du.isLinux64,
-      du.isMac,
-      du.isiPad,
-      du.isiPhone,
-      du.isiPod,
-      du.isSmartTV,
-      du.pixelDepth,
-      du.isTouchScreen
+      uuid.language,
+      uuid.platform,
+      uuid.geoIp,
+      uuid.os,
+      uuid.cpuCores,
+      uuid.isAuthoritative,
+      uuid.silkAccelerated,
+      uuid.isKindleFire,
+      uuid.isDesktop,
+      uuid.isMobile,
+      uuid.isTablet,
+      uuid.isWindows,
+      uuid.isLinux,
+      uuid.isLinux64,
+      uuid.isMac,
+      uuid.isiPad,
+      uuid.isiPhone,
+      uuid.isiPod,
+      uuid.isSmartTV,
+      uuid.pixelDepth,
+      uuid.isTouchScreen
     ];
-    return this.toGuid(du.hashMD5(dua.join(':')));
+    return this.toGuid(uuid.hashMD5(dua.join(':')));
   }
 
   private toGuid(md5Hash: string){

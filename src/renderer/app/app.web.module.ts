@@ -1,5 +1,7 @@
 import { isDevMode, NgModule } from '@angular/core';
 import { ServiceWorkerModule } from '@angular/service-worker';
+import { BrowserDeviceUuidService } from '@services/browser/browser-device-uuid.service';
+import { provideDeviceUuidService } from '@services/device-uuid.service';
 import { DefaultTranslateModule, SsrTranslateLoader } from '@stewie/framework';
 import { AppWrapperComponent } from './app.component';
 import { AppModule } from './app.module';
@@ -24,6 +26,7 @@ import { AppModule } from './app.module';
     ServiceWorkerModule.register('/ngsw-worker.js', { enabled: !isDevMode() })
   ],
   providers: [
+    provideDeviceUuidService(BrowserDeviceUuidService)
     // { provide: LoggerServiceToken, useClass: ConsoleLoggerService },
     // { provide: UpdateServiceToken, useFactory: updateServiceFactory, deps: [SwUpdate, LoggerServiceToken] },
     // { provide: ElectronServiceToken, useClass: BrowserElectronService },

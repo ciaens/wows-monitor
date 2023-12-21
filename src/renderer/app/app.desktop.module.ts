@@ -1,5 +1,7 @@
 import { NgModule } from '@angular/core';
+import { provideDeviceUuidService } from '@services/device-uuid.service';
 import { ElectronApiService } from '@services/electron/electron-api.service';
+import { ElectronDeviceUuidService } from '@services/electron/electron-device-uuid.service';
 import { ElectronTranslateLoader } from '@services/electron/electron-translate.loader';
 import { provideElectronApi } from '@services/interfaces/electron-api.interface';
 import { DefaultTranslateModule } from '@stewie/framework';
@@ -38,7 +40,8 @@ import { AppModule } from './app.module';
   ],
   bootstrap: [AppWrapperComponent],
   providers: [
-    provideElectronApi(ElectronApiService)
+    provideElectronApi(ElectronApiService),
+    provideDeviceUuidService(ElectronDeviceUuidService)
   ]
 })
 export class AppDesktopModule {
