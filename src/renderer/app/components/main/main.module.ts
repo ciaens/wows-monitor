@@ -13,6 +13,7 @@ import { MatchGroupPipe } from '@shared/pipes/match-group.pipe';
 import { DirectivesModule, PipesModule } from '@stewie/framework';
 import { BlockUIModule } from 'primeng/blockui';
 import { ButtonModule } from 'primeng/button';
+import { InputNumberModule } from 'primeng/inputnumber';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { MenuModule } from 'primeng/menu';
 import { SidebarModule } from 'primeng/sidebar';
@@ -20,6 +21,7 @@ import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 import { MainRoutingModule } from './main-routing.module';
 import { MainComponent } from './main.component';
+import { SetPositionComponent } from './set-position/set-position.component';
 import { TitlebarComponent } from './titlebar/titlebar.component';
 import { MenuComponent } from './topbar/menu/menu.component';
 import { QuickSwitchComponent } from './topbar/quick-switch/quick-switch.component';
@@ -31,9 +33,8 @@ import { TopbarComponent } from './topbar/topbar.component';
     TitlebarComponent,
     TopbarComponent,
     MenuComponent,
-    QuickSwitchComponent
-    // TopbarComponent,
-    // MenuComponent,
+    QuickSwitchComponent,
+    SetPositionComponent
     // PathPickerComponent,
     // ConnectionComponent,
     // StatusComponent,
@@ -41,8 +42,6 @@ import { TopbarComponent } from './topbar/topbar.component';
     // QrScanComponent,
     // PathPickerDialogComponent,
     // AnalyticsInfoComponent,
-    // QuickSwitchComponent,
-    // SetPositionComponent
   ],
   imports: [
     PipesModule,
@@ -65,7 +64,8 @@ import { TopbarComponent } from './topbar/topbar.component';
     BlockUIModule,
     MenuModule,
     InputSwitchModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    InputNumberModule
   ]
 })
 export class MainModule {

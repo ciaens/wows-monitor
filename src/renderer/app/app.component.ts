@@ -14,7 +14,6 @@ export class AppWrapperComponent {
 
   constructor() {
     this.appInit.initialized();
-
     // if (environment.desktop) {
     //   this.updateService.$updateAvailable.pipe(takeUntilDestroyed(), skip(1)).subscribe(available => this.handleUpdate(available));
     //   this.updateService.checkForUpdate();

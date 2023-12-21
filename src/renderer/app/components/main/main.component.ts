@@ -1,18 +1,29 @@
 import { Component, inject } from '@angular/core';
-import { injectLogger } from '@services/interfaces/logger';
+import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
+import { DialogService } from 'primeng/dynamicdialog';
 import { IS_DESKTOP } from '../../tokens';
+import { SetPositionComponent } from './set-position/set-position.component';
 
 @Component({
   templateUrl: './main.component.html'
 })
 export class MainComponent {
 
-  isDesktop = inject(IS_DESKTOP);
-
+  private isDesktop = inject(IS_DESKTOP);
+  private electronApi = inject(ELECTRON_API, { optional: true });
+  private dialogService = inject(DialogService);
 
   constructor() {
-    const logger = injectLogger('test');
-    logger.error({ myProp: 'asd' }, 'Test');
+    if (this.electronApi) {
+      this.electronApi.events.setPosition.subscribe(state => {
+        this.dialogService.open(SetPositionComponent, {
+          width: '360px',
+          styleClass: 'custom-popup ' + (this.isDesktop ? 'desktop' : 'browser'),
+          data: state,
+          header: 'Set Window Position'
+        });
+      });
+    }
   }
 
   // constructor(
@@ -22,14 +33,6 @@ export class MainComponent {
   //   private dialogService: DialogService,
   //   @Inject(ElectronServiceToken) private electronService: ElectronService) {
   //
-  //   if (!environment.browser)
-  //     this.electronService.ipcRenderer.on('setPosition', (ev, obj) => {
-  //       this.dialogService.open(SetPositionComponent, {
-  //         styleClass: 'custom-popup ' + (environment.browser ? 'browser' : 'desktop'),
-  //         data: obj,
-  //         header: 'Set Window Position'
-  //       });
-  //     });
   // }
 
   // async ngAfterViewInit() {

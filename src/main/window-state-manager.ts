@@ -1,6 +1,7 @@
 import { app, BrowserWindow, screen } from 'electron';
+import { existsSync } from 'fs';
 import { join } from 'path';
-import {existsSync} from 'fs';
+import { isWindows } from './consts';
 import { readJson, writeJson } from './helper-functions/file-helpers';
 import mainLogger from './logging/setup-logging';
 
@@ -19,50 +20,45 @@ export interface WindowState {
 export class WindowStateManager {
 
   private path = join(app.getPath('userData'), 'windowstate.json');
-  private state?: WindowState;
-
-  public getState() {
-    if(!this.state)
-      throw new Error('State has not been initialized');
-
-    return this.state;
-  }
 
   constructor() {
   }
 
-  async initialize() {
+  async initialize(): Promise<WindowState> {
     this.path = join(app.getPath('userData'), 'windowstate.json');
+    let state: WindowState;
     try {
 
       if(existsSync(this.path))
       {
-        this.state = await readJson<WindowState>(this.path);
-        logger.debug({ state: this.state }, 'Loaded window state from file');
-        return;
+        state = await readJson<WindowState>(this.path);
+        logger.debug({ state }, 'Loaded window state from file');
+        return state;
       }
     } catch (error) {
       logger.warn(error, 'Error when reading window state');
     }
 
     const display = screen.getPrimaryDisplay();
-    this.state = {
+    state = {
       x: display.bounds.x,
       y: display.bounds.y,
       width: display.bounds.width,
       height: display.bounds.height,
       maximized: true
     };
-    logger.debug({ state: this.state }, 'Loaded window state from display defaults');
+    logger.debug({ state }, 'Loaded window state from display defaults');
+
+    return state;
   }
 
-  async saveState(window: BrowserWindow, isWindows: boolean) {
-    const state = this.getCurrentState(window, isWindows);
+  async saveState(window: BrowserWindow) {
+    const state = this.getCurrentState(window);
     logger.debug({ state }, 'Saving window state');
     await writeJson(this.path, state);
   }
 
-  private getCurrentState(window: BrowserWindow, isWindows: boolean) {
+  getCurrentState(window: BrowserWindow) {
     const bounds = window.getBounds();
     let [x, y] = [bounds.x, bounds.y];
     const [width, height] = [bounds.width, bounds.height];

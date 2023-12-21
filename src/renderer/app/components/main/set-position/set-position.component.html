@@ -1,7 +1,8 @@
 <form class="p-fluid">
-  <p *ngIf="form.disabled">
-    Can't set the position in maximized state
-  </p>
+
+  @if (form.disabled$ | async) {
+    <p>Can't set the position in maximized state</p>
+  }
 
   <div class="field grid grid-nogutter">
     <label class="col-4">Position Left</label>

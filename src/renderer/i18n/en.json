@@ -172,7 +172,7 @@
     },
     "empty": "waiting for a match",
     "emptyNoToken": "Connect to a desktop client to receive match updates",
-    "forcePVP": "Show random stats",
+    "forcePVP": "Show pvp stats",
     "hidden": "Player has a hidden profile",
     "historyBack": "Back to history",
     "historyMatch": "History Match",

@@ -6,19 +6,22 @@
 
 @mixin focused() {
 	outline: $focusOutline;
-    outline-offset: $focusOutlineOffset;
-    box-shadow: $focusShadow;
+  outline-offset: $focusOutlineOffset;
+  box-shadow: $focusShadow;
 }
 
 @mixin focused-inset() {
 	outline: $focusOutline;
-    outline-offset: $focusOutlineOffset;
-    box-shadow: inset $focusShadow;
+  outline-offset: $focusOutlineOffset;
+  box-shadow: inset $focusShadow;
 }
 
+// @modified
 @mixin focused-input() {
-	@include focused();
-	border-color: $inputFocusBorderColor;
+	// @include focused();
+  box-shadow: none;
+  outline: none;
+	border-color: $primaryColor;
 }
 
 @mixin focused-listitem() {
@@ -86,12 +89,12 @@
             .p-menuitem-text {
                 color: $menuitemTextColor;
             }
-        
+
             .p-menuitem-icon {
                 color: $menuitemIconColor;
                 margin-right: $inlineSpacing;
             }
-            
+
             .p-submenu-icon {
                 color: $menuitemIconColor;
             }
@@ -126,12 +129,12 @@
             > .p-menuitem-content {
                 color: $menuitemTextFocusColor;
                 background: $menuitemFocusBg;
-    
+
                 .p-menuitem-link {
                     .p-menuitem-text {
                         color: $menuitemTextFocusColor;
                     }
-                
+
                     .p-menuitem-icon, .p-submenu-icon {
                         color: $menuitemIconFocusColor;
                     }
@@ -143,12 +146,12 @@
             &:hover {
                 color: $menuitemTextHoverColor;
                 background: $menuitemHoverBg;
-    
+
                 .p-menuitem-link {
                     .p-menuitem-text {
                         color: $menuitemTextHoverColor;
                     }
-    
+
                     .p-menuitem-icon, .p-submenu-icon {
                         color: $menuitemIconHoverColor;
                     }
@@ -213,12 +216,12 @@
             .p-menuitem-text {
                 color: $horizontalMenuRootMenuitemTextColor;
             }
-        
+
             .p-menuitem-icon {
                 color: $horizontalMenuRootMenuitemIconColor;
                 margin-right: $inlineSpacing;
             }
-            
+
             .p-submenu-icon {
                 color: $horizontalMenuRootMenuitemIconColor;
                 margin-left: $inlineSpacing;
@@ -231,12 +234,12 @@
             &:hover {
                 color: $horizontalMenuRootMenuitemTextHoverColor;
                 background: $horizontalMenuRootMenuitemHoverBg;
-    
+
                 .p-menuitem-link {
                     .p-menuitem-text {
                         color: $horizontalMenuRootMenuitemTextHoverColor;
                     }
-    
+
                     .p-menuitem-icon, .p-submenu-icon {
                         color: $horizontalMenuRootMenuitemIconHoverColor;
                     }
@@ -276,7 +279,7 @@
                 .p-menuitem-link {
                     padding-left: $val * ($index + 1);
                 }
-    
+
             }
             @if $index < $length {
                 @include nested-submenu-indents($val, $index + 2, $length);

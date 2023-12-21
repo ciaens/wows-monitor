@@ -1,20 +1,13 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
-import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
+import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
 import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
-import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { DynamicDialogConfig } from 'primeng/dynamicdialog';
+import { debounceTime, skip } from 'rxjs/operators';
+import { type WindowState } from '../../../../../main/window-state-manager';
 
-export interface WindowState {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  maximized: boolean;
-}
-
-export class WindowStateFormGroup extends FormGroup<WindowState> {
+class WindowStateFormGroup extends FormGroup<WindowState> {
 
   constructor(model: WindowState | null | undefined, validatorOrOpts?: ValidatorFn | ValidatorFn[] | AbstractControlOptions | null,
               asyncValidator?: AsyncValidatorFn | AsyncValidatorFn[] | null, validatorGetter?: ValidatorGetter) {
@@ -51,20 +44,24 @@ export class WindowStateFormGroup extends FormGroup<WindowState> {
 @Component({
   templateUrl: './set-position.component.html'
 })
-export class SetPositionComponent implements OnInit {
+export class SetPositionComponent {
 
   form!: WindowStateFormGroup;
 
-  constructor(public ref: DynamicDialogRef,
-              config: DynamicDialogConfig,
-              @Inject(ElectronServiceToken) private electronService: ElectronService) {
-    this.form = new WindowStateFormGroup(config.data as WindowState);
-    this.form.valueChanges.pipe(takeUntilDestroyed(), debounceTime(150), distinctUntilChanged()).subscribe(state => {
-      this.electronService.ipcRenderer.send('setPosition', state);
-    });
-  }
+  protected config = inject(DynamicDialogConfig);
+  protected electronApi = inject(ELECTRON_API);
 
-  ngOnInit(): void {
+  constructor() {
+    this.form = new WindowStateFormGroup(this.config.data as WindowState);
+    this.form.value$.pipe(skip(1), takeUntilDestroyed(), debounceTime(150))
+      .subscribe(state => {
+        this.electronApi.actions.setPosition({
+          x: state.x ?? 0,
+          y: state.y ?? 0,
+          height: state.height ?? 0,
+          width: state.width ?? 0,
+          maximized: false
+        });
+      });
   }
-
 }

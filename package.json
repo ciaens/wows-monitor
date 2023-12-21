@@ -11,7 +11,8 @@
     "electron:package": "electron:build && npm run electron:package:builder",
     "electron:package:builder": "electron-builder build --publish never",
     "browser:watch": "ng run app:browser:web-dev --watch",
-    "browser:server:watch": "ng run app:server:development --watch"
+    "browser:server:watch": "ng run app:server:development --watch",
+    "generate-client": "generate-angular"
   },
   "scriptss": {
     "postinstall": "electron-builder install-app-deps",
@@ -40,6 +41,7 @@
     "patterns": [
       "!**/**",
       "src/main/**",
+      "src/renderer/i18n/**",
       "release/app/dist/main/preload.js"
     ],
     "logLevel": "quiet"

@@ -99,7 +99,7 @@ export class MenuComponent {
     }));
 
   private changelogApi = inject(ChangelogApiService);
-  private settingsService = inject(SettingsService, {optional: true})!;
+  private settingsService = inject(SettingsService);
   private renderer = inject(Renderer2);
 
   protected authService = inject<JwtAuthService>(AUTH_SERVICE);

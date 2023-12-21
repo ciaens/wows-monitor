@@ -1,21 +1,28 @@
 <div class="flex align-items-center">
-  <p-sidebar [(visible)]="sidebarVisible" appendTo="body" [modal]="true" [showCloseIcon]="false" class="sidebar"
+  <p-sidebar [(visible)]="sidebarVisible"
+             appendTo="body"
+             [modal]="true"
+             [showCloseIcon]="false"
+             class="sidebar"
              #navSideBar
              (onHide)="navSideBar.destroyModal()">
     <app-menu #appMenu [menuClickAction]="toggleSidebar"></app-menu>
   </p-sidebar>
   <div id="menuIconWrapper" class="iconWrapper" (click)="toggleSidebar()">
     @if (appMenu.badge$ | async) {
-      <span *ngIf="appMenu.badge$ | async" class="badge">{{ appMenu.badgeCount$ | async }}</span>
+      <span class="badge">{{ appMenu.badgeCount$ | async }}</span>
     }
     <fa-icon id="menuIcon" [icon]="menuIcon" size="2x" [fixedWidth]="true"></fa-icon>
   </div>
 
   @if (topbarTitleService.currentMatch$ | async;as matchInfo) {
-    <div class="iconWrapper" *ngIf="matchInfo.history" [routerLink]="'match-history'" [pTooltip]="'monitor.historyBack' | translate"
-         tooltipPosition="bottom">
-      <fa-icon id="backIcon" [icon]="backIcon" size="2x" [fixedWidth]="true"></fa-icon>
-    </div>
+    @if (matchInfo.history) {
+      <div class="iconWrapper" [routerLink]="'match-history'" [pTooltip]="'monitor.historyBack' | translate"
+           tooltipPosition="bottom">
+        <fa-icon id="backIcon" [icon]="backIcon" size="2x" [fixedWidth]="true"></fa-icon>
+      </div>
+    }
+
 
     <ng-container *showOn="'tablet';">
       <div id="matchInfoWrapper" class="iconWrapper">

@@ -31,9 +31,7 @@ export class WindowManager {
   }
 
   async createWindow(): Promise<ElectronApiProxy> {
-    await this.stateManager.initialize();
-    const state = this.stateManager.getState();
-
+    const state = await this.stateManager.initialize();
     const iconPath = paths.icon(isWindows ? 'ico' : 'png');
 
     this.mainWindow = new BrowserWindow({
@@ -60,7 +58,7 @@ export class WindowManager {
 
     this.mainWindow.setMenu(null);
 
-    this.setupTrayMenu(iconPath);
+    this.setupTrayMenu(iconPath, proxy);
 
     this.registerHandlers(proxy);
 
@@ -83,20 +81,19 @@ export class WindowManager {
     return getConfigFromLocalStorage(this.window);
   }
 
-  private setupTrayMenu(path: string) {
+  private setupTrayMenu(path: string, proxy: ElectronApiProxy) {
     this.tray = new Tray(path);
     const menu = Menu.buildFromTemplate([
       { label: 'Open', click: () => this.window.show() },
       {
         label: 'Set Position', click: () => {
-          //TODO
-          // window.webContents.send('setPosition', windowStateManager.getCurrentState(win, isWindows));
+          proxy.sendEvent('setPosition', this.stateManager.getCurrentState(this.mainWindow!));
         }
       },
       {
         label: 'Close', click: () => {
           this.isQuitting = true;
-          app.quit();
+          this.closeApp();
         }
       }
     ]);
@@ -170,7 +167,7 @@ export class WindowManager {
           child.close();
         }
 
-        await this.stateManager.saveState(this.window, isWindows);
+        await this.stateManager.saveState(this.window);
         this.window.close();
       }
     } catch (error) {

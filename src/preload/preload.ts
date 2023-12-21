@@ -38,6 +38,7 @@ const electronApi = {
     windowRestored: (listener: () => void) => ipcRenderer.on('windowRestored', () => listener()),
     windowResized: (listener: () => void) => ipcRenderer.on('windowResized', () => listener()),
     windowMoved: (listener: () => void) => ipcRenderer.on('windowMoved', () => listener()),
+    setPosition: (listener: (state: WindowState) => void) => ipcRenderer.on('setPosition', (_, state) => listener(state)),
   }
 };
 

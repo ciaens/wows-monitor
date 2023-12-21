@@ -38,7 +38,12 @@
 
   <div class="menu-user-section flex align-items-center justify-content-center" [class.authenticated]="authService.isAuthenticated$ | async">
     @if(!(authService.isAuthenticated$ | async)) {
-      <p-button [label]="'identity.labels.login' | translate" icon="pi pi-sign-in" (click)="selectingRegion = true"></p-button>
+      <div class="p-fluid flex-grow-1">
+        <p-button [label]="'identity.labels.login' | translate"
+                  icon="pi pi-sign-in"
+                  styleClass="w-full"
+                  (click)="selectingRegion = true"></p-button>
+      </div>
     } @else {
       <div class="flex flex-grow-1 align-items-center justify-content-between"
          style="font-size: 1.2rem;min-width: 0"
@@ -57,7 +62,9 @@
 
 
 <p-blockUI #blockUI [blocked]="selectingRegion">
-  <p-button [rounded]="true" [outlined]="true"
+  <p-button [rounded]="true"
+            [outlined]="false"
+            [text]="true"
             size="large"
             styleClass="region-select-close"
             icon="pi pi-times"

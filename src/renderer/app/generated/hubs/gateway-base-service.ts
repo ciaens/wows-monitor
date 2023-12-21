@@ -7,7 +7,7 @@ import { GatewayStatus } from '../enums';
 import { AppConfig, GatewaySettings, LivefeedAppModel, MatchAppModel } from '../models';
 
 export abstract class GatewayBaseService {
-
+  
   protected isBrowser = isBrowser();
   private ngZone = inject(NgZone);
   private appRef = inject(ApplicationRef);
@@ -16,17 +16,17 @@ export abstract class GatewayBaseService {
   private connectedSubject = new BehaviorSubject(!this.isBrowser);
 
   private updateStatusSubject = new Subject<{ status: GatewayStatus }>();
-  private updateMatchSubject = new Subject<{ info: MatchAppModel } | null>();
+  private updateMatchSubject = new Subject<{ info: MatchAppModel }>();
   private requestInfoSubject = new Subject<void | null>();
   private clientConnectedSubject = new Subject<void | null>();
   private clientDisconnectedSubject = new Subject<void | null>();
-  private sendErrorSubject = new Subject<{ error: string } | null>();
+  private sendErrorSubject = new Subject<{ error: string }>();
   private hostConnectedSubject = new Subject<void | null>();
   private hostDisconnectedSubject = new Subject<void | null>();
-  private livefeedUpdateSubject = new Subject<{ items: LivefeedAppModel[] } | null>();
-  private overallClientCountSubject = new Subject<{ count: number } | null>();
-  private matchCountSubject = new Subject<{ count: number } | null>();
-  private receiveConfigSubject = new Subject<{ appConfig: AppConfig } | null>();
+  private livefeedUpdateSubject = new Subject<{ items: LivefeedAppModel[] }>();
+  private overallClientCountSubject = new Subject<{ count: number }>();
+  private matchCountSubject = new Subject<{ count: number }>();
+  private receiveConfigSubject = new Subject<{ appConfig: AppConfig }>();
 
   connected$ = this.connectedSubject.pipe(shareReplay(1));
 
@@ -49,7 +49,7 @@ export abstract class GatewayBaseService {
   protected constructor() {
     if(!this.isBrowser)
       return;
-
+    
     this.isStable$.subscribe(() => {
       this.connection = this.getConnection();
 

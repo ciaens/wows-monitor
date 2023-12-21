@@ -17,9 +17,9 @@
     //
     //@import './components/input/_inputgroup';
     //@import './components/input/_inputmask';
-    //@import './components/input/_inputnumber';
-    //@import './components/input/_inputswitch';
-    //@import './components/input/_inputtext';
+    @import './components/input/_inputnumber';
+    @import './components/input/_inputswitch';
+    @import './components/input/_inputtext';
     //@import './components/input/_listbox';
     //@import './components/input/_multiselect';
     //@import './components/input/_password';
@@ -31,7 +31,7 @@
     //@import './components/input/_treeselect';
     //
     ////Button
-    //@import './components/button/_button';
+    @import './components/button/_button';
     //@import './components/button/_speeddial';
     //@import './components/button/_splitbutton';
     //
@@ -62,10 +62,10 @@
     //
     ////Overlay
     //@import './components/overlay/_confirmpopup';
-    //@import './components/overlay/_dialog';
-    //@import './components/overlay/_overlaypanel';
-    //@import './components/overlay/_sidebar';
-    //@import './components/overlay/_tooltip';
+    @import './components/overlay/_dialog';
+    @import './components/overlay/_overlaypanel';
+    @import './components/overlay/_sidebar';
+    @import './components/overlay/_tooltip';
     //
     ////File
     //@import './components/file/_fileupload';
@@ -95,7 +95,7 @@
     ////Misc
     //@import './components/misc/_avatar';
     //@import './components/misc/_badge';
-    //@import './components/misc/_blockui';
+    @import './components/misc/_blockui';
     //@import './components/misc/_chip';
     //@import './components/misc/_inplace';
     //@import './components/misc/_progressbar';

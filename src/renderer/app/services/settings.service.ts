@@ -17,35 +17,32 @@ export class SettingsService {
   get form() {
     return this._form!;
   }
-
   private initialized = false;
 
   form$ = new BehaviorSubject<AppConfigForm | null>(null);
   quickSwitchEnabled$ = new BehaviorSubject<boolean>(false);
+  settingsSaved$ = new Subject<void>();
 
   private messaging = inject(MESSAGING);
-
-  constructor(private configService: ConfigApiService,
-              @Inject(AUTH_SERVICE) private authService: JwtAuthService,
-              private dynamicDialog: DynamicDialogService,
-              private translate: TranslateService) {
-  }
+  private configApi = inject(ConfigApiService);
+  private authService = inject<JwtAuthService>(AUTH_SERVICE);
+  private dynamicDialog = inject(DynamicDialogService);
+  private translate = inject(TranslateService);
 
   public async loadConfig() {
     let localConfig: AppConfig | undefined;
     let remoteConfig: AppConfig | undefined;
     let useConfig: AppConfig;
     let differs = false;
+
     const configItem = localStorage.getItem('config');
     if (!configItem) {
       throw new Error('No config found');
     }
-
     localConfig = JSON.parse(configItem) as AppConfig;
 
-
     if (this.authService.userInfo?.syncSettings && this.authService.isAuthenticated) {
-      remoteConfig = await firstValueFrom(this.configService.get());
+      remoteConfig = await firstValueFrom(this.configApi.get());
     }
 
     if (remoteConfig?.lastSave != null && new Date(remoteConfig.lastSave).getTime() != new Date(localConfig.lastSave!).getTime()) {
@@ -90,7 +87,7 @@ export class SettingsService {
       this.initialized = true;
       return true;
     } catch {
-      const config = await firstValueFrom(this.configService.default());
+      const config = await firstValueFrom(this.configApi.default());
       this.initForm(config);
       this.initialized = true;
       return true;
@@ -118,8 +115,6 @@ export class SettingsService {
     });
   }
 
-  public settingsSaved$ = new Subject<void>();
-
   save(fromGateway: boolean = false, fromAuth = false): Observable<any> {
 
     if (!fromGateway) {
@@ -131,7 +126,7 @@ export class SettingsService {
       this.settingsSaved$.next();
     }
     if (!fromGateway && this.authService.isAuthenticated) {
-      return this.configService.save({ body: config! });
+      return this.configApi.save({ body: config! });
     }
     return of();
   }
@@ -147,6 +142,6 @@ export class SettingsService {
 
   reset() {
     // TODO
-    return of().toPromise();
+    return firstValueFrom(of());
   }
 }

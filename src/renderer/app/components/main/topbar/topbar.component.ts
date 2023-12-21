@@ -34,7 +34,7 @@ export class TopbarComponent {
   // private apiService = inject(ApiService);
   private document = inject(DOCUMENT);
 
-  protected settingsService = inject(SettingsService, {optional: true})!;
+  protected settingsService = inject(SettingsService);
   protected topbarTitleService = inject(TopbarTitleService);
   protected screenshotService = inject(ScreenshotService, { optional: true });
 
@@ -44,8 +44,8 @@ export class TopbarComponent {
     };
 
     combineLatest([
-      this.gateway.updateStatus$.pipe(filterNotNull()),
-      this.gateway.updateMatch$.pipe(filterNotNull())
+      this.gateway.updateStatus$,
+      this.gateway.updateMatch$
     ]).pipe(takeUntilDestroyed())
       .subscribe(arr => {
         const { status } = arr[0];

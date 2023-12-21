@@ -1,4 +1,4 @@
 {
   "url": "http://localhost:5080",
-  "output": "src/app/generated"
+  "output": "src/renderer/app/generated"
 }

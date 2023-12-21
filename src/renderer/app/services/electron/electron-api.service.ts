@@ -36,7 +36,8 @@ export class ElectronApiService implements ElectronApiServiceInterface {
     windowMinimized: this.createEventObservable('windowMinimized'),
     windowRestored: this.createEventObservable('windowRestored'),
     windowResized: this.createEventObservable('windowResized'),
-    windowMoved: this.createEventObservable('windowMoved')
+    windowMoved: this.createEventObservable('windowMoved'),
+    setPosition: this.createEventObservable('setPosition')
   };
 
   invoke<TChannel extends FunctionChannels>(channel: TChannel, ...args: FunctionParams<TChannel>): FunctionReturnTypes<TChannel> {
