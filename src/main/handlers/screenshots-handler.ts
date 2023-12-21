@@ -19,7 +19,7 @@ export function handleScreenshots(windowManager: WindowManager, apiProxy: Electr
 
 async function takeScreenshot(window: BrowserWindow, args: ScreenshotArgs) {
   try {
-    const result = await window.webContents.capturePage(args.rect ?? null);
+    const result = await window.webContents.capturePage(args.rect ?? undefined);
 
     if (args.path) {
       const path = args.path + '/' + args.fileName;

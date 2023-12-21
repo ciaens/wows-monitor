@@ -1,23 +1,23 @@
-import { Directive, OnInit, TemplateRef, ViewContainerRef, Input } from '@angular/core';
-import { environment } from '@environments/environment';
+import { Directive, inject, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
+import { IS_DESKTOP } from '../../tokens';
 
 @Directive({
-  selector: '[isBrowser]'
+  selector: '[isBrowser]',
+  standalone: true
 })
 export class IsBrowserDirective implements OnInit {
 
-  constructor(
-    private templateRef: TemplateRef<any>,
-    private viewContainer: ViewContainerRef
-  ) { }
+  private templateRef = inject(TemplateRef<any>);
+  private viewContainerRef = inject(ViewContainerRef);
+  private isDesktop = inject(IS_DESKTOP);
 
   ngOnInit() {
-    if (environment.browser) {
-      if (this.viewContainer.length === 0) {
-        this.viewContainer.createEmbeddedView(this.templateRef);
+    if (!this.isDesktop) {
+      if (this.viewContainerRef.length === 0) {
+        this.viewContainerRef.createEmbeddedView(this.templateRef);
       }
     } else {
-      this.viewContainer.clear();
+      this.viewContainerRef.clear();
     }
   }
 }

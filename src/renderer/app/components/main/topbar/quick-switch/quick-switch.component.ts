@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { faToggleOff } from '@fortawesome/free-solid-svg-icons';
 import { LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, TeamWinrate } from '@generated/enums';
 import { TranslateService } from '@ngx-translate/core';
@@ -12,9 +12,12 @@ import { map, startWith } from 'rxjs/operators';
   selector: 'app-quick-switch',
   templateUrl: './quick-switch.component.html'
 })
-export class QuickSwitchComponent implements OnInit {
+export class QuickSwitchComponent {
 
   faToggleOff = faToggleOff;
+
+  private settingsService = inject(SettingsService);
+  private translate = inject(TranslateService);
 
   items$ = this.settingsService.form$.pipe(
     filterNotNull(),
@@ -47,12 +50,6 @@ export class QuickSwitchComponent implements OnInit {
 
       return items;
     }));
-
-  constructor(private settingsService: SettingsService, private translate: TranslateService) {
-  }
-
-  ngOnInit(): void {
-  }
 
   private switchTeamWinrate() {
     const values = [TeamWinrate.Average, TeamWinrate.Weighted, TeamWinrate.Median];

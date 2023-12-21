@@ -1,25 +1,22 @@
-import { DestroyRef, Directive, Inject, Input, OnDestroy, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
+import { DestroyRef, Directive, inject, Input, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { environment } from '@environments/environment';
 import { MenuEntry } from '@interfaces/menu-entry';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { AUTH_SERVICE } from '@stewie/framework';
-import { Subscription } from 'rxjs';
+import { IS_DESKTOP } from '../../tokens';
 
 @Directive({
-  selector: '[showMenuEntry]'
+  selector: '[showMenuEntry]',
+  standalone: true
 })
 export class ShowMenuEntryDirective implements OnInit {
 
   private _entry?: MenuEntry;
-
-  constructor(
-    private templateRef: TemplateRef<any>,
-    private viewContainer: ViewContainerRef,
-    @Inject(AUTH_SERVICE) private authService: JwtAuthService,
-    private destroyRef: DestroyRef
-  ) {
-  }
+  private templateRef = inject(TemplateRef<any>);
+  private viewContainer = inject(ViewContainerRef);
+  private authService = inject<JwtAuthService>(AUTH_SERVICE);
+  private destroyRef = inject(DestroyRef);
+  private isDesktop = inject(IS_DESKTOP);
 
   ngOnInit() {
     this.authService.isAuthenticated$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
@@ -38,10 +35,10 @@ export class ShowMenuEntryDirective implements OnInit {
   private checkDisplay() {
     const isAuth = this.authService.userInfo?.isAuthenticated;
     if (
-      //(!this._entry.requireAuth || (this._entry.requireAuth && isAuth)) &&
+      (!this._entry?.requireAuth || (this._entry.requireAuth && isAuth)) &&
       (this._entry?.browser == null && this._entry?.desktop == null) ||
-      (this._entry?.browser && environment.browser) ||
-      (this._entry?.desktop && environment.desktop)) {
+      (this._entry?.browser && !this.isDesktop) ||
+      (this._entry?.desktop && this.isDesktop)) {
       if (this.viewContainer.length === 0) {
         this.viewContainer.createEmbeddedView(this.templateRef);
       }

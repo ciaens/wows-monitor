@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { MatchGroup } from '@generated/enums/match-group';
 
 @Pipe({
-  name: 'matchGroupEquals'
+  name: 'matchGroupEquals',
+  standalone: true
 })
 export class MatchGroupEqualsPipe implements PipeTransform {
 

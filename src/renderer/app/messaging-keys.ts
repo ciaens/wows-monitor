@@ -2,69 +2,69 @@ import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const messagingKeys = {
   settingsSaved: {
-    summary: marker('uimessages.settingsSaved.summary'),
+    summary: '',
     detail: marker('uimessages.settingsSaved.detail')
   },
   restartForUpdate: {
-    summary: marker('uimessages.restartForUpdate.summary'),
+    summary: '',
     detail: marker('uimessages.restartForUpdate.detail')
   },
   profileSaved: {
-    summary: marker('uimessages.profileSaved.summary'),
+    summary: '',
     detail: marker('uimessages.profileSaved.detail')
   },
   deviceLoggedOut: {
-    summary: marker('uimessages.deviceLoggedOut.summary'),
+    summary: '',
     detail: marker('uimessages.deviceLoggedOut.detail')
   },
   noServiceConnection: {
-    summary: marker('uimessages.noServiceConnection.summary'),
+    summary: '',
     detail: marker('uimessages.noServiceConnection.detail')
   },
   hostConnected: {
-    summary: marker('uimessages.hostConnected.summary'),
+    summary: '',
     detail: marker('uimessages.hostConnected.detail')
   },
   hostLost: {
-    summary: marker('uimessages.hostLost.summary'),
+    summary: '',
     detail: marker('uimessages.hostLost.detail')
   },
   noHostPaired: {
-    summary: marker('uimessages.noHostPaired.summary'),
+    summary: '',
     detail: marker('uimessages.noHostPaired.detail')
   },
   clientDisconnected: {
-    summary: marker('uimessages.clientDisconnected.summary'),
+    summary: '',
     detail: marker('uimessages.clientDisconnected.detail')
   },
   clientConnected: {
-    summary: marker('uimessages.clientConnected.summary'),
+    summary: '',
     detail: marker('uimessages.clientConnected.detail')
   },
   matchUpdated: {
-    summary: marker('uimessages.matchUpdated.summary'),
+    summary: '',
     detail: marker('uimessages.matchUpdated.detail')
   },
   apiError: {
     unknown: {
-      summary: marker('uimessages.apiError.unknown.summary'),
+      summary: '',
       detail: marker('uimessages.apiError.unknown.detail')
     },
     error: (key: string) => ({
-      summary: `uimessages.${key}.summary`,
+      summary: '',
       detail: `uimessages.${key}.detail`
     })
   },
   cwFeedUpdated: {
-    summary: marker('uimessages.cwFeedUpdated.summary'),
+    summary: '',
     detail: marker('uimessages.cwFeedUpdated.detail')
   },
   screenshotSaved: {
-    summary: marker('uimessages.screenshotSaved.summary'),
+    summary: '',
     detail: marker('uimessages.screenshotSaved.detail')
   },
   screenshotTaken: {
-    summary: marker('uimessages.screenshotTaken.summary'),
+    summary: '',
     detail: marker('uimessages.screenshotTaken.detail')
   }
 }

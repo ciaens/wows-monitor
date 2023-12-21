@@ -11,9 +11,6 @@ export class TopbarTitleService {
     return this._currentMatch$.asObservable();
   }
 
-  constructor() {
-  }
-
   public setMatch(match: MatchAppModel | null) {
     this._currentMatch$.next(match);
   }

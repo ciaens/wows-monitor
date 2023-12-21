@@ -1,61 +1,58 @@
-import { inject, Inject, Injectable, Optional } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
-import { MESSAGING } from '@stewie/framework';
+import { filterNotNull, MESSAGING } from '@stewie/framework';
+import type { Rectangle } from 'electron';
 import { firstValueFrom, interval } from 'rxjs';
 import { messagingKeys } from '../../messaging-keys';
+import { ELECTRON_API } from '../interfaces/electron-api.interface';
 
 @Injectable()
 export class ScreenshotService {
 
-  public takingScreenshot = false;
-
   private spaceRegex = new RegExp('\w', 'g');
 
+  takingScreenshot = false;
+
+  private electronApi = inject(ELECTRON_API);
+  private settingsService = inject(SettingsService);
+  private gateway = inject(GatewayService);
+  private router = inject(Router);
   private messaging = inject(MESSAGING);
 
-  constructor(@Inject(ElectronServiceToken) @Optional() private electron: ElectronService,
-              private settings: SettingsService,
-              private signalrService: GatewayService,
-              private router: Router) {
-  }
+  async screenshot() {
+    const screenshotPath = this.settingsService.form.monitorConfig?.screenshotPath?.value;
 
+    if (!this.takingScreenshot) {
 
-  public async screenshot() {
-
-    if (this.electron && !this.takingScreenshot) {
       this.takingScreenshot = true;
       await firstValueFrom(interval(100));
 
-
-      const matchInfo = await firstValueFrom(this.signalrService.info$);
+      const { info } = (await firstValueFrom(this.gateway.updateMatch$.pipe(filterNotNull())));
 
       let filename = 'wows-monitor';
-      let rect = null;
-      if (this.router.url === '/' && matchInfo) {
-        filename = `${matchInfo.map.name.replace(this.spaceRegex, '-').toLowerCase()}-${matchInfo.matchGroup.toString().toLowerCase()}`;
+      let rect: Rectangle | null = null;
+      if (this.router.url === '/' && info) {
+        filename = `${info.map.name.replace(this.spaceRegex, '-').toLowerCase()}-${info.matchGroup.toString().toLowerCase()}`;
         const element = document.querySelectorAll('main > .monitor .container')[0].getBoundingClientRect();
         rect = {
           x: Math.floor(element.left),
           y: Math.floor(element.top),
           width: Math.floor(element.width),
           height: Math.floor(element.height)
-        }
+        };
       }
 
       filename += '-' + this.getDateString() + '.png';
 
-
-
-      await this.electron.ipcRenderer.invoke('take-screenshot', {
-        path: this.settings.form.monitorConfig?.screenshotPath?.value,
-        filename: filename,
+      this.electronApi.actions.takeScreenshot({
+        path: screenshotPath,
+        fileName: filename,
         rect
       });
 
-      if (this.settings.form.monitorConfig.screenshotPath) {
+      if (screenshotPath) {
         this.messaging.success(messagingKeys.screenshotSaved);
       } else {
         this.messaging.success(messagingKeys.screenshotTaken);
@@ -67,7 +64,6 @@ export class ScreenshotService {
 
   private getDateString() {
     const date = new Date();
-
-    return `${date.getDate().toString().padStart(2,'0')}-${date.getMonth().toString().padStart(2,'0')}-${date.getFullYear()}-${date.getHours().toString().padStart(2,'0')}-${date.getMinutes().toString().padStart(2,'0')}-${date.getSeconds().toString().padStart(2,'0')}`;
+    return `${date.getDate().toString().padStart(2, '0')}-${date.getMonth().toString().padStart(2, '0')}-${date.getFullYear()}-${date.getHours().toString().padStart(2, '0')}-${date.getMinutes().toString().padStart(2, '0')}-${date.getSeconds().toString().padStart(2, '0')}`;
   }
 }

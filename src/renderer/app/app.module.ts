@@ -6,7 +6,10 @@ import { ConnectComponent } from '@components/connect/connect.component';
 import { ApiModule } from '@generated/api.module';
 import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
 import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
-import { AppInitService, CoreModule, DefaultTranslateMetaLoader, TranslateMetaModule } from '@stewie/framework';
+import { GatewayService } from '@services/gateway.service';
+import { JwtAuthService } from '@services/jwt-auth.service';
+import { TopbarTitleService } from '@services/topbar-title.service';
+import { AppInitService, AuthModule, CoreModule, DefaultTranslateMetaLoader, TranslateMetaModule } from '@stewie/framework';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent, AppWrapperComponent } from './app.component';
@@ -31,13 +34,15 @@ import { provideLoadingBarConfiguration, translateMetaSettings } from './app.mod
     HttpClientModule,
     LoadingBarRouterModule,
     LoadingBarHttpClientModule,
-    // AuthModule.forRoot(JwtAuthService, {}),
+    AuthModule.forRoot(JwtAuthService, {}),
     TranslateMetaModule.forRoot(DefaultTranslateMetaLoader, translateMetaSettings()),
     ProgressBarModule
   ],
   providers: [
     AppInitService,
-    provideLoadingBarConfiguration()
+    provideLoadingBarConfiguration(),
+    GatewayService,
+    TopbarTitleService
     // { provide: ErrorHandler, useClass: CommonErrorHandler },
     // GatewayService,
     // { provide: HTTP_INTERCEPTORS, useClass: RegionRequestInterceptor, multi: true },

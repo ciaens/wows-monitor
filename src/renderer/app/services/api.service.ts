@@ -26,7 +26,8 @@ export class ApiService {
     return this._refreshTimeout$.pipe(map(x => x > 30 ? -1 : 30 - x));
   }
 
-  constructor(private statsService: StatsApiService, private settingsService: SettingsService,
+  constructor(private statsService: StatsApiService,
+              private settingsService: SettingsService,
               @Inject(LoggerServiceToken) private logger: LoggerService,
               private injector: Injector) {
   }

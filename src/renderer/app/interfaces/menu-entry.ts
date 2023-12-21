@@ -8,7 +8,7 @@ export interface MenuEntry {
   icon?: IconDefinition;
   desktop?: boolean;
   browser?: boolean;
-  badge?: Observable<boolean>;
-  badgeCount?: Observable<number>;
+  badge$?: Observable<boolean>;
+  badgeCount$?: Observable<number>;
   requireAuth?: boolean;
 }

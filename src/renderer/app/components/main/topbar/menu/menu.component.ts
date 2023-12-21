@@ -1,4 +1,5 @@
-import { Component, Inject, Input, OnInit, Renderer2 } from '@angular/core';
+import { Component, inject, Inject, Input, OnInit, Renderer2 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   faCog,
   faDesktop,
@@ -25,14 +26,15 @@ import { map, startWith } from 'rxjs/operators';
   selector: 'app-menu',
   templateUrl: './menu.component.html'
 })
-export class MenuComponent implements OnInit {
+export class MenuComponent {
 
   usersIcon = faPodcast;
   matchesIcon = faGavel;
 
+  selectingRegion = false;
+
   private $changelogsBadgeSubject = new BehaviorSubject(false);
   private $changelogsBadgeCountSubject = new BehaviorSubject(0);
-  public selectingRegion = false;
 
   @Input()
   menuClickAction?: () => void;
@@ -70,8 +72,8 @@ export class MenuComponent implements OnInit {
       key: 'meta.changelogs.title',
       routerLink: '/changelogs',
       icon: faFileAlt,
-      badge: this.$changelogsBadgeSubject,
-      badgeCount: this.$changelogsBadgeCountSubject
+      badge$: this.$changelogsBadgeSubject,
+      badgeCount$: this.$changelogsBadgeCountSubject
     },
     {
       key: 'meta.settings.title',
@@ -85,37 +87,30 @@ export class MenuComponent implements OnInit {
     }
   ];
 
-  badge = combineLatest(this.menu.filter(e => e.badge).map(e => e.badge!))
+  badge$ = combineLatest(this.menu.filter(e => e.badge$).map(e => e.badge$!))
     .pipe(map(arr => {
       return arr.some(b => b);
     }));
 
 
-  badgeCount = combineLatest(this.menu.filter(e => e.badgeCount).map(e => e.badgeCount!))
+  badgeCount$ = combineLatest(this.menu.filter(e => e.badgeCount$).map(e => e.badgeCount$!))
     .pipe(map(arr => {
       return arr.reduce((a, b) => a + b);
     }));
 
-  userMenu = [
-    {
-      label: 'File'
-    },
-    {
-      label: 'Edit',
-      icon: 'pi pi-fw pi-pencil'
-    }
-  ];
+  private changelogApi = inject(ChangelogApiService);
+  private settingsService = inject(SettingsService, {optional: true})!;
+  private renderer = inject(Renderer2);
 
-  constructor(private changelogService: ChangelogApiService,
-              private settingsService: SettingsService,
-              public gatewayService: GatewayService,
-              @Inject(AUTH_SERVICE) public auth: JwtAuthService,
-              private renderer: Renderer2) {
+  protected authService = inject<JwtAuthService>(AUTH_SERVICE);
+  protected gateway = inject(GatewayService);
+
+  constructor() {
 
     combineLatest([
-      this.changelogService.ids(this.settingsService.form?.monitorConfig.allowBeta.value ? { channel: 'beta' } : {}),
+      this.changelogApi.ids(this.settingsService.form?.monitorConfig.allowBeta.value ? { channel: 'beta' } : {}),
       this.settingsService.form?.seenChangelogs.valueChanges.pipe(startWith(this.settingsService.form.seenChangelogs.value)) ?? of([])
-    ])
+    ]).pipe(takeUntilDestroyed())
       .subscribe(([ids, seenIds]) => {
         if (ids != null && seenIds != null) {
           this.$changelogsBadgeSubject.next(ids.length > seenIds.length);
@@ -124,11 +119,8 @@ export class MenuComponent implements OnInit {
       });
   }
 
-  ngOnInit() {
-  }
-
   menuClick(event: MouseEvent, entry: MenuEntry) {
-    if (entry.requireAuth && !this.auth.isAuthenticated) {
+    if (entry.requireAuth && !this.authService.isAuthenticated) {
       event.stopPropagation();
       event.cancelBubble = true;
       this.selectingRegion = true;
@@ -141,10 +133,10 @@ export class MenuComponent implements OnInit {
     event.stopPropagation();
     event.cancelBubble = true;
     this.selectingRegion = false;
-    this.auth.login({ renderer: this.renderer, region }).subscribe(() => blockui.destroyModal());
+    this.authService.login({ renderer: this.renderer, region }).subscribe(() => blockui.destroyModal());
   }
 
   logout() {
-    this.auth.logout();
+    this.authService.logout();
   }
 }
