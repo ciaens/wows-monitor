@@ -1,4 +1,3 @@
-import { LogLevel } from 'bunyan';
 import * as pc from 'picocolors';
 import * as process from 'process';
 

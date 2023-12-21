@@ -99,7 +99,7 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "desktop-dev": {
-              "browserTarget": "app:browser:desktop-dev"
+              "buildTarget": "app:browser:desktop-dev"
             }
           },
           "defaultConfiguration": "desktop-dev"
