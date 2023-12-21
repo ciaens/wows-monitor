@@ -1,6 +1,13 @@
 import { Component, inject } from '@angular/core';
+import { GatewayTokenService } from '@services/gateway-token.service';
+import { GatewayService } from '@services/gateway.service';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
+import { JwtAuthService } from '@services/jwt-auth.service';
+import { SettingsService } from '@services/settings.service';
+import { AUTH_SERVICE } from '@stewie/framework';
 import { DialogService } from 'primeng/dynamicdialog';
+import { pairwise } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
 import { IS_DESKTOP } from '../../tokens';
 import { SetPositionComponent } from './set-position/set-position.component';
 
@@ -9,9 +16,13 @@ import { SetPositionComponent } from './set-position/set-position.component';
 })
 export class MainComponent {
 
-  private isDesktop = inject(IS_DESKTOP);
-  private electronApi = inject(ELECTRON_API, { optional: true });
-  private dialogService = inject(DialogService);
+  private readonly isDesktop = inject(IS_DESKTOP);
+  private readonly electronApi = inject(ELECTRON_API, { optional: true });
+  private readonly dialogService = inject(DialogService);
+  private readonly gateway = inject(GatewayService);
+  private readonly gatewayTokenService = inject(GatewayTokenService);
+  private readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
+  private readonly settingsService = inject(SettingsService);
 
   constructor() {
     if (this.electronApi) {
@@ -24,6 +35,31 @@ export class MainComponent {
         });
       });
     }
+
+    // Reconnect gateway when the user auth status changed
+    this.authService.isAuthenticated$.pipe(pairwise()).subscribe(async ([prev, curr]) => {
+
+      // Was logged out, now logged in. Load updated config and reset the gateway token
+      if (prev != true && curr == true) {
+        const { useConfig } = await this.settingsService.loadConfig();
+        this.settingsService.form.setValue(useConfig, { emitEvent: false });
+        this.settingsService.form.uuid.setValue(this.authService.userInfo!.uuid, { emitEvent: false });
+        this.gatewayTokenService.setToken(null);
+      }
+
+      // status changed
+      if (prev != null && prev != curr) {
+        this.gateway.connect();
+      }
+    });
+
+    this.settingsService.settingsSaved$.pipe(debounceTime(300)).subscribe(() => {
+      if (this.authService.isAuthenticated && this.authService.userInfo?.syncSettings) {
+        this.gateway.sendConfigSave(this.settingsService.form.value);
+      }
+    });
+
+    this.gateway.connect();
   }
 
   // constructor(

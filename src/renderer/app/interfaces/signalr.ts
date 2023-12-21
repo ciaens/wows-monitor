@@ -7,9 +7,3 @@ export enum SignalrStatus {
   HostConnected = 5,
   Reconnecting = 6
 }
-
-export interface SignalrSettings {
-  token?: string;
-  liveUpdate?: boolean;
-  sendToken?: boolean;
-}

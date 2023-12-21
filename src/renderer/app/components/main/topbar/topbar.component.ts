@@ -47,7 +47,7 @@ export class TopbarComponent {
 
     combineLatest([
       this.gateway.updateStatus$,
-      this.gateway.updateMatch$
+      this.gateway.updateMatch$.pipe(filterNotNull())
     ]).pipe(takeUntilDestroyed())
       .subscribe(arr => {
         const { status } = arr[0];

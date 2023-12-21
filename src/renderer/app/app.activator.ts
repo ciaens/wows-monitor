@@ -27,6 +27,5 @@ export const appCanActivate: CanActivateFn = () => {
     .pipe(
       switchMap(() => from(settingsService.initialize())),
       switchMap(() => appInitService.isInitialized$.pipe(first(x => x))),
-      // switchMap(() => from(signalrService.init())),
       map(v => true));
 }

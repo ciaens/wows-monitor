@@ -6,6 +6,7 @@ import { ConnectComponent } from '@components/connect/connect.component';
 import { ApiModule } from '@generated/api.module';
 import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
 import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
+import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
@@ -51,6 +52,7 @@ import { provideLoadingBarConfiguration, translateMetaSettings } from './app.mod
     AppInitService,
     provideLoadingBarConfiguration(),
     GatewayService,
+    GatewayTokenService,
     TopbarTitleService,
     SettingsService
     // { provide: ErrorHandler, useClass: CommonErrorHandler },
