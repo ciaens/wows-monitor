@@ -1,9 +1,9 @@
+import { MatchGroup } from '../enums';
 import { Pipe, PipeTransform } from '@angular/core';
 import { getEnumValueLabel } from '@stewie/framework';
-import { MatchGroup } from '../enums';
-
 @Pipe({
   name: 'matchGroup'
+  standalone: true
 })
 export class MatchGroupPipe implements PipeTransform {
 

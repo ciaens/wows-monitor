@@ -1,77 +1,54 @@
-import { AfterViewInit, Component, ElementRef, Inject, ViewChild } from '@angular/core';
-import { faTimes } from '@fortawesome/free-solid-svg-icons';
-import { AnalyticsService, AnalyticsServiceToken } from '@interfaces/analytics.service';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, inject, signal, ViewChild } from '@angular/core';
 import { GatewayTokenService } from '@services/gateway-token.service';
-import { GatewayService } from '@services/gateway.service';
 import { ZXingScannerComponent } from '@zxing/ngx-scanner';
 import { SelectItem } from 'primeng/api';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-qr-scan',
-  templateUrl: './qr-scan.component.html'
+  templateUrl: './qr-scan.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class QrScanComponent implements AfterViewInit {
 
-  closeIcon = faTimes;
+  protected readonly ref = inject(DynamicDialogRef);
+  private readonly gatewayTokenService = inject(GatewayTokenService);
 
   @ViewChild('scanner', { static: false })
-  scanner: ZXingScannerComponent;
+  protected scanner?: ZXingScannerComponent;
 
   @ViewChild('videoTag', { static: false })
-  videoTag: ElementRef<HTMLVideoElement>;
+  protected videoTag?: ElementRef<HTMLVideoElement>;
 
-  hasCameras = false;
-  hasPermission = true;
-  enabled = false;
-  qrResultString: string;
-
-  devices: SelectItem[] = [];
-  selectedDevice: MediaDeviceInfo = null;
-
-  constructor(
-    public ref: DynamicDialogRef,
-    private signalrService: GatewayService,
-    private gatewayTokenService: GatewayTokenService,
-    @Inject(AnalyticsServiceToken) private analyticsService: AnalyticsService
-  ) {
-
-
-  }
+  protected readonly hasPermission = signal(true);
+  protected readonly enabled = signal(false);
+  protected readonly selectedDevice = signal<MediaDeviceInfo | null>(null);
+  protected readonly devices = signal<SelectItem[]>([]);
 
   async ngAfterViewInit() {
-    this.ref.onClose.subscribe(() => {
-      this.selectedDevice = null;
-      this.enabled = false;
-    });
+    if (!this.scanner || !this.videoTag)
+      return;
 
-    this.hasPermission = await this.scanner.askForPermission();
+    this.hasPermission.set(await this.scanner.askForPermission());
     let devices = await this.scanner.updateVideoInputDevices();
     devices = devices.filter(d => d.kind === 'videoinput');
 
-    this.devices = [];
+    const deviceItems: SelectItem[] = [];
     devices.forEach((device, index) => {
-      this.devices.push({
+      deviceItems.push({
         label: device.label || 'Camera ' + index + 1,
         value: device
       });
     });
 
-    // for (const device of devices) {
-    //   if (/back|rear|environment/gi.test(device.label)) {
-    //     this.selectedDevice = device;
-    //     break;
-    //   }
-    // }
-
-    if (this.devices && this.devices.length > 0) {
-      this.selectedDevice = this.devices[0].value;
-      this.enabled = true;
+    if (deviceItems.length > 0) {
+      this.devices.set(deviceItems);
+      this.selectedDevice.set(deviceItems[0].value);
+      this.enabled.set(true);
     }
   }
 
   handleQrCodeResult(resultString: string) {
-    this.analyticsService.send('scanQrCode', 'browserEvents', 'scanQrCode', resultString);
     this.gatewayTokenService.setToken(resultString);
     this.ref.close();
   }

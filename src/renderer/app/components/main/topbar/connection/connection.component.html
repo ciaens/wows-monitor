@@ -1,5 +1,5 @@
-<ng-container *ngIf="signalrService.gatewayStatus$ | async; let socketStatus">
-  <div class="iconWrapper ml-2" [class.p-disabled]="!isBrowser && socketStatus !== 1" (click)="openQrDialog($event)"
+@if (gateway.gatewayStatus$ | async; as status) {
+  <div class="iconWrapper ml-2" [class.p-disabled]="isDesktop && status !== GatewayStatus.Connected" (click)="openQrDialog()"
        [pTooltip]="'webConnect.desktop.title' | translate"
        tooltipPosition="bottom">
     <fa-icon [icon]="qrIcon" size="2x" [fixedWidth]="true"></fa-icon>
@@ -8,7 +8,7 @@
   <p-overlayPanel #qrErrorDetails>
     <ng-container *isBrowser>
       <p>
-        {{ 'service.issues.browser.noToken' | translate }}
+        {{ GatewayStatus.NoToken | gatewayStatus | translate }}
       </p>
     </ng-container>
     <ng-container *isDesktop>
@@ -18,22 +18,29 @@
     </ng-container>
   </p-overlayPanel>
 
-  <ng-container *ngIf="socketStatus == 0 || socketStatus == 2 || socketStatus == 3 || socketStatus == 4">
-    <div class="iconWrapper ml-2 state-{{socketStatus}}" [pTooltip]="(statusText | async) | translate"
+  @if (status == GatewayStatus.Disconnected || status == GatewayStatus.NoToken || status == GatewayStatus.HostDisconnected || status == GatewayStatus.None) {
+    <div class="iconWrapper ml-2 state-{{status}}" [pTooltip]="status | gatewayStatus | translate"
          tooltipPosition="bottom">
       <fa-icon [icon]="connectionIcon" size="2x" [fixedWidth]="true"></fa-icon>
     </div>
-  </ng-container>
+  }
 
 
-  <div class="iconWrapper ml-2" *ngIf="socketStatus == 0 || socketStatus == 4">
-    <p-button *ngIf="!(showOnTablet | async)" (click)="reconnect()"
-              icon="pi pi-replay"
-              [label]="'service.reconnect' | translate"
-              severity="success">
-    </p-button>
-    <p-button *ngIf="showOnTablet | async" (click)="reconnect()" icon="pi pi-replay" styleClass="p-button-success">
-    </p-button>
-  </div>
-</ng-container>
+  @if (status === GatewayStatus.Disconnected || status === GatewayStatus.None) {
+    <div class="iconWrapper ml-2">
+      <p-button *showOn="'tablet'; else labelButton"
+                (click)="connect()"
+                icon="pi pi-replay"
+                styleClass="p-button-success">
+      </p-button>
+      <ng-template #labelButton>
+        <p-button (click)="connect()"
+                  icon="pi pi-replay"
+                  [label]="'service.reconnect' | translate"
+                  severity="success">
+        </p-button>
+      </ng-template>
+    </div>
+  }
+}
 

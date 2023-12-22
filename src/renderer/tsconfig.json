@@ -41,6 +41,9 @@
       ],
       "@components/*": [
         "src/renderer/app/components/*"
+      ],
+      "@models/*": [
+        "src/renderer/app/models/*"
       ]
     }
   },

@@ -1,15 +1,15 @@
-import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { API_URL, apiUrlKey, injectState } from '@stewie/framework';
-import { Observable } from 'rxjs';
-import { filter, map } from 'rxjs/operators';
-import { ProfileAppModel } from '../models';
-import { RequestBuilder, RequestOptions } from '../request-builder';
 import { StrictHttpResponse } from '../strict-http-response';
+import { RequestBuilder, RequestOptions } from '../request-builder';
+import { Observable } from 'rxjs';
+import { map, filter } from 'rxjs/operators';
+import { ProfileAppModel } from '../models';
 
 @Injectable()
 export class ProfileApiService {
-
+  
   private apiUrl = injectState(API_URL, apiUrlKey);
   private rootUrl = this.apiUrl ?? '';
 
@@ -48,8 +48,8 @@ export class ProfileApiService {
   static readonly SetPublicPath = '/profile/setPublic';
 
   setPublic$Response(params: {
-    accountId: number
-    value: boolean
+    accountId: number  
+    value: boolean  
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, ProfileApiService.SetPublicPath, 'post');
@@ -73,8 +73,8 @@ export class ProfileApiService {
   }
 
   setPublic(params: {
-    accountId: number
-    value: boolean
+    accountId: number  
+    value: boolean  
   }, options?: RequestOptions): Observable<void> {
 
     return this.setPublic$Response(params, options).pipe(
@@ -84,7 +84,7 @@ export class ProfileApiService {
   static readonly SetPrimaryPath = '/profile/setPrimary';
 
   setPrimary$Response(params: {
-    accountId: number
+    accountId: number  
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, ProfileApiService.SetPrimaryPath, 'post');
@@ -107,7 +107,7 @@ export class ProfileApiService {
   }
 
   setPrimary(params: {
-    accountId: number
+    accountId: number  
   }, options?: RequestOptions): Observable<void> {
 
     return this.setPrimary$Response(params, options).pipe(
@@ -117,7 +117,7 @@ export class ProfileApiService {
   static readonly SetSyncSettingsPath = '/profile/setSyncSettings';
 
   setSyncSettings$Response(params: {
-    syncSettings: boolean
+    syncSettings: boolean  
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, ProfileApiService.SetSyncSettingsPath, 'post');
@@ -140,7 +140,7 @@ export class ProfileApiService {
   }
 
   setSyncSettings(params: {
-    syncSettings: boolean
+    syncSettings: boolean  
   }, options?: RequestOptions): Observable<void> {
 
     return this.setSyncSettings$Response(params, options).pipe(
@@ -150,7 +150,7 @@ export class ProfileApiService {
   static readonly DeleteWgAccountPath = '/profile/deleteWgAccount';
 
   deleteWgAccount$Response(params: {
-    accountId: number
+    accountId: number  
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, ProfileApiService.DeleteWgAccountPath, 'post');
@@ -173,7 +173,7 @@ export class ProfileApiService {
   }
 
   deleteWgAccount(params: {
-    accountId: number
+    accountId: number  
   }, options?: RequestOptions): Observable<void> {
 
     return this.deleteWgAccount$Response(params, options).pipe(

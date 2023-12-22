@@ -1,6 +1,6 @@
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, NgStyle } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { EnumPipesModule } from '@generated/enum-pipes.module';
 import { LoadingBarModule } from '@ngx-loading-bar/core';
@@ -9,12 +9,16 @@ import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
 import { IsWindowsDirective } from '@shared/directives/is-windows.directive';
 import { ShowMenuEntryDirective } from '@shared/directives/show-menu-entry.directive';
-import { DirectivesModule, PipesModule } from '@stewie/framework';
+import { GatewayStatusPipe } from '@shared/pipes/gateway-status.pipe';
+import { DirectivesModule, PipesModule, ShowOnDirective } from '@stewie/framework';
+import { ZXingScannerModule } from '@zxing/ngx-scanner';
 import { BlockUIModule } from 'primeng/blockui';
 import { ButtonModule } from 'primeng/button';
+import { DropdownModule } from 'primeng/dropdown';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { MenuModule } from 'primeng/menu';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { SidebarModule } from 'primeng/sidebar';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
@@ -22,8 +26,11 @@ import { MainRoutingModule } from './main-routing.module';
 import { MainComponent } from './main.component';
 import { SetPositionComponent } from './set-position/set-position.component';
 import { TitlebarComponent } from './titlebar/titlebar.component';
+import { ConnectionComponent } from './topbar/connection/connection.component';
+import { QrScanComponent } from './topbar/connection/qr-scan/qr-scan.component';
 import { MenuComponent } from './topbar/menu/menu.component';
 import { QuickSwitchComponent } from './topbar/quick-switch/quick-switch.component';
+import { StatusComponent } from './topbar/status/status.component';
 import { TopbarComponent } from './topbar/topbar.component';
 
 @NgModule({
@@ -33,7 +40,10 @@ import { TopbarComponent } from './topbar/topbar.component';
     TopbarComponent,
     MenuComponent,
     QuickSwitchComponent,
-    SetPositionComponent
+    SetPositionComponent,
+    StatusComponent,
+    ConnectionComponent,
+    QrScanComponent
     // PathPickerComponent,
     // ConnectionComponent,
     // StatusComponent,
@@ -63,7 +73,14 @@ import { TopbarComponent } from './topbar/topbar.component';
     InputSwitchModule,
     ReactiveFormsModule,
     InputNumberModule,
-    EnumPipesModule
+    EnumPipesModule,
+    OverlayPanelModule,
+    GatewayStatusPipe,
+    ShowOnDirective,
+    DropdownModule,
+    FormsModule,
+    NgStyle,
+    ZXingScannerModule
   ]
 })
 export class MainModule {

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
@@ -12,7 +12,8 @@ import { IS_DESKTOP } from '../../tokens';
 import { SetPositionComponent } from './set-position/set-position.component';
 
 @Component({
-  templateUrl: './main.component.html'
+  templateUrl: './main.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MainComponent {
 

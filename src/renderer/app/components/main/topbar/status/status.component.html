@@ -1,19 +1,34 @@
-<ng-container *ngIf="signalrService.status$ | async; let status">
+@if (gateway.fetchingStatus$ | async; as status) {
   <ng-container *isDesktop>
     <div class="iconWrapper status-{{status}}"
-         [pTooltip]="(statusText | async) | translate" tooltipPosition="bottom">
-      <fa-icon *ngIf="status == 1" [icon]="circleIcon" size="2x" [fixedWidth]="true"></fa-icon>
-      <fa-icon *ngIf="status == 2" [icon]="syncIcon" size="2x" [fixedWidth]="true" animation="spin"></fa-icon>
-      <fa-icon *ngIf="status == 3" [icon]="checkIcon" size="2x" [fixedWidth]="true"></fa-icon>
-    </div>
-    <ng-container *ngIf="signalrService.info$ | async; let matchInfo">
-      <ng-container *ngIf="apiService.refreshTimeout$ | async; let timeout">
-        <div class="iconWrapper" *ngIf="!matchInfo.refreshed"
-             [pTooltip]="(('monitor.refreshStats' | translate) + (timeout > -1 ? ' ('+ timeout +'s)' : ''))" tooltipPosition="bottom">
-          <fa-icon (click)="refreshStats()" *ngIf="status == 3" [icon]="syncIcon" size="2x" [fixedWidth]="true"></fa-icon>
-        </div>
-      </ng-container>
-    </ng-container>
-  </ng-container>
+         [pTooltip]="status | fetchingStatus | translate" tooltipPosition="bottom">
 
-</ng-container>
+      @switch (status) {
+        @case (FetchingStatus.Idle){
+          <fa-icon [icon]="circleIcon" size="2x" [fixedWidth]="true"></fa-icon>
+        }
+        @case (FetchingStatus.Fetching){
+          <fa-icon [icon]="syncIcon" size="2x" [fixedWidth]="true" animation="spin"></fa-icon>
+        }
+        @case (FetchingStatus.Fetched){
+          <fa-icon [icon]="checkIcon" size="2x" [fixedWidth]="true"></fa-icon>
+        }
+      }
+
+
+
+    </div>
+<!--    @if (gateway.match$ | async; as match) {-->
+<!--&lt;!&ndash;      @if (apiService.timeout$ | async; as timeout) {&ndash;&gt;-->
+<!--      @if (!match.refreshed) {-->
+<!--        <div class="iconWrapper"-->
+<!--             [pTooltip]="(('monitor.refreshStats' | translate) + (timeout > -1 ? ' ('+ timeout +'s)' : ''))" tooltipPosition="bottom">-->
+<!--          @if (status === FetchingStatus.Fetched) {-->
+<!--            <fa-icon (click)="refreshStats()" [icon]="syncIcon" size="2x" [fixedWidth]="true"></fa-icon>  -->
+<!--          }-->
+<!--        </div>-->
+<!--      }-->
+<!--&lt;!&ndash;      }&ndash;&gt;-->
+<!--    }-->
+  </ng-container>
+}

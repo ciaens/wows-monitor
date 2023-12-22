@@ -1,5 +1,6 @@
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-import { initEnumNames } from '@generated/enums/enum-names';
+import { initEnumNames, storeEnumName } from '@generated/enums/enum-names';
+import { GatewayStatus } from '@models/gateway-status';
 import { BrowserLogger } from '@services/browser/browser-logger';
 import { provideLoggerType } from '@services/interfaces/logger';
 import { enumNameStorage, fromConfiguration } from '@stewie/framework';
@@ -9,6 +10,7 @@ import { IS_DESKTOP } from './app/tokens';
 function bootstrap() {
 
   initEnumNames(enumNameStorage);
+  storeEnumName(enumNameStorage, () => GatewayStatus, 'GatewayStatus');
 
   fromConfiguration()
     .then(providers => platformBrowserDynamic([

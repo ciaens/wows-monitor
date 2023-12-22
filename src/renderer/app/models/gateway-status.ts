@@ -1,4 +1,4 @@
-export enum SignalrStatus {
+export enum GatewayStatus {
   Disconnected = 0,
   Connected = 1,
   NoToken = 2,

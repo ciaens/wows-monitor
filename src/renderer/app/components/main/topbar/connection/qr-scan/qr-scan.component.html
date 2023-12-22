@@ -1,35 +1,43 @@
 <div class="flex flex-grow-1 flex-column">
-  <div class="loading flex justify-content-center align-items-center mb-2" *ngIf="!enabled || !hasPermission">
-    <i class="pi pi-spinner pi-spin" style="font-size: 3rem"></i>
-  </div>
-
-  <div class="flex-grow-1 grid p-fluid" style="width: 100%" *ngIf="enabled && hasPermission">
-    <div class="col-12 md:col-4 mb-1 md:mb-0 flex align-items-center justify-content-start">
-      <label>{{ 'webConnect.browser.chooseVideo' | translate  }}</label>
+  @if (enabled() && hasPermission()) {
+    <div class="flex-grow-1 grid p-fluid" style="width: 100%">
+      <div class="col-12 md:col-4 mb-1 md:mb-0 flex align-items-center justify-content-start">
+        <label>{{ 'webConnect.browser.chooseVideo' | translate }}</label>
+      </div>
+      <div class="col-12 md:col-8">
+        <p-dropdown [options]="devices()" [ngModel]="selectedDevice()" (ngModelChange)="selectedDevice.set($event)"
+                    [style]="{'width':'100%'}"></p-dropdown>
+      </div>
     </div>
-    <div class="col-12 md:col-8">
-      <p-dropdown [options]="devices" [(ngModel)]="selectedDevice" [style]="{'width':'100%'}" ngSkipHydration></p-dropdown>
+  } @else {
+    <div class="loading flex justify-content-center align-items-center mb-2">
+      <i class="pi pi-spinner pi-spin" style="font-size: 3rem"></i>
     </div>
-  </div>
+  }
 
-  <div class="flex align-items-center justify-content-center" *ngIf="!hasPermission">
-    <p>
-      {{ 'webConnect.issues.permission' | translate }}
-    </p>
-  </div>
+  @if (hasPermission()) {
+    <div class="flex align-items-center justify-content-center">
+      <p>
+        {{ 'webConnect.issues.permission' | translate }}
+      </p>
+    </div>
+  }
 
-  <div class="flex align-items-center justify-content-center mb-2" [ngStyle]="{ display: hasPermission ? 'block' : 'none' }">
-    <zxing-scanner #scanner [enable]="enabled" [device]="selectedDevice"
+
+  <div class="flex align-items-center justify-content-center mb-2" [ngStyle]="{ display: hasPermission() ? 'block' : 'none' }">
+    <zxing-scanner #scanner [enable]="enabled()" [device]="selectedDevice()!"
                    (scanSuccess)="handleQrCodeResult($event)">
     </zxing-scanner>
   </div>
 
 
-  <div *ngIf="enabled && hasPermission">
-    <p>{{ 'webConnect.browser.description' | translate  }}</p>
-    <ol class="no-list-ui">
-      <li>{{ 'webConnect.browser.step1' | translate  }}</li>
-      <li>{{ 'webConnect.browser.step2' | translate  }}</li>
-    </ol>
-  </div>
+  @if (enabled() && hasPermission()) {
+    <div>
+      <p>{{ 'webConnect.browser.description' | translate }}</p>
+      <ol class="no-list-ui">
+        <li>{{ 'webConnect.browser.step1' | translate }}</li>
+        <li>{{ 'webConnect.browser.step2' | translate }}</li>
+      </ol>
+    </div>
+  }
 </div>

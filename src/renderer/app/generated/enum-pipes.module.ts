@@ -1,16 +1,18 @@
 /* tslint:disable */
-import { NgModule } from '@angular/core';
 /* eslint-disable */
-import { MatchGroupPipe, RegionPipe } from './pipes';
+import { FetchingStatusPipe, MatchGroupPipe, RegionPipe } from './pipes';
+import { NgModule } from '@angular/core';
 
 @NgModule({
   imports: [],
   exports: [
     RegionPipe,
+    FetchingStatusPipe,
     MatchGroupPipe,
   ],
   declarations: [
     RegionPipe,
+    FetchingStatusPipe,
     MatchGroupPipe,
   ],
   providers: [

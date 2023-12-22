@@ -1,4 +1,4 @@
-import { Component, inject, Input, Renderer2 } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Input, Renderer2 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   faCog,
@@ -24,7 +24,8 @@ import { map, startWith } from 'rxjs/operators';
 
 @Component({
   selector: 'app-menu',
-  templateUrl: './menu.component.html'
+  templateUrl: './menu.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MenuComponent {
 
@@ -104,10 +105,7 @@ export class MenuComponent {
   private readonly renderer = inject(Renderer2);
 
   protected readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
-  private readonly gateway = inject(GatewayService);
-
-  protected readonly matchCount$ = this.gateway.matchCount$.pipe(map(({ count }) => count));
-  protected readonly overallClientCount$ = this.gateway.overallClientCount$.pipe(map(({ count }) => count));
+  protected readonly gateway = inject(GatewayService);
 
   constructor() {
 

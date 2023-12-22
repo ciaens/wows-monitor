@@ -61,7 +61,7 @@ const replacements = [
   ['.webConnectTokenImage','.tokenImage'],
   ['@generated/models/region','@generated/enums/region'],
   ['@generated/models/match-history-export-mode','@generated/enums/match-history-export-mode'],
-  ['@generated/models/gateway-status','@generated/enums/gateway-status'],
+  ['@generated/models/fetching-status','@generated/enums/fetching-status'],
   ['@generated/models/clan-league','@generated/enums/clan-league'],
   ['@generated/models/rating-team','@generated/enums/rating-team'],
   ['@generated/models/layout-mode','@generated/enums/layout-mode'],

@@ -1,15 +1,15 @@
-import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { API_URL, apiUrlKey, injectState } from '@stewie/framework';
-import { Observable } from 'rxjs';
-import { filter, map } from 'rxjs/operators';
-import { ArenaInfo, MatchAppModel } from '../models';
-import { RequestBuilder, RequestOptions } from '../request-builder';
 import { StrictHttpResponse } from '../strict-http-response';
+import { RequestBuilder, RequestOptions } from '../request-builder';
+import { Observable } from 'rxjs';
+import { map, filter } from 'rxjs/operators';
+import { ArenaInfo, MatchAppModel } from '../models';
 
 @Injectable()
 export class StatsApiService {
-
+  
   private apiUrl = injectState(API_URL, apiUrlKey);
   private rootUrl = this.apiUrl ?? '';
 
@@ -18,7 +18,7 @@ export class StatsApiService {
   static readonly SendStatsPath = '/stats';
 
   sendStats$Response(params: {
-    body: ArenaInfo
+    body: ArenaInfo  
   }, options?: RequestOptions): Observable<StrictHttpResponse<MatchAppModel>> {
 
     const rb = new RequestBuilder(this.rootUrl, StatsApiService.SendStatsPath, 'post');
@@ -41,7 +41,7 @@ export class StatsApiService {
   }
 
   sendStats(params: {
-    body: ArenaInfo
+    body: ArenaInfo  
   }, options?: RequestOptions): Observable<MatchAppModel> {
 
     return this.sendStats$Response(params, options).pipe(
@@ -51,9 +51,9 @@ export class StatsApiService {
   static readonly RefreshStatsPath = '/refresh-stats';
 
   refreshStats$Response(params: {
-    matchId: number
-    token: string
-    accountName: string
+    matchId: number  
+    token: string  
+    accountName: string  
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, StatsApiService.RefreshStatsPath, 'post');
@@ -78,9 +78,9 @@ export class StatsApiService {
   }
 
   refreshStats(params: {
-    matchId: number
-    token: string
-    accountName: string
+    matchId: number  
+    token: string  
+    accountName: string  
   }, options?: RequestOptions): Observable<void> {
 
     return this.refreshStats$Response(params, options).pipe(

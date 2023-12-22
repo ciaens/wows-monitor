@@ -1,10 +1,10 @@
 import { inject, Injectable } from '@angular/core';
-import { GatewayStatus } from '@generated/enums/gateway-status';
+import { FetchingStatus } from '@generated/enums/fetching-status';
 import { GatewayBaseService } from '@generated/hubs/gateway-base-service';
 import { AppConfig } from '@generated/models/app-config';
 import { GatewaySettings } from '@generated/models/gateway-settings';
-import { SignalrStatus } from '@interfaces/signalr';
 import { HubConnection, HubConnectionBuilder, HubConnectionState, ILogger, LogLevel } from '@microsoft/signalr';
+import { GatewayStatus } from '@models/gateway-status';
 import { API_URL, AUTH_SERVICE, filterNotNull, MESSAGING } from '@stewie/framework';
 import { BehaviorSubject, firstValueFrom, interval, pairwise } from 'rxjs';
 import { shareReplay, skipWhile, startWith, take } from 'rxjs/operators';
@@ -28,7 +28,7 @@ export class GatewayService extends GatewayBaseService {
   private readonly settings?: GatewaySettings;
   private ownClientCount = 0;
 
-  private gatewayStatusSubject = new BehaviorSubject<SignalrStatus>(SignalrStatus.None);
+  private gatewayStatusSubject = new BehaviorSubject(GatewayStatus.None);
   readonly gatewayStatus$ = this.gatewayStatusSubject.pipe(shareReplay(1));
 
   protected override async getConnection(): Promise<HubConnection | null> {
@@ -63,17 +63,17 @@ export class GatewayService extends GatewayBaseService {
       this.connect();
     });
 
-    this.receiveConfig$.subscribe(({ appConfig }) => {
+    this.receiveConfig$.subscribe(appConfig => {
       this.settingsService.form.setValue(appConfig, { emitEvent: false, emitModelToViewChange: true });
       this.settingsService.save(true).subscribe();
     });
 
-    this.requestInfo$.subscribe(async () => {
-      const infoResult = await firstValueFrom(this.updateMatch$);
-      if (infoResult === null || infoResult?.info === null)
+    this.infoRequested$.subscribe(async () => {
+      const info = await firstValueFrom(this.match$);
+      if (info === null)
         return;
 
-      await this.sendInfoToClients(infoResult!.info);
+      await this.sendInfoToClients(info);
     });
 
     this.clientConnected$.subscribe(() => {
@@ -87,23 +87,23 @@ export class GatewayService extends GatewayBaseService {
     });
 
     this.hostConnected$.subscribe(() => {
-      this.gatewayStatusSubject.next(SignalrStatus.HostConnected);
+      this.gatewayStatusSubject.next(GatewayStatus.HostConnected);
       this.messaging.success(messagingKeys.hostConnected);
     });
 
     this.hostDisconnected$.subscribe(() => {
-      if (this.gatewayStatusSubject.value === SignalrStatus.HostConnected) {
+      if (this.gatewayStatusSubject.value === GatewayStatus.HostConnected) {
         this.messaging.warn(messagingKeys.hostLost);
       } else {
         this.messaging.warn(messagingKeys.noHostPaired);
       }
-      this.gatewayStatusSubject.next(SignalrStatus.HostDisconnected);
+      this.gatewayStatusSubject.next(GatewayStatus.HostDisconnected);
     });
 
-    this.sendError$.subscribe(({ error }) => {
+    this.error$.subscribe(error => {
       // TODO
       // this.loggerService.error('Error in api', error);
-      this.updateStatusSubject.next({ status: GatewayStatus.Idle });
+      this.updateFetchingStatusSubject.next(FetchingStatus.Idle);
       if (error.startsWith('apiError')) {
         this.messaging.error(messagingKeys.apiError.error(error));
       } else {
@@ -111,21 +111,21 @@ export class GatewayService extends GatewayBaseService {
       }
     });
 
-    this.updateMatch$.pipe(filterNotNull()).subscribe(({ info }) => {
+    this.match$.pipe(filterNotNull()).subscribe(info => {
       this.messaging.success(messagingKeys.matchUpdated);
-      this.updateStatusSubject.next({ status: GatewayStatus.Fetched });
+      this.updateFetchingStatusSubject.next(FetchingStatus.Fetched);
       if (this.isDesktop && this.ownClientCount > 0) {
         this.sendInfoToClients(info);
       }
     });
 
     this.gatewayStatus$.pipe(pairwise()).subscribe(async ([prev, next]) => {
-      if ((prev === SignalrStatus.Reconnecting && next === SignalrStatus.Connected)
-        || (prev === SignalrStatus.Disconnected && next === SignalrStatus.Connected)) {
+      if ((prev === GatewayStatus.Reconnecting && next === GatewayStatus.Connected)
+        || (prev === GatewayStatus.Disconnected && next === GatewayStatus.Connected)) {
 
-        const infoResult = await firstValueFrom(this.updateMatch$);
+        const info = await firstValueFrom(this.match$);
 
-        if (infoResult?.info === null) {
+        if (info === null) {
           // TODO
           // this.apiService.resendState();
         }
@@ -135,9 +135,9 @@ export class GatewayService extends GatewayBaseService {
 
   protected override onConnected() {
     if (this.isDesktop) {
-      this.gatewayStatusSubject.next(SignalrStatus.Connected);
+      this.gatewayStatusSubject.next(GatewayStatus.Connected);
     } else {
-      this.gatewayStatusSubject.next(this.settingsService.form.signalRToken.value ? SignalrStatus.HostDisconnected : SignalrStatus.NoToken);
+      this.gatewayStatusSubject.next(this.settingsService.form.signalRToken.value ? GatewayStatus.HostDisconnected : GatewayStatus.NoToken);
     }
 
     this.sendCurrentSettings(this.settings);
@@ -145,18 +145,18 @@ export class GatewayService extends GatewayBaseService {
 
   protected override onReconnected(connectionId?: string | undefined) {
     if (this.isDesktop) {
-      this.gatewayStatusSubject.next(SignalrStatus.Connected);
+      this.gatewayStatusSubject.next(GatewayStatus.Connected);
     } else {
-      this.gatewayStatusSubject.next(this.settingsService.form.signalRToken.value ? SignalrStatus.HostDisconnected : SignalrStatus.NoToken);
+      this.gatewayStatusSubject.next(this.settingsService.form.signalRToken.value ? GatewayStatus.HostDisconnected : GatewayStatus.NoToken);
     }
   }
 
   protected override onReconnecting(error?: Error | undefined) {
-    this.gatewayStatusSubject.next(SignalrStatus.Reconnecting);
+    this.gatewayStatusSubject.next(GatewayStatus.Reconnecting);
   }
 
   protected override onClose(error?: Error | undefined) {
-    this.gatewayStatusSubject.next(SignalrStatus.Disconnected);
+    this.gatewayStatusSubject.next(GatewayStatus.Disconnected);
   }
 
   protected override logError(msg: string, error?: any) {

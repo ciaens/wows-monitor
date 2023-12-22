@@ -1,85 +1,49 @@
-import { Component, ViewChild } from '@angular/core';
-import { marker } from '@biesbjerg/ngx-translate-extract-marker';
-import { environment } from '@environments/environment';
+import { ChangeDetectionStrategy, Component, inject, ViewChild } from '@angular/core';
 import { faQrcode, faWifi } from '@fortawesome/free-solid-svg-icons';
-import { SignalrStatus } from '@interfaces/signalr';
+import { GatewayStatus } from '@models/gateway-status';
 import { TranslateService } from '@ngx-translate/core';
 import { GatewayService } from '@services/gateway.service';
-import { ResizeService } from '@services/resize.service';
-import { ShowOnDirective } from '@shared/directives/show-on.directive';
 import { DialogService } from 'primeng/dynamicdialog';
 import { OverlayPanel } from 'primeng/overlaypanel';
-import { map } from 'rxjs/operators';
+import { IS_DESKTOP } from '../../../../tokens';
 import { QrScanComponent } from './qr-scan/qr-scan.component';
 import { QrComponent } from './qr/qr.component';
 
-marker('service.connected');
-marker('service.issues.browser.noToken');
-marker('service.hostConnected');
-marker('service.issues.browser.hostDisconnected');
-marker('service.issues.connection');
-
 @Component({
   selector: 'app-connection',
-  templateUrl: './connection.component.html'
+  templateUrl: './connection.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ConnectionComponent {
 
-  connectionIcon = faWifi;
-  qrIcon = faQrcode;
+  protected readonly GatewayStatus = GatewayStatus;
+
+  protected readonly connectionIcon = faWifi;
+  protected readonly qrIcon = faQrcode;
+
+  protected readonly isDesktop = inject(IS_DESKTOP);
+  protected readonly gateway = inject(GatewayService);
+  private readonly dialogService = inject(DialogService);
+  private readonly translate = inject(TranslateService);
 
   @ViewChild('qrErrorDetails', { static: true })
-  qrErrorDetails?: OverlayPanel;
-
-  isBrowser = environment.browser;
-
-  statusText = this.signalrService.gatewayStatus$.pipe(map(status => {
-    if (status === SignalrStatus.Connected) {
-      return 'service.connected';
-    } else if (status === SignalrStatus.NoToken) {
-      return 'service.issues.browser.noToken';
-    } else if (status === SignalrStatus.HostConnected) {
-      return 'service.hostConnected';
-    } else if (status === SignalrStatus.HostDisconnected) {
-      return 'service.issues.browser.hostDisconnected';
-    } else if (status === SignalrStatus.Reconnecting) {
-      return 'service.reconnecting';
-    } else {
-      return 'service.issues.connection';
-    }
-  }));
-
-  showOnTablet = this.resizeService.$resizeListener.pipe(map(() => ShowOnDirective.checkStatic('tablet', false)));
-
-  constructor(
-    public signalrService: GatewayService,
-    private dialogService: DialogService,
-    private resizeService: ResizeService,
-    private translateService: TranslateService
-  ) {
-
-  }
-
+  protected qrErrorDetails?: OverlayPanel;
 
   async connect() {
-    await this.signalrService.connect();
+    await this.gateway.connect();
   }
 
-  async reconnect() {
-    await this.connect();
-  }
-
-  openQrDialog(event?: MouseEvent) {
-    if (!environment.browser) {
+  openQrDialog() {
+    if (this.isDesktop) {
       this.dialogService.open(QrComponent, {
         styleClass: 'qrPopup custom-popup desktop',
-        header: this.translateService.instant('webConnect.desktop.title'),
+        header: this.translate.instant('webConnect.desktop.title'),
         dismissableMask: true
       });
     } else {
       this.dialogService.open(QrScanComponent, {
         styleClass: 'qrPopup custom-popup browser',
-        header: this.translateService.instant('webConnect.browser.title'),
+        header: this.translate.instant('webConnect.browser.title'),
         dismissableMask: true
       });
     }

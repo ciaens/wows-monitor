@@ -1,8 +1,8 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { faBars, faCamera, faChevronLeft, faCompress, faExpand } from '@fortawesome/free-solid-svg-icons';
-import { GatewayStatus } from '@generated/enums/gateway-status';
+import { FetchingStatus } from '@generated/enums/fetching-status';
 import { MatchGroup } from '@generated/enums/match-group';
 import { ScreenshotService } from '@services/electron/screenshot.service';
 import { GatewayService } from '@services/gateway.service';
@@ -18,7 +18,8 @@ export function isMatchGroup(infoGroup: MatchGroup, check: MatchGroup) {
 
 @Component({
   selector: 'app-topbar',
-  templateUrl: './topbar.component.html'
+  templateUrl: './topbar.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TopbarComponent {
 
@@ -46,14 +47,11 @@ export class TopbarComponent {
     };
 
     combineLatest([
-      this.gateway.updateStatus$,
-      this.gateway.updateMatch$.pipe(filterNotNull())
+      this.gateway.fetchingStatus$,
+      this.gateway.match$.pipe(filterNotNull())
     ]).pipe(takeUntilDestroyed())
-      .subscribe(arr => {
-        const { status } = arr[0];
-        const { info } = arr[1];
-
-        if (status === GatewayStatus.Fetching || !info) {
+      .subscribe(([status, info]) => {
+        if (status === FetchingStatus.Fetching || !info) {
           this.settingsService.form.forcePVP.disable({ emitEvent: false });
         } else if (info && !isMatchGroup(info.matchGroup, MatchGroup.Pvp) && !isMatchGroup(info.matchGroup, MatchGroup.Clan)
           && !isMatchGroup(info.matchGroup, MatchGroup.Brawl)) {

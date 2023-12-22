@@ -1,51 +1,31 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 import { faCircle } from '@fortawesome/free-regular-svg-icons';
 import { faCheckCircle, faSync } from '@fortawesome/free-solid-svg-icons';
-import { Status } from '@interfaces/signalr';
-import { ApiService } from '@services/api.service';
+import { FetchingStatus } from '@generated/enums/fetching-status';
 import { GatewayService } from '@services/gateway.service';
-import { map } from 'rxjs/operators';
 
-marker('service.status.idle');
-marker('service.status.fetching');
-marker('service.status.fetched');
 marker('monitor.refreshStats');
 
 @Component({
   selector: 'app-status',
-  templateUrl: './status.component.html'
+  templateUrl: './status.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class StatusComponent implements OnInit {
+export class StatusComponent {
 
-  syncIcon = faSync;
-  checkIcon = faCheckCircle;
-  circleIcon = faCircle;
+  protected readonly FetchingStatus = FetchingStatus;
 
-  get statusText() {
-    return this.signalrService.status$.pipe(map(status => {
-      if (status === Status.Idle) {
-        return 'service.status.idle';
-      } else if (status === Status.Fetching) {
-        return 'service.status.fetching';
-      } else {
-        return 'service.status.fetched';
-      }
-    }));
+  protected readonly gateway = inject(GatewayService);
+  //private readonly gateway = inject(GatewayService);
+
+  protected readonly syncIcon = faSync;
+  protected readonly checkIcon = faCheckCircle;
+  protected readonly circleIcon = faCircle;
+
+  refreshStats() {
+    // TODO
+    // this.apiService.refreshStats().subscribe();
   }
 
-  constructor(
-    public signalrService: GatewayService,
-    public apiService: ApiService
-  ) {
-
-  }
-
-  ngOnInit() {
-  }
-
-
-  refreshStats(){
-    this.apiService.refreshStats().subscribe();
-  }
 }

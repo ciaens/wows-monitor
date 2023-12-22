@@ -7,12 +7,12 @@
     <div class="menu-statusbar flex pt-1 pb-1">
       <div class="statusbar-users pl-3 pr-2">
         <fa-icon [icon]="usersIcon" class="mr-1"></fa-icon>
-        <span class="mr-1">{{ overallClientCount$ | async }}</span>
+        <span class="mr-1">{{ gateway.overallClientCount$ | async }}</span>
         <span>{{ 'labels.liveUsers' | translate }}</span>
       </div>
       <div class="statusbar-matches pl-2 pr-2">
         <fa-icon [icon]="matchesIcon" class="mr-1"></fa-icon>
-        <span class="mr-1">{{ matchCount$ | async }}</span>
+        <span class="mr-1">{{ gateway.matchCount$ | async }}</span>
         <span>{{ 'labels.liveMatches' | translate }}</span>
       </div>
     </div>
@@ -21,13 +21,13 @@
       <ul>
         @for (entry of menu; track menu) {
           <li *showMenuEntry="entry" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
-            <a [routerLink]="entry.routerLink" (click)="menuClick($event, entry)">
+            <a [routerLink]="entry.routerLink!" (click)="menuClick($event, entry)">
               @if (entry.icon) {
                 <fa-icon [icon]="entry.icon"></fa-icon>
               }
               {{ entry.key | translate }}
-              @if (entry.badge$ | async) {
-                <span class="badge">{{ entry.badgeCount$ | async }}</span>
+              @if (entry.badge$ && (entry.badge$ | async)) {
+                <span class="badge">{{ entry.badgeCount$! | async }}</span>
               }
             </a>
           </li>

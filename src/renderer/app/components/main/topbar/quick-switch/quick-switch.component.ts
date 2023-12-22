@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { faToggleOff } from '@fortawesome/free-solid-svg-icons';
 import { LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, TeamWinrate } from '@generated/enums';
 import { TranslateService } from '@ngx-translate/core';
@@ -10,16 +10,17 @@ import { map, startWith } from 'rxjs/operators';
 
 @Component({
   selector: 'app-quick-switch',
-  templateUrl: './quick-switch.component.html'
+  templateUrl: './quick-switch.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class QuickSwitchComponent {
 
-  faToggleOff = faToggleOff;
+  protected readonly faToggleOff = faToggleOff;
 
-  private settingsService = inject(SettingsService);
-  private translate = inject(TranslateService);
+  private readonly settingsService = inject(SettingsService);
+  private readonly translate = inject(TranslateService);
 
-  items$ = this.settingsService.formSubject.pipe(
+  protected readonly items$ = this.settingsService.formSubject.pipe(
     filterNotNull(),
     switchMap(f => f.monitorConfig.valueChanges.pipe(startWith(f.monitorConfig.value))),
     map(config => {
