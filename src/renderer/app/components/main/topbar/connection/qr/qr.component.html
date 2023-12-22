@@ -1,6 +1,6 @@
-<img [src]="tokenPath" style="width: 100%" class="mb-4">
+<img [src]="tokenUrl$ | async" style="width: 100%" class="mb-4">
 <div class="p-inputgroup mb-4">
-  <input type="text" pInputText [ngModel]="tokenCopyUrl" readonly #input>
+  <input type="text" pInputText [ngModel]="tokenCopyUrl$ | async" readonly #input>
   <p-button (click)="copy(input)" type="button" icon="pi pi-copy"></p-button>
 </div>
 

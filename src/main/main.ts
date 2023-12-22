@@ -3,6 +3,7 @@ import { machineIdSync } from 'node-machine-id';
 import { isWindows } from './consts';
 import { handleFileSystem } from './handlers/file-system-handler';
 import { handleLogging } from './handlers/logging-handler';
+import { handleQrCode } from './handlers/qr-code-handler';
 import { handleScreenshots } from './handlers/screenshots-handler';
 import { handleTranslations } from './handlers/translation-handler';
 import { handleUpdates } from './handlers/update-handler';
@@ -44,6 +45,7 @@ async function bootstrapInternal() {
   await handleTranslations(['en'], apiProxy);
   handleScreenshots(windowManager, apiProxy);
   handleFileSystem(windowManager, apiProxy);
+  handleQrCode(apiProxy);
 
   await windowManager.openWindow();
 }

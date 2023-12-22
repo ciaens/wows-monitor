@@ -5,6 +5,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { EnumPipesModule } from '@generated/enum-pipes.module';
 import { LoadingBarModule } from '@ngx-loading-bar/core';
 import { TranslateModule } from '@ngx-translate/core';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
 import { IsWindowsDirective } from '@shared/directives/is-windows.directive';
@@ -17,6 +18,7 @@ import { ButtonModule } from 'primeng/button';
 import { DropdownModule } from 'primeng/dropdown';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { InputSwitchModule } from 'primeng/inputswitch';
+import { InputTextModule } from 'primeng/inputtext';
 import { MenuModule } from 'primeng/menu';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { SidebarModule } from 'primeng/sidebar';
@@ -28,6 +30,7 @@ import { SetPositionComponent } from './set-position/set-position.component';
 import { TitlebarComponent } from './titlebar/titlebar.component';
 import { ConnectionComponent } from './topbar/connection/connection.component';
 import { QrScanComponent } from './topbar/connection/qr-scan/qr-scan.component';
+import { QrComponent } from './topbar/connection/qr/qr.component';
 import { MenuComponent } from './topbar/menu/menu.component';
 import { QuickSwitchComponent } from './topbar/quick-switch/quick-switch.component';
 import { StatusComponent } from './topbar/status/status.component';
@@ -43,7 +46,8 @@ import { TopbarComponent } from './topbar/topbar.component';
     SetPositionComponent,
     StatusComponent,
     ConnectionComponent,
-    QrScanComponent
+    QrScanComponent,
+    QrComponent
     // PathPickerComponent,
     // ConnectionComponent,
     // StatusComponent,
@@ -80,7 +84,9 @@ import { TopbarComponent } from './topbar/topbar.component';
     DropdownModule,
     FormsModule,
     NgStyle,
-    ZXingScannerModule
+    ZXingScannerModule,
+    InputTextModule,
+    ExternalLinkDirective
   ]
 })
 export class MainModule {

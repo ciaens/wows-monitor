@@ -1,28 +1,28 @@
-import { Directive, ElementRef, Inject, OnDestroy, OnInit, Renderer2 } from '@angular/core';
-import { environment } from '@environments/environment';
-import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
+import { Directive, ElementRef, inject, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
+import { IS_DESKTOP } from '../../tokens';
 
 @Directive({
-  selector: '[externalLink]'
+  selector: '[externalLink]',
+  standalone: true
 })
 export class ExternalLinkDirective implements OnInit, OnDestroy {
+
+  private readonly isDesktop = inject(IS_DESKTOP);
+  private readonly elementRef = inject(ElementRef);
+  private readonly renderer = inject(Renderer2);
+  private readonly electronApi = inject(ELECTRON_API);
 
   private desktopListen?: () => void;
   private browserListen?: () => void;
 
-  constructor(
-    @Inject(ElectronServiceToken) private electronService: ElectronService,
-    private el: ElementRef,
-    private renderer: Renderer2
-  ) {
-  }
 
   ngOnInit() {
-    if (environment.desktop) {
+    if (this.isDesktop) {
       if (this.desktopListen) {
         this.desktopListen();
       }
-      this.desktopListen = this.renderer.listen(this.el.nativeElement, 'click', (event: MouseEvent) => {
+      this.desktopListen = this.renderer.listen(this.elementRef.nativeElement, 'click', (event: MouseEvent) => {
         event.preventDefault();
         let target = event.target as HTMLElement;
         if (target.tagName !== 'A' && target.parentElement?.tagName === 'A') {
@@ -30,14 +30,14 @@ export class ExternalLinkDirective implements OnInit, OnDestroy {
         }
         const href = target.getAttribute('href');
         if (href) {
-          this.electronService.shell.openExternal(href);
+          this.electronApi.actions.openExternalLink(href);
         }
       });
     } else {
       if (this.browserListen) {
         this.browserListen();
       }
-      this.browserListen = this.renderer.listen(this.el.nativeElement, 'click', (event: MouseEvent) => {
+      this.browserListen = this.renderer.listen(this.elementRef.nativeElement, 'click', (event: MouseEvent) => {
         const target = event.target as HTMLElement;
         target.setAttribute('target', '_blank');
       });

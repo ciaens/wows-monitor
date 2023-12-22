@@ -19,7 +19,7 @@ export class GatewayTokenService {
   // Called in main.component.ts after settings are initialized
   constructor() { }
 
-  async getToken() {
+  async getToken(): Promise<string> {
     let token = this.settingsService.form.signalRToken.value;
 
     // Get the token from the api (stored in the user or randomly generated) if
@@ -34,7 +34,7 @@ export class GatewayTokenService {
       }
     }
 
-    return token;
+    return token!;
   }
 
   setToken(token: string | null) {

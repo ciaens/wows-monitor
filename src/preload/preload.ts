@@ -15,14 +15,16 @@ const electronApi = {
     maximizeWindow: () => ipcRenderer.send('maximizeWindow'),
     restoreWindow: () => ipcRenderer.send('restoreWindow'),
     closeWindow: () => ipcRenderer.send('closeWindow'),
-    log: (logEvent: LogEvent) => ipcRenderer.send('log', logEvent)
+    log: (logEvent: LogEvent) => ipcRenderer.send('log', logEvent),
+    openExternalLink: (href: string) => ipcRenderer.send('openExternalLink', href)
   },
   functions: {
     isWindows: () => ipcRenderer.invoke('isWindows') as Promise<boolean>,
     getTranslation: (lang: string) => ipcRenderer.invoke('getTranslation', lang) as Promise<Object>,
     getWindowState: () => ipcRenderer.invoke('getWindowState') as Promise<CurrentWindowState>,
     openFileDialog: (options: OpenDialogOptions) => ipcRenderer.invoke('openFileDialog', options) as Promise<OpenDialogReturnValue>,
-    getDeviceId: () => ipcRenderer.invoke('getDeviceId') as Promise<string>
+    getDeviceId: () => ipcRenderer.invoke('getDeviceId') as Promise<string>,
+    createQrCode: (token: string) => ipcRenderer.invoke('createQrCode') as Promise<string>
   },
   events: {
     updateNotAvailable: (listener: (info?: UpdateInfo | null) => void) => ipcRenderer.on('updateNotAvailable', (_, info) => listener(info)),
