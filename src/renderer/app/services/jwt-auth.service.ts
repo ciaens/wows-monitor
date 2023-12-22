@@ -83,8 +83,9 @@ export class JwtAuthService implements AuthService {
   }
 
   async login(model: { renderer: Renderer2, region: Region }) {
-    let url = this.apiUrl + `/identity/login/${model.region}?opener=` + window.location.origin;
-    url += '&device_id=' + await this.uuid.getUuid();
+    const deviceId = await this.uuid.getUuid();
+    let url = this.apiUrl + `/identity/connect/wargaming/${model.region}?opener=` + encodeURIComponent(window.location.origin);
+    url += '&deviceId=' + encodeURIComponent(deviceId);
 
     if (this.isAuthenticated()) {
       await this.getRefreshToken(this.refreshToken!);
@@ -111,7 +112,7 @@ export class JwtAuthService implements AuthService {
           resolve(null);
         } else {
           const tokenResponse = event.data as TokenAppModel;
-          this.token = tokenResponse.token;
+          this.token = tokenResponse.accessToken;
           this.refreshToken = tokenResponse.refreshToken;
           this.loadUserInfo()
             .then(result => resolve(result));
@@ -147,7 +148,7 @@ export class JwtAuthService implements AuthService {
   }
 
   async connectPatreon(renderer: Renderer2): Promise<any> {
-    let url = this.apiUrl + `/identity/external/login-patreon?opener=` + window.location.origin;
+    let url = this.apiUrl + `/identity/patreon/connect?opener=` + window.location.origin;
     url += '&device_id=' + await this.uuid.getUuid();
     url += '&Authorization=' + this.token;
 
@@ -197,7 +198,7 @@ export class JwtAuthService implements AuthService {
 
     try {
       const response = await firstValueFrom(this.identityApi.refreshToken({ refreshToken: refreshToken!, deviceId }));
-      this.token = response.token;
+      this.token = response.accessToken;
       this.refreshToken = response.refreshToken;
     } catch (error) {
       await this.logout(undefined, true);

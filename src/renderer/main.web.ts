@@ -37,7 +37,7 @@ function bootstrap() {
       bootstrapApplication(AppWrapperComponent, {
         providers: [
           ...providers,
-          provideWebProviders()
+          ...provideWebProviders()
         ]
       }))
     .catch(err => console.error(err));

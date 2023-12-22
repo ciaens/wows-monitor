@@ -1,5 +1,5 @@
 import { AsyncPipe, DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -64,20 +64,19 @@ export class TopbarComponent {
   protected readonly cameraIcon = faCamera;
   protected readonly backIcon = faChevronLeft;
 
-  protected sidebarVisible = false;
-  protected isFullscreen = false;
+  protected sidebarVisible = signal(false);
+  protected isFullscreen = signal(false);
 
   private readonly gateway = inject(GatewayService);
   // private apiService = inject(ApiService);
   private readonly document = inject(DOCUMENT);
-
   protected readonly settingsService = inject(SettingsService);
   protected readonly topbarTitleService = inject(TopbarTitleService);
   protected readonly screenshotService = inject(ScreenshotService, { optional: true });
 
   constructor() {
     this.document.documentElement.onfullscreenchange = () => {
-      this.isFullscreen = this.document.fullscreenElement != null;
+      this.isFullscreen.set(this.document.fullscreenElement != null);
     };
 
     combineLatest([
@@ -102,14 +101,14 @@ export class TopbarComponent {
   }
 
   async fullscreenSwitch() {
-    if (this.isFullscreen) {
+    if (this.isFullscreen()) {
       try {
         await this.document.exitFullscreen();
       } catch {
       }
     } else {
       await this.document.documentElement.requestFullscreen();
-      this.isFullscreen = true;
+      this.isFullscreen.set(true);
       try {
         if (screen.orientation['lock']) {
           await screen.orientation['lock']('landscape');
@@ -120,6 +119,6 @@ export class TopbarComponent {
   }
 
   toggleSidebar = () => {
-    this.sidebarVisible = !this.sidebarVisible;
+    this.sidebarVisible.set(!this.sidebarVisible());
   };
 }

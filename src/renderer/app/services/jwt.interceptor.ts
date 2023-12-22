@@ -1,23 +1,22 @@
-import { HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { HTTP_INTERCEPTORS, HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
+import { inject, Injectable, INJECTOR, Provider } from '@angular/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { AUTH_SERVICE } from '@stewie/framework';
 
-import { BehaviorSubject, Observable, throwError } from 'rxjs';
+import { BehaviorSubject, from, Observable, throwError } from 'rxjs';
 import { catchError, filter, switchMap, take } from 'rxjs/operators';
 
+export function provideJwtInterceptor(): Provider {
+  return { provide: HTTP_INTERCEPTORS, multi: true, useClass: JwtInterceptor };
+}
 
 @Injectable()
 export class JwtInterceptor implements HttpInterceptor {
+
+  private readonly injector = inject(INJECTOR);
+
+  private readonly accessTokenSubject: BehaviorSubject<string | null> = new BehaviorSubject<string | null>(null);
   private refreshingInProgress?: boolean;
-  private accessTokenSubject: BehaviorSubject<string | null> = new BehaviorSubject<string | null>(null);
-
-  private get authService() {
-    return inject(AUTH_SERVICE) as unknown as JwtAuthService;
-  }
-
-  constructor() {
-  }
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     if (req.url.includes('/identity/refresh-token')) {
@@ -61,7 +60,7 @@ export class JwtInterceptor implements HttpInterceptor {
   }
 
   private logout(err: any): Observable<HttpEvent<any>> {
-    this.authService.logout(undefined, true);
+    this.injector.get(AUTH_SERVICE).logout(undefined, true);
     return throwError(err);
   }
 
@@ -70,12 +69,12 @@ export class JwtInterceptor implements HttpInterceptor {
       this.refreshingInProgress = true;
       this.accessTokenSubject.next(null);
 
-      return this.authService.getRefreshToken(refreshToken).pipe(
+      return from(this.injector.get<JwtAuthService>(AUTH_SERVICE).getRefreshToken(refreshToken)).pipe(
         switchMap((res) => {
           this.refreshingInProgress = false;
-          this.accessTokenSubject.next(res?.token!);
+          this.accessTokenSubject.next(res?.accessToken!);
           // repeat failed request with new token
-          return next.handle(this.addAuthorizationHeader(request, res?.token!));
+          return next.handle(this.addAuthorizationHeader(request, res?.accessToken!));
         })
       );
     } else {

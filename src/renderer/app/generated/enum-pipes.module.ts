@@ -5,8 +5,17 @@ import { NgModule } from '@angular/core';
 
 @NgModule({
   imports: [],
-  exports: [],
-  declarations: [],
-  providers: [],
+  exports: [
+    RegionPipe,
+    FetchingStatusPipe,
+    MatchGroupPipe,
+  ],
+  declarations: [
+    RegionPipe,
+    FetchingStatusPipe,
+    MatchGroupPipe,
+  ],
+  providers: [
+  ],
 })
 export class EnumPipesModule { }

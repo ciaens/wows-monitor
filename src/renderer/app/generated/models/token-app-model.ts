@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export interface TokenAppModel {
-  token: string;
+  accessToken: string;
   refreshToken: string;
 }
 

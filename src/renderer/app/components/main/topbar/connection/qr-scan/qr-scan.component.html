@@ -1,6 +1,7 @@
-<div class="flex flex-grow-1 flex-column">
+<div class="flex flex-column">
+
   @if (enabled() && hasPermission()) {
-    <div class="flex-grow-1 grid p-fluid" style="width: 100%">
+    <div class="grid">
       <div class="col-12 md:col-4 mb-1 md:mb-0 flex align-items-center justify-content-start">
         <label>{{ 'webConnect.browser.chooseVideo' | translate }}</label>
       </div>
@@ -15,7 +16,7 @@
     </div>
   }
 
-  @if (hasPermission()) {
+  @if (!hasPermission()) {
     <div class="flex align-items-center justify-content-center">
       <p>
         {{ 'webConnect.issues.permission' | translate }}
@@ -23,8 +24,9 @@
     </div>
   }
 
-
-  <div class="flex align-items-center justify-content-center mb-2" [ngStyle]="{ display: hasPermission() ? 'block' : 'none' }">
+  <div class="flex align-items-center justify-content-center mb-2"
+       [class.flex]="hasPermission()"
+       [class.hidden]="!hasPermission()">
     <zxing-scanner #scanner [enable]="enabled()" [device]="selectedDevice()!"
                    (scanSuccess)="handleQrCodeResult($event)">
     </zxing-scanner>

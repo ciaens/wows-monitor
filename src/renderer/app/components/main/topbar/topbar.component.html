@@ -1,5 +1,6 @@
 <div class="flex align-items-center">
-  <p-sidebar [(visible)]="sidebarVisible"
+  <p-sidebar [visible]="sidebarVisible()"
+             (visibleChange)="sidebarVisible.set($event)"
              appendTo="body"
              [modal]="true"
              [showCloseIcon]="false"
@@ -73,7 +74,7 @@
   <app-status class="ml-2 flex align-items-center"></app-status>
   <app-connection class="flex align-items-center"></app-connection>
   <div class="iconWrapper ml-2" *isBrowser (click)="fullscreenSwitch()">
-    @if (isFullscreen) {
+    @if (isFullscreen()) {
       <fa-icon [icon]="compressIcon" size="2x" [fixedWidth]="true"></fa-icon>
     } @else {
       <fa-icon [icon]="expandIcon" size="2x" [fixedWidth]="true"></fa-icon>

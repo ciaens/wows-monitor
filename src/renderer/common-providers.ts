@@ -1,5 +1,5 @@
 import { provideHttpClient } from '@angular/common/http';
-import { EnvironmentProviders, importProvidersFrom, Provider } from '@angular/core';
+import { APP_ID, EnvironmentProviders, importProvidersFrom, Provider } from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, withRouterConfig } from '@angular/router';
 import { ApiModule } from '@generated/api.module';
@@ -9,11 +9,11 @@ import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
+import { provideJwtInterceptor } from '@services/jwt.interceptor';
 import { SettingsService } from '@services/settings.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
 import {
-  AppInitService,
-  DefaultTranslateMetaLoader,
+  AppInitService, DefaultTranslateMetaLoader,
   provideAuthService,
   provideCoreServices,
   provideDynamicDialog,
@@ -37,6 +37,7 @@ const translateMetaSettings = {
 
 export function provideCommonProviders(): (Provider | EnvironmentProviders)[] {
   return [
+    { provide: APP_ID, useValue: 'wows-monitor'},
     AppInitService,
     provideLoadingBarConfiguration(),
     GatewayService,
@@ -48,6 +49,7 @@ export function provideCommonProviders(): (Provider | EnvironmentProviders)[] {
 
     provideCoreServices(),
     provideAuthService(JwtAuthService, {}),
+    provideJwtInterceptor(),
     provideTranslateMeta(DefaultTranslateMetaLoader, translateMetaSettings),
     provideDynamicDialog(),
     importProvidersFrom([

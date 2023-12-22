@@ -105,17 +105,17 @@ $inputGroupTextColor: $shade600 !default;
 $inputGroupAddOnMinWidth: 2.357rem !default;
 
 //input lists (e.g. dropdown, autocomplete, multiselect, orderlist)
-$inputListBg: $shade000 !default;
-$inputListTextColor: $shade700 !default;
+$inputListBg: $secondaryDarkColor !default;
+$inputListTextColor: $textColor !default;
 $inputListBorder: $inputBorder !default;
-$inputListPadding: .25rem 0 !default;
-$inputListItemPadding: .25rem .5rem !default;
-$inputListItemBg: transparent !default;
-$inputListItemTextColor: $shade700 !default;
-$inputListItemHoverBg: $shade200 !default;
-$inputListItemTextHoverColor: $shade700 !default;
-$inputListItemFocusBg: #d2d6db !default;
-$inputListItemTextFocusColor: $shade700 !default;
+$inputListPadding: .5rem 0 !default;
+$inputListItemPadding: .5rem 1rem !default;
+$inputListItemBg: $secondaryDarkColor !default;
+$inputListItemTextColor: $textColor !default;
+$inputListItemHoverBg: $primaryColor !default;
+$inputListItemTextHoverColor: $textColor !default;
+$inputListItemFocusBg: $primaryColor !default;
+$inputListItemTextFocusColor: $textColor !default;
 $inputListItemBorder: 0 none !default;
 $inputListItemBorderRadius: 0 !default;
 $inputListItemMargin: 0 !default;

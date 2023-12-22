@@ -1,5 +1,4 @@
-import { NgStyle } from '@angular/common';
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, inject, signal, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, inject, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { GatewayTokenService } from '@services/gateway-token.service';
@@ -16,7 +15,6 @@ import { DynamicDialogRef } from 'primeng/dynamicdialog';
     DropdownModule,
     FormsModule,
     TranslateModule,
-    NgStyle,
     ZXingScannerModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -29,19 +27,26 @@ export class QrScanComponent implements AfterViewInit {
   @ViewChild('scanner', { static: false })
   protected scanner?: ZXingScannerComponent;
 
-  @ViewChild('videoTag', { static: false })
-  protected videoTag?: ElementRef<HTMLVideoElement>;
-
-  protected readonly hasPermission = signal(true);
+  protected readonly hasPermission = signal(false);
   protected readonly enabled = signal(false);
   protected readonly selectedDevice = signal<MediaDeviceInfo | null>(null);
   protected readonly devices = signal<SelectItem[]>([]);
 
+  constructor() {
+
+  }
+
   async ngAfterViewInit() {
-    if (!this.scanner || !this.videoTag)
+    if (!this.scanner)
       return;
 
-    this.hasPermission.set(await this.scanner.askForPermission());
+    try {
+      await this.scanner.askForPermission();
+    } catch {
+      return;
+    }
+
+    this.hasPermission.set(true);
     let devices = await this.scanner.updateVideoInputDevices();
     devices = devices.filter(d => d.kind === 'videoinput');
 
