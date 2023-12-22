@@ -41,7 +41,7 @@ export class SettingsService {
     }
     localConfig = JSON.parse(configItem) as AppConfig;
 
-    if (this.authService.userInfo?.syncSettings && this.authService.isAuthenticated) {
+    if (this.authService.userInfo()?.syncSettings && this.authService.isAuthenticated()) {
       remoteConfig = await firstValueFrom(this.configApi.get());
     }
 
@@ -125,7 +125,7 @@ export class SettingsService {
     if (!fromGateway && !fromAuth) {
       this.settingsSavedSubject.next();
     }
-    if (!fromGateway && this.authService.isAuthenticated) {
+    if (!fromGateway && this.authService.isAuthenticated()) {
       return this.configApi.save({ body: config! });
     }
     return of();

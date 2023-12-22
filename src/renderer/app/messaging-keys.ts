@@ -4,6 +4,10 @@ marker('uimessages.apiError.alreadyConnected.details');
 marker('uimessages.apiError.wgError.details');
 
 export const messagingKeys = {
+  copiedToClipboard: {
+    summary: '',
+    detail: marker('uimessages.copiedToClipboard.detail')
+  },
   settingsSaved: {
     summary: '',
     detail: marker('uimessages.settingsSaved.detail')

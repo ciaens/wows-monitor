@@ -1,19 +1,20 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { GatewayTokenService } from '@services/gateway-token.service';
+import { injectRouter } from '@stewie/framework';
 
 @Component({
-  template: ''
+  template: '',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ConnectComponent implements OnInit {
+export default class ConnectComponent {
+  private readonly gatewayToken = inject(GatewayTokenService);
+  private readonly router = injectRouter();
+  private readonly route = inject(ActivatedRoute);
 
-  constructor(private gatewayToken: GatewayTokenService,
-              private route: ActivatedRoute,
-              private router: Router) {
-  }
-
-  async ngOnInit() {
+  constructor() {
     this.gatewayToken.setToken(this.route.snapshot.params['token']);
-    await this.router.navigateByUrl('/');
+    this.router.navigateByUrl('/');
   }
 }

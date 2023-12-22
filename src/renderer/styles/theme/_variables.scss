@@ -621,8 +621,8 @@ $dialogHeaderBorder: 0 none !default;
 $dialogHeaderTextColor: $textColor !default;
 $dialogHeaderFontWeight: 600 !default;
 $dialogHeaderFontSize: 1.25rem !default;
-$dialogHeaderPadding: .75rem !default;
-$dialogContentPadding: 0 .75rem 1rem .75rem !default;
+$dialogHeaderPadding: 1.5rem !default;
+$dialogContentPadding: 0 1.5rem 2rem 1.5rem !default;
 $dialogFooterBorder: 0 none !default;
 $dialogFooterPadding: 0 .75rem .75rem .75rem !default;
 
@@ -631,8 +631,8 @@ $confirmPopupContentPadding: $panelContentPadding !default;
 $confirmPopupFooterPadding: 0 .5rem .5rem .5rem !default;
 
 //tooltip
-$tooltipBg: $shade700 !default;
-$tooltipTextColor: $shade000 !default;
+$tooltipBg: $secondaryColor !default;
+$tooltipTextColor: $textColor !default;
 $tooltipPadding: $inputPadding !default;
 
 //steps

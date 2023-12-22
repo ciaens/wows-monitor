@@ -27,7 +27,7 @@ export class GatewayTokenService {
     // B: In app and authenticated, get the token from the api (stored in the user)
     // C: In browser, authenticated and token is empty
 
-    if (!token || (this.isDesktop && this.authService.isAuthenticated) || (!this.isDesktop && this.authService.isAuthenticated && !token)) {
+    if (!token || (this.isDesktop && this.authService.isAuthenticated()) || (!this.isDesktop && this.authService.isAuthenticated() && !token)) {
       token = await firstValueFrom(this.webConnectApi.token());
       if (this.settingsService.form.signalRToken.value != token) {
         this.settingsService.form.signalRToken.setValue(token);

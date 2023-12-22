@@ -1,9 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
+import { AbstractControlOptions, AsyncValidatorFn, ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
 import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
 import { DynamicDialogConfig } from 'primeng/dynamicdialog';
+import { InputNumberModule } from 'primeng/inputnumber';
 import { debounceTime, skip } from 'rxjs/operators';
 import { type WindowState } from '../../../../../main/window-state-manager';
 
@@ -42,14 +44,21 @@ class WindowStateFormGroup extends FormGroup<WindowState> {
 }
 
 @Component({
-  templateUrl: './set-position.component.html'
+  templateUrl: './set-position.component.html',
+  standalone: true,
+  imports: [
+    AsyncPipe,
+    InputNumberModule,
+    ReactiveFormsModule
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SetPositionComponent {
 
-  form!: WindowStateFormGroup;
-
   protected config = inject(DynamicDialogConfig);
   protected electronApi = inject(ELECTRON_API);
+
+  protected form!: WindowStateFormGroup;
 
   constructor() {
     this.form = new WindowStateFormGroup(this.config.data as WindowState);

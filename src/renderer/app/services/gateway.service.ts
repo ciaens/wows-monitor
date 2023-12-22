@@ -31,6 +31,8 @@ export class GatewayService extends GatewayBaseService {
   private gatewayStatusSubject = new BehaviorSubject(GatewayStatus.None);
   readonly gatewayStatus$ = this.gatewayStatusSubject.pipe(shareReplay(1));
 
+  override readonly fetchingStatus$ = this.updateFetchingStatusSubject.pipe(startWith(FetchingStatus.Idle));
+
   protected override async getConnection(): Promise<HubConnection | null> {
     const url = this.apiUrl + '/hub' + '?host=' + (this.isDesktop ? 'true' : 'false');
 

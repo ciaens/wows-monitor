@@ -1,7 +1,8 @@
+import { clipboard, shell } from 'electron';
 import { toDataURL } from 'qrcode';
 import { ElectronApiProxy } from '../electron-api-proxy';
 
-const cache = new WeakMap<any, string>();
+const cache = new Map();
 
 export function handleQrCode(apiProxy: ElectronApiProxy) {
   apiProxy.handleFunction('createQrCode', async token => {
@@ -14,6 +15,7 @@ export function handleQrCode(apiProxy: ElectronApiProxy) {
       errorCorrectionLevel: 'H'
     });
 
+    clipboard.readText('selection');
     cache.set(token, dataUrl);
     return dataUrl;
   });

@@ -11,11 +11,11 @@ export default [
       {
         path: '',
         loadChildren: () => import('./components/main/main.routes')
+      },
+      {
+        path: 'connect/:token',
+        loadComponent: () => import('./components/connect/connect.component')
       }
-      // {
-      //   path: 'connect/:token',
-      //   component: ConnectComponent
-      // }
     ]
   }
 

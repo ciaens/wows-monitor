@@ -1,12 +1,24 @@
+import { NgStyle } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, inject, signal, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 import { GatewayTokenService } from '@services/gateway-token.service';
-import { ZXingScannerComponent } from '@zxing/ngx-scanner';
+import { ZXingScannerComponent, ZXingScannerModule } from '@zxing/ngx-scanner';
 import { SelectItem } from 'primeng/api';
+import { DropdownModule } from 'primeng/dropdown';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-qr-scan',
   templateUrl: './qr-scan.component.html',
+  standalone: true,
+  imports: [
+    DropdownModule,
+    FormsModule,
+    TranslateModule,
+    NgStyle,
+    ZXingScannerModule
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class QrScanComponent implements AfterViewInit {

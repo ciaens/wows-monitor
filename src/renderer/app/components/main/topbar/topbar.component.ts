@@ -13,12 +13,14 @@ import { ScreenshotService } from '@services/electron/screenshot.service';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
+import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
 import { filterNotNull, ShowOnDirective, StDatePipe } from '@stewie/framework';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { SidebarModule } from 'primeng/sidebar';
 import { TooltipModule } from 'primeng/tooltip';
 import { combineLatest } from 'rxjs';
+import { ConnectionComponent } from './connection/connection.component';
 import { MenuComponent } from './menu/menu.component';
 import { QuickSwitchComponent } from './quick-switch/quick-switch.component';
 import { StatusComponent } from './status/status.component';
@@ -47,7 +49,9 @@ export function isMatchGroup(infoGroup: MatchGroup, check: MatchGroup) {
     InputSwitchModule,
     IsDesktopDirective,
     ReactiveFormsModule,
-    StatusComponent
+    StatusComponent,
+    ConnectionComponent,
+    IsBrowserDirective
   ],
   standalone: true
 })
@@ -78,7 +82,7 @@ export class TopbarComponent {
 
     combineLatest([
       this.gateway.fetchingStatus$,
-      this.gateway.match$.pipe(filterNotNull())
+      this.gateway.match$
     ]).pipe(takeUntilDestroyed())
       .subscribe(([status, info]) => {
         if (status === FetchingStatus.Fetching || !info) {

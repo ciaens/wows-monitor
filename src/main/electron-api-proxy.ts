@@ -21,7 +21,8 @@ export class ElectronApiProxy {
     restoreWindow$: this.createActionObservable('restoreWindow'),
     closeWindow$: this.createActionObservable('closeWindow'),
     log$: this.createActionObservable('log'),
-    openExternalLink$: this.createActionObservable('openExternalLink')
+    openExternalLink$: this.createActionObservable('openExternalLink'),
+    copyToClipboard$: this.createActionObservable('copyToClipboard')
   }
 
   constructor(private window: BrowserWindow) {

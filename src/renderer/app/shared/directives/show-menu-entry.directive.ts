@@ -33,7 +33,7 @@ export class ShowMenuEntryDirective implements OnInit {
   }
 
   private checkDisplay() {
-    const isAuth = this.authService.userInfo?.isAuthenticated;
+    const isAuth = this.authService.isAuthenticated();
     if (
       (!this._entry?.requireAuth || (this._entry.requireAuth && isAuth)) &&
       (this._entry?.browser == null && this._entry?.desktop == null) ||

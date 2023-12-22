@@ -1,6 +1,9 @@
+import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faWindowClose, faWindowMaximize, faWindowMinimize, faWindowRestore } from '@fortawesome/free-solid-svg-icons';
+import { TranslateModule } from '@ngx-translate/core';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
 import { firstValueFrom, from, merge, Observable, switchMap } from 'rxjs';
 import { debounceTime, shareReplay, startWith } from 'rxjs/operators';
@@ -11,6 +14,11 @@ import { type CurrentWindowState } from '../../../../../preload/models/current-w
   selector: 'app-titlebar',
   templateUrl: './titlebar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    TranslateModule,
+    AsyncPipe,
+    FaIconComponent
+  ],
   standalone: true
 })
 export class TitlebarComponent {

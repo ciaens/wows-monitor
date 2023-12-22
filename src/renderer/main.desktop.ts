@@ -14,6 +14,7 @@ import configuration from '../../configuration/appsettings.json';
 import type { ElectronApi } from '../preload/preload';
 import { AppWrapperComponent } from './app/app-wrapper.component';
 import { IS_DESKTOP, IS_WINDOWS } from './app/tokens';
+import { provideCommonProviders } from './common-providers';
 
 function provideDesktopProviders(isWindows: boolean): (EnvironmentProviders | Provider)[] {
   return [
@@ -21,6 +22,7 @@ function provideDesktopProviders(isWindows: boolean): (EnvironmentProviders | Pr
     { provide: APP_URL, useValue: configuration.client.appUrl },
     { provide: IS_DESKTOP, useValue: true },
     { provide: IS_WINDOWS, useValue: isWindows },
+    provideCommonProviders(),
     provideLoggerType(ElectronLogger),
     provideDefaultTranslate({
       useDefaultLang: true,
@@ -40,8 +42,6 @@ window.addEventListener('keydown', event => {
     event.preventDefault();
   }
 });
-
-const staticProviders: StaticProvider[] = [];
 
 const api = (window as any)['electronApi'] as ElectronApi;
 

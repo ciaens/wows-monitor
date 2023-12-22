@@ -1,6 +1,7 @@
 import { app } from 'electron';
 import { machineIdSync } from 'node-machine-id';
 import { isWindows } from './consts';
+import { handleClipboard } from './handlers/clipboard-handler';
 import { handleExternalLinks } from './handlers/external-link-handler';
 import { handleFileSystem } from './handlers/file-system-handler';
 import { handleLogging } from './handlers/logging-handler';
@@ -48,6 +49,7 @@ async function bootstrapInternal() {
   handleFileSystem(windowManager, apiProxy);
   handleQrCode(apiProxy);
   handleExternalLinks(apiProxy);
+  handleClipboard(apiProxy);
 
   await windowManager.openWindow();
 }

@@ -16,7 +16,8 @@ const electronApi = {
     restoreWindow: () => ipcRenderer.send('restoreWindow'),
     closeWindow: () => ipcRenderer.send('closeWindow'),
     log: (logEvent: LogEvent) => ipcRenderer.send('log', logEvent),
-    openExternalLink: (href: string) => ipcRenderer.send('openExternalLink', href)
+    openExternalLink: (href: string) => ipcRenderer.send('openExternalLink', href),
+    copyToClipboard: (text: string) => ipcRenderer.send('copyToClipboard', text)
   },
   functions: {
     isWindows: () => ipcRenderer.invoke('isWindows') as Promise<boolean>,
@@ -24,7 +25,7 @@ const electronApi = {
     getWindowState: () => ipcRenderer.invoke('getWindowState') as Promise<CurrentWindowState>,
     openFileDialog: (options: OpenDialogOptions) => ipcRenderer.invoke('openFileDialog', options) as Promise<OpenDialogReturnValue>,
     getDeviceId: () => ipcRenderer.invoke('getDeviceId') as Promise<string>,
-    createQrCode: (token: string) => ipcRenderer.invoke('createQrCode') as Promise<string>
+    createQrCode: (token: string) => ipcRenderer.invoke('createQrCode', token) as Promise<string>
   },
   events: {
     updateNotAvailable: (listener: (info?: UpdateInfo | null) => void) => ipcRenderer.on('updateNotAvailable', (_, info) => listener(info)),
