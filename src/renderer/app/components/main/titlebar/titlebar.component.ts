@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { faWindowClose, faWindowMaximize, faWindowMinimize, faWindowRestore } from '@fortawesome/free-solid-svg-icons';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
@@ -9,7 +9,9 @@ import { type CurrentWindowState } from '../../../../../preload/models/current-w
 
 @Component({
   selector: 'app-titlebar',
-  templateUrl: './titlebar.component.html'
+  templateUrl: './titlebar.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true
 })
 export class TitlebarComponent {
 
@@ -30,7 +32,7 @@ export class TitlebarComponent {
       this.electronApi.events.windowMinimized,
       this.electronApi.events.windowRestored,
       this.electronApi.events.windowResized,
-      this.electronApi.events.windowMoved,
+      this.electronApi.events.windowMoved
     ).pipe(
       startWith(null),
       switchMap(() => from(this.electronApi.invoke('getWindowState'))),

@@ -1,17 +1,27 @@
+import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faToggleOff } from '@fortawesome/free-solid-svg-icons';
 import { LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, TeamWinrate } from '@generated/enums';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { SettingsService } from '@services/settings.service';
 import { filterNotNull } from '@stewie/framework';
 import { MenuItem } from 'primeng/api';
+import { MenuModule } from 'primeng/menu';
 import { switchMap } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 
 @Component({
   selector: 'app-quick-switch',
   templateUrl: './quick-switch.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    MenuModule,
+    FaIconComponent,
+    AsyncPipe,
+    TranslateModule
+  ],
+  standalone: true
 })
 export class QuickSwitchComponent {
 

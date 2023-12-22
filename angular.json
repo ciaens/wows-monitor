@@ -14,7 +14,8 @@
           "inlineStyle": false,
           "inlineTemplate": false,
           "skipTests": true,
-          "changeDetection": "OnPush"
+          "changeDetection": "OnPush",
+          "standalone": true
         },
         "@schematics/angular:application": {
           "strict": true

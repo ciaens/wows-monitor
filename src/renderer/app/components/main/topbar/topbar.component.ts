@@ -1,15 +1,27 @@
-import { DOCUMENT } from '@angular/common';
+import { AsyncPipe, DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faBars, faCamera, faChevronLeft, faCompress, faExpand } from '@fortawesome/free-solid-svg-icons';
 import { FetchingStatus } from '@generated/enums/fetching-status';
 import { MatchGroup } from '@generated/enums/match-group';
+import { MatchGroupPipe } from '@generated/pipes/match-group-pipe';
+import { TranslateModule } from '@ngx-translate/core';
 import { ScreenshotService } from '@services/electron/screenshot.service';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
-import { filterNotNull } from '@stewie/framework';
+import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
+import { filterNotNull, ShowOnDirective, StDatePipe } from '@stewie/framework';
+import { InputSwitchModule } from 'primeng/inputswitch';
+import { SidebarModule } from 'primeng/sidebar';
+import { TooltipModule } from 'primeng/tooltip';
 import { combineLatest } from 'rxjs';
+import { MenuComponent } from './menu/menu.component';
+import { QuickSwitchComponent } from './quick-switch/quick-switch.component';
+import { StatusComponent } from './status/status.component';
 
 export function isMatchGroup(infoGroup: MatchGroup, check: MatchGroup) {
   const str = infoGroup as any as string;
@@ -19,7 +31,25 @@ export function isMatchGroup(infoGroup: MatchGroup, check: MatchGroup) {
 @Component({
   selector: 'app-topbar',
   templateUrl: './topbar.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    SidebarModule,
+    MenuComponent,
+    FaIconComponent,
+    AsyncPipe,
+    RouterLink,
+    TooltipModule,
+    TranslateModule,
+    ShowOnDirective,
+    MatchGroupPipe,
+    StDatePipe,
+    QuickSwitchComponent,
+    InputSwitchModule,
+    IsDesktopDirective,
+    ReactiveFormsModule,
+    StatusComponent
+  ],
+  standalone: true
 })
 export class TopbarComponent {
 

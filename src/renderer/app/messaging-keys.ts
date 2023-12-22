@@ -1,5 +1,8 @@
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 
+marker('uimessages.apiError.alreadyConnected.details');
+marker('uimessages.apiError.wgError.details');
+
 export const messagingKeys = {
   settingsSaved: {
     summary: '',

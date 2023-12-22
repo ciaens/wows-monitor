@@ -29,7 +29,7 @@ export class ScreenshotService {
       this.takingScreenshot = true;
       await firstValueFrom(interval(100));
 
-      const { info } = (await firstValueFrom(this.gateway.updateMatch$.pipe(filterNotNull())));
+      const info = (await firstValueFrom(this.gateway.match$.pipe(filterNotNull())));
 
       let filename = 'wows-monitor';
       let rect: Rectangle | null = null;

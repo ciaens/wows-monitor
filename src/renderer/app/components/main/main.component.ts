@@ -1,19 +1,40 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { LoadingBarModule } from '@ngx-loading-bar/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
+import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
+import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
+import { IsWindowsDirective } from '@shared/directives/is-windows.directive';
 import { AUTH_SERVICE } from '@stewie/framework';
 import { DialogService } from 'primeng/dynamicdialog';
+import { ToastModule } from 'primeng/toast';
 import { pairwise } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 import { IS_DESKTOP } from '../../tokens';
 import { SetPositionComponent } from './set-position/set-position.component';
+import { TitlebarComponent } from './titlebar/titlebar.component';
+import { TopbarComponent } from './topbar/topbar.component';
 
 @Component({
   templateUrl: './main.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    IsDesktopDirective,
+    IsWindowsDirective,
+    TitlebarComponent,
+    TopbarComponent,
+    LoadingBarModule,
+    IsBrowserDirective,
+    RouterOutlet,
+    ToastModule,
+    TranslateModule
+  ],
+  standalone: true
 })
 export class MainComponent {
 
@@ -44,7 +65,7 @@ export class MainComponent {
       if (prev != true && curr == true) {
         const { useConfig } = await this.settingsService.loadConfig();
         this.settingsService.form.setValue(useConfig, { emitEvent: false });
-        this.settingsService.form.uuid.setValue(this.authService.userInfo!.uuid, { emitEvent: false });
+        this.settingsService.form.uuid.setValue(this.authService.userInfo()!.uuid, { emitEvent: false });
         this.gatewayTokenService.setToken(null);
       }
 
@@ -55,7 +76,7 @@ export class MainComponent {
     });
 
     this.settingsService.settingsSavedSubject.pipe(debounceTime(300)).subscribe(() => {
-      if (this.authService.isAuthenticated && this.authService.userInfo?.syncSettings) {
+      if (this.authService.isAuthenticated() && this.authService.userInfo()?.syncSettings) {
         this.gateway.sendConfigSave(this.settingsService.form.value);
       }
     });

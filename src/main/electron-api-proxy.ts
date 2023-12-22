@@ -20,7 +20,8 @@ export class ElectronApiProxy {
     maximizeWindow$: this.createActionObservable('maximizeWindow'),
     restoreWindow$: this.createActionObservable('restoreWindow'),
     closeWindow$: this.createActionObservable('closeWindow'),
-    log$: this.createActionObservable('log')
+    log$: this.createActionObservable('log'),
+    openExternalLink$: this.createActionObservable('openExternalLink')
   }
 
   constructor(private window: BrowserWindow) {

@@ -1,14 +1,36 @@
-import { StaticProvider } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { EnvironmentProviders, Provider, StaticProvider } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
 import { initEnumNames, storeEnumName } from '@generated/enums/enum-names';
 import { GatewayStatus } from '@models/gateway-status';
+import { provideDeviceUuidService } from '@services/device-uuid.service';
+import { ElectronApiService } from '@services/electron/electron-api.service';
+import { ElectronDeviceUuidService } from '@services/electron/electron-device-uuid.service';
 import { ElectronLogger } from '@services/electron/electron-logger';
+import { ElectronTranslateLoader } from '@services/electron/electron-translate.loader';
+import { provideElectronApi } from '@services/interfaces/electron-api.interface';
 import { provideLoggerType } from '@services/interfaces/logger';
-import { API_URL, APP_URL, enumNameStorage } from '@stewie/framework';
+import { API_URL, APP_URL, enumNameStorage, provideDefaultTranslate } from '@stewie/framework';
 import configuration from '../../configuration/appsettings.json';
 import type { ElectronApi } from '../preload/preload';
-import { AppDesktopModule } from './app/app.desktop.module';
+import { AppWrapperComponent } from './app/app-wrapper.component';
 import { IS_DESKTOP, IS_WINDOWS } from './app/tokens';
+
+function provideDesktopProviders(isWindows: boolean): (EnvironmentProviders | Provider)[] {
+  return [
+    { provide: API_URL, useValue: configuration.client.apiUrl },
+    { provide: APP_URL, useValue: configuration.client.appUrl },
+    { provide: IS_DESKTOP, useValue: true },
+    { provide: IS_WINDOWS, useValue: isWindows },
+    provideLoggerType(ElectronLogger),
+    provideDefaultTranslate({
+      useDefaultLang: true,
+      defaultLanguage: 'en',
+      loader: ElectronTranslateLoader
+    }),
+    provideElectronApi(ElectronApiService),
+    provideDeviceUuidService(ElectronDeviceUuidService)
+  ];
+}
 
 initEnumNames(enumNameStorage);
 storeEnumName(enumNameStorage, () => GatewayStatus, 'GatewayStatus');
@@ -19,16 +41,12 @@ window.addEventListener('keydown', event => {
   }
 });
 
-const staticProviders: StaticProvider[] = [
-  { provide: API_URL, useValue: configuration.client.apiUrl },
-  { provide: APP_URL, useValue: configuration.client.appUrl },
-  { provide: IS_DESKTOP, useValue: true },
-  provideLoggerType(ElectronLogger)
-];
+const staticProviders: StaticProvider[] = [];
 
 const api = (window as any)['electronApi'] as ElectronApi;
 
 api.functions.isWindows()
-  .then(isWindows => platformBrowserDynamic([...staticProviders, { provide: IS_WINDOWS, useValue: isWindows }])
-    .bootstrapModule(AppDesktopModule))
+  .then(isWindows => bootstrapApplication(AppWrapperComponent, {
+    providers: provideDesktopProviders(isWindows)
+  }))
   .catch(err => console.error(err));

@@ -1,6 +1,7 @@
 import { app } from 'electron';
 import { machineIdSync } from 'node-machine-id';
 import { isWindows } from './consts';
+import { handleExternalLinks } from './handlers/external-link-handler';
 import { handleFileSystem } from './handlers/file-system-handler';
 import { handleLogging } from './handlers/logging-handler';
 import { handleQrCode } from './handlers/qr-code-handler';
@@ -37,7 +38,7 @@ async function bootstrapInternal() {
   const apiProxy = await windowManager.createWindow();
 
   apiProxy.handleFunction('isWindows', async () => isWindows);
-  apiProxy.handleFunction('getDeviceId', async () => machineIdSync(true))
+  apiProxy.handleFunction('getDeviceId', async () => machineIdSync(true));
 
   handleLogging(apiProxy);
 
@@ -46,6 +47,7 @@ async function bootstrapInternal() {
   handleScreenshots(windowManager, apiProxy);
   handleFileSystem(windowManager, apiProxy);
   handleQrCode(apiProxy);
+  handleExternalLinks(apiProxy);
 
   await windowManager.openWindow();
 }

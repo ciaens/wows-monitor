@@ -1,5 +1,5 @@
 import { inject, Injectable, Renderer2 } from '@angular/core';
-import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Region } from '@generated/enums/region';
 import { TokenAppModel } from '@generated/models';
 import { CustomUserInfoResult } from '@generated/models/custom-user-info-result';
@@ -7,22 +7,23 @@ import { IdentityApiService } from '@generated/services/identity-api.service';
 import { DEVICE_UUID_SERVICE } from '@services/device-uuid.service';
 import { API_URL, MESSAGING } from '@stewie/framework';
 import { AuthService } from '@stewie/framework/lib/auth/auth.service';
-import { BehaviorSubject, Observable, of, Subscription } from 'rxjs';
-import { fromPromise } from 'rxjs/internal/observable/innerFrom';
-import { map, switchMap, tap } from 'rxjs/operators';
+import { BehaviorSubject, firstValueFrom } from 'rxjs';
 
-marker('uimessages.apiError.alreadyConnected.summary');
-marker('uimessages.apiError.alreadyConnected.details');
-marker('uimessages.apiError.wgError.summary');
-marker('uimessages.apiError.wgError.details');
 
 @Injectable()
 export class JwtAuthService implements AuthService {
 
   private readonly userInfoSubject = new BehaviorSubject<CustomUserInfoResult | null>(null);
+  private readonly isAuthenticatedSubject = new BehaviorSubject<boolean>(false);
   private readonly isLoadedSubject = new BehaviorSubject(false);
 
   readonly userInfo$ = this.userInfoSubject.asObservable();
+  readonly isAuthenticated$ = this.isAuthenticatedSubject.asObservable();
+  readonly isLoaded$ = this.isLoadedSubject.asObservable();
+
+  readonly userInfo = toSignal(this.userInfoSubject.asObservable());
+  readonly isAuthenticated = toSignal(this.isAuthenticatedSubject.asObservable());
+  readonly isLoaded = toSignal(this.isLoadedSubject.asObservable());
 
   private windowRef?: Window | null;
   private listener?: () => void;
@@ -35,50 +36,9 @@ export class JwtAuthService implements AuthService {
   private readonly uuid = inject(DEVICE_UUID_SERVICE);
 
   constructor() {
-    this.getRefreshToken().subscribe({
-      next: () => this.loadUserInfo(),
-      error: () => this.loadUserInfo()
-    });
-  }
-
-  loadUserInfo() {
-    this.loadUserInfo$().subscribe();
-  }
-
-  loadUserInfo$(): Observable<any> {
-    this.isLoadedSubject.next(false);
-    return this.identityApi.userInfo().pipe(
-      tap({
-        next: userInfo => {
-          if (userInfo.roles) {
-            userInfo.roles = userInfo.roles.map(role => role.toLowerCase());
-          }
-
-          this.userInfoSubject.next(userInfo);
-          this.isLoadedSubject.next(true);
-        },
-        error: () => {
-          this.userInfoSubject.next(null);
-          this.isLoadedSubject.next(true);
-        }
-      })
-    );
-  }
-
-  get isAuthenticated() {
-    return this.userInfoSubject.value?.isAuthenticated ?? false;
-  }
-
-  get isAuthenticated$() {
-    return this.userInfoSubject.pipe(map(u => u?.isAuthenticated ?? false));
-  }
-
-  get userInfo() {
-    return this.userInfoSubject.value;
-  }
-
-  get isLoaded$() {
-    return this.isLoadedSubject.asObservable();
+    this.getRefreshToken()
+      .then(() => this.loadUserInfo())
+      .catch(() => this.loadUserInfo());
   }
 
   get token() {
@@ -101,19 +61,39 @@ export class JwtAuthService implements AuthService {
     return this.userInfoSubject.value?.roles?.includes(role.toLowerCase()) ?? false;
   }
 
-  login(model: { renderer: Renderer2, region: Region }): Observable<any> {
-    let url = this.apiUrl + `/identity/login/${model.region}?opener=` + window.location.origin;
-    url += '&device_id=' + this.uuid.getUuid();
+  async loadUserInfo() {
+    this.isLoadedSubject.next(false);
 
-    const refreshObs = !this.isAuthenticated
-      ? of(null)
-      : this.getRefreshToken(this.refreshToken!).pipe(tap(() => {
-        url += '&Authorization=' + this.token;
-      }));
+    try {
+      const userInfo = await firstValueFrom(this.identityApi.userInfo());
+      if (userInfo.roles) {
+        userInfo.roles = userInfo.roles.map(role => role.toLowerCase());
+      }
+
+      this.userInfoSubject.next(userInfo);
+      this.isAuthenticatedSubject.next(userInfo.isAuthenticated);
+      this.isLoadedSubject.next(true);
+      return userInfo;
+    } catch (error) {
+      this.userInfoSubject.next(null);
+      this.isAuthenticatedSubject.next(false);
+      this.isLoadedSubject.next(true);
+      return null;
+    }
+  }
+
+  async login(model: { renderer: Renderer2, region: Region }) {
+    let url = this.apiUrl + `/identity/login/${model.region}?opener=` + window.location.origin;
+    url += '&device_id=' + await this.uuid.getUuid();
+
+    if (this.isAuthenticated()) {
+      await this.getRefreshToken(this.refreshToken!);
+      url += '&Authorization=' + this.token;
+    }
 
     const features = this.getFeatures();
 
-    const windowObs = new Observable(sub => {
+    return new Promise<CustomUserInfoResult | null>((resolve, reject) => {
       if (this.listener) {
         this.listener();
       }
@@ -128,16 +108,14 @@ export class JwtAuthService implements AuthService {
 
         if (event.data.error) {
           this.messaging.error(event.data.error);
+          resolve(null);
         } else {
           const tokenResponse = event.data as TokenAppModel;
           this.token = tokenResponse.token;
           this.refreshToken = tokenResponse.refreshToken;
-          this.loadUserInfo();
+          this.loadUserInfo()
+            .then(result => resolve(result));
         }
-
-
-        sub.next();
-        sub.complete();
       });
 
       if (this.windowRef === null || this.windowRef?.closed) {
@@ -150,37 +128,32 @@ export class JwtAuthService implements AuthService {
         this.windowRef?.focus();
       }
     });
-
-    return refreshObs.pipe(switchMap(() => {
-      return windowObs;
-    }));
   }
 
-  logout(redirectUrl?: string, onlyLocal: boolean = false): Subscription {
+  async logout(redirectUrl?: string, onlyLocal: boolean = false) {
+
     if (onlyLocal) {
       sessionStorage.removeItem('token');
       localStorage.removeItem('refreshToken');
-      this.loadUserInfo();
-      return of().subscribe();
+      await this.loadUserInfo();
     }
 
-    return fromPromise(this.uuid.getUuid())
-      .pipe(switchMap(deviceId => this.identityApi.logoutDevice({ deviceId })))
-      .subscribe(() => {
-        sessionStorage.removeItem('token');
-        localStorage.removeItem('refreshToken');
-        this.loadUserInfo();
-      });
+    const deviceId = await this.uuid.getUuid();
+    await firstValueFrom(this.identityApi.logoutDevice({ deviceId }));
+
+    sessionStorage.removeItem('token');
+    localStorage.removeItem('refreshToken');
+    await this.loadUserInfo();
   }
 
-  connectPatreon(renderer: Renderer2): Observable<any> {
+  async connectPatreon(renderer: Renderer2): Promise<any> {
     let url = this.apiUrl + `/identity/external/login-patreon?opener=` + window.location.origin;
-    url += '&device_id=' + this.uuid.getUuid();
+    url += '&device_id=' + await this.uuid.getUuid();
     url += '&Authorization=' + this.token;
 
     const features = this.getFeatures();
 
-    return new Observable(sub => {
+    return new Promise<any>((resolve) => {
       if (this.listener) {
         this.listener();
       }
@@ -197,8 +170,7 @@ export class JwtAuthService implements AuthService {
           this.messaging.error(event.data.error);
         }
 
-        sub.next();
-        sub.complete();
+        resolve(null);
       });
 
       if (this.windowRef === null || this.windowRef?.closed) {
@@ -213,27 +185,24 @@ export class JwtAuthService implements AuthService {
     });
   }
 
-  getRefreshToken(refreshToken?: string | null): Observable<TokenAppModel | null> {
+  async getRefreshToken(refreshToken?: string | null): Promise<TokenAppModel | null> {
     if (!refreshToken) {
       refreshToken = this.refreshToken;
     }
     if (!refreshToken) {
-      return of(null);
+      return null;
     }
 
-    return fromPromise(this.uuid.getUuid())
-      .pipe(
-        switchMap(deviceId => this.identityApi.refreshToken({ refreshToken: refreshToken!, deviceId })),
-        tap({
-          next: res => {
-            this.token = res.token;
-            this.refreshToken = res.refreshToken;
-          },
-          error: () => {
-            this.logout(undefined, true);
-          }
-        })
-      );
+    const deviceId = await this.uuid.getUuid();
+
+    try {
+      const response = await firstValueFrom(this.identityApi.refreshToken({ refreshToken: refreshToken!, deviceId }));
+      this.token = response.token;
+      this.refreshToken = response.refreshToken;
+    } catch (error) {
+      await this.logout(undefined, true);
+    }
+    return null;
   }
 
   private getFeatures() {

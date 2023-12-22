@@ -1,5 +1,8 @@
+import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, Input, Renderer2 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import {
   faCog,
   faDesktop,
@@ -14,18 +17,32 @@ import {
 import { Region } from '@generated/enums/region';
 import { ChangelogApiService } from '@generated/services';
 import { MenuEntry } from '@interfaces/menu-entry';
+import { TranslateModule } from '@ngx-translate/core';
 import { GatewayService } from '@services/gateway.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
+import { ShowMenuEntryDirective } from '@shared/directives/show-menu-entry.directive';
 import { AUTH_SERVICE } from '@stewie/framework';
-import { BlockUI } from 'primeng/blockui';
+import { BlockUI, BlockUIModule } from 'primeng/blockui';
+import { ButtonModule } from 'primeng/button';
 import { BehaviorSubject, combineLatest, of } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 
 @Component({
   selector: 'app-menu',
   templateUrl: './menu.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    FaIconComponent,
+    TranslateModule,
+    RouterLink,
+    AsyncPipe,
+    RouterLinkActive,
+    ShowMenuEntryDirective,
+    ButtonModule,
+    BlockUIModule
+  ],
+  standalone: true
 })
 export class MenuComponent {
 
@@ -135,7 +152,8 @@ export class MenuComponent {
     event.stopPropagation();
     event.cancelBubble = true;
     this.selectingRegion = false;
-    this.authService.login({ renderer: this.renderer, region }).subscribe(() => blockui.destroyModal());
+    await this.authService.login({ renderer: this.renderer, region });
+    blockui.destroyModal();
   }
 
   logout() {
