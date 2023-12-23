@@ -17,6 +17,7 @@ export class SettingsService {
   get form() {
     return this._form!;
   }
+
   private initialized = false;
 
   readonly formSubject = new BehaviorSubject<AppConfigForm | null>(null);

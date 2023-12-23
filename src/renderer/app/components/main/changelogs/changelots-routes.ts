@@ -1,16 +1,14 @@
-import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 import { StRoutes } from '@stewie/framework';
-import { ChangelogsResolver } from './changelogs-resolver';
+import { changelogsResolver } from './changelogs-resolver';
 import { ChangelogsComponent } from './changelogs.component';
 
-const routes: StRoutes = [
+export default [
   {
     path: '',
     component: ChangelogsComponent,
     resolve: {
-      changelogs: ChangelogsResolver
+      changelogs: changelogsResolver
     },
     data: {
       translateMeta: {
@@ -18,11 +16,4 @@ const routes: StRoutes = [
       }
     }
   }
-];
-
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
-})
-export class ChangelogsRoutingModule {
-}
+] satisfies StRoutes;

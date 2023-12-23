@@ -11,7 +11,7 @@ export class ExternalLinkDirective implements OnInit, OnDestroy {
   private readonly isDesktop = inject(IS_DESKTOP);
   private readonly elementRef = inject(ElementRef);
   private readonly renderer = inject(Renderer2);
-  private readonly electronApi = inject(ELECTRON_API);
+  private readonly electronApi = inject(ELECTRON_API, { optional: true });
 
   private desktopListen?: () => void;
   private browserListen?: () => void;
@@ -30,7 +30,7 @@ export class ExternalLinkDirective implements OnInit, OnDestroy {
         }
         const href = target.getAttribute('href');
         if (href) {
-          this.electronApi.actions.openExternalLink(href);
+          this.electronApi?.actions.openExternalLink(href);
         }
       });
     } else {

@@ -10,10 +10,10 @@ export default [
       //   path: '',
       //   loadChildren: () => import('./monitor/monitor.module').then(m => m.MonitorModule)
       // },
-      // {
-      //   path: 'changelogs',
-      //   loadChildren: () => import('./changelogs/changelogs.module').then(m => m.ChangelogsModule)
-      // },
+      {
+        path: 'changelogs',
+        loadChildren: () => import('./changelogs/changelots-routes')
+      }
       // {
       //   path: 'settings',
       //   loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule)

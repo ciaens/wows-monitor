@@ -1,17 +1,9 @@
-import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import { inject } from '@angular/core';
+import { ResolveFn } from '@angular/router';
 import { ChangelogAppModel } from '@generated/models';
 import { ChangelogApiService } from '@generated/services';
 import { SettingsService } from '@services/settings.service';
-import { Observable } from 'rxjs';
 
-@Injectable()
-export class ChangelogsResolver  {
-
-  constructor(private changelogService: ChangelogApiService, private settingsService: SettingsService) {
-  }
-
-  resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<ChangelogAppModel[]> {
-    return this.changelogService.list(this.settingsService.form.monitorConfig.allowBeta.value ? { channel: 'beta' } : null);
-  }
+export function changelogsResolver(): ReturnType<ResolveFn<ChangelogAppModel[]>> {
+  return inject(ChangelogApiService).list(inject(SettingsService).form.monitorConfig.allowBeta.value ? { channel: 'beta' } : {});
 }

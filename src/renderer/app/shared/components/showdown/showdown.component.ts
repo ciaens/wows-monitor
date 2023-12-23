@@ -1,37 +1,38 @@
-import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
-import * as Showdown from 'showdown';
+import { AsyncPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { BypassHtmlPipe, filterNotNull, InputObservable, shareReplayRefCount } from '@stewie/framework';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { getShowdownConverter } from './showdown-converter';
 
 @Component({
   selector: 'app-showdown',
-  templateUrl: './showdown.component.html'
+  templateUrl: './showdown.component.html',
+  standalone: true,
+  imports: [
+    AsyncPipe,
+    BypassHtmlPipe
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ShowdownComponent implements OnInit {
+export class ShowdownComponent {
 
-  @Input()
-  markdown?: string;
+  private readonly converter = getShowdownConverter();
 
-  html?: string;
+  @Input({required: true})
+  @InputObservable()
+  markdown!: string;
+  markdown$!: Observable<string>;
 
-  private converter: Showdown.Converter = getShowdownConverter();
-
-  constructor() {
-
-  }
-
-  ngOnInit() {
-  }
-
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes['markdown']) {
-      this.html = this.converter.makeHtml(changes['markdown'].currentValue);
-    }
-  }
+  readonly html$ = this.markdown$.pipe(
+    filterNotNull(),
+    map(markdown => this.converter.makeHtml(markdown)),
+    shareReplayRefCount(1)
+  )
 
   markdownClick(event: MouseEvent) {
-    if ((<HTMLLinkElement> event.target).tagName === 'A') {
-      (<HTMLLinkElement> event.target).setAttribute('target', '_blank');
+    if ((<HTMLLinkElement>event.target).tagName === 'A') {
+      (<HTMLLinkElement>event.target).setAttribute('target', '_blank');
     }
   }
-
 }

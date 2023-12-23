@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ChangelogApiService } from '@generated/services/changelog-api.service';
 import { LoadingBarModule } from '@ngx-loading-bar/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
@@ -10,12 +11,13 @@ import { SettingsService } from '@services/settings.service';
 import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
 import { IsWindowsDirective } from '@shared/directives/is-windows.directive';
-import { AUTH_SERVICE } from '@stewie/framework';
+import { AUTH_SERVICE, filterNotNull } from '@stewie/framework';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ToastModule } from 'primeng/toast';
 import { pairwise } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 import { IS_DESKTOP } from '../../tokens';
+import { ChangelogComponent } from './changelogs/changelog/changelog.component';
 import { SetPositionComponent } from './set-position/set-position.component';
 import { TitlebarComponent } from './titlebar/titlebar.component';
 import { TopbarComponent } from './topbar/topbar.component';
@@ -36,7 +38,7 @@ import { TopbarComponent } from './topbar/topbar.component';
   ],
   standalone: true
 })
-export class MainComponent {
+export class MainComponent implements AfterViewInit {
 
   private readonly isDesktop = inject(IS_DESKTOP);
   private readonly electronApi = inject(ELECTRON_API, { optional: true });
@@ -45,6 +47,8 @@ export class MainComponent {
   private readonly gatewayTokenService = inject(GatewayTokenService);
   private readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
   private readonly settingsService = inject(SettingsService);
+  private readonly changelogApi = inject(ChangelogApiService);
+  private readonly translate = inject(TranslateService);
 
   constructor() {
     if (this.electronApi) {
@@ -84,52 +88,25 @@ export class MainComponent {
     this.gateway.connect();
   }
 
-  // constructor(
-  //   private translateService: TranslateService,
-  //   private changelogsService: ChangelogApiService,
-  //   private settingsService: SettingsService,
-  //   private dialogService: DialogService,
-  //   @Inject(ElectronServiceToken) private electronService: ElectronService) {
-  //
-  // }
+  async ngAfterViewInit() {
+    this.showChangelogs();
+  }
 
-  // async ngAfterViewInit() {
-  //   // await this.settingsService.waitForInitialized();
-  //   if (!this.settingsService.form.analyticsInfoSeen.value) {
-  //     this.showAnalyticsInfo();
-  //   } else {
-  //     this.showChangelogs();
-  //   }
-  // }
-  //
-  // showAnalyticsInfo() {
-  //   const ref = this.dialogService.open(AnalyticsInfoComponent, {
-  //     styleClass: 'custom-popup ' + (environment.browser ? 'browser' : 'desktop'),
-  //     closable: false,
-  //     header: this.translateService.instant('analytics.dialogHeader')
-  //   });
-  //   ref.onClose.pipe(first()).subscribe(() => {
-  //     this.showChangelogs();
-  //   });
-  // }
-  //
-  // showChangelogs() {
-  //   this.changelogsService.latest(this.settingsService.form.monitorConfig.allowBeta.value ? { channel: 'beta' } : null)
-  //     .pipe(filterNotNull())
-  //     .subscribe(changelog => {
-  //       if (!this.settingsService.form.seenChangelogs.value || !this.settingsService.form.seenChangelogs.value.some(id => id == changelog.id)) {
-  //         const ref = this.dialogService.open(ChangelogComponent, {
-  //           styleClass: 'custom-popup ' + (environment.browser ? 'browser' : 'desktop'),
-  //           header: this.translateService.instant('changelogs.dialogHeader', { version: changelog.version }),
-  //           data: {
-  //             changelog
-  //           }
-  //         });
-  //         ref.onClose.subscribe(() => {
-  //           this.settingsService.form.seenChangelogs.value.push(changelog.id);
-  //           this.settingsService.form.seenChangelogs.updateValueAndValidity({ emitEvent: true });
-  //         });
-  //       }
-  //     });
-  // }
+  showChangelogs() {
+    this.changelogApi.latest(this.settingsService.form.monitorConfig.allowBeta.value ? { channel: 'beta' } : {})
+      .pipe(filterNotNull())
+      .subscribe(changelog => {
+        if (!this.settingsService.form.seenChangelogs.value || !this.settingsService.form.seenChangelogs.value.some(id => id == changelog.id)) {
+          const ref = this.dialogService.open(ChangelogComponent, {
+            styleClass: 'custom-popup ' + (this.isDesktop? 'desktop' : 'browser'),
+            header: this.translate.instant('changelogs.dialogHeader', { version: changelog.version }),
+            data: changelog
+          });
+          ref.onClose.subscribe(() => {
+            this.settingsService.form.seenChangelogs.value.push(changelog.id);
+            this.settingsService.form.seenChangelogs.updateValueAndValidity({ emitEvent: true });
+          });
+        }
+      });
+  }
 }
