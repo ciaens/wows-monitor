@@ -437,7 +437,7 @@
       },
       "showWowsKarma": {
         "caption": "WoWs Karma integration",
-        "summary": "When enabled the karma will show a combined value of the WG karma value and the <a target=\"_blank\" href=\"https://wows-karma.com/\">wows-karma.com</a> value. This one can be negative."
+        "summary": "When enabled the karma will show a combined value of the WG karma value and the&nbsp;<a target=\"_blank\" href=\"https://wows-karma.com/\">wows-karma.com</a>&nbsp;value. This one can be negative."
       },
       "title": "Screenshots"
     }

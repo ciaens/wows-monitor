@@ -9,7 +9,7 @@ export class IsWindowsDirective implements OnInit {
 
   private templateRef = inject(TemplateRef<any>);
   private viewContainerRef = inject(ViewContainerRef);
-  private isWindows = inject(IS_WINDOWS);
+  private isWindows = inject(IS_WINDOWS, { optional: true });
 
   ngOnInit() {
     if (this.isWindows) {

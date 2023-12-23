@@ -1,6 +1,16 @@
-<div class="p-inputgroup">
-  <input pInputText [title]="control?.value" type="text" class="file-input" [attr.readonly]="true"
-         [formControl]="control">
-  <p-button type="button" icon="pi pi-folder" (click)="selectPath()"></p-button>
-  <p-button ngIf="control.value" (click)="control?.setValue(null)" type="button" icon="pi pi-times"></p-button>
-</div>
+@if (control){
+  <div class="p-inputgroup">
+    <input pInputText [title]="control.value$ | async" type="text"
+           class="file-input"
+           [attr.readonly]="true"
+           [formControl]="control">
+
+    <p-button icon="pi pi-folder" (click)="selectPath()"></p-button>
+    @if (control.value$ | async; as value) {
+      <p-button (click)="control.setValue(null)"
+                type="button"
+                icon="pi pi-times"></p-button>
+    }
+  </div>
+
+}

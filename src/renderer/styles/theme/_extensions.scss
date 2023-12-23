@@ -15,8 +15,12 @@ body .p-sidebar {
 }
 
 .p-button {
-  padding: .5rem 1rem;
   @include no-outline();
+
+  &.p-button-rounded.p-button-lg {
+    height: 3.5rem;
+    width: 3.5rem;
+  }
 }
 
 .p-inputswitch {

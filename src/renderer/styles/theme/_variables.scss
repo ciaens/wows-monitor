@@ -23,7 +23,7 @@ $colors: (
   "primary": $primaryColor
 ) !default;
 
-$highlightBg: #44A1D9 !default;
+$highlightBg: $primaryColor !default;
 $highlightTextColor: #ffffff !default;
 $highlightFocusBg: darken($primaryColor, .08) !default;
 
@@ -94,7 +94,7 @@ $inputBorder: 1px solid $inputBg !default;
 $inputHoverBorderColor: $primaryColor !default;
 $inputFocusBorderColor: $primaryColor !default;
 $inputErrorBorderColor: $errorColor !default;
-$inputPlaceholderTextColor: $shade600 !default;
+$inputPlaceholderTextColor: $textColor !default;
 $inputFilledBg: $shade100 !default;
 $inputFilledHoverBg: $inputFilledBg !default;
 $inputFilledFocusBg: $shade000 !default;
@@ -114,7 +114,7 @@ $inputListItemBg: $secondaryDarkColor !default;
 $inputListItemTextColor: $textColor !default;
 $inputListItemHoverBg: $primaryColor !default;
 $inputListItemTextHoverColor: $textColor !default;
-$inputListItemFocusBg: $primaryColor !default;
+$inputListItemFocusBg: $secondaryDarkColor !default;
 $inputListItemTextFocusColor: $textColor !default;
 $inputListItemBorder: 0 none !default;
 $inputListItemBorderRadius: 0 !default;
@@ -123,7 +123,7 @@ $inputListItemFocusShadow: inset 0 0 0 0.15rem $focusOutlineColor !default;
 $inputListHeaderPadding: .25rem .5rem !default;
 $inputListHeaderMargin: 0 !default;
 $inputListHeaderBg: $shade100 !default;
-$inputListHeaderTextColor: $shade700 !default;
+$inputListHeaderTextColor: $textColor !default;
 $inputListHeaderBorder: 0 none !default;
 
 //inputs with overlays (e.g. autocomplete, dropdown, multiselect)
@@ -139,7 +139,7 @@ $passwordMediumBg: #f0c135 !default;
 $passwordStrongBg: #207f3b !default;
 
 //button
-$buttonPadding: .25rem .5rem !default;
+$buttonPadding: .5rem 1rem !default;
 $buttonIconOnlyWidth: 2.357rem !default;
 $buttonIconOnlyPadding: .25rem 0 !default;
 $buttonBg: $primaryColor !default;
@@ -265,13 +265,13 @@ $colorPickerHandleColor: $shade000 !default;
 
 //togglebutton
 $toggleButtonBg: $inputBg !default;
-$toggleButtonBorder: 1px solid $shade400 !default;
-$toggleButtonTextColor: $shade700 !default;
+$toggleButtonBorder: transparent !default;
+$toggleButtonTextColor: $textColor !default;
 $toggleButtonIconColor: $shade600 !default;
-$toggleButtonHoverBg: $shade200 !default;
-$toggleButtonHoverBorderColor: $shade400 !default;
-$toggleButtonTextHoverColor: $shade700 !default;
-$toggleButtonIconHoverColor: $shade600 !default;
+$toggleButtonHoverBg: $inputBg !default;
+$toggleButtonHoverBorderColor: transparent !default;
+$toggleButtonTextHoverColor: $textColor !default;
+$toggleButtonIconHoverColor: $textColor !default;
 $toggleButtonActiveBg: $primaryColor !default;
 $toggleButtonActiveBorderColor: $primaryColor !default;
 $toggleButtonTextActiveColor: $primaryTextColor !default;
@@ -657,24 +657,24 @@ $progressBarValueTextColor: $primaryTextColor !default;
 $menuWidth: 12.5rem !default;
 $menuBg: $shade000 !default;
 $menuBorder: 1px solid $shade300 !default;
-$menuTextColor: $shade700 !default;
-$menuitemPadding: .5rem .5rem !default;
-$menuitemBorderRadius: 0 !default;
-$menuitemTextColor: $shade700 !default;
-$menuitemIconColor: $shade600 !default;
-$menuitemTextHoverColor: $shade700 !default;
-$menuitemIconHoverColor: $shade600 !default;
-$menuitemHoverBg: $shade200 !default;
-$menuitemTextFocusColor: $shade700 !default;
-$menuitemIconFocusColor: $shade700 !default;
-$menuitemFocusBg: #d2d6db !default;
-$menuitemTextActiveColor: $shade700 !default;
-$menuitemIconActiveColor: $shade600 !default;
+$menuTextColor: $textColor !default;
+$menuitemPadding: 1rem 1rem !default;
+$menuitemBorderRadius: $borderRadius !default;
+$menuitemTextColor: $textColor !default;
+$menuitemIconColor: $textColor !default;
+$menuitemTextHoverColor: $textColor !default;
+$menuitemIconHoverColor: $textColor !default;
+$menuitemHoverBg: lighten($shade200, 2) !default;
+$menuitemTextFocusColor: $textColor !default;
+$menuitemIconFocusColor: $textColor !default;
+$menuitemFocusBg: $shade000 !default;
+$menuitemTextActiveColor: $textColor !default;
+$menuitemIconActiveColor: $textColor !default;
 $menuitemActiveBg: $shade200 !default;
 $menuitemActiveFocusBg: $shade200 !default;
 $menuitemSubmenuIconFontSize: .875rem !default;
 $submenuHeaderMargin: 0 !default;
-$submenuHeaderPadding: .25rem .5rem !default;
+$submenuHeaderPadding: 0 0 !default;
 $submenuHeaderBg: $shade000 !default;
 $submenuHeaderTextColor: $shade700 !default;
 $submenuHeaderBorderRadius: 0 !default;
@@ -682,7 +682,7 @@ $submenuHeaderFontWeight: 600 !default;
 $overlayMenuBg: $menuBg !default;
 $overlayMenuBorder: 0 none !default;
 $overlayMenuShadow: 0 2px 4px -1px rgba(0, 0, 0, .2), 0 4px 5px 0 rgba(0, 0, 0, .14), 0 1px 10px 0 rgba(0, 0, 0, .12) !default;
-$verticalMenuPadding: .25rem 0 !default;
+$verticalMenuPadding: 0rem 0 !default;
 $verticalMenuitemMargin: 0 !default;
 $menuSeparatorMargin: .25rem 0 !default;
 

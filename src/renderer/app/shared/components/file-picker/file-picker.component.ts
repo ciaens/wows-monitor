@@ -1,34 +1,40 @@
-import { Component, Inject, Input, NgZone, OnInit, Optional } from '@angular/core';
-import { UntypedFormControl } from '@angular/forms';
-import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
+import { AsyncPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
+import { ReactiveFormsModule  } from '@angular/forms';
+import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
+import { FormControl } from '@stewie/framework';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
   selector: 'app-file-picker',
-  templateUrl: './file-picker.component.html'
+  templateUrl: './file-picker.component.html',
+  standalone: true,
+  imports: [
+    InputTextModule,
+    ReactiveFormsModule,
+    ButtonModule,
+    AsyncPipe
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class FilePickerComponent implements OnInit {
+export class FilePickerComponent {
+
+  private readonly electronApi = inject(ELECTRON_API);
+
+  @Input({ required: true })
+  control!: FormControl<string | undefined | null>;
 
   @Input()
-  control?: UntypedFormControl;
+  defaultPath?: string | null;
 
-  @Input()
-  defaultPath?: string;
 
-  constructor(@Inject(ElectronServiceToken) @Optional() private electronService: ElectronService,
-              private ngZone: NgZone) {
-
-  }
-
-  ngOnInit(): void {
-  }
-
-  public async selectPath() {
-    const odr = await this.electronService.showOpenDialog({
-      defaultPath: this.control?.value ?? this.defaultPath ?? '',
+  protected async selectPath() {
+    const odr = await this.electronApi.invoke('openFileDialog', {
+      defaultPath: this.control.value ?? this.defaultPath ?? '',
       properties: ['openDirectory']
     });
-    if (odr && odr.filePaths && odr.filePaths.length > 0) {
-      this.ngZone.run(() => this.control?.setValue(odr.filePaths[0]));
-    }
+
+    this.control.setValue(odr.filePaths[0]);
   }
 }

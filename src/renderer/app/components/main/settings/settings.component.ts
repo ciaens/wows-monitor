@@ -1,190 +1,89 @@
 import { DOCUMENT } from '@angular/common';
-import { AfterViewInit, Component, inject, Inject, OnInit, Optional } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { environment } from '@environments/environment';
+import { AfterViewInit, ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faDesktop } from '@fortawesome/free-solid-svg-icons';
-import { FontSize, LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, StatType, TeamWinrate } from '@generated/enums';
-import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
-import { TranslateService } from '@ngx-translate/core';
-import { ScrollService } from '@services/scroll.service';
+import { TranslateModule } from '@ngx-translate/core';
+import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
 import { SettingsService } from '@services/settings.service';
-import { Observable } from 'rxjs';
+import { FilePickerComponent } from '@shared/components/file-picker/file-picker.component';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
+import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
+import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
+import { IsWindowsDirective } from '@shared/directives/is-windows.directive';
+import { SanitizeHtmlPipe } from '@stewie/framework';
+import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+import { DialogModule } from 'primeng/dialog';
+import { InputSwitchModule } from 'primeng/inputswitch';
+import { MultiSelectModule } from 'primeng/multiselect';
+import { SelectButtonModule } from 'primeng/selectbutton';
+import { IS_DESKTOP } from '../../../tokens';
+import {
+  fontSizeOptions,
+  layoutModeOptions,
+  playerBackgroundsModeOptions,
+  playerBackgroundsOptions,
+  soloStatsOptions,
+  teamWinrateOptions
+} from './settings-select-items';
 
-declare type ExtSelectItem = { label$: Observable<string>; value: any };
 
 @Component({
   selector: 'app-settings',
-  templateUrl: './settings.component.html'
+  templateUrl: './settings.component.html',
+  standalone: true,
+  imports: [
+    FaIconComponent,
+    RouterLink,
+    TranslateModule,
+    CardModule,
+    IsWindowsDirective,
+    IsDesktopDirective,
+    InputSwitchModule,
+    ReactiveFormsModule,
+    IsBrowserDirective,
+    SelectButtonModule,
+    MultiSelectModule,
+    SanitizeHtmlPipe,
+    DialogModule,
+    ExternalLinkDirective,
+    ButtonModule,
+    FilePickerComponent
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class SettingsComponent implements OnInit, AfterViewInit {
+export class SettingsComponent implements AfterViewInit {
 
-  faDesktop = faDesktop;
+  private readonly document = inject(DOCUMENT);
+  protected readonly settingsService = inject(SettingsService);
+  private readonly electronApi = inject(ELECTRON_API, { optional: true });
+  private readonly isDesktop = inject(IS_DESKTOP);
+  protected readonly faDesktop = faDesktop;
 
-  showExaplanationDialog = false;
+  protected readonly layoutModeOptions = layoutModeOptions;
+  protected readonly playerBackgroundsModeOptions = playerBackgroundsModeOptions;
+  protected readonly playerBackgroundsOptions = playerBackgroundsOptions;
+  protected readonly soloStatsOptions = soloStatsOptions;
+  protected readonly teamWinrateOptions = teamWinrateOptions;
+  protected readonly fontSizeOptions = fontSizeOptions;
 
-  fontSizeOptions: ExtSelectItem[] = [
-    {
-      label$: this.translate.get('settings.appearance.fontsize.items.small'),
-      value: FontSize.Small
-    },
-    {
-      label$: this.translate.get('settings.appearance.fontsize.items.normal'),
-      value: FontSize.Normal
-    },
-    {
-      label$: this.translate.get('settings.appearance.fontsize.items.big'),
-      value: FontSize.Big
-    } //,
-    // {
-    //   label$: this.translate.get('settings.appearance.fontsize.items.huge'),
-    //   value: FontSize.Huge
-    // }
-  ];
+  readonly showExaplanationDialog = signal(false);
 
-  layoutModeOptions: ExtSelectItem[] = [
-    {
-      label$: this.translate.get('settings.appearance.layoutMode.items.normal'),
-      value: LayoutMode.Normal
-    },
-    {
-      label$: this.translate.get('settings.appearance.layoutMode.items.compact'),
-      value: LayoutMode.Compact
-    },
-    {
-      label$: this.translate.get('settings.appearance.layoutMode.items.legacy'),
-      value: LayoutMode.Legacy
-    }
-  ];
-
-  playerBackgroundsOptions: ExtSelectItem[] = [
-    {
-      label$: this.translate.get('settings.appearance.playerBackgrounds.items.pr'),
-      value: PlayerBackgrounds.Pr
-    },
-    {
-      label$: this.translate.get('settings.appearance.playerBackgrounds.items.wr'),
-      value: PlayerBackgrounds.Wr
-    },
-    {
-      label$: this.translate.get('settings.appearance.playerBackgrounds.items.accwr'),
-      value: PlayerBackgrounds.AccWr
-    },
-    {
-      label$: this.translate.get('settings.appearance.playerBackgrounds.items.avgDmg'),
-      value: PlayerBackgrounds.AvgDmg
-    }
-  ];
-
-  playerBackgroundsModeOptions: ExtSelectItem[] = [
-    {
-      label$: this.translate.get('settings.appearance.playerBackgroundsMode.items.disabled'),
-      value: PlayerBackgroundsMode.Disabled
-    },
-    {
-      label$: this.translate.get('settings.appearance.playerBackgroundsMode.items.background'),
-      value: PlayerBackgroundsMode.Background
-    },
-    {
-      label$: this.translate.get('settings.appearance.playerBackgroundsMode.items.border'),
-      value: PlayerBackgroundsMode.Border
-    }
-  ];
-
-  teamWinrateOptions: ExtSelectItem[] = [
-    {
-      label$: this.translate.get('settings.appearance.teamWinrate.items.average'),
-      value: TeamWinrate.Average
-    },
-    {
-      label$: this.translate.get('settings.appearance.teamWinrate.items.weighted'),
-      value: TeamWinrate.Weighted
-    },
-    {
-      label$: this.translate.get('settings.appearance.teamWinrate.items.median'),
-      value: TeamWinrate.Median
-    }
-  ];
-
-  // AccWr = 1,
-  // AccBattles = 2,
-  // AccWins = 3,
-  // Wr = 8,
-  // Battles = 9,
-  // Wins = 10,
-  // AvgXp = 11,
-  // AvgDamage = 12,
-  // AvgFrags = 13,
-  // Pr = 14
-
-  soloStatsOptions: ExtSelectItem[] = [
-    {
-      label$: this.translate.get('settings.appearance.soloStats.items.accWr'),
-      value: StatType.AccWr
-    },
-    {
-      label$: this.translate.get('settings.appearance.soloStats.items.accBattles'),
-      value: StatType.AccBattles
-    },
-    // {
-    //   label$: this.translate.get('settings.appearance.soloStats.items.accWins'),
-    //   value: StatType.AccWins
-    // },
-    {
-      label$: this.translate.get('settings.appearance.soloStats.items.wr'),
-      value: StatType.Wr
-    },
-    {
-      label$: this.translate.get('settings.appearance.soloStats.items.battles'),
-      value: StatType.Battles
-    },
-    {
-      label$: this.translate.get('settings.appearance.soloStats.items.wins'),
-      value: StatType.Wins
-    },
-    {
-      label$: this.translate.get('settings.appearance.soloStats.items.avgXp'),
-      value: StatType.AvgXp
-    },
-    {
-      label$: this.translate.get('settings.appearance.soloStats.items.avgDamage'),
-      value: StatType.AvgDamage
-    },
-    {
-      label$: this.translate.get('settings.appearance.soloStats.items.avgFrags'),
-      value: StatType.AvgFrags
-    },
-    {
-      label$: this.translate.get('settings.appearance.soloStats.items.pr'),
-      value: StatType.Pr
-    }
-  ];
-
-  public monitorConfig = this.settingsService.form!.monitorConfig;
-
-  private document = inject(DOCUMENT);
-
-  constructor(public settingsService: SettingsService,
-              private translate: TranslateService,
-              @Inject(ElectronServiceToken) private electronService: ElectronService,
-              private activatedRoute: ActivatedRoute,
-              private scrollService: ScrollService,
-              @Optional() @Inject('fs-separator') private fsSeparator: string,
-              @Optional() @Inject('platform') public platform: string) {
-
-  }
-
-  ngOnInit() {
-  }
+  protected readonly monitorConfig = this.settingsService.form!.monitorConfig;
 
   ngAfterViewInit() {
-    if(environment.browser && this.document.location.hash) {
-      this.scrollService.scrollToAnchor(this.document.location.hash);
+    if (this.document.location.hash) {
+      this.scrollToSection(this.document.location.hash);
     }
   }
 
+  private scrollToSection(section: string) {
+    this.document.getElementsByName(section)?.item(0)?.scrollIntoView({ behavior: 'smooth' });
+  }
 
   openLogs() {
-    const path = [process.env['APPDATA'], '@wows-monitor', 'app', 'logs', 'main.log'].join(this.fsSeparator);
-    this.electronService.shell.showItemInFolder(path);
+    this.electronApi?.actions.openLogsFolder();
   }
 }

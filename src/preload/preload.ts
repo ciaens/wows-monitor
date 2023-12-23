@@ -17,7 +17,8 @@ const electronApi = {
     closeWindow: () => ipcRenderer.send('closeWindow'),
     log: (logEvent: LogEvent) => ipcRenderer.send('log', logEvent),
     openExternalLink: (href: string) => ipcRenderer.send('openExternalLink', href),
-    copyToClipboard: (text: string) => ipcRenderer.send('copyToClipboard', text)
+    copyToClipboard: (text: string) => ipcRenderer.send('copyToClipboard', text),
+    openLogsFolder: () => ipcRenderer.send('openLogsFolder')
   },
   functions: {
     isWindows: () => ipcRenderer.invoke('isWindows') as Promise<boolean>,

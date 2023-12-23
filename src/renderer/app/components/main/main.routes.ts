@@ -14,10 +14,10 @@ export default [
         path: 'changelogs',
         loadChildren: () => import('./changelogs/changelots-routes')
       },
-      // {
-      //   path: 'settings',
-      //   loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule)
-      // },
+      {
+        path: 'settings',
+        loadChildren: () => import('./settings/settings-routes')
+      },
       {
         path: 'about',
         loadChildren: () => import('./about/about-routes')

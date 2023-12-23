@@ -1,20 +1,18 @@
 <div class="floating-buttons">
-  <button class="p-button-rounded p-button-xl p-button p-component p-button-icon-only" routerLink="/">
-    <span class="p-button-icon">
-      <fa-icon [icon]="faDesktop" [fixedWidth]="true"></fa-icon>
-    </span>
-    <span aria-hidden="true" class="p-button-label">&nbsp;</span>
-  </button>
+  <a routerLink="/">
+    <p-button [rounded]="true" [size]="'large'" icon="pi pi-desktop">
+    </p-button>
+  </a>
 </div>
 
 
 <div class="container small settings">
   <p-card>
-    <h2>{{ 'settings.header' | translate}}</h2>
-    <section>
+    <h2>{{ 'settings.header' | translate }}</h2>
+    <section name="general" *isDesktop>
       <h3>{{ 'settings.general.title' | translate }}</h3>
       <ng-container *isWindows>
-        <article *isDesktop>
+        <article>
           <caption>
             {{ 'settings.general.autoUpdate.caption' | translate }}
           </caption>
@@ -25,7 +23,7 @@
             <p-inputSwitch [formControl]="monitorConfig.autoUpdate"></p-inputSwitch>
           </div>
         </article>
-        <article *isDesktop>
+        <article>
           <caption>
             {{ 'settings.general.allowBeta.caption' | translate }}
           </caption>
@@ -37,29 +35,7 @@
           </div>
         </article>
       </ng-container>
-      <article *isBrowser>
-        <caption>
-          {{ 'settings.general.enableAnalytics.caption' | translate }}
-        </caption>
-        <summary>
-          {{ 'settings.general.enableAnalytics.summary' | translate }}
-        </summary>
-        <div class="input-wrap">
-          <p-inputSwitch [formControl]="monitorConfig.enableAnalytics"></p-inputSwitch>
-        </div>
-      </article>
-      <article [class.disabled]="!monitorConfig.enableAnalytics">
-        <caption>
-          {{ 'settings.general.anonymIp.caption' | translate }}
-        </caption>
-        <summary>
-          {{ 'settings.general.anonymIp.summary' | translate }}
-        </summary>
-        <div class="input-wrap">
-          <p-inputSwitch [formControl]="monitorConfig.anonymIp"></p-inputSwitch>
-        </div>
-      </article>
-      <article *isDesktop>
+      <article>
         <caption>
           {{ 'settings.general.closeToTray.caption' | translate }}
         </caption>
@@ -72,7 +48,7 @@
       </article>
     </section>
     <section>
-      <a id="appearance" href="#appearance"></a>
+      <a id="appearance"></a>
       <h3>{{ 'settings.appearance.title' | translate }}</h3>
       <article>
         <caption>
@@ -83,8 +59,8 @@
         </summary>
         <div class="input-wrap">
           <p-selectButton [options]="fontSizeOptions" [formControl]="monitorConfig.fontSize">
-            <ng-template let-item>
-              <span class="p-button-text p-clickable ng-star-inserted">{{item.label$ | async}}</span>
+            <ng-template let-item pTemplate>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
             </ng-template>
           </p-selectButton>
         </div>
@@ -98,12 +74,12 @@
         </summary>
         <div class="input-wrap">
           <p-selectButton [options]="layoutModeOptions" [formControl]="monitorConfig.layoutMode">
-            <ng-template let-item>
-              <span class="p-button-text p-clickable ng-star-inserted">{{item.label$ | async}}</span>
+            <ng-template let-item pTemplate>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
             </ng-template>
           </p-selectButton>
           <div class="quick-switch">
-            <span>{{'settings.appearance.quickSwitch' | translate}}</span>
+            <span>{{ 'settings.appearance.quickSwitch' | translate }}</span>
             <p-inputSwitch [formControl]="monitorConfig.layoutModeQuickSwitch"></p-inputSwitch>
           </div>
         </div>
@@ -128,12 +104,12 @@
         </summary>
         <div class="input-wrap">
           <p-selectButton [options]="playerBackgroundsModeOptions" [formControl]="monitorConfig.playerBackgroundsMode">
-            <ng-template let-item>
-              <span class="p-button-text p-clickable ng-star-inserted">{{item.label$ | async}}</span>
+            <ng-template let-item pTemplate>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
             </ng-template>
           </p-selectButton>
           <div class="quick-switch">
-            <span>{{'settings.appearance.quickSwitch' | translate}}</span>
+            <span>{{ 'settings.appearance.quickSwitch' | translate }}</span>
             <p-inputSwitch [formControl]="monitorConfig.playerBackgroundsModeQuickSwitch"></p-inputSwitch>
           </div>
         </div>
@@ -147,15 +123,15 @@
         </summary>
         <div class="input-wrap">
           <p-selectButton [options]="playerBackgroundsOptions" [formControl]="monitorConfig.playerBackgrounds">
-            <ng-template let-item>
-              <span class="p-button-text p-clickable ng-star-inserted">{{item.label$ | async}}</span>
+            <ng-template let-item pTemplate>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
             </ng-template>
           </p-selectButton>
           <div class="quick-switch">
-            <span>{{'settings.appearance.quickSwitch' | translate}}</span>
+            <span>{{ 'settings.appearance.quickSwitch' | translate }}</span>
             <p-inputSwitch [formControl]="monitorConfig.playerBackgroundsQuickSwitch"></p-inputSwitch>
           </div>
-          
+
         </div>
       </article>
       <article>
@@ -178,16 +154,18 @@
         </summary>
         <div class="input-wrap">
           <p-multiSelect [style]="{ minWidth: '200px' }"
-                         [appendTo]="'body'"
+                         appendTo="body"
                          [options]="soloStatsOptions"
                          [formControl]="monitorConfig.soloStats"
                          [showToggleAll]="true"
+                         [showHeader]="false"
+                         [filter]="false"
                          [placeholder]="'settings.appearance.soloStats.placeholder' | translate">
             <ng-template let-types pTemplate="selectedItems">
-              <span>{{'settings.appearance.soloStats.itemsSelected' | translate:{ count: types.length } }}</span>
+              <span>{{ 'settings.appearance.soloStats.itemsSelected' | translate:{ count: types?.length ?? 0 } }}</span>
             </ng-template>
             <ng-template let-type pTemplate="item">
-              {{type.label$ | async}}
+              {{ type.label | translate }}
             </ng-template>
           </p-multiSelect>
         </div>
@@ -198,10 +176,15 @@
         </caption>
         <summary>
           <div [innerHTML]="'settings.appearance.teamWinrate.summary' | translate | sanitizeHtml"></div>
-          <a (click)="showExaplanationDialog = true">{{'settings.appearance.teamWinrate.explanation' | translate}}</a>
+          <span>&nbsp;</span>
+          <a (click)="showExaplanationDialog.set(true)">{{ 'settings.appearance.teamWinrate.explanation' | translate }}</a>
         </summary>
-        <p-dialog [header]="'settings.appearance.teamWinrate.explanation' | translate" [dismissableMask]="true"
-                  [(visible)]="showExaplanationDialog" [style]="{'max-width': '600px'}" [modal]="true">
+        <p-dialog [header]="'settings.appearance.teamWinrate.explanation' | translate"
+                  [dismissableMask]="true"
+                  (visibleChange)="showExaplanationDialog.set($event)"
+                  [visible]="showExaplanationDialog()" [style]="{'max-width': '600px'}"
+                  [modal]="true"
+                  [draggable]="false">
           <p externalLink>
             <strong>Average (Mean) and Median</strong> <br>
             <a href="https://www.purplemath.com/modules/meanmode.htm">https://www.purplemath.com/modules/meanmode.htm</a>
@@ -227,12 +210,12 @@ weighted_WR = total_wins/total_battles
         </p-dialog>
         <div class="input-wrap">
           <p-selectButton [options]="teamWinrateOptions" [formControl]="monitorConfig.teamWinrate">
-            <ng-template let-item>
-              <span class="p-button-text p-clickable ng-star-inserted">{{item.label$ | async}}</span>
+            <ng-template let-item pTemplate>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
             </ng-template>
           </p-selectButton>
           <div class="quick-switch">
-            <span>{{'settings.appearance.quickSwitch' | translate}}</span>
+            <span>{{ 'settings.appearance.quickSwitch' | translate }}</span>
             <p-inputSwitch [formControl]="monitorConfig.teamWinrateQuickSwitch"></p-inputSwitch>
           </div>
         </div>
@@ -287,7 +270,7 @@ weighted_WR = total_wins/total_battles
                            [defaultPath]="settingsService.form.selectedDirectory.value"></app-file-picker>
         </div>
       </article>
-      <article *ngIf="platform == 'win'">
+      <article *isWindows>
         <caption>
           {{ 'settings.miscellaneous.logs.caption' | translate }}
         </caption>
