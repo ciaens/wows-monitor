@@ -1,20 +1,19 @@
-import { Component, OnInit } from '@angular/core';
-import { staticValues } from '@environments/static-values';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
+import { CardModule } from 'primeng/card';
+import { APP_VERSION } from '../../../../common-providers';
 
 @Component({
   selector: 'app-about',
-  templateUrl: './about.component.html'
+  templateUrl: './about.component.html',
+  standalone: true,
+  imports: [
+    CardModule,
+    ExternalLinkDirective
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class AboutComponent  implements OnInit {
+export class AboutComponent {
 
-  get version() {
-    return staticValues.version;
-  }
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
-
+  protected readonly version = inject(APP_VERSION);
 }

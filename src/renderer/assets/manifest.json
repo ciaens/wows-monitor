@@ -1,6 +1,13 @@
 {
+  "id": "com.wows-monitor.app",
   "name": "WoWs Monitor",
+  "version": "1.2.8",
   "short_name": "WoWs Monitor",
+  "theme_color": "#353535",
+  "background_color": "#353535",
+  "display_override": ["fullscreen", "minimal-ui"],
+  "display": "standalone",
+  "scope": "/",
   "start_url": "/",
   "icons": [
     {
@@ -13,8 +20,5 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ],
-  "theme_color": "#353535",
-  "background_color": "#353535",
-  "display": "standalone"
+  ]
 }

@@ -13,15 +13,15 @@ export default [
       {
         path: 'changelogs',
         loadChildren: () => import('./changelogs/changelots-routes')
-      }
+      },
       // {
       //   path: 'settings',
       //   loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule)
       // },
-      // {
-      //   path: 'about',
-      //   loadChildren: () => import('./about/about.module').then(m => m.AboutModule)
-      // },
+      {
+        path: 'about',
+        loadChildren: () => import('./about/about-routes')
+      }
       // {
       //   path: 'configtool',
       //   loadChildren: () => import('./configtool/configtool.module').then(m => m.ConfigtoolModule)

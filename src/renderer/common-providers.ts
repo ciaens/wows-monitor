@@ -1,5 +1,5 @@
 import { provideHttpClient } from '@angular/common/http';
-import { APP_ID, EnvironmentProviders, importProvidersFrom, Provider } from '@angular/core';
+import { APP_ID, EnvironmentProviders, importProvidersFrom, InjectionToken, Provider } from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, withRouterConfig } from '@angular/router';
 import { ApiModule } from '@generated/api.module';
@@ -13,7 +13,8 @@ import { provideJwtInterceptor } from '@services/jwt.interceptor';
 import { SettingsService } from '@services/settings.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
 import {
-  AppInitService, DefaultTranslateMetaLoader,
+  AppInitService,
+  DefaultTranslateMetaLoader,
   provideAuthService,
   provideCoreServices,
   provideDynamicDialog,
@@ -34,10 +35,12 @@ const translateMetaSettings = {
   descriptionMaxLength: 170
 } satisfies TranslateMetaSettings;
 
+export const APP_VERSION = new InjectionToken<string>('APP_VERSION');
 
 export function provideCommonProviders(): (Provider | EnvironmentProviders)[] {
   return [
-    { provide: APP_ID, useValue: 'wows-monitor'},
+    { provide: APP_ID, useValue: 'com.wows-monitor.app' },
+    { provide: APP_VERSION, useValue: '1.2.8' },
     AppInitService,
     provideLoadingBarConfiguration(),
     GatewayService,
