@@ -67,7 +67,7 @@ export class GatewayService extends GatewayBaseService {
 
     this.receiveConfig$.subscribe(appConfig => {
       this.settingsService.form.setValue(appConfig, { emitEvent: false, emitModelToViewChange: true });
-      this.settingsService.save(true).subscribe();
+      this.settingsService.save(true);
     });
 
     this.infoRequested$.subscribe(async () => {

@@ -1,66 +1,74 @@
-import { Component, HostBinding, HostListener, Input, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectionStrategy, Component, HostBinding, HostListener, Input, OnInit } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faStar as faStar } from '@fortawesome/free-regular-svg-icons';
 import { faCaretDown, faCaretUp, faSort, faStar as faStarSolid, IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { CWClanAppModel, CWHistoryEntryAppModel } from '@generated/models';
+import { TranslateModule } from '@ngx-translate/core';
+import { AddPlusPipe } from '@shared/pipes/add-plus.pipe';
+import { RomanPipe } from '@shared/pipes/roman.pipe';
+import { SanitizeCssPipe } from '@stewie/framework';
 
 @Component({
   selector: 'app-match-item-team',
-  templateUrl: './match-item-team.component.html'
+  templateUrl: './match-item-team.component.html',
+  standalone: true,
+  imports: [
+    SanitizeCssPipe,
+    TranslateModule,
+    RomanPipe,
+    AddPlusPipe,
+    FaIconComponent,
+    RouterLink
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MatchItemTeamComponent implements OnInit {
 
-  faStarSolid = faStarSolid;
-  faStar = faStar;
+  protected readonly faStarSolid = faStarSolid;
+  protected readonly faStar = faStar;
+  protected readonly pathname = location.pathname;
 
   @Input()
-  clan: CWClanAppModel;
+  clan?: CWClanAppModel;
 
   @Input()
-  entry: CWHistoryEntryAppModel;
+  entry?: CWHistoryEntryAppModel;
 
-  @Input()
-  season: number;
+  @Input({ required: true })
+  season!: number;
 
   @Input()
   @HostBinding('class.right')
-  right: boolean;
+  right?: boolean;
 
   @HostBinding('class.empty')
   get empty() {
     return !this.entry;
   }
 
-  globalRankIcon: IconDefinition;
-  regionRankIcon: IconDefinition;
+  globalRankIcon?: IconDefinition;
+  regionRankIcon?: IconDefinition;
 
   constructor(private router: Router) {
-
   }
-
-
-  @HostListener('click', ['$event'])
-  click(event: any) {
-    if (this.clan) {
-      this.router.navigateByUrl(`/clanwars/${this.clan.id}/${this.season}`, { state: { prevUrl: location.pathname } });
-    }
-  }
-
 
   ngOnInit() {
     if (this.entry) {
-      this.globalRankIcon = this.getRankIcon(this.entry.globalRankDiff);
-      this.regionRankIcon = this.getRankIcon(this.entry.regionRankDiff);
+      this.globalRankIcon = this.getRankIcon(this.entry.globalRankDiff!);
+      this.regionRankIcon = this.getRankIcon(this.entry.regionRankDiff!);
     }
   }
 
-  private getRankIcon(diff: number) {
-    if (diff > 0) {
+  private getRankIcon(diff: number | undefined | null) {
+    if (diff! > 0) {
       return faCaretDown;
     }
-    if (diff < 0) {
+    if (diff! < 0) {
       return faCaretUp;
     }
     return faSort;
   }
+
+  protected readonly location = location;
 }

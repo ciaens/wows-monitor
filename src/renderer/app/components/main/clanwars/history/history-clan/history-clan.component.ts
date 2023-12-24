@@ -1,36 +1,62 @@
-import { Component } from '@angular/core';
+import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { ClanInfoAppModel } from '@generated/models';
-import { CwHistoryListService } from '@services/cw-history-list.service';
-import { routeParamInt } from '@stewie/framework';
+import { TranslateModule } from '@ngx-translate/core';
+import { CwHistoryListService, IS_CLAN_HISTORY_DETAIL } from '@services/cw-history-list.service';
+import { LastUrlService, routeParamInt, SanitizeCssPipe } from '@stewie/framework';
+import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+import { PaginatorModule } from 'primeng/paginator';
+import { SkeletonModule } from 'primeng/skeleton';
 import { combineLatest } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { getRouteData } from '../../../../../rxjs-helpers';
+import { GeneralFilterComponent } from '../../general-filter/general-filter.component';
+import { MatchItemComponent } from '../../match-item/match-item.component';
+import { ClanratingInfoComponent } from './clanrating-info/clanrating-info.component';
 
 @Component({
   selector: 'app-history-clan',
   templateUrl: './history-clan.component.html',
-  providers: [CwHistoryListService]
+  providers: [CwHistoryListService, { provide: IS_CLAN_HISTORY_DETAIL, useValue: true }],
+  standalone: true,
+  imports: [
+    AsyncPipe,
+    CardModule,
+    FaIconComponent,
+    TranslateModule,
+    SanitizeCssPipe,
+    ButtonModule,
+    GeneralFilterComponent,
+    PaginatorModule,
+    SkeletonModule,
+    NgTemplateOutlet,
+    MatchItemComponent,
+    ClanratingInfoComponent,
+    RouterLink
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HistoryClanComponent {
 
-
-  faLeft = faArrowLeft;
-
-  clan$ = this.route.data.pipe(map(d => d['clan'] as ClanInfoAppModel));
+  protected readonly router = inject(Router);
+  protected readonly listService = inject(CwHistoryListService);
+  protected readonly clan$ = getRouteData<ClanInfoAppModel>('clan');
+  protected readonly faLeft = faArrowLeft;
 
   constructor(
-    public service: CwHistoryListService,
-    public route: ActivatedRoute,
-    private router: Router
+    public route: ActivatedRoute
   ) {
-    routeParamInt(route, 'clanId').pipe(takeUntilDestroyed()).subscribe(clanId => service.form.clanId.setValue(clanId?.toString()));
-    routeParamInt(route, 'seasonId').pipe(takeUntilDestroyed()).subscribe(seasonId => service.form.season.setValue(seasonId));
+    console.log(history.state);
+    routeParamInt(route, 'clanId').pipe(takeUntilDestroyed()).subscribe(clanId => this.listService.form.clanId.setValue(clanId?.toString()));
+    routeParamInt(route, 'seasonId').pipe(takeUntilDestroyed()).subscribe(seasonId => this.listService.form.season.setValue(seasonId));
 
     combineLatest([
       this.clan$,
-      this.service.form.season.valueChanges
+      this.listService.form.season.valueChanges
     ])
       .pipe(takeUntilDestroyed())
       .subscribe(([clan, seasonId]) => {

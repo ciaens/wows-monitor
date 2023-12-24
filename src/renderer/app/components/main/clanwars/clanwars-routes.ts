@@ -1,32 +1,31 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { CwHistoryListService } from '@services/cw-history-list.service';
 import { StRoutes } from '@stewie/framework';
 import { ClanwarsComponent } from './clanwars.component';
 import { HistoryClanComponent } from './history/history-clan/history-clan.component';
-import { HistoryClanResolver } from './history/history-clan/history-clan.resolver';
+import { historyClanResolver } from './history/history-clan/history-clan.resolver';
 import { HistoryComponent } from './history/history.component';
-import { LivefeedComponent } from './livefeed/livefeed.component';
 
-const routes: StRoutes = [
+export default [
   {
     path: '',
     component: ClanwarsComponent,
+    providers: [CwHistoryListService],
     children: [
-      {
-        path: 'livefeed',
-        component: LivefeedComponent,
-        data: {
-          translateMeta: {
-            title: marker('meta.livefeed.title')
-          }
-        }
-      },
+      // {
+      //   path: 'livefeed',
+      //   component: LivefeedComponent,
+      //   data: {
+      //     translateMeta: {
+      //       title: marker('meta.livefeed.title')
+      //     }
+      //   }
+      // },
       {
         path: ':clanId',
         component: HistoryClanComponent,
         resolve: {
-          clan: HistoryClanResolver
+          clan: historyClanResolver
         },
         data: {
           translateMeta: {
@@ -38,7 +37,7 @@ const routes: StRoutes = [
         path: ':clanId/:seasonId',
         component: HistoryClanComponent,
         resolve: {
-          clan: HistoryClanResolver
+          clan: historyClanResolver
         },
         data: {
           translateMeta: {
@@ -57,11 +56,4 @@ const routes: StRoutes = [
       }
     ]
   }
-];
-
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
-})
-export class ClanwarsRoutingModule {
-}
+] satisfies StRoutes;

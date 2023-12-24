@@ -2,14 +2,16 @@
   <app-clan-search (clanSelected)="clanSelected($event)"></app-clan-search>
 </div>
 
-
-<ng-container *ngIf="array | resolveClans | async; let clans">
+@if (array() | resolveClans | async; as clans) {
   <div class="favorite-list" [class.p-disabled]="clans.length <= 0">
-    <p-chip *ngFor="let clan of clans" [removable]="true"
-            (onRemove)="clanRemoved(clan.id)">
+    @for (clan of clans; track clan.id) {
+      <p-chip [removable]="true"
+              removeIcon="pi pi-times"
+              (onRemove)="clanRemoved(clan.id)">
       <span class="clan-search-item p-chip-text flex align-items-center">
         <img src="assets/region-{{clan.region}}.svg">{{clan.tag}}
       </span>
-    </p-chip>
+      </p-chip>
+    }
   </div>
-</ng-container>
+}

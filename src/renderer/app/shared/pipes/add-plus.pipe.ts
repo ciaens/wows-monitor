@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'addPlus'
+  name: 'addPlus',
+  standalone: true
 })
 export class AddPlusPipe implements PipeTransform {
 

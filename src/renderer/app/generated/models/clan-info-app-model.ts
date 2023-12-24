@@ -10,8 +10,8 @@ export interface ClanInfoAppModel {
   color: string;
   rank: number;
   region: Region;
-  alphaRating: ClanRatingAppModel;
-  bravoRating: ClanRatingAppModel;
-  leadingRating: ClanRatingAppModel;
+  alphaRating?: ClanRatingAppModel | null;
+  bravoRating?: ClanRatingAppModel | null;
+  leadingRating?: ClanRatingAppModel | null;
 }
 

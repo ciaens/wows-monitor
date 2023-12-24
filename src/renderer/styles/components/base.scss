@@ -20,6 +20,10 @@ body {
   width: 100vw;
 }
 
+button, input, optgroup, select, textarea {
+  line-height: normal;
+}
+
 h1,
 h2,
 h3,
@@ -102,7 +106,20 @@ a {
   &:active {
     color: var(--primary-color-darker);
   }
+}
 
+a.no-style {
+  color: inherit !important;
+  text-decoration: none !important;;
+  cursor: pointer !important;;
+
+  &:hover {
+    color: inherit !important;;
+  }
+
+  &:active {
+    color: inherit !important;;
+  }
 }
 
 input[disabled].file-input,
@@ -209,11 +226,12 @@ input[readonly].file-input {
   }
 }
 
-.custom-contextmenu {}
+.custom-contextmenu {
+}
 
 ngx-loading-bar.desktop {
   .ngx-bar {
-    top: 25px!important;
+    top: 25px !important;
   }
 }
 

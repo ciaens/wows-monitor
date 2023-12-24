@@ -3,12 +3,8 @@
 </div>
 
 <div class="floating-buttons force-show" *showOnScroll="300">
-  <button class="p-button-rounded p-button-xl p-button p-component p-button-icon-only" (click)="scrollService.scrollTo(0)">
-    <span class="p-button-icon">
-      <fa-icon [icon]="faChevronUp" [fixedWidth]="true"></fa-icon>
-    </span>
-    <span aria-hidden="true" class="p-button-label">&nbsp;</span>
-  </button>
-
+  <p-button [rounded]="true" [size]="'large'" styleClass="fa-button" (click)="scrollService.scroll({top: 0, behavior: 'smooth'})">
+    <fa-icon [icon]="faChevronUp"></fa-icon>
+  </p-button>
 </div>
 

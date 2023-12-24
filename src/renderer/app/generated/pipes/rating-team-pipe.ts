@@ -1,0 +1,14 @@
+import { RatingTeam } from '../enums';
+import { Pipe, PipeTransform } from '@angular/core';
+import { getEnumValueLabel } from '@stewie/framework';
+@Pipe({
+  name: 'ratingTeam',
+  standalone: true
+})
+export class RatingTeamPipe implements PipeTransform {
+
+  transform(value: RatingTeam | undefined | null): string {
+    return value != undefined ? getEnumValueLabel(value, () => RatingTeam, 'enums.', false) : ''
+  }
+}
+

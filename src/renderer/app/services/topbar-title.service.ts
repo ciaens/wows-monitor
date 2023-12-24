@@ -5,13 +5,10 @@ import { BehaviorSubject } from 'rxjs';
 @Injectable()
 export class TopbarTitleService {
 
-  private _currentMatch$ = new BehaviorSubject<MatchAppModel | null>(null);
-
-  public get currentMatch$() {
-    return this._currentMatch$.asObservable();
-  }
+  private readonly currentMatchSubject = new BehaviorSubject<MatchAppModel | null>(null);
+  readonly currentMatch$ = this.currentMatchSubject.asObservable();
 
   public setMatch(match: MatchAppModel | null) {
-    this._currentMatch$.next(match);
+    this.currentMatchSubject.next(match);
   }
 }

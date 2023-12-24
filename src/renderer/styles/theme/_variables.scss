@@ -112,7 +112,7 @@ $inputListPadding: .5rem 0 !default;
 $inputListItemPadding: .5rem 1rem !default;
 $inputListItemBg: $secondaryDarkColor !default;
 $inputListItemTextColor: $textColor !default;
-$inputListItemHoverBg: $primaryColor !default;
+$inputListItemHoverBg: lighten($secondaryDarkColor, 2) !default;
 $inputListItemTextHoverColor: $textColor !default;
 $inputListItemFocusBg: $secondaryDarkColor !default;
 $inputListItemTextFocusColor: $textColor !default;
@@ -120,11 +120,11 @@ $inputListItemBorder: 0 none !default;
 $inputListItemBorderRadius: 0 !default;
 $inputListItemMargin: 0 !default;
 $inputListItemFocusShadow: inset 0 0 0 0.15rem $focusOutlineColor !default;
-$inputListHeaderPadding: .25rem .5rem !default;
+$inputListHeaderPadding: .5rem 1rem !default;
 $inputListHeaderMargin: 0 !default;
-$inputListHeaderBg: $shade100 !default;
+$inputListHeaderBg: $secondaryDarkColor !default;
 $inputListHeaderTextColor: $textColor !default;
-$inputListHeaderBorder: 0 none !default;
+$inputListHeaderBorder: 1px solid $secondaryLightColor !default;
 
 //inputs with overlays (e.g. autocomplete, dropdown, multiselect)
 $inputOverlayBg: $inputListBg !default;
@@ -233,13 +233,13 @@ $linkButtonTextHoverDecoration: underline !default;
 $linkButtonFocusShadow: 0 0 0 0.2rem $focusOutlineColor !default;
 
 //checkbox
-$checkboxWidth: 14px !default;
-$checkboxHeight: 14px !default;
+$checkboxWidth: 20px !default;
+$checkboxHeight: 20px !default;
 $checkboxBorder: 2px solid $shade400 !default;
 $checkboxIconFontSize: 12px !default;
 $checkboxActiveBorderColor: $primaryColor !default;
 $checkboxActiveBg: $primaryColor !default;
-$checkboxIconActiveColor: $primaryTextColor !default;
+$checkboxIconActiveColor: $textColor !default;
 $checkboxActiveHoverBg: $primaryDarkerColor !default;
 $checkboxIconActiveHoverColor: $primaryTextColor !default;
 $checkboxActiveHoverBorderColor: $primaryDarkerColor !default;
@@ -468,7 +468,7 @@ $editorContentBg: $panelContentBg !default;
 
 //paginator
 $paginatorBg: $shade000 !default;
-$paginatorTextColor: $shade600 !default;
+$paginatorTextColor: $textColor !default;
 $paginatorBorder: solid $shade200 !default;
 $paginatorBorderWidth: 0 !default;
 $paginatorPadding: .5rem 1rem !default;
@@ -476,10 +476,10 @@ $paginatorElementWidth: $buttonIconOnlyWidth !default;
 $paginatorElementHeight: $buttonIconOnlyWidth !default;
 $paginatorElementBg: transparent !default;
 $paginatorElementBorder: 0 none !default;
-$paginatorElementIconColor: $shade600 !default;
-$paginatorElementHoverBg: $shade200 !default;
+$paginatorElementIconColor: $textColor !default;
+$paginatorElementHoverBg: $shade000 !default;
 $paginatorElementHoverBorderColor: transparent !default;
-$paginatorElementIconHoverColor: $shade700 !default;
+$paginatorElementIconHoverColor: $textColor !default;
 $paginatorElementBorderRadius: $borderRadius !default;
 $paginatorElementMargin: .143rem !default;
 $paginatorElementPadding: 0 !default;

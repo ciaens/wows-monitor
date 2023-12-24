@@ -1,5 +1,9 @@
-<p-autoComplete appendTo="body" [(ngModel)]="selection" (onSelect)="onSelect($event)" [suggestions]="autoCompleteResult$ | async"
-                (completeMethod)="autoCompleteQuery$.next($event.query)"
+<p-autoComplete appendTo="body"
+                [ngModel]="selection()"
+                (ngModelChange)="selection.set($event)"
+                (onSelect)="onSelect($event.value)"
+                [suggestions]="(autoCompleteResult$ | async)!"
+                (completeMethod)="autoCompleteSubject.next($event.query)"
                 [placeholder]="placeholder ? placeholder : 'clanwars.filters.favorites.placeholder' | translate">
   <ng-template let-item pTemplate="item">
     <span class="clan-search-item flex align-items-center">

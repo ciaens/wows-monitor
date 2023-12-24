@@ -37,9 +37,9 @@ export class GatewayTokenService {
     return token!;
   }
 
-  setToken(token: string | null) {
+  async setToken(token: string | null) {
     this.settingsService.form.signalRToken.setValue(token, {emitEvent: false});
-    this.settingsService.save(true, true).subscribe();
+    await this.settingsService.save(true, true);
     this.tokenChangedSubject.next(token);
   }
 }

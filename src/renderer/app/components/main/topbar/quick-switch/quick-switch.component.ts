@@ -30,7 +30,7 @@ export class QuickSwitchComponent {
   private readonly settingsService = inject(SettingsService);
   private readonly translate = inject(TranslateService);
 
-  protected readonly items$ = this.settingsService.formSubject.pipe(
+  protected readonly items$ = this.settingsService.form$.pipe(
     filterNotNull(),
     switchMap(f => f.monitorConfig.valueChanges.pipe(startWith(f.monitorConfig.value))),
     map(config => {

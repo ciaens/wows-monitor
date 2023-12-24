@@ -1,19 +1,22 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { ClanRatingAppModel } from '@generated/models';
+import { TranslateModule } from '@ngx-translate/core';
+import { RomanPipe } from '@shared/pipes/roman.pipe';
 
 @Component({
   selector: 'app-clanrating-info',
-  templateUrl: './clanrating-info.component.html'
+  templateUrl: './clanrating-info.component.html',
+  standalone: true,
+  imports: [
+    TranslateModule,
+    RomanPipe,
+    DecimalPipe
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ClanratingInfoComponent implements OnInit {
+export class ClanratingInfoComponent {
 
-  @Input()
-  rating: ClanRatingAppModel;
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
-
+  @Input({ required: true })
+  rating?: ClanRatingAppModel | null;
 }

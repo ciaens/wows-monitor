@@ -1,6 +1,9 @@
 <div class="floating-buttons">
   <a routerLink="/">
-    <p-button [rounded]="true" [size]="'large'" icon="pi pi-desktop">
+    <p-button [rounded]="true" [size]="'large'" styleClass="fa-button">
+      <ng-template pTemplate>
+        <fa-icon [icon]="faDesktop"></fa-icon>
+      </ng-template>
     </p-button>
   </a>
 </div>

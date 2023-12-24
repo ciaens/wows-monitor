@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'roman'
+  name: 'roman',
+  standalone: true
 })
 export class RomanPipe implements PipeTransform {
   transform(num: number): string {

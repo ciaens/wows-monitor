@@ -13,7 +13,7 @@ export interface CWHistoryEntryAppModel {
   primeTime?: number | null;
   plannedPrimeTime?: number | null;
   stageType?: number | null;
-  stageProgress: number[];
+  stageProgress?: number[] | null;
   stageTarget?: number | null;
   stageTargetLeague?: ClanLeague | null;
   stageTargetDivision?: number | null;

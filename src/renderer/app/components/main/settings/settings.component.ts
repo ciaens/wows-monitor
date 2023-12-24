@@ -59,7 +59,6 @@ export class SettingsComponent implements AfterViewInit {
   private readonly document = inject(DOCUMENT);
   protected readonly settingsService = inject(SettingsService);
   private readonly electronApi = inject(ELECTRON_API, { optional: true });
-  private readonly isDesktop = inject(IS_DESKTOP);
   protected readonly faDesktop = faDesktop;
 
   protected readonly layoutModeOptions = layoutModeOptions;

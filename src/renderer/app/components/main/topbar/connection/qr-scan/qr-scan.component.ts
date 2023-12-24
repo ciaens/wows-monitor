@@ -65,8 +65,8 @@ export class QrScanComponent implements AfterViewInit {
     }
   }
 
-  handleQrCodeResult(resultString: string) {
-    this.gatewayTokenService.setToken(resultString);
+  async handleQrCodeResult(resultString: string) {
+    await this.gatewayTokenService.setToken(resultString);
     this.ref.close();
   }
 

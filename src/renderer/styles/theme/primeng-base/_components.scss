@@ -7,11 +7,11 @@
     @import '_common';
 
     //Input
-    //@import './components/input/_autocomplete';
+    @import './components/input/_autocomplete';
     //@import './components/input/_calendar';
     //@import './components/input/_cascadeselect';
-    //@import './components/input/_checkbox';
-    //@import './components/input/_chips';
+    @import './components/input/_checkbox';
+    @import './components/input/_chips';
     //@import './components/input/_colorpicker';
     @import './components/input/_dropdown';
     //
@@ -96,11 +96,11 @@
     //@import './components/misc/_avatar';
     //@import './components/misc/_badge';
     @import './components/misc/_blockui';
-    //@import './components/misc/_chip';
+    @import './components/misc/_chip';
     //@import './components/misc/_inplace';
     @import './components/misc/_progressbar';
     //@import './components/misc/_scrolltop';
-    //@import './components/misc/_skeleton';
+    @import './components/misc/_skeleton';
     //@import './components/misc/_tag';
     //@import './components/misc/_terminal';
 }

@@ -1,11 +1,18 @@
-import { ChangeDetectorRef, DestroyRef, Directive, Input, OnInit, TemplateRef, ViewContainerRef } from '@angular/core';
+import { Directive, inject, Input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ScrollService } from '@services/scroll.service';
+import { injectChangeDetectorRef, injectTemplateRef, injectViewContainerRef, ScrollService } from '@stewie/framework';
+import { debounceTime } from 'rxjs/operators';
 
 @Directive({
-  selector: '[showOnScroll]'
+  selector: '[showOnScroll]',
+  standalone: true
 })
-export class ShowOnScrollDirective implements OnInit {
+export class ShowOnScrollDirective {
+
+  private readonly scrollService = inject(ScrollService);
+  private readonly viewContainer = injectViewContainerRef();
+  private readonly templateRef = injectTemplateRef();
+  private readonly cd = injectChangeDetectorRef();
 
   private scrollTop?: number;
 
@@ -14,16 +21,8 @@ export class ShowOnScrollDirective implements OnInit {
     this.scrollTop = value;
   }
 
-  constructor(
-    private templateRef: TemplateRef<any>,
-    private viewContainer: ViewContainerRef,
-    private scrollService: ScrollService,
-    private destroyRef: DestroyRef,
-    private cd: ChangeDetectorRef
-  ) { }
-
-  ngOnInit() {
-    this.scrollService.$onScroll.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(scrollTop => {
+  constructor() {
+    this.scrollService.scrollListener$.pipe(takeUntilDestroyed(), debounceTime(150)).subscribe(scrollTop => {
       if (scrollTop > this.scrollTop!) {
         if (this.viewContainer.length === 0) {
           this.viewContainer.createEmbeddedView(this.templateRef);

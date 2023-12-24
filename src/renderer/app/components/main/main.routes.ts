@@ -21,15 +21,15 @@ export default [
       {
         path: 'about',
         loadChildren: () => import('./about/about-routes')
-      }
+      },
       // {
       //   path: 'configtool',
       //   loadChildren: () => import('./configtool/configtool.module').then(m => m.ConfigtoolModule)
       // },
-      // {
-      //   path: 'clanwars',
-      //   loadChildren: () => import('./clanwars/clanwars.module').then(m => m.ClanwarsModule)
-      // },
+      {
+        path: 'clanwars',
+        loadChildren: () => import('./clanwars/clanwars-routes')
+      }
       // {
       //   path: 'profile',
       //   canActivate: [authGuardFn],

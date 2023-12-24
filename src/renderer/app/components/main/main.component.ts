@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ChangelogApiService } from '@generated/services/changelog-api.service';
 import { LoadingBarModule } from '@ngx-loading-bar/core';
@@ -11,7 +11,7 @@ import { SettingsService } from '@services/settings.service';
 import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
 import { IsWindowsDirective } from '@shared/directives/is-windows.directive';
-import { AUTH_SERVICE, filterNotNull } from '@stewie/framework';
+import { AUTH_SERVICE, filterNotNull, ScrollService } from '@stewie/framework';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ToastModule } from 'primeng/toast';
 import { pairwise } from 'rxjs';
@@ -49,6 +49,10 @@ export class MainComponent implements AfterViewInit {
   private readonly settingsService = inject(SettingsService);
   private readonly changelogApi = inject(ChangelogApiService);
   private readonly translate = inject(TranslateService);
+  private readonly scrollService = inject(ScrollService);
+
+  @ViewChild('main')
+  main?: ElementRef<HTMLElement>;
 
   constructor() {
     if (this.electronApi) {
@@ -79,7 +83,7 @@ export class MainComponent implements AfterViewInit {
       }
     });
 
-    this.settingsService.settingsSavedSubject.pipe(debounceTime(300)).subscribe(() => {
+    this.settingsService.settingsSaved$.pipe(debounceTime(300)).subscribe(() => {
       if (this.authService.isAuthenticated() && this.authService.userInfo()?.syncSettings) {
         this.gateway.sendConfigSave(this.settingsService.form.value);
       }
@@ -90,6 +94,8 @@ export class MainComponent implements AfterViewInit {
 
   async ngAfterViewInit() {
     this.showChangelogs();
+    if (this.main)
+      this.scrollService.listen(this.main.nativeElement);
   }
 
   showChangelogs() {
@@ -98,7 +104,7 @@ export class MainComponent implements AfterViewInit {
       .subscribe(changelog => {
         if (!this.settingsService.form.seenChangelogs.value || !this.settingsService.form.seenChangelogs.value.some(id => id == changelog.id)) {
           const ref = this.dialogService.open(ChangelogComponent, {
-            styleClass: 'custom-popup ' + (this.isDesktop? 'desktop' : 'browser'),
+            styleClass: 'custom-popup ' + (this.isDesktop ? 'desktop' : 'browser'),
             header: this.translate.instant('changelogs.dialogHeader', { version: changelog.version }),
             data: changelog
           });

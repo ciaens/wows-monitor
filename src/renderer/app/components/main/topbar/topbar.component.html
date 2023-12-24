@@ -51,7 +51,7 @@
 </div>
 
 <div class="flex align-items-center justify-content-end states">
-  @if (settingsService.quickSwitchEnabledSubject | async) {
+  @if (settingsService.quickSwitchEnabled$ | async) {
     <app-quick-switch class="ml-2 flex align-items-center"></app-quick-switch>
   }
 

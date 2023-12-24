@@ -1,41 +1,49 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { UntypedFormControl } from '@angular/forms';
+import { AsyncPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Input, OnInit, signal } from '@angular/core';
+import { ResolveClansPipe } from '@shared/pipes/resolve-clans.pipe';
+import { FormControl } from '@stewie/framework';
+import { ChipModule } from 'primeng/chip';
+import { ClanSearchComponent } from '../../clan-search/clan-search.component';
 
 @Component({
   selector: 'app-favorite-input',
   templateUrl: './favorite-input.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    ClanSearchComponent,
+    ResolveClansPipe,
+    AsyncPipe,
+    ChipModule
+  ],
+  standalone: true
 })
 export class FavoriteInputComponent implements OnInit {
 
-  @Input()
-  control: UntypedFormControl;
+  @Input({ required: true })
+  control!: FormControl<number[] | undefined | null>;
 
-  array = [];
-
-  constructor(public cd: ChangeDetectorRef) {
-  }
+  array = signal<number[]>([]);
 
   ngOnInit() {
-    this.array = this.control.value;
+    this.array.set(this.control.value ?? []);
   }
 
   clanSelected(id: number) {
-    if (!this.array.includes(id)) {
-      this.array.push(id);
-      this.control.setValue([...this.array], { emitEvent: true });
-      this.array = [...this.array];
-      this.cd.markForCheck();
+    let array = this.array();
+    if (!array.includes(id)) {
+      array.push(id);
+      this.control.setValue([...array], { emitEvent: true });
+      this.array.set([...array]);
     }
   }
 
   clanRemoved(id: number) {
-    if (this.array.includes(id)) {
-      const index = this.array.indexOf(id);
-      this.array.splice(index, 1);
-      this.control.setValue([...this.array], { emitEvent: true });
-      this.array = [...this.array];
-      this.cd.markForCheck();
+    let array = this.array();
+    if (array.includes(id)) {
+      const index = array.indexOf(id);
+      array.splice(index, 1);
+      this.control.setValue([...array], { emitEvent: true });
+      this.array.set([...array]);
     }
   }
 }
