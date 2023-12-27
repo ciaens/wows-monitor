@@ -12,7 +12,8 @@
     "electron:package:builder": "electron-builder build --publish never",
     "browser:watch": "ng run app:browser:web-dev --watch",
     "browser:server:watch": "ng run app:server:development --watch",
-    "generate-client": "generate-angular"
+    "generate-client": "generate-angular",
+    "translate-extract": "ngx-translate-extract --i ./src --parent ./node_modules/@stewie/framework/assets/i18n/en-default.json --ignore ./src/assets/i18n/ignore.json --output ./src/renderer/i18n/en.json -f namespaced-json --sort --null-as-default-value true -c"
   },
   "scriptss": {
     "postinstall": "electron-builder install-app-deps",

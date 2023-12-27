@@ -4,6 +4,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faStar as faStar } from '@fortawesome/free-regular-svg-icons';
 import { faCaretDown, faCaretUp, faSort, faStar as faStarSolid, IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { CWClanAppModel, CWHistoryEntryAppModel } from '@generated/models';
+import { ClanLeaguePipe } from '@generated/pipes/clan-league-pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { AddPlusPipe } from '@shared/pipes/add-plus.pipe';
 import { RomanPipe } from '@shared/pipes/roman.pipe';
@@ -19,7 +20,8 @@ import { SanitizeCssPipe } from '@stewie/framework';
     RomanPipe,
     AddPlusPipe,
     FaIconComponent,
-    RouterLink
+    RouterLink,
+    ClanLeaguePipe
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })

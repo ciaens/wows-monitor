@@ -51,8 +51,8 @@ export class HistoryClanComponent {
     public route: ActivatedRoute
   ) {
     console.log(history.state);
-    routeParamInt(route, 'clanId').pipe(takeUntilDestroyed()).subscribe(clanId => this.listService.form.clanId.setValue(clanId?.toString()));
-    routeParamInt(route, 'seasonId').pipe(takeUntilDestroyed()).subscribe(seasonId => this.listService.form.season.setValue(seasonId));
+    routeParamInt('clanId').pipe(takeUntilDestroyed()).subscribe(clanId => this.listService.form.clanId.setValue(clanId?.toString()));
+    routeParamInt('seasonId').pipe(takeUntilDestroyed()).subscribe(seasonId => this.listService.form.season.setValue(seasonId));
 
     combineLatest([
       this.clan$,

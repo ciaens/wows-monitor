@@ -9,15 +9,20 @@
                 (click)="service.form.showFilters.setValue(!service.form.showFilters.value)"></p-button>
     </div>
 
-    <div [@showHideAnimation] *ngIf="service.form.showFilters.value" class="livefeed-filters">
-      <app-general-filter></app-general-filter>
-      <app-livefeed-filter></app-livefeed-filter>
-    </div>
+    @if (service.form.showFilters.value$ | async) {
+      <div [@showHideAnimation] class="livefeed-filters">
+        <app-general-filter></app-general-filter>
+        <app-livefeed-filter></app-livefeed-filter>
+      </div>
+    }
 
   </div>
 </p-card>
-<div @items *ngFor="let item of service.items">
-  <p-card class="no-padding">
-    <app-match-item [match]="item.clanMatch" class="flex-grow-1"></app-match-item>
-  </p-card>
-</div>
+@for (item of service.items(); track item.clanMatch.id) {
+  <div @items>
+    <p-card class="no-padding">
+      <app-match-item [match]="item.clanMatch" class="flex-grow-1"></app-match-item>
+    </p-card>
+  </div>
+}
+

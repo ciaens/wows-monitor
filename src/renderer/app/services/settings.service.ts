@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, Injector, runInInjectionContext } from '@angular/core';
 import { AppConfigForm } from '@generated/forms/app-config.form';
 import { AppConfig } from '@generated/models/app-config';
 import { ConfigApiService } from '@generated/services/config-api.service';
@@ -33,6 +33,7 @@ export class SettingsService {
   private readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
   private readonly dynamicDialog = inject(DynamicDialogService);
   private readonly translate = inject(TranslateService);
+  private readonly injector = inject(Injector);
 
   async loadConfig() {
     let localConfig: AppConfig | undefined;
@@ -100,7 +101,7 @@ export class SettingsService {
   }
 
   private initForm(config: AppConfig) {
-    this._form = new AppConfigForm(config);
+    this._form = runInInjectionContext(this.injector, () => new AppConfigForm(config));
     this.formSubject.next(this._form);
 
     this._form.monitorConfig.valueChanges.pipe(debounceTime(300)).subscribe(() => {

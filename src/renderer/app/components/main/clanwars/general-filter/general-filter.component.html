@@ -4,12 +4,12 @@
     <div class="p-field col-12 md:col-3">
       <label>{{ 'clanwars.filters.region.label' | translate }}</label>
       <p-multiSelect appendTo="body" [options]="regions" [formControl]="listService.form.regions"
-                     [placeholder]="'clanwars.filters.region.empty' | translate"
+                     [placeholder]="'enums.region.$placeholder' | translate"
                      [filter]="false"
                      [maxSelectedLabels]="3">
         <ng-template let-items pTemplate="selectedItems">
           @if (items?.length <= 0) {
-            {{ 'clanwars.filters.region.empty' | translate }}
+            {{ 'enums.region.$placeholder' | translate }}
           } @else {
             @for (item of items; track item; let l = $last) {
               <span>{{ item | region | translate }}
@@ -26,11 +26,11 @@
     <div class="p-field col-12 md:col-3">
       <label>{{ 'clanwars.filters.league.label' | translate }}</label>
       <p-multiSelect appendTo="body" [options]="leagues" [formControl]="listService.form.leagues"
-                     [placeholder]="'clanwars.filters.league.empty' | translate"
+                     [placeholder]="'clanwars.filters.league.$placeholder' | translate"
                      [filter]="false">
         <ng-template let-items pTemplate="selectedItems">
           @if (items?.length <= 0) {
-            {{ 'clanwars.filters.league.empty' | translate }}
+            {{ 'clanwars.filters.league.$placeholder' | translate }}
           } @else if (items?.length >= 5) {
             {{ 'clanwars.filters.multiSelected' | translate: { count: items?.length } }}
           } @else {
@@ -49,10 +49,10 @@
     <div class="p-field col-12 md:col-3">
       <label>{{ 'clanwars.filters.division.label' | translate }}</label>
       <p-multiSelect appendTo="body" [options]="divisionOptions" [formControl]="listService.form.divisions"
-                     [placeholder]="'clanwars.filters.division.empty' | translate" [filter]="false">
+                     [placeholder]="'clanwars.filters.division.$placeholder' | translate" [filter]="false">
         <ng-template let-items pTemplate="selectedItems">
           @if (items?.length <= 0) {
-            {{ 'clanwars.filters.division.empty' | translate }}
+            {{ 'clanwars.filters.division.$placeholder' | translate }}
           } @else {
             @for (item of items; track item; let l = $last) {
               <span>Division {{ item | roman }}
@@ -69,7 +69,7 @@
     <div class="p-field col-12 md:col-3" *ngIf="isClan">
       <label>{{ 'clanwars.filters.team.label' | translate }}</label>
       <p-dropdown appendTo="body" [options]="teams" [formControl]="listService.form.team"
-                  [placeholder]="'clanwars.filters.team.empty' | translate" [showClear]="true" ngSkipHydration>
+                  [placeholder]="'clanwars.filters.team.$placeholder' | translate" [showClear]="true" ngSkipHydration>
       </p-dropdown>
     </div>
   }

@@ -1,6 +1,6 @@
 <form class="p-fluid">
 
-  @if (form.disabled$ | async) {
+  @if (form.disabled$()) {
     <p>Can't set the position in maximized state</p>
   }
 

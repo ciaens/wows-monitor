@@ -4,12 +4,6 @@ import { ClanInfoAppModel, TeamAverageAppModel } from '@generated/models';
 import { MenuItem } from 'primeng/api';
 import { OverlayPanel } from 'primeng/overlaypanel';
 
-marker('monitor.cw.leagues.0');
-marker('monitor.cw.leagues.1');
-marker('monitor.cw.leagues.2');
-marker('monitor.cw.leagues.3');
-marker('monitor.cw.leagues.4');
-
 @Component({
   selector: 'app-team',
   templateUrl: './team.component.html'

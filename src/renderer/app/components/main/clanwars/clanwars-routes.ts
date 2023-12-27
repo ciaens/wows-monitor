@@ -1,10 +1,12 @@
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 import { CwHistoryListService } from '@services/cw-history-list.service';
+import { LivefeedService } from '@services/livefeed.service';
 import { StRoutes } from '@stewie/framework';
 import { ClanwarsComponent } from './clanwars.component';
 import { HistoryClanComponent } from './history/history-clan/history-clan.component';
 import { historyClanResolver } from './history/history-clan/history-clan.resolver';
 import { HistoryComponent } from './history/history.component';
+import { LivefeedComponent } from './livefeed/livefeed.component';
 
 export default [
   {
@@ -12,15 +14,15 @@ export default [
     component: ClanwarsComponent,
     providers: [CwHistoryListService],
     children: [
-      // {
-      //   path: 'livefeed',
-      //   component: LivefeedComponent,
-      //   data: {
-      //     translateMeta: {
-      //       title: marker('meta.livefeed.title')
-      //     }
-      //   }
-      // },
+      {
+        path: 'livefeed',
+        component: LivefeedComponent,
+        data: {
+          translateMeta: {
+            title: marker('meta.livefeed.title')
+          }
+        }
+      },
       {
         path: ':clanId',
         component: HistoryClanComponent,

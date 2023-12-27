@@ -1,34 +1,44 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
 import { MESSAGING } from '@stewie/framework';
+import { combineLatest } from 'rxjs';
 import { LivefeedAppModel } from '../generated/models';
 import { messagingKeys } from '../messaging-keys';
 
 @Injectable()
 export class LivefeedService {
 
-  private _items: LivefeedAppModel[] = [];
+  private readonly messaging = inject(MESSAGING);
+  private readonly settingsService = inject(SettingsService);
+  private readonly gateway = inject(GatewayService);
 
-  get items() {
-    return this._items;
-  }
+  private readonly _items = signal<LivefeedAppModel[]>([]);
 
-  get form() {
-    return this.settingsService.form.livefeedConfig;
-  }
+  readonly items = this._items.asReadonly();
+  readonly form = this.settingsService.form.livefeedConfig;
 
-  showFilters = true;
+  constructor() {
+    this.form.liveUpdate.value$.pipe(takeUntilDestroyed()).subscribe(value => {
+      if (value) {
+        this.form.notification.enable();
+      } else {
+        this.form.notification.disable();
+      }
+      this.gateway.sendSettings({ liveUpdate: value! });
+    });
 
-  private  messaging = inject(MESSAGING);
+    combineLatest([this.form.liveUpdate.value$, this.form.notification.value$]).pipe(takeUntilDestroyed())
+      .subscribe(([liveUpdate, notification]) => {
+        if (!liveUpdate || !notification) {
+          this.form.notificationFavsOnly.disable();
+        } else {
+          this.form.notificationFavsOnly.enable();
+        }
+      });
 
-  constructor(
-    private settingsService: SettingsService,
-    private signalrService: GatewayService) {
-
-    this.form.liveUpdate.valueChanges.subscribe(value => this.signalrService.sendSettings({ liveUpdate: value! }));
-
-    this.signalrService.livefeedUpdate$.subscribe(items => this.addItems(items));
+    this.gateway.livefeedUpdate$.pipe(takeUntilDestroyed()).subscribe(items => this.addItems(items));
   }
 
 
@@ -65,12 +75,14 @@ export class LivefeedService {
       }
     }
 
-    const newLength = this._items.length + items.length;
+    const _items = this._items();
+    const newLength = _items.length + items.length;
     if (newLength >= livefeedConfig.entries!) {
       const toDelete = newLength - livefeedConfig.entries!;
-      this._items.splice(livefeedConfig.entries!, toDelete);
+      _items.splice(livefeedConfig.entries!, toDelete);
     }
 
-    this._items.unshift(...items);
+    _items.unshift(...items);
+    this._items.set([..._items]);
   }
 }

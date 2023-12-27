@@ -8,29 +8,31 @@
         </label>
         <p-inputSwitch [formControl]="service.form.liveUpdate"></p-inputSwitch>
       </div>
-      <div class="p-field flex align-items-center justify-content-end col-12 sm:col-6" [class.p-disabled]="!service.form.liveUpdate.value">
+      <div class="p-field flex align-items-center justify-content-end col-12 sm:col-6"
+           [class.p-disabled]="service.form.notification.disabled$()">
         <label class="mr-2">
           {{ 'clanwars.filters.notification.label' | translate }}
         </label>
-        <p-inputSwitch [formControl]="service.form.notification" [disabled]="!service.form.liveUpdate.value"></p-inputSwitch>
+        <p-inputSwitch [formControl]="service.form.notification"></p-inputSwitch>
       </div>
-      <div class="p-field flex align-items-center justify-content-end col-12 sm:col-6" [class.p-disabled]="!service.form.notification.value || !service.form.liveUpdate.value">
+      <div class="p-field flex align-items-center justify-content-end col-12 sm:col-6"
+           [class.p-disabled]="service.form.notificationFavsOnly.disabled$()">
         <label class="mr-2">
           {{ 'clanwars.filters.notificationFavsOnly.label' | translate }}
         </label>
-        <p-inputSwitch [formControl]="service.form.notificationFavsOnly" [disabled]="!service.form.notification.value || !service.form.liveUpdate.value">
+        <p-inputSwitch [formControl]="service.form.notificationFavsOnly">
         </p-inputSwitch>
       </div>
       <div class="p-field flex align-items-center justify-content-end col-12 sm:col-6">
         <label class="mr-2">
           {{ 'clanwars.filters.favsOnly.label' | translate }}
         </label>
-        <p-inputSwitch [formControl]="cwService.form.filterClanIds"></p-inputSwitch>
+        <p-inputSwitch [formControl]="listService.form.filterClanIds"></p-inputSwitch>
       </div>
     </div>
   </div>
 
   <div class="col-12 md:col-6">
-    <app-favorite-input [control]="cwService.form.clanIds"></app-favorite-input>
+    <app-favorite-input [control]="listService.form.clanIds"></app-favorite-input>
   </div>
 </div>

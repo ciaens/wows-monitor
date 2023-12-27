@@ -1,10 +1,29 @@
 import { animate, style, transition, trigger } from '@angular/animations';
-import { Component } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { LivefeedService } from '@services/livefeed.service';
+import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+import { GeneralFilterComponent } from '../general-filter/general-filter.component';
+import { LivefeedFilterComponent } from '../livefeed-filter/livefeed-filter.component';
+import { MatchItemComponent } from '../match-item/match-item.component';
 
 @Component({
   selector: 'app-livefeed',
   templateUrl: './livefeed.component.html',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    CardModule,
+    ButtonModule,
+    TranslateModule,
+    GeneralFilterComponent,
+    AsyncPipe,
+    MatchItemComponent,
+    LivefeedFilterComponent
+  ],
+  providers: [LivefeedService],
   animations: [
     // nice stagger effect when showing existing elements
     trigger('items', [
@@ -33,13 +52,6 @@ import { LivefeedService } from '@services/livefeed.service';
 })
 export class LivefeedComponent {
 
-
-  constructor(
-    public service: LivefeedService
-  ) {
-  }
-
-  ngOnInit() {
-  }
+  protected readonly service = inject(LivefeedService);
 
 }

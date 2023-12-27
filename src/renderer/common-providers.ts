@@ -1,4 +1,4 @@
-import { HTTP_INTERCEPTORS, provideHttpClient } from '@angular/common/http';
+import { provideHttpClient } from '@angular/common/http';
 import { APP_ID, EnvironmentProviders, importProvidersFrom, InjectionToken, Provider } from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, withRouterConfig } from '@angular/router';
@@ -6,12 +6,11 @@ import { ApiModule } from '@generated/api.module';
 import { LOADING_BAR_CONFIG } from '@ngx-loading-bar/core';
 import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
 import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
-import { ClientIdInterceptor } from '@services/client-id.interceptor';
-import { ClientVersionInterceptor } from '@services/client-version.interceptor';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { provideJwtInterceptor } from '@services/jwt.interceptor';
+import { LivefeedService } from '@services/livefeed.service';
 import { SettingsService } from '@services/settings.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
 import {

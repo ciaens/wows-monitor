@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, computed, Inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { faChevronUp, faUserLock } from '@fortawesome/free-solid-svg-icons';
 import { MatchGroup, MatchHistoryExportMode, PatreonTier, Region } from '@generated/enums';
@@ -8,7 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { MatchHistoryListService } from '@services/match-history-list.service';
 import { ScrollService } from '@services/scroll.service';
-import { AUTH_SERVICE, getEnumSelectItems, getEnumValueSelectItems } from '@stewie/framework';
+import { AUTH_SERVICE, getEnumSelectItems } from '@stewie/framework';
 import { MenuItem } from 'primeng/api';
 import { map } from 'rxjs/operators';
 
@@ -24,14 +24,11 @@ export class MatchHistoryComponent {
   ships = this.route.data.pipe(map(d => d['ships'] as SelectItem[]));
 
   // TODO
-  matchGroups = []; // getEnumValueSelectItems(() => MatchGroup);
+  matchGroups = getEnumSelectItems(() => MatchGroup);
   regions = getEnumSelectItems(() => Region);
 
-  get canExport() {
-    return this.authService.userInfo?.patreonTier == PatreonTier.Tier2;
-  }
-
-  downloading = false;
+  protected readonly canExport = computed(() => this.authService.userInfo()?.patreonTier == PatreonTier.Tier2);
+  downloading = signal(false);
 
   constructor(private route: ActivatedRoute, public listService: MatchHistoryListService,
               @Inject(AUTH_SERVICE) private authService: JwtAuthService,

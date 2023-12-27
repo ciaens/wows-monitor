@@ -7,7 +7,7 @@
       </div>
       <div class="info-row align-items-center mb-1" [class.flex-row-reverse]="right">
         <img class="team" src="assets/team-{{entry.team}}.svg">
-        <span>{{ ('monitor.cw.leagues.' + entry.league) | translate }}&nbsp;{{ entry.division | roman }}</span>
+        <span>{{ entry.league | clanLeague | translate }}&nbsp;{{ entry.division | roman }}</span>
         @if (!entry.stageType) {
           @if (entry.publicRatingDiff) {
             <span>|</span>

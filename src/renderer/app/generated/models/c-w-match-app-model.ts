@@ -4,6 +4,7 @@ import { Region } from '../enums';
 import { CWClanAppModel, CWHistoryEntryAppModel } from '../models';
 
 export interface CWMatchAppModel {
+  id: number;
   estimated: boolean;
   realm: Region;
   primeTimeRegion: Region;
