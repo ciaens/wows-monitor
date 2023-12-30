@@ -19,7 +19,6 @@ import { DialogModule } from 'primeng/dialog';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { SelectButtonModule } from 'primeng/selectbutton';
-import { IS_DESKTOP } from '../../../tokens';
 import {
   fontSizeOptions,
   layoutModeOptions,

@@ -5,11 +5,9 @@
            [attr.readonly]="true"
            [formControl]="control">
 
-    <p-button icon="pi pi-folder" (click)="selectPath()"></p-button>
+    <button type="button" pButton icon="pi pi-folder" (click)="selectPath()"></button>
     @if (control.value$ | async; as value) {
-      <p-button (click)="control.setValue(null)"
-                type="button"
-                icon="pi pi-times"></p-button>
+      <button type="button" pButton icon="pi pi-times" (click)="control.setValue(null)"></button>
     }
   </div>
 

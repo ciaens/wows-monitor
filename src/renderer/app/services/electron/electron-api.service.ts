@@ -1,7 +1,7 @@
 import { inject, Injectable, NgZone } from '@angular/core';
 import { ElectronApiService as ElectronApiServiceInterface } from '@services/interfaces/electron-api.interface';
 import { Observable, OperatorFunction } from 'rxjs';
-import { map, share } from 'rxjs/operators';
+import { map, share, shareReplay } from 'rxjs/operators';
 import type {
   ElectronApi,
   EventChannels,
@@ -37,7 +37,9 @@ export class ElectronApiService implements ElectronApiServiceInterface {
     windowRestored: this.createEventObservable('windowRestored'),
     windowResized: this.createEventObservable('windowResized'),
     windowMoved: this.createEventObservable('windowMoved'),
-    setPosition: this.createEventObservable('setPosition')
+    setPosition: this.createEventObservable('setPosition'),
+    infoFileUpdated: this.createEventObservable('infoFileUpdated'),
+    directoryStatus: this.createEventObservable('directoryStatus', true)
   };
 
   invoke<TChannel extends FunctionChannels>(channel: TChannel, ...args: FunctionParams<TChannel>): FunctionReturnTypes<TChannel> {
@@ -45,8 +47,8 @@ export class ElectronApiService implements ElectronApiServiceInterface {
     return ElectronApiService.api.functions[channel](...args);
   }
 
-  private createEventObservable<TChannel extends EventChannels>(channel: TChannel) {
-    return new Observable<EventParams<TChannel>>(sub => {
+  private createEventObservable<TChannel extends EventChannels>(channel: TChannel, replay = false) {
+    const obs = new Observable<EventParams<TChannel>>(sub => {
 
       ElectronApiService.api.events[channel]((...args) => {
         // ElectronApiService.api.actions.log({
@@ -58,5 +60,9 @@ export class ElectronApiService implements ElectronApiServiceInterface {
         this.ngZone.run(() => sub.next(args));
       });
     }).pipe(flatten(), share({ resetOnError: true })) as Observable<EventParams<TChannel>[0]>;
+
+    if (replay)
+      return obs.pipe(shareReplay({ refCount: false, bufferSize: 1 })) as Observable<EventParams<TChannel>[0]>;
+    return obs;
   }
 }

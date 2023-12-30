@@ -71,7 +71,7 @@
               "fileReplacements": [
                 {
                   "replace": "configuration/appsettings.json",
-                  "with": "configuration/appsettings.development.json"
+                  "with": "configuration/appsettings.Development.json"
                 }
               ]
             },

@@ -1,3 +1,4 @@
+import { DirectoryService } from '@services/electron/directory.service';
 import { StRoute } from '@stewie/framework';
 import { MainComponent } from './main.component';
 
@@ -5,6 +6,7 @@ export default [
   {
     path: '',
     component: MainComponent,
+    providers: [DirectoryService],
     children: [
       // {
       //   path: '',

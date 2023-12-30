@@ -1,6 +1,9 @@
 import { contextBridge, ipcRenderer, type OpenDialogOptions, type OpenDialogReturnValue } from 'electron';
 import { type ProgressInfo, type UpdateDownloadedEvent, type UpdateInfo } from 'electron-updater';
+import { DirectoryStatus } from '../main/handlers/directory-handler';
 import { type WindowState } from '../main/window-state-manager';
+import { ArenaInfo } from '../renderer/app/generated/models/arena-info';
+import { GameVersion } from '../renderer/app/generated/models/game-version';
 import { type CurrentWindowState } from './models/current-window-state';
 import { LogEvent } from './models/log-event';
 import { type ScreenshotArgs } from './models/screenshot-args';
@@ -18,7 +21,11 @@ const electronApi = {
     log: (logEvent: LogEvent) => ipcRenderer.send('log', logEvent),
     openExternalLink: (href: string) => ipcRenderer.send('openExternalLink', href),
     copyToClipboard: (text: string) => ipcRenderer.send('copyToClipboard', text),
-    openLogsFolder: () => ipcRenderer.send('openLogsFolder')
+    openLogsFolder: () => ipcRenderer.send('openLogsFolder'),
+    directoryChanged: (params: {
+      path: string,
+      versions: { [p: number]: GameVersion }
+    }) => ipcRenderer.send('directoryChanged', params)
   },
   functions: {
     isWindows: () => ipcRenderer.invoke('isWindows') as Promise<boolean>,
@@ -43,6 +50,8 @@ const electronApi = {
     windowResized: (listener: () => void) => ipcRenderer.on('windowResized', () => listener()),
     windowMoved: (listener: () => void) => ipcRenderer.on('windowMoved', () => listener()),
     setPosition: (listener: (state: WindowState) => void) => ipcRenderer.on('setPosition', (_, state) => listener(state)),
+    directoryStatus: (listener: (status: DirectoryStatus | null | undefined) => void) => ipcRenderer.on('directoryStatus', (_, status) => listener(status)),
+    infoFileUpdated: (listener: (info: ArenaInfo) => void) => ipcRenderer.on('infoFileUpdated', (_, info) => listener(info))
   }
 };
 

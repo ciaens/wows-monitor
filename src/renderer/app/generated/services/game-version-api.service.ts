@@ -5,7 +5,6 @@ import { StrictHttpResponse } from '../strict-http-response';
 import { RequestBuilder, RequestOptions } from '../request-builder';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
-import { Region } from '../enums';
 import { GameVersion } from '../models';
 
 @Injectable()
@@ -18,13 +17,11 @@ export class GameVersionApiService {
 
   static readonly GetPath = '/game-version/get';
 
-  get$Response(params: {
-    region: Region  
-  }, options?: RequestOptions): Observable<StrictHttpResponse<GameVersion>> {
+  get$Response(params?: {
+  }, options?: RequestOptions): Observable<StrictHttpResponse<{ [key: number]: GameVersion }>> {
 
     const rb = new RequestBuilder(this.rootUrl, GameVersionApiService.GetPath, 'get');
     if (params) {
-      rb.query('region', params['region'], {});
     }
 
     return this.http.request(rb.build({
@@ -36,17 +33,16 @@ export class GameVersionApiService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<GameVersion>;
+        return r as StrictHttpResponse<{ [key: number]: GameVersion }>;
       })
     );
   }
 
-  get(params: {
-    region: Region  
-  }, options?: RequestOptions): Observable<GameVersion> {
+  get(params?: {
+  }, options?: RequestOptions): Observable<{ [key: number]: GameVersion }> {
 
     return this.get$Response(params, options).pipe(
-      map((r: StrictHttpResponse<GameVersion>) => r.body as GameVersion)
+      map((r: StrictHttpResponse<{ [key: number]: GameVersion }>) => r.body as { [key: number]: GameVersion })
     );
   }
 }

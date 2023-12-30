@@ -5,7 +5,7 @@ import {existsSync, mkdirSync} from 'fs';
 import { isDevelopment } from '../consts';
 import { ConsoleStream } from './console-stream';
 
-const logPath = resolve(app.getPath('userData'), 'logs');
+export const logPath = resolve(app.getPath('userData'), 'logs');
 
 if(!existsSync(logPath))
   mkdirSync(logPath);

@@ -22,6 +22,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import { combineLatest } from 'rxjs';
 import { ConnectionComponent } from './connection/connection.component';
 import { MenuComponent } from './menu/menu.component';
+import { PathPickerComponent } from './path-picker/path-picker.component';
 import { QuickSwitchComponent } from './quick-switch/quick-switch.component';
 import { StatusComponent } from './status/status.component';
 
@@ -51,7 +52,8 @@ export function isMatchGroup(infoGroup: MatchGroup, check: MatchGroup) {
     ReactiveFormsModule,
     StatusComponent,
     ConnectionComponent,
-    IsBrowserDirective
+    IsBrowserDirective,
+    PathPickerComponent
   ],
   standalone: true
 })
