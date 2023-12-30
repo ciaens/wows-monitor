@@ -44,11 +44,9 @@ export class ConnectionComponent {
   protected readonly qrIcon = faQrcode;
 
   protected readonly isDesktop = inject(IS_DESKTOP);
-  private readonly gateway = inject(GatewayService);
+  protected readonly gateway = inject(GatewayService);
   private readonly dialogService = inject(DialogService);
   private readonly translate = inject(TranslateService);
-
-  protected readonly status = toSignal(this.gateway.gatewayStatus$);
 
   @ViewChild('qrErrorDetails', { static: true })
   protected qrErrorDetails?: OverlayPanel;

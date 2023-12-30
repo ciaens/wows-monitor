@@ -6,10 +6,12 @@ import { MatchGroup } from '../../renderer/app/generated/enums/match-group';
 import { Region } from '../../renderer/app/generated/enums/region';
 import { type ArenaInfo } from '../../renderer/app/generated/models/arena-info';
 import { type GameVersion } from '../../renderer/app/generated/models/game-version';
+import { isDevelopment } from '../consts';
 import { ElectronApiProxy } from '../electron-api-proxy';
 import { readJsonSync } from '../helper-functions/file-helpers';
 import mainLogger from '../logging/setup-logging';
 import { WindowManager } from '../window-manager';
+import { globalShortcut } from 'electron';
 
 export type PathBase = 'CWD' | 'EXE_PATH';
 
@@ -73,6 +75,13 @@ export class DirectoryHandler {
 
   constructor(private readonly apiProxy: ElectronApiProxy,
               private readonly windowManager: WindowManager) {
+
+    if(isDevelopment) {
+      globalShortcut.register('Alt+F6', () => {
+        this.watcherCallback(true);
+      })
+    }
+
     let watcherInterval: NodeJS.Timer | undefined;
     let preferencesInterval: NodeJS.Timer | undefined;
 
@@ -102,7 +111,7 @@ export class DirectoryHandler {
   }
 
 
-  private async watcherCallback() {
+  private async watcherCallback(force: boolean = false) {
     if (!this.directoryStatus || !this.directoryStatus?.replaysFoldersFound)
       return;
 
@@ -111,7 +120,7 @@ export class DirectoryHandler {
       const fileStats = await safeStat(infoFilePath);
       if (fileStats) {
         const changeDate = fileStats.mtime;
-        if (!this.lastInfoChangeDate || changeDate > this.lastInfoChangeDate) {
+        if (force || !this.lastInfoChangeDate || changeDate > this.lastInfoChangeDate) {
           this.lastInfoChangeDate = changeDate;
           const infoFile = readJsonSync<ArenaInfo>(infoFilePath);
           infoFile.dateTime = parseDate(infoFile.dateTime).toJSON();

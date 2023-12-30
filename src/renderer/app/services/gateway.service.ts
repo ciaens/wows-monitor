@@ -1,4 +1,5 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FetchingStatus } from '@generated/enums/fetching-status';
 import { GatewayBaseService } from '@generated/hubs/gateway-base-service';
 import { AppConfig } from '@generated/models/app-config';
@@ -29,6 +30,7 @@ export class GatewayService extends GatewayBaseService {
   private ownClientCount = 0;
 
   private gatewayStatusSubject = new BehaviorSubject(GatewayStatus.None);
+  readonly gatewayStatus = toSignal(this.gatewayStatusSubject);
   readonly gatewayStatus$ = this.gatewayStatusSubject.pipe(shareReplay(1));
 
   override readonly fetchingStatus$ = this.updateFetchingStatusSubject.pipe(startWith(FetchingStatus.Idle));
@@ -120,19 +122,6 @@ export class GatewayService extends GatewayBaseService {
         this.sendInfoToClients(info);
       }
     });
-
-    this.gatewayStatus$.pipe(pairwise()).subscribe(async ([prev, next]) => {
-      if ((prev === GatewayStatus.Reconnecting && next === GatewayStatus.Connected)
-        || (prev === GatewayStatus.Disconnected && next === GatewayStatus.Connected)) {
-
-        const info = await firstValueFrom(this.match$);
-
-        if (info === null) {
-          // TODO
-          // this.apiService.resendState();
-        }
-      }
-    });
   }
 
   protected override onConnected() {
@@ -159,6 +148,7 @@ export class GatewayService extends GatewayBaseService {
 
   protected override onClose(error?: Error | undefined) {
     this.gatewayStatusSubject.next(GatewayStatus.Disconnected);
+    this.updateFetchingStatusSubject.next(FetchingStatus.Idle);
   }
 
   protected override logError(msg: string, error?: any) {

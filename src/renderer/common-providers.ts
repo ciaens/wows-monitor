@@ -10,8 +10,8 @@ import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { provideJwtInterceptor } from '@services/jwt.interceptor';
-import { LivefeedService } from '@services/livefeed.service';
 import { SettingsService } from '@services/settings.service';
+import { StatsService } from '@services/stats.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
 import {
   AppInitService,
@@ -53,6 +53,7 @@ export function provideCommonProviders(): (Provider | EnvironmentProviders)[] {
     GatewayTokenService,
     TopbarTitleService,
     SettingsService,
+    StatsService,
     provideAnimations(),
     provideHttpClient(),
 

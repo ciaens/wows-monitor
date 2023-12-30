@@ -30,35 +30,6 @@ export class PathPickerComponent {
 
   folderIcon = faFolder;
 
-  constructor() {
-    this.electronApi.events.infoFileUpdated.subscribe((i) => console.log('Info', i));
-    // let subscribtion: Subscription;
-    //
-    // this.signalrService.gatewayStatus$.subscribe(s => {
-    //   if (s === SignalrStatus.Connected) {
-    //     subscribtion = combineLatest([
-    //       this.directoryService.$changeDetected,
-    //       this.directoryService.$status.pipe(filter(ss => ss != null))
-    //     ]).pipe(takeUntilDestroyed()).subscribe(arr => {
-    //       if (arr.length === 2 && arr[0] != null) {
-    //         this.apiService.sendStats(arr[0], arr[1].region!).subscribe({
-    //           error: (err: any) => {
-    //             this.logger.error('Error during api call', err);
-    //           }
-    //         });
-    //       } else {
-    //         this.signalrService.resetInfo();
-    //       }
-    //     });
-    //   } else {
-    //     if (subscribtion) {
-    //       subscribtion.unsubscribe();
-    //     }
-    //   }
-    // });
-  }
-
-
   openDialog() {
     this.dialogService.open(PathPickerDialogComponent, {
       styleClass: 'dialogPopup desktop',

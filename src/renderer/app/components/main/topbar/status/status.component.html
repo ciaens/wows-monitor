@@ -4,28 +4,28 @@
          [pTooltip]="status | fetchingStatus | translate" tooltipPosition="bottom">
 
       @switch (status) {
-        @case (FetchingStatus.Idle){
+        @case (FetchingStatus.Idle) {
           <fa-icon [icon]="circleIcon" size="2x" [fixedWidth]="true"></fa-icon>
         }
-        @case (FetchingStatus.Fetching){
+        @case (FetchingStatus.Fetching) {
           <fa-icon [icon]="syncIcon" size="2x" [fixedWidth]="true" animation="spin"></fa-icon>
         }
-        @case (FetchingStatus.Fetched){
+        @case (FetchingStatus.Fetched) {
           <fa-icon [icon]="checkIcon" size="2x" [fixedWidth]="true"></fa-icon>
         }
       }
     </div>
-<!--    @if (gateway.match$ | async; as match) {-->
-<!--&lt;!&ndash;      @if (apiService.timeout$ | async; as timeout) {&ndash;&gt;-->
-<!--      @if (!match.refreshed) {-->
-<!--        <div class="iconWrapper"-->
-<!--             [pTooltip]="(('monitor.refreshStats' | translate) + (timeout > -1 ? ' ('+ timeout +'s)' : ''))" tooltipPosition="bottom">-->
-<!--          @if (status === FetchingStatus.Fetched) {-->
-<!--            <fa-icon (click)="refreshStats()" [icon]="syncIcon" size="2x" [fixedWidth]="true"></fa-icon>  -->
-<!--          }-->
-<!--        </div>-->
-<!--      }-->
-<!--&lt;!&ndash;      }&ndash;&gt;-->
-<!--    }-->
+    @if (gateway.match$ | async; as match) {
+      @if (statsService.refreshTimeout$ | async; as timeout) {
+        @if (!match.refreshed) {
+          <div class="iconWrapper"
+               [pTooltip]="(('monitor.refreshStats' | translate) + (timeout > -1 ? ' ('+ timeout +'s)' : ''))" tooltipPosition="bottom">
+            @if (status === FetchingStatus.Fetched) {
+              <fa-icon (click)="statsService.refreshStats()" [icon]="syncIcon" size="2x" [fixedWidth]="true"></fa-icon>
+            }
+          </div>
+        }
+      }
+    }
   </ng-container>
 }

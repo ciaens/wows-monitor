@@ -1,4 +1,4 @@
-  <div class="iconWrapper ml-2" [class.p-disabled]="isDesktop && status() !== GatewayStatus.Connected" (click)="openQrDialog()"
+  <div class="iconWrapper ml-2" [class.p-disabled]="isDesktop && gateway.gatewayStatus() !== GatewayStatus.Connected" (click)="openQrDialog()"
        [pTooltip]="'webConnect.desktop.title' | translate"
        tooltipPosition="bottom">
     <fa-icon [icon]="qrIcon" size="2x" [fixedWidth]="true"></fa-icon>
@@ -17,15 +17,15 @@
     </ng-container>
   </p-overlayPanel>
 
-  @if (status() == GatewayStatus.Disconnected || status() == GatewayStatus.NoToken || status() == GatewayStatus.HostDisconnected || status() == GatewayStatus.None) {
-    <div class="iconWrapper ml-2 state-{{status()}}" [pTooltip]="status() | gatewayStatus | translate"
+  @if (gateway.gatewayStatus() == GatewayStatus.Disconnected || gateway.gatewayStatus() == GatewayStatus.NoToken || gateway.gatewayStatus() == GatewayStatus.HostDisconnected || gateway.gatewayStatus() == GatewayStatus.None) {
+    <div class="iconWrapper ml-2 state-{{gateway.gatewayStatus()}}" [pTooltip]="gateway.gatewayStatus() | gatewayStatus | translate"
          tooltipPosition="bottom">
       <fa-icon [icon]="connectionIcon" size="2x" [fixedWidth]="true"></fa-icon>
     </div>
   }
 
 
-  @if (status() === GatewayStatus.Disconnected) {
+  @if (gateway.gatewayStatus() === GatewayStatus.Disconnected) {
     <div class="iconWrapper ml-2">
       <p-button *showOn="'tablet'; else labelButton"
                 (click)="connect()"

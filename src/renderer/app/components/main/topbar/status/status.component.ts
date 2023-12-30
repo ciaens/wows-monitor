@@ -8,6 +8,7 @@ import { FetchingStatus } from '@generated/enums/fetching-status';
 import { FetchingStatusPipe } from '@generated/pipes/fetching-status-pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { GatewayService } from '@services/gateway.service';
+import { StatsService } from '@services/stats.service';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
 import { TooltipModule } from 'primeng/tooltip';
 
@@ -30,17 +31,10 @@ marker('monitor.refreshStats');
 export class StatusComponent {
 
   protected readonly FetchingStatus = FetchingStatus;
-
   protected readonly gateway = inject(GatewayService);
-  //private readonly gateway = inject(GatewayService);
+  protected readonly statsService = inject(StatsService);
 
   protected readonly syncIcon = faSync;
   protected readonly checkIcon = faCheckCircle;
   protected readonly circleIcon = faCircle;
-
-  refreshStats() {
-    // TODO
-    // this.apiService.refreshStats().subscribe();
-  }
-
 }
