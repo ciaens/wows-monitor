@@ -16,8 +16,8 @@ export interface MatchAppModel {
   rankedSeasonName?: string | null;
   clanSeasonId?: number | null;
   clanSeasonName?: string | null;
-  friendlyClan: ClanInfoAppModel;
-  enemyClan: ClanInfoAppModel;
+  friendlyClan?: ClanInfoAppModel | null;
+  enemyClan?: ClanInfoAppModel | null;
   friendlyTeam: TeamAverageAppModel;
   enemyTeam: TeamAverageAppModel;
   friendlyTeamSolo: TeamAverageAppModel;

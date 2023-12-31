@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { LayoutMode } from '@generated/enums/layout-mode';
@@ -28,4 +29,6 @@ export class ValueLabelComponent {
 
   @Input()
   solo: boolean = false;
+
+  protected readonly layoutMode = toSignal(this.settingsService.form.monitorConfig.layoutMode.value$);
 }

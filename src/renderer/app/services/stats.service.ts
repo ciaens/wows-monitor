@@ -1,4 +1,5 @@
 import { inject, Injectable } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatchGroup } from '@generated/enums/match-group';
 import { Relation } from '@generated/enums/relation';
 import { ArenaInfo } from '@generated/models/arena-info';
@@ -6,7 +7,7 @@ import { GatewayStatus } from '@models/gateway-status';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
 import { filterNotNull } from '@stewie/framework';
-import { BehaviorSubject, firstValueFrom, interval, of, pairwise, Subject, Subscription } from 'rxjs';
+import { BehaviorSubject, firstValueFrom, interval, pairwise, Subject, Subscription } from 'rxjs';
 import { debounceTime, map } from 'rxjs/operators';
 import { StatsApiService } from '../generated/services';
 import { GatewayTokenService } from './gateway-token.service';
@@ -43,8 +44,11 @@ export class StatsService {
       }
     });
 
+    this.settingsService.form.forcePVP.valueChanges.pipe(takeUntilDestroyed())
+      .subscribe(() => this.resendState());
+
     this.electronApi.events.infoFileUpdated.subscribe(info => {
-      if(this.gateway.gatewayStatus() !== GatewayStatus.Connected)
+      if (this.gateway.gatewayStatus() !== GatewayStatus.Connected)
         return;
 
       this.sendStats(info);
@@ -64,7 +68,8 @@ export class StatsService {
     await firstValueFrom(this.statsApi.refreshStats({
       matchId: match.id,
       token: token,
-      accountName: name! }));
+      accountName: name!
+    }));
   }
 
   async resendState() {

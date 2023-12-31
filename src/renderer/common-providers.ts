@@ -6,6 +6,7 @@ import { ApiModule } from '@generated/api.module';
 import { LOADING_BAR_CONFIG } from '@ngx-loading-bar/core';
 import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
 import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
+import { ScreenshotService } from '@services/electron/screenshot.service';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
@@ -54,6 +55,7 @@ export function provideCommonProviders(): (Provider | EnvironmentProviders)[] {
     TopbarTitleService,
     SettingsService,
     StatsService,
+    ScreenshotService,
     provideAnimations(),
     provideHttpClient(),
 

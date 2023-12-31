@@ -8,10 +8,10 @@ export default [
     component: MainComponent,
     providers: [DirectoryService],
     children: [
-      // {
-      //   path: '',
-      //   loadChildren: () => import('./monitor/monitor.module').then(m => m.MonitorModule)
-      // },
+      {
+        path: '',
+        loadChildren: () => import('./monitor/monitor-routes')
+      },
       {
         path: 'changelogs',
         loadChildren: () => import('./changelogs/changelots-routes')

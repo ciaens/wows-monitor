@@ -1,3 +1,5 @@
-<app-value-label [label]="'monitor.labels.winrate' | translate" [icon]="icon" *ngIf="stats$ | async; let accStats;" [solo]="soloStats$ | async">
-  <strong [style.color]="accStats?.winrateColor | sanitizeCss">{{accStats?.winrate | number:'0.0-2'}}%</strong>
+<app-value-label [label]="'monitor.labels.winrate' | translate"
+                 [icon]="icon"
+                 [solo]="soloStatsEnabled()">
+  <strong [style.color]="stats()?.winrateColor! | sanitizeCss">{{ stats()?.winrate! | number:'0.0-2' }}%</strong>
 </app-value-label>

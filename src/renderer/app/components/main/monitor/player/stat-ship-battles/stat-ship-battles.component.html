@@ -1,4 +1,5 @@
-<app-value-label [label]="'monitor.labels.battles' | translate" [icon]="icon" *ngIf="stats$ | async; let shipStats;"
- [solo]="soloStats$ | async">
-  <strong [style.color]="shipStats?.battlesColor | sanitizeCss">{{shipStats?.battles}}</strong>
+<app-value-label [label]="'monitor.labels.battles' | translate"
+                 [icon]="icon"
+                 [solo]="soloStatsEnabled()">
+  <strong [style.color]="stats()?.battlesColor! | sanitizeCss">{{ stats()?.battles! }}</strong>
 </app-value-label>

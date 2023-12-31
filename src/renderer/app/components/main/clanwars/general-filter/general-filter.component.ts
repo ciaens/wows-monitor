@@ -55,7 +55,7 @@ export class GeneralFilterComponent {
   protected readonly regions = getEnumSelectItems(() => Region).filter(v => [Region.EU, Region.NA, Region.RU, Region.APAC].includes(v.value));
   protected readonly leagues = getEnumSelectItems(() => ClanLeague);
   protected readonly teams = getEnumSelectItems(() => RatingTeam).filter(v => v.value !== RatingTeam.None);
-  protected readonly seasons$ = this.clansApi.seasons().pipe(shareReplayRefCount(1));
+  protected readonly seasons$ = this.clansApi.seasons({}).pipe(shareReplayRefCount(1));
 
   @Input()
   isHistory = false;

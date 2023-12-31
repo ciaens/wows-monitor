@@ -63,6 +63,10 @@ body {
   }
 }
 
+.p-component{
+  font-size: inherit;
+}
+
 /* For devices larger than 1000px */
 @media (min-width: 992px) {
   .container {

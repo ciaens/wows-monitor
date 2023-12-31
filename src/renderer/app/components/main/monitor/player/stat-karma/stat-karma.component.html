@@ -1,6 +1,10 @@
-<app-value-label [label]="'monitor.labels.karma' | translate"  [icon]="icon" [solo]="soloStats$ | async">
-      <span [pTooltip]="(('monitor.karma.game' | translate) + player.karma + '\n' + ('monitor.karma.wowsKarma' | translate) + (player.wowsKarma != null ? player.wowsKarma : 'N/A'))"
-            tooltipPosition="bottom" [style.color]="karmaColor$ | async | sanitizeCss">
-          <strong>{{karma$ | async}}</strong>
+<app-value-label [label]="'monitor.labels.karma' | translate"
+                 [icon]="icon"
+                 [solo]="soloStatsEnabled()">
+      <span
+        [pTooltip]="(('monitor.karma.game' | translate) + player.karma + '\n' + ('monitor.karma.wowsKarma' | translate) + (player.wowsKarma != null ? player.wowsKarma : 'N/A'))"
+        tooltipPosition="bottom"
+        [style.color]="karmaColor()! | sanitizeCss">
+          <strong>{{ karma() }}</strong>
       </span>
 </app-value-label>

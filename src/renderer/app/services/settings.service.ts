@@ -28,7 +28,6 @@ export class SettingsService {
   readonly form$ = this.formSubject.asObservable();
   readonly quickSwitchEnabled$ = this.quickSwitchEnabledSubject.asObservable();
   readonly settingsSaved$ = this.settingsSavedSubject.asObservable();
-  readonly layoutMode = toSignal(this.form$.pipe(filterNotNull(), switchMap(f => f.monitorConfig.layoutMode.value$)));
 
   private readonly messaging = inject(MESSAGING);
   private readonly configApi = inject(ConfigApiService);

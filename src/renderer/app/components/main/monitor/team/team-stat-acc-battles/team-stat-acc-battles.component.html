@@ -1,6 +1,6 @@
 <app-value-label [label]="'monitor.labels.battles' | translate"
                  [icon]="icon"
                  [solo]="soloStatsEnabled()">
-  <strong>{{ stats().overallBattles | number:'0.0-0' }}</strong>
+  <strong>{{ stats()?.overallBattles! | number:'0.0-0' }}</strong>
 </app-value-label>
 

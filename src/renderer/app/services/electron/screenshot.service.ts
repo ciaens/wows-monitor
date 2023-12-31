@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
@@ -19,14 +19,14 @@ export class ScreenshotService {
   private readonly router = inject(Router);
   private readonly messaging = inject(MESSAGING);
 
-  takingScreenshot = false;
+  readonly takingScreenshot = signal(false);
 
   async screenshot() {
     const screenshotPath = this.settingsService.form.monitorConfig?.screenshotPath?.value;
 
-    if (!this.takingScreenshot) {
+    if (!this.takingScreenshot()) {
 
-      this.takingScreenshot = true;
+      this.takingScreenshot.set(true);
       await firstValueFrom(interval(100));
 
       const info = (await firstValueFrom(this.gateway.match$.pipe(filterNotNull())));
@@ -58,7 +58,7 @@ export class ScreenshotService {
         this.messaging.success(messagingKeys.screenshotTaken);
       }
 
-      this.takingScreenshot = false;
+      this.takingScreenshot.set(false);
     }
   }
 

@@ -12,6 +12,7 @@ import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
 import { SharedModule } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
+import { MonitorDisplayComponent } from './monitor-display/monitor-display.component';
 
 @Component({
   templateUrl: './monitor.component.html',
@@ -24,7 +25,8 @@ import { ButtonModule } from 'primeng/button';
     AsyncPipe,
     IsDesktopDirective,
     IsBrowserDirective,
-    TranslateModule
+    TranslateModule,
+    MonitorDisplayComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })

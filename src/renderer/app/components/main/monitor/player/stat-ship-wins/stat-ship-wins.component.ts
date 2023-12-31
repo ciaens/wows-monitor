@@ -1,21 +1,29 @@
-import { Component, OnInit } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { StatBaseComponent } from '@components/main/monitor/player/stat-base/stat-base.component';
 import { faExclamation } from '@fortawesome/free-solid-svg-icons/faExclamation';
 import { StatType } from '@generated/enums/stat-type';
+import { TranslateModule } from '@ngx-translate/core';
+import { SanitizeCssPipe } from '@stewie/framework';
+import { ValueLabelComponent } from '../../value-label/value-label.component';
 
 @Component({
   selector: 'stat-ship-wins',
-  templateUrl: './stat-ship-wins.component.html'
+  templateUrl: './stat-ship-wins.component.html',
+  standalone: true,
+  imports: [
+    DecimalPipe,
+    SanitizeCssPipe,
+    TranslateModule,
+    ValueLabelComponent
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class StatShipWinsComponent extends StatBaseComponent implements OnInit {
+export class StatShipWinsComponent extends StatBaseComponent {
 
-  public icon = faExclamation;
+  protected readonly icon = faExclamation;
 
   constructor() {
     super(StatType.Wins, true);
   }
-
-  ngOnInit(): void {
-  }
-
 }

@@ -1,5 +1,5 @@
 <div class="floating-buttons">
-  <a routerLink="/settings/appearance">
+  <a routerLink="/settings" fragment="appearance">
     <p-button [rounded]="true" [size]="'large'" styleClass="fa-button">
       <ng-template pTemplate>
         <fa-icon [icon]="faPaintBrush"></fa-icon>
@@ -9,7 +9,7 @@
 </div>
 
 @if (gateway.match$ | async; as match) {
-  <app-monitor-display [matchInfo]="gateway.match$ | async"></app-monitor-display>
+  <app-monitor-display [matchInfo]="match"></app-monitor-display>
 } @else {
   <div class="flex flex-grow-1 align-items-center justify-content-center">
   <span style="font-size: 1.5rem" *isDesktop>

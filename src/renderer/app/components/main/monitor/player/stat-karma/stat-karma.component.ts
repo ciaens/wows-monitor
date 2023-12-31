@@ -1,29 +1,43 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { StatBaseComponent } from '@components/main/monitor/player/stat-base/stat-base.component';
 import { faHeart } from '@fortawesome/free-solid-svg-icons/faHeart';
-import { SettingsService } from '@services/settings.service';
+import { TranslateModule } from '@ngx-translate/core';
+import { filterNotNull, SanitizeCssPipe } from '@stewie/framework';
+import { TooltipModule } from 'primeng/tooltip';
 import { combineLatest } from 'rxjs';
 import { map, shareReplay, startWith } from 'rxjs/operators';
+import { ValueLabelComponent } from '../../value-label/value-label.component';
 
 @Component({
   selector: 'stat-karma',
-  templateUrl: './stat-karma.component.html'
+  templateUrl: './stat-karma.component.html',
+  standalone: true,
+  imports: [
+    ValueLabelComponent,
+    TranslateModule,
+    TooltipModule,
+    SanitizeCssPipe
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class StatKarmaComponent extends StatBaseComponent implements OnInit {
+export class StatKarmaComponent extends StatBaseComponent {
 
-  private karmaSettingObs = this.settings.form.monitorConfig.showWowsKarma.valueChanges.pipe(
-    startWith(this.settings.form.monitorConfig.showWowsKarma.value), shareReplay(1));
-
-  public karma$ = this.karmaSettingObs.pipe(
-    map(v => {
-      if (v) {
-        return this.player.karma + this.player.wowsKarma;
+  private readonly karma$ = combineLatest([
+    this.settingsService.form.monitorConfig.showWowsKarma.value$,
+    this.player$.pipe(filterNotNull())
+  ]).pipe(
+    map(([enabled, player]) => {
+      if (enabled) {
+        return (player.karma ?? 0) + (player.wowsKarma ?? 0);
       }
-      return this.player.karma;
+      return player.karma ?? 0;
     })
   );
 
-  public karmaColor$ = combineLatest([this.karmaSettingObs, this.karma$]).pipe(
+  protected readonly karma = toSignal(this.karma$);
+
+  private readonly  karmaColor$ = combineLatest([this.settingsService.form.monitorConfig.showWowsKarma.value$, this.karma$]).pipe(
     map(([enabled, karma]) => {
       if (enabled) {
         if (karma === 0) {
@@ -38,13 +52,11 @@ export class StatKarmaComponent extends StatBaseComponent implements OnInit {
     })
   );
 
-  public icon = faHeart;
+  protected readonly karmaColor = toSignal(this.karmaColor$);
+
+  protected readonly icon = faHeart;
 
   constructor() {
     super(null);
   }
-
-  ngOnInit(): void {
-  }
-
 }

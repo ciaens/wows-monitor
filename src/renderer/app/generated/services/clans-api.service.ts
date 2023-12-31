@@ -5,6 +5,7 @@ import { StrictHttpResponse } from '../strict-http-response';
 import { RequestBuilder, RequestOptions } from '../request-builder';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
+import { Region } from '../enums';
 import { ClanInfoAppModel, ClanSeasonAppModel, CWClanSearchAppModel, CWMatchAppModel, HistoryListRequest, PagedResult } from '../models';
 
 @Injectable()
@@ -83,11 +84,13 @@ export class ClansApiService {
   }
   static readonly SeasonsPath = '/clans/seasons';
 
-  seasons$Response(params?: {
+  seasons$Response(params: {
+    region?: Region | null  
   }, options?: RequestOptions): Observable<StrictHttpResponse<ClanSeasonAppModel[]>> {
 
     const rb = new RequestBuilder(this.rootUrl, ClansApiService.SeasonsPath, 'get');
     if (params) {
+      rb.query('region', params['region'], {});
     }
 
     return this.http.request(rb.build({
@@ -104,7 +107,8 @@ export class ClansApiService {
     );
   }
 
-  seasons(params?: {
+  seasons(params: {
+    region?: Region | null  
   }, options?: RequestOptions): Observable<ClanSeasonAppModel[]> {
 
     return this.seasons$Response(params, options).pipe(

@@ -13,13 +13,13 @@ export interface PlayerAppModel {
   name: string;
   region: Region;
   clanId?: number | null;
-  clanTag: string;
-  clanColor: string;
+  clanTag?: string | null;
+  clanColor?: string | null;
   overallStats: StatsAppModel;
   shipStats: StatsAppModel;
   soloOverallStats: StatsAppModel;
   soloShipStats: StatsAppModel;
-  shipInfo: ShipAppModel;
+  shipInfo?: ShipAppModel | null;
   account?: PlayerAccountAppModel | null;
 }
 

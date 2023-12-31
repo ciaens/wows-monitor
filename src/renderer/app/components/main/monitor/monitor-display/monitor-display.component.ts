@@ -23,6 +23,7 @@ import { CardModule } from 'primeng/card';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { map, startWith } from 'rxjs/operators';
 import { PlayerOverlayComponent } from '../player/player-overlay/player-overlay.component';
+import { PlayerComponent } from '../player/player.component';
 import { TeamComponent } from '../team/team.component';
 
 @Component({
@@ -34,7 +35,8 @@ import { TeamComponent } from '../team/team.component';
     AsyncPipe,
     OverlayPanelModule,
     TeamComponent,
-    PlayerOverlayComponent
+    PlayerOverlayComponent,
+    PlayerComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })

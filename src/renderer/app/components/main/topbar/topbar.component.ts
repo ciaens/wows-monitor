@@ -26,11 +26,6 @@ import { PathPickerComponent } from './path-picker/path-picker.component';
 import { QuickSwitchComponent } from './quick-switch/quick-switch.component';
 import { StatusComponent } from './status/status.component';
 
-export function isMatchGroup(infoGroup: MatchGroup, check: MatchGroup) {
-  const str = infoGroup as any as string;
-  return str === MatchGroup[check];
-}
-
 @Component({
   selector: 'app-topbar',
   templateUrl: './topbar.component.html',
@@ -70,11 +65,10 @@ export class TopbarComponent {
   protected isFullscreen = signal(false);
 
   private readonly gateway = inject(GatewayService);
-  // private apiService = inject(ApiService);
   private readonly document = inject(DOCUMENT);
   protected readonly settingsService = inject(SettingsService);
   protected readonly topbarTitleService = inject(TopbarTitleService);
-  protected readonly screenshotService = inject(ScreenshotService, { optional: true });
+  protected readonly screenshotService = inject(ScreenshotService);
 
   constructor() {
     this.document.documentElement.onfullscreenchange = () => {
@@ -88,18 +82,14 @@ export class TopbarComponent {
       .subscribe(([status, info]) => {
         if (status === FetchingStatus.Fetching || !info) {
           this.settingsService.form.forcePVP.disable({ emitEvent: false });
-        } else if (info && !isMatchGroup(info.matchGroup, MatchGroup.Pvp) && !isMatchGroup(info.matchGroup, MatchGroup.Clan)
-          && !isMatchGroup(info.matchGroup, MatchGroup.Brawl)) {
+        } else if (info && info.matchGroup !== MatchGroup.Pvp && info.matchGroup !== MatchGroup.Clan
+          && info.matchGroup !== MatchGroup.Brawl) {
           this.settingsService.form.forcePVP.enable({ emitEvent: false });
         }
 
         //TODO: maybe enable again?
         // this.cd.detectChanges();
       });
-
-    // TODO: Readd this
-    // this.settingsService.form.forcePVP.valueChanges.pipe(takeUntilDestroyed())
-    //   .subscribe(() => this.apiService.resendState());
   }
 
   async fullscreenSwitch() {

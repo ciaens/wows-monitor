@@ -24,7 +24,7 @@ export class TeamStatBaseComponent {
     ? this.settings.form.monitorConfig.soloStats.value$.pipe(map((statsTypes: StatType[]) => statsTypes.includes(this.statType)))
     : of(false);
 
-  protected readonly soloStatsEnabled = toSignal(this.soloStatsEnabled$);
+  protected readonly soloStatsEnabled = toSignal(this.soloStatsEnabled$, { requireSync: true });
 
   private readonly stats$ = combineLatest([
     this.soloStatsEnabled$,

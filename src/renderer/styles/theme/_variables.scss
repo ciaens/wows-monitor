@@ -861,7 +861,7 @@ $imagePreviewActionIconBorderRadius: 50% !default;
   --primary-color: #{$primaryColor};
   --primary-color-dark: #{$primaryDarkColor};
   --primary-color-darker: #{$primaryDarkerColor};
-  --primary-color-text: #{$primaryTextColor};
+  --primary-color-text: #{$shade200};
   --secondary-color: #{$secondaryColor};
   --secondary-color-hover: #{transparentize($secondaryColor, .5)};
   --secondary-color-light: #{$secondaryLightColor};

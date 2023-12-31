@@ -1,3 +1,5 @@
-<app-value-label [label]="'monitor.labels.damage' | translate" [icon]="icon" *ngIf="stats$ | async; let shipStats;" [solo]="soloStats$ | async">
-  <strong [style.color]="shipStats?.averageDamageColor | sanitizeCss">{{shipStats?.averageDamage | number:'0.0-0'}}</strong>
+<app-value-label [label]="'monitor.labels.damage' | translate"
+                 [icon]="icon"
+                 [solo]="soloStatsEnabled()">
+  <strong [style.color]="stats()?.averageDamageColor! | sanitizeCss">{{ stats()?.averageDamage! | number:'0.0-0' }}</strong>
 </app-value-label>

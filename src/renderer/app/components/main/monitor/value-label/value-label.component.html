@@ -1,6 +1,6 @@
-<span [pTooltip]="(settingsService.layoutMode() !== LayoutMode.Compact ? undefined : label)!"
+<span [pTooltip]="(layoutMode() !== LayoutMode.Compact ? undefined : label)!"
       tooltipPosition="top">
-  @if (settingsService.layoutMode() !== LayoutMode.Compact) {
+  @if (layoutMode() !== LayoutMode.Compact) {
     {{label}}:&nbsp;
   } @else {
     <fa-icon [icon]="icon" [fixedWidth]="true"></fa-icon>&nbsp;
