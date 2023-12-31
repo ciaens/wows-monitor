@@ -27,6 +27,7 @@ export class StatsService {
   private readonly refreshTimeoutSubject = new BehaviorSubject(31);
   private refreshSubscription?: Subscription;
   private readonly resendStateThrottleSubject = new Subject<any>();
+  private readonly sendStatsThrottleSubject = new Subject<{ info: ArenaInfo, force: boolean }>();
 
   readonly refreshTimeout$ = this.refreshTimeoutSubject.pipe(map(x => x > 30 ? -1 : 30 - x));
 
@@ -34,8 +35,11 @@ export class StatsService {
     this.resendStateThrottleSubject.pipe(debounceTime(1000))
       .subscribe(() => this.resendStateInternal());
 
+    this.sendStatsThrottleSubject.pipe(debounceTime(300))
+      .subscribe(({ info, force }) => this.sendStatsInternal(info, force));
+
     this.gateway.gatewayStatus$.pipe(pairwise()).subscribe(async ([prev, next]) => {
-      if ((prev === GatewayStatus.None || prev === GatewayStatus.Reconnecting || prev === GatewayStatus.Disconnected)
+      if ((prev === GatewayStatus.Reconnecting || prev === GatewayStatus.Disconnected)
         && next === GatewayStatus.Connected) {
         const info = await firstValueFrom(this.gateway.match$);
         if (!info) {
@@ -80,10 +84,14 @@ export class StatsService {
     if (!this.lastInfo)
       return;
 
-    await this.sendStats(this.lastInfo, true);
+    this.sendStats(this.lastInfo, true);
   }
 
-  async sendStats(info: ArenaInfo, force = false): Promise<any> {
+  private sendStats(info: ArenaInfo, force = false) {
+    this.sendStatsThrottleSubject.next({ info, force });
+  }
+
+  private async sendStatsInternal(info: ArenaInfo, force = false): Promise<any> {
     this.lastInfo = { ...info };
 
     const hash = this.createHash(info);

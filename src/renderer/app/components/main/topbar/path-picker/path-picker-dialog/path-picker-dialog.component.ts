@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RegionPipe } from '@generated/pipes/region-pipe';
@@ -10,8 +10,12 @@ import { SanitizeHtmlPipe } from '@stewie/framework';
 import { SelectItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { DropdownModule } from 'primeng/dropdown';
+import { InputGroupModule } from 'primeng/inputgroup';
+import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { InputTextModule } from 'primeng/inputtext';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { TableModule } from 'primeng/table';
+import { TooltipModule } from 'primeng/tooltip';
 import { map } from 'rxjs/operators';
 
 @Component({
@@ -26,7 +30,11 @@ import { map } from 'rxjs/operators';
     ButtonModule,
     DropdownModule,
     ReactiveFormsModule,
-    TableModule
+    TableModule,
+    TooltipModule,
+    OverlayPanelModule,
+    InputGroupModule,
+    InputGroupAddonModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -35,13 +43,11 @@ export class PathPickerDialogComponent {
   private readonly electronApi = inject(ELECTRON_API);
   protected readonly settingsService = inject(SettingsService);
   private readonly translateService = inject(TranslateService);
-  protected readonly paths = toSignal(this.settingsService.form.configtoolConfig.clientPaths.value$.pipe(map(v => v.filter(p => p))));
-  protected readonly options: SelectItem[] = [
-    {
-      label: this.settingsService.form.mainClient.value!,
-      value: this.settingsService.form.mainClient.value
-    },
-    ...this.settingsService.form.configtoolConfig.clientPaths.value.map(p => <SelectItem>{ label: p, value: p })];
+  protected readonly paths = toSignal(this.settingsService.form.clients.value$.pipe(map(v => v ?? []),
+    map(v => v.filter(p => p))), { requireSync: true });
+  protected readonly options = computed(() => {
+    return this.paths().map(p => ({ value: p, label: p } as SelectItem));
+  });
 
   additionalInformation$ = this.electronApi.events.directoryStatus.pipe(map(ad => {
     if (!ad) {
@@ -70,12 +76,35 @@ export class PathPickerDialogComponent {
     });
 
     if (odr && odr.filePaths && odr.filePaths.length > 0) {
-      // this.ngZone.run(() => {
       const path = odr.filePaths[0];
-      // this.logger.debug('Directory selected', path);
-      this.settingsService.form.mainClient.setValue(path);
       this.settingsService.form.selectedDirectory.setValue(path);
-      // });
+      const clients = this.settingsService.form.clients.value ?? [];
+      clients[0] = path;
+      this.settingsService.form.clients.setValue([...clients]);
     }
+  }
+
+  async addClient() {
+    const odr = await this.electronApi.invoke('openFileDialog', {
+      properties: ['openDirectory']
+    });
+
+    if (odr && odr.filePaths && odr.filePaths.length > 0) {
+      const path = odr.filePaths[0];
+      const clients = this.settingsService.form.clients.value ?? [];
+      clients.push(path);
+      this.settingsService.form.clients.setValue([...clients]);
+    }
+  }
+
+  async removeClient(index: number) {
+    const clients = this.settingsService.form.clients.value ?? [];
+    try {
+      clients.splice(index, 1);
+      this.settingsService.form.clients.setValue([...clients]);
+      this.settingsService.form.selectedDirectory.setValue(clients.length > 0 ? clients[0] : null);
+    } catch {
+    }
+
   }
 }

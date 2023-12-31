@@ -32,39 +32,6 @@
 			"title": "Clan Wars Livefeed"
 		}
 	},
-	"configtool": {
-		"description": "This is a tool that i built for myself and thought maybe others can use it too. <br/> It came from having multiple clients (EU, NA, ST, PublicTest, ...) for which i always had to go into the engine_config to set things like maxFrameRate after every update. <br/> While in the main client i could do that with AslainsMod, i usually set more than just the framerate. Additional to that, in the special clients mods don't work and it was easier to just write a tool that adjusts all clients at the same time. <br /> <br />I originally found information about these values in this post <a href=\"https://forum.worldofwarships.com/topic/42946-engine_configxml-fps-loading-stuttering-fix/\">https://forum.worldofwarships.com/topic/42946-engine_configxml-fps-loading-stuttering-fix/</a> and i just stuck with it ever since. <br /> <br /> If you have any parameters in the engine_config you think i should add just ping me on discord. :)",
-		"descriptionShort": "This tool writes the enabled values into <strong>res\\engine_config.xml</strong> and the configs inside <strong>res_mods</strong> for all seperate clients. A backup of each file is created at the same location. <br/> <strong> Only use if you know what you're doing.</strong>",
-		"header": "Multiclient-/Configtool",
-		"headerClients": "Game clients",
-		"headerOptions": "Value options",
-		"options": {
-			"cacheEffects": {
-				"caption": "CacheEffects",
-				"summary": "Might increase performance"
-			},
-			"maxReplaysToSave": {
-				"caption": "MaxReplaysToSave",
-				"summary": "Set to 0 for no limit"
-			},
-			"streamCacheSizeKB": {
-				"caption": "StreamCacheSizeKB",
-				"summary": "Might increase performance when setting a higher value. Multiples of 1024 suggested. Wouldn't go higher than your actual VRAM"
-			},
-			"versionedReplays": {
-				"caption": "VersionedReplays",
-				"summary": "Should replays be saved in versioned folders"
-			}
-		},
-		"paths": {
-			"add": "Add client",
-			"client": "Client",
-			"instances": "Additional clients",
-			"selectedDirectory": "Main client"
-		},
-		"start": "Write values",
-		"why": "Why is this here?"
-	},
 	"enums": {
 		"clanLeague": {
 			"0": "Hurricane",
@@ -135,9 +102,6 @@
 		"clanwars": {
 			"title": "Clan Wars History"
 		},
-		"configtool": {
-			"title": "Multiclient-/Configtool"
-		},
 		"livefeed": {
 			"title": "Clan Wars Livefeed"
 		},
@@ -155,11 +119,7 @@
 		}
 	},
 	"monitor": {
-		"bot": "This is a bot",
-		"empty": "waiting for a match",
-		"emptyNoToken": "Connect to a desktop client to receive match updates",
 		"forcePVP": "Show pvp stats",
-		"hidden": "Player has a hidden profile",
 		"karma": {
 			"game": "Game Karma : ",
 			"wowsKarma": "wows-karma.com : "
@@ -167,7 +127,6 @@
 		"labels": {
 			"accBattles": "Account Battles",
 			"accWinrate": "Account Winrate",
-			"anonymName": "Player {{index}}",
 			"averageAccounts": "Avg Accounts",
 			"averageShips": "Avg Ships",
 			"battles": "Battles",
@@ -182,32 +141,16 @@
 			"streak": "Current Streak",
 			"teamXp": "Xp",
 			"winrate": "Winrate",
-			"wins": "Wins",
-			"xp": "Avg Xp"
+			"wins": "Wins"
 		},
-		"noBattles": "Player has no battles on this ship yet",
 		"pr": {
 			"poweredBy": "Personal Rating from wows-numbers.com"
 		},
 		"refreshStats": "Update Stats",
-		"season": "Season",
-		"testship": "Ship is in live testing"
+		"season": "Season"
 	},
 	"pathPicker": {
-		"additionalInfo": {
-			"clientVersion": "Client version",
-			"folderVersion": "Bin folder version",
-			"preferencesPathBase": "Preferences path base",
-			"region": "Region",
-			"replaysFolders": "Replays folders",
-			"replaysFoldersFound": "Replays folders found",
-			"replaysPathBase": "Replays path base",
-			"replaysVersioned": "Replays versioned",
-			"title": "Information about selected folder"
-		},
 		"description": "Select the main installation folder of World of Warships.<br />If you have the WGC installation the path should look similar to this:<br /><strong>C:\\Games\\World of Warships</strong><br />If you have the Steam installation the path should look similar to this:<br /><strong>C:\\Programs\\Steam\\common\\World of Warships</strong>",
-		"dialogHeader": "Select your game folder",
-		"multiClientSelect": "Select active client",
 		"pickFolder": "Select your game folder"
 	},
 	"profile": {
@@ -367,10 +310,6 @@
 				"button": "Show Logs",
 				"caption": "Log Directory",
 				"summary": "When asked to provide the log file you can use this to go to the location"
-			},
-			"overwriteReplaysDirectory": {
-				"caption": "Overwrite replays directory",
-				"summary": "If for some reason the automatic detection does not work for you, you can manually overwrite the replays directory here."
 			},
 			"title": "Miscellaneous"
 		},

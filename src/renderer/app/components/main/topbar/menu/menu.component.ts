@@ -2,6 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, Input, Renderer2 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import {
   faCog,
@@ -11,8 +12,7 @@ import {
   faHistory,
   faPodcast,
   faQuestionCircle,
-  faShieldAlt,
-  faWrench
+  faShieldAlt
 } from '@fortawesome/free-solid-svg-icons';
 import { Region } from '@generated/enums/region';
 import { ChangelogApiService } from '@generated/services';
@@ -60,47 +60,40 @@ export class MenuComponent {
 
   protected readonly menu: MenuEntry[] = [
     {
-      key: 'meta.monitor.title',
+      key: marker('meta.monitor.title'),
       routerLink: '/',
       icon: faDesktop
     },
     {
-      key: 'meta.matchHistory.title',
+      key: marker('meta.matchHistory.title'),
       routerLink: '/match-history',
       icon: faHistory,
       requireAuth: true
     },
     {
-      key: 'meta.configtool.title',
-      routerLink: '/configtool',
-      icon: faWrench,
-      browser: false,
-      desktop: true
-    },
-    {
-      key: 'meta.livefeed.title',
+      key: marker('meta.livefeed.title'),
       routerLink: '/clanwars/livefeed',
       icon: faShieldAlt
     },
     {
-      key: 'meta.clanwars.title',
+      key: marker('meta.clanwars.title'),
       routerLink: '/clanwars',
       icon: faShieldAlt
     },
     {
-      key: 'meta.changelogs.title',
+      key: marker('meta.changelogs.title'),
       routerLink: '/changelogs',
       icon: faFileAlt,
       badge$: this.changelogsBadgeSubject,
       badgeCount$: this.changelogsBadgeCountSubject
     },
     {
-      key: 'meta.settings.title',
+      key: marker('meta.settings.title'),
       routerLink: '/settings',
       icon: faCog
     },
     {
-      key: 'meta.about.title',
+      key: marker('meta.about.title'),
       routerLink: '/about',
       icon: faQuestionCircle
     }
