@@ -405,6 +405,12 @@
 				"detail": "Error when sending match",
 				"summary": "API Error"
 			},
+			"patreonAlreadyConnected": {
+				"details": null
+			},
+			"patreonError": {
+				"details": null
+			},
 			"unknown": {
 				"detail": "Unknown API Error occurred"
 			},

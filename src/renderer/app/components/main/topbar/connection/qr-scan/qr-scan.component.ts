@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, inject, signal, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, inject, signal, ViewChild, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { GatewayTokenService } from '@services/gateway-token.service';
@@ -17,7 +17,16 @@ import { DynamicDialogRef } from 'primeng/dynamicdialog';
     TranslateModule,
     ZXingScannerModule
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styles: [`
+    zxing-scanner {
+      width: 100%;
+      video {
+        width: 100%;
+      }
+    }
+  `]
 })
 export class QrScanComponent implements AfterViewInit {
 

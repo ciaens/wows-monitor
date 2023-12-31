@@ -164,10 +164,6 @@ export class DirectoryHandler {
   }
 
   private async checkPath(path: string, versions: { [key: number]: GameVersion }) {
-    const config = await this.windowManager.getConfig();
-    if (!config.selectedDirectory)
-      return;
-
     const status = {} as DirectoryStatus;
 
     const childLogger = logger.child({
@@ -200,6 +196,7 @@ export class DirectoryHandler {
       }
     } catch (error) {
       childLogger.error(error, 'Error during path check');
+      this.updateStatus(null);
     } finally {
       this.updateStatus(status);
     }

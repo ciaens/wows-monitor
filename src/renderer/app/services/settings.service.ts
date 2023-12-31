@@ -35,6 +35,7 @@ export class SettingsService {
   private readonly dynamicDialog = inject(DynamicDialogService);
   private readonly translate = inject(TranslateService);
   private readonly injector = inject(Injector);
+  private readonly datePipe = new StDatePipe();
 
   async loadConfig() {
     let localConfig: AppConfig | undefined;
@@ -65,12 +66,13 @@ export class SettingsService {
           {
             id: 'local',
             icon: 'pi pi-desktop',
-            label: (await firstValueFrom(new StDatePipe().transform(new Date(localConfig.lastSave!), 'medium-s')!))!
+            class: 'mr-2',
+            label: (await firstValueFrom(this.datePipe.transform(new Date(localConfig.lastSave!), 'medium-s')!))!
           },
           {
             id: 'remote',
             icon: 'pi pi-cloud',
-            label: (await firstValueFrom(new StDatePipe().transform(new Date(remoteConfig.lastSave), 'medium-s')!))!
+            label: (await firstValueFrom(this.datePipe.transform(new Date(remoteConfig.lastSave), 'medium-s')!))!
           }
         ]
       }).toPromise();

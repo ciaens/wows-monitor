@@ -10,8 +10,7 @@ export class ElectronTranslateLoader implements TranslateLoader {
     private readonly electronApi = inject(ELECTRON_API);
 
     getTranslation(lang: string): Observable<any> {
-        return fromPromise(this.electronApi.invoke('getTranslation', lang))
-          .pipe(tap(l => console.log(l)));
+        return fromPromise(this.electronApi.invoke('getTranslation', lang));
     }
 
 }

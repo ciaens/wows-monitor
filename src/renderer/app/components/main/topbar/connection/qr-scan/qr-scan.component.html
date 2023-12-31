@@ -27,7 +27,7 @@
   <div class="flex align-items-center justify-content-center mb-2"
        [class.flex]="hasPermission()"
        [class.hidden]="!hasPermission()">
-    <zxing-scanner #scanner [enable]="enabled()" [device]="selectedDevice()!"
+    <zxing-scanner #scanner [enable]="enabled()" [device]="selectedDevice()!" style="width: 100%"
                    (scanSuccess)="handleQrCodeResult($event)">
     </zxing-scanner>
   </div>

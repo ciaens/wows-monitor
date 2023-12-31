@@ -1,5 +1,5 @@
 import { DirectoryService } from '@services/electron/directory.service';
-import { StRoute } from '@stewie/framework';
+import { authGuard, StRoute } from '@stewie/framework';
 import { MainComponent } from './main.component';
 
 export default [
@@ -24,19 +24,15 @@ export default [
         path: 'about',
         loadChildren: () => import('./about/about-routes')
       },
-      // {
-      //   path: 'configtool',
-      //   loadChildren: () => import('./configtool/configtool.module').then(m => m.ConfigtoolModule)
-      // },
       {
         path: 'clanwars',
         loadChildren: () => import('./clanwars/clanwars-routes')
-      }
-      // {
-      //   path: 'profile',
-      //   canActivate: [authGuardFn],
-      //   loadChildren: () => import('./profile/profile.module').then(m => m.ProfileModule)
-      // },
+      },
+      {
+        path: 'profile',
+        canActivate: [authGuard],
+        loadChildren: () => import('./profile/profile-routes')
+      },
       // {
       //   path: 'match-history',
       //   loadChildren: () => import('./match-history/match-history.module').then(m => m.MatchHistoryModule),

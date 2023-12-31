@@ -1,76 +1,109 @@
-import { Component, inject, Inject, Renderer2 } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { AsyncPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, Renderer2, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 import { Region } from '@generated/enums/region';
 import { ProfileAppModel } from '@generated/models';
 import { IdentityApiService } from '@generated/services/identity-api.service';
 import { ProfileApiService } from '@generated/services/profile-api.service';
-import { DeviceUuidService, DEVICE_UUID_SERVICE } from '@services/device-uuid.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { DEVICE_UUID_SERVICE } from '@services/device-uuid.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
-import { AUTH_SERVICE, DynamicDialogService, MESSAGING } from '@stewie/framework';
-import { of } from 'rxjs';
-import { map, switchMap, tap } from 'rxjs/operators';
+import { DeviceNamePipe } from '@shared/pipes/device-name.pipe';
+import { AUTH_SERVICE, DynamicDialogService, MESSAGING, shareReplayRefCount, StDatePipe } from '@stewie/framework';
+import { BlockUIModule } from 'primeng/blockui';
+import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+import { CheckboxModule } from 'primeng/checkbox';
+import { InputSwitchModule } from 'primeng/inputswitch';
+import { TableModule } from 'primeng/table';
+import { TooltipModule } from 'primeng/tooltip';
+import { firstValueFrom, from, merge, Observable, Subject } from 'rxjs';
+import { map, switchMap } from 'rxjs/operators';
 import { messagingKeys } from '../../../messaging-keys';
+import { getRouteData } from '../../../rxjs-helpers';
 
 marker('profile.patreon.tiers.1');
 marker('profile.patreon.tiers.2');
 
 @Component({
-  templateUrl: './profile.component.html'
+  templateUrl: './profile.component.html',
+  standalone: true,
+  imports: [
+    TranslateModule,
+    CardModule,
+    AsyncPipe,
+    InputSwitchModule,
+    FormsModule,
+    ButtonModule,
+    TableModule,
+    CheckboxModule,
+    TooltipModule,
+    DeviceNamePipe,
+    StDatePipe,
+    BlockUIModule
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProfileComponent {
 
-  ownUuid: string;
-  profile$ = this.route.data.pipe(map(data => data['profile'] as ProfileAppModel));
-  patreonAccount = this.profile$.pipe(map(p => {
+  private readonly uuidService = inject(DEVICE_UUID_SERVICE);
+  private readonly profileApi = inject(ProfileApiService);
+  private readonly identityApi = inject(IdentityApiService);
+  private readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
+  private readonly dynamicDialogService = inject(DynamicDialogService);
+  private readonly translate = inject(TranslateService);
+  private readonly renderer = inject(Renderer2);
+  private readonly router = inject(Router);
+
+  private readonly routeProfile$ = getRouteData<ProfileAppModel>('profile');
+  private readonly reloadProfileSubject = new Subject<any>();
+  private readonly apiProfile$ = this.reloadProfileSubject.pipe(switchMap(() => this.profileApi.get()));
+
+  protected readonly profile$: Observable<ProfileAppModel>
+    = merge(this.routeProfile$, this.apiProfile$).pipe(shareReplayRefCount(1));
+
+  protected readonly ownUuid = toSignal(from(this.uuidService.getUuid()));
+  protected readonly patreonAccount$ = this.profile$.pipe(map(p => {
     return [{ patreonName: p.patreonName, patreonTier: p.patreonTier }];
   }));
 
-  selectingRegion: boolean = false;
+  protected readonly selectingRegion = signal(false);
 
   private messaging = inject(MESSAGING);
 
-  constructor(private route: ActivatedRoute,
-              private renderer: Renderer2,
-              private profileService: ProfileApiService,
-              @Inject(AUTH_SERVICE) private authService: JwtAuthService,
-              private dynamicDialog: DynamicDialogService,
-              private identityService: IdentityApiService,
-              @Inject(DEVICE_UUID_SERVICE) private uuidService: DeviceUuidService,
-              private router: Router) {
-
-    this.ownUuid = this.uuidService.getUuid();
+  private reloadProfile() {
+    this.reloadProfileSubject.next(null);
   }
 
-  setSync(value: boolean) {
-    this.profileService.setSyncSettings({ syncSettings: value }).subscribe(() => {
-      this.messaging.success(messagingKeys.profileSaved);
-      this.authService.loadUserInfo();
-      this.router.navigate(['.'], { relativeTo: this.route });
-    });
+  async setSync(value: boolean) {
+    await firstValueFrom(this.profileApi.setSyncSettings({ syncSettings: value }));
+    this.messaging.success(messagingKeys.profileSaved);
+    await this.authService.loadUserInfo();
+    this.reloadProfile();
   }
 
-  setPublic(accountId: number, value: boolean) {
-    this.profileService.setPublic({ accountId, value }).subscribe(() => {
-      this.messaging.success(messagingKeys.profileSaved);
-      this.router.navigate(['.'], { relativeTo: this.route });
-    });
+  async setPublic(accountId: number, value: boolean) {
+    await firstValueFrom(this.profileApi.setPublic({ accountId, value }));
+    this.messaging.success(messagingKeys.profileSaved);
+    this.reloadProfile();
   }
 
-  setPrimary(accountId: number) {
-    this.profileService.setPrimary({ accountId }).subscribe(() => {
-      this.messaging.success(messagingKeys.profileSaved);
-      this.authService.loadUserInfo();
-      this.router.navigate(['.'], { relativeTo: this.route });
-    });
+  async setPrimary(accountId: number) {
+    await firstValueFrom(this.profileApi.setPrimary({ accountId }));
+    this.messaging.success(messagingKeys.profileSaved);
+    await this.authService.loadUserInfo();
+    this.reloadProfile();
   }
 
-  deleteWgAccount(accountId: number) {
-    this.dynamicDialog.open({
+  async deleteWgAccount(accountId: number) {
+    const id = await firstValueFrom(this.dynamicDialogService.open({
       content: marker('profile.wgAccounts.delete.content'),
       translate: true,
       config: {
-        header: marker('profile.wgAccounts.delete.header')
+        header: this.translate.instant('profile.wgAccounts.delete.header')
       },
       buttons: [
         {
@@ -85,43 +118,40 @@ export class ProfileComponent {
           label: marker('profile.wgAccounts.delete.delete')
         }
       ]
-    }).pipe(switchMap(id => {
-      if (id === 'ok') {
-        return this.profileService.deleteWgAccount({ accountId }).pipe(tap(() => {
-          this.messaging.success(messagingKeys.profileSaved);
-          this.router.navigate(['.'], { relativeTo: this.route });
-        }));
-      } else {
-        return of(id);
-      }
-    })).subscribe();
+    }));
+
+    if (id === 'ok') {
+      await firstValueFrom(this.profileApi.deleteWgAccount({ accountId }));
+      this.messaging.success(messagingKeys.profileSaved);
+      this.reloadProfile();
+    }
   }
 
   async login(event: MouseEvent, region: Region) {
     event.stopPropagation();
     event.cancelBubble = true;
-    this.selectingRegion = false;
-    await this.authService.login({ renderer: this.renderer, region }).toPromise();
+    this.selectingRegion.set(false);
+    await this.authService.login({ renderer: this.renderer, region });
     this.messaging.success(messagingKeys.profileSaved);
-    this.router.navigate(['.'], { relativeTo: this.route });
+    this.reloadProfile();
   }
 
-  logout() {
-    this.authService.logout();
-    this.router.navigateByUrl('/');
+  async logout() {
+    await this.authService.logout();
+    await this.router.navigateByUrl('/');
   }
 
-  logoutDevice(deviceId: string) {
-    this.dynamicDialog.open({
+  async logoutDevice(deviceId: string) {
+    const id = await firstValueFrom(this.dynamicDialogService.open({
       content: marker('profile.devices.logout.content'),
       translate: true,
       config: {
-        header: marker('profile.devices.logout.header')
+        header: this.translate.instant('profile.devices.logout.header')
       },
       buttons: [
         {
           id: 'cancel',
-          class: 'p-button-secondary',
+          class: 'p-button-secondary mr-2',
           label: marker('profile.devices.logout.cancel')
         },
         {
@@ -131,35 +161,34 @@ export class ProfileComponent {
           label: marker('profile.devices.logout.logout')
         }
       ]
-    }).subscribe(id => {
-      if (id === 'ok') {
-        this.identityService.logoutDevice({ deviceId: deviceId }).subscribe(() => {
-          this.messaging.success(messagingKeys.deviceLoggedOut);
-          this.router.navigate(['.'], { relativeTo: this.route });
-        });
-      }
-    });
+    }));
+
+    if (id === 'ok') {
+      await firstValueFrom(this.identityApi.logoutDevice({ deviceId: deviceId }));
+      this.messaging.success(messagingKeys.deviceLoggedOut);
+      this.reloadProfile();
+    }
   }
 
-  connectPatreon() {
-    this.authService.connectPatreon(this.renderer).pipe(switchMap(() => this.authService.getRefreshToken())).subscribe(() => {
-      this.authService.loadUserInfo();
-      this.messaging.success(messagingKeys.profileSaved);
-      this.router.navigate(['.'], { relativeTo: this.route });
-    });
+  async connectPatreon() {
+    await this.authService.connectPatreon(this.renderer);
+    await this.authService.getRefreshToken();
+    await this.authService.loadUserInfo();
+    this.messaging.success(messagingKeys.profileSaved);
+    this.reloadProfile();
   }
 
-  deletePatreonAccount() {
-    this.dynamicDialog.open({
+  async deletePatreonAccount() {
+    const id = await firstValueFrom(this.dynamicDialogService.open({
       content: marker('profile.patreon.delete.content'),
       translate: true,
       config: {
-        header: marker('profile.patreon.delete.header')
+        header: this.translate.instant('profile.patreon.delete.header')
       },
       buttons: [
         {
           id: 'cancel',
-          class: 'p-button-secondary',
+          class: 'p-button-secondary mr-2',
           label: marker('profile.patreon.delete.cancel')
         },
         {
@@ -169,18 +198,14 @@ export class ProfileComponent {
           label: marker('profile.patreon.delete.delete')
         }
       ]
-    }).pipe(switchMap(id => {
-      if (id === 'ok') {
-        return this.profileService.deletePatreonAccount().pipe(
-          switchMap(() => this.authService.getRefreshToken()),
-          tap(() => {
-            this.authService.loadUserInfo();
-            this.messaging.success(messagingKeys.profileSaved);
-            this.router.navigate(['.'], { relativeTo: this.route });
-          }));
-      } else {
-        return of(id);
-      }
-    })).subscribe();
+    }));
+
+    if (id === 'ok') {
+      await firstValueFrom(this.profileApi.deletePatreonAccount());
+      await this.authService.getRefreshToken();
+      await this.authService.loadUserInfo();
+      this.messaging.success(messagingKeys.profileSaved);
+      this.reloadProfile();
+    }
   }
 }

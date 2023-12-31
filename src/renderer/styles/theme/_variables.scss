@@ -485,18 +485,18 @@ $paginatorElementMargin: .143rem !default;
 $paginatorElementPadding: 0 !default;
 
 //table
-$tableHeaderBorder: 1px solid $shade200 !default;
+$tableHeaderBorder: none !default;
 $tableHeaderBorderWidth: 1px 0 1px 0 !default;
-$tableHeaderBg: $shade100 !default;
-$tableHeaderTextColor: $shade700 !default;
+$tableHeaderBg: transparent !default;
+$tableHeaderTextColor: $textColor !default;
 $tableHeaderFontWeight: 600 !default;
 $tableHeaderPadding: .25rem 1rem !default;
 
 $tableHeaderCellPadding: .25rem 1rem !default;
-$tableHeaderCellBg: $shade100 !default;
-$tableHeaderCellTextColor: $shade700 !default;
+$tableHeaderCellBg: transparent !default;
+$tableHeaderCellTextColor: $textColor !default;
 $tableHeaderCellFontWeight: 600 !default;
-$tableHeaderCellBorder: 1px solid $shade200 !default;
+$tableHeaderCellBorder: 1px solid $shade300 !default;
 $tableHeaderCellBorderWidth: 0 0 1px 0 !default;
 $tableHeaderCellHoverBg: $shade200 !default;
 $tableHeaderCellTextHoverColor: $shade700 !default;
@@ -508,12 +508,12 @@ $tableHeaderCellHighlightHoverBg: $shade200 !default;
 $tableHeaderCellHighlightTextHoverColor: $primaryColor !default;
 $tableSortableColumnBadgeSize: 1.143rem !default;
 
-$tableBodyRowBg: $shade000 !default;
-$tableBodyRowTextColor: $shade700 !default;
+$tableBodyRowBg: transparent !default;
+$tableBodyRowTextColor: $textColor !default;
 $tableBodyRowEvenBg: scale-color($tableBodyRowBg, $lightness: -1%) !default;
 $tableBodyRowHoverBg: $shade200 !default;
 $tableBodyRowTextHoverColor: $shade700 !default;
-$tableBodyCellBorder: 1px solid $shade200 !default;
+$tableBodyCellBorder: 1px solid $shade300 !default;
 $tableBodyCellBorderWidth: 0 0 1px 0 !default;
 $tableBodyCellPadding: .25rem 1rem !default;
 

@@ -57,7 +57,7 @@ export class PathPickerDialogComponent {
     return [
       {
         label: this.translateService.get('pathPicker.additionalInfo.region'),
-        value: this.translateService.instant(new RegionPipe().transform(ad.region))
+        value: this.translateService.instant(new RegionPipe().transform(ad.region) ?? 'enums.region.-1')
       },
       { label: this.translateService.get('pathPicker.additionalInfo.clientVersion'), value: ad.clientVersion },
       { label: this.translateService.get('pathPicker.additionalInfo.folderVersion'), value: ad.folderVersion },

@@ -2,6 +2,8 @@ import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 
 marker('uimessages.apiError.alreadyConnected.details');
 marker('uimessages.apiError.wgError.details');
+marker('uimessages.apiError.patreonAlreadyConnected.details');
+marker('uimessages.apiError.patreonError.details');
 
 export const messagingKeys = {
   copiedToClipboard: {

@@ -108,7 +108,10 @@ export class JwtAuthService implements AuthService {
         this.windowRef = null;
 
         if (event.data.error) {
-          this.messaging.error(event.data.error);
+          this.messaging.error({
+            detail: event.data.error,
+            summary: event.data.error
+          });
           resolve(null);
         } else {
           const tokenResponse = event.data as TokenAppModel;
@@ -150,11 +153,11 @@ export class JwtAuthService implements AuthService {
   async connectPatreon(renderer: Renderer2): Promise<any> {
     let url = this.apiUrl + `/identity/patreon/connect?opener=` + window.location.origin;
     url += '&device_id=' + await this.uuid.getUuid();
-    url += '&Authorization=' + this.token;
+    url += '&access_token=' + this.token;
 
     const features = this.getFeatures();
 
-    return new Promise<any>((resolve) => {
+    return new Promise<any>((resolve, reject) => {
       if (this.listener) {
         this.listener();
       }
@@ -168,7 +171,11 @@ export class JwtAuthService implements AuthService {
         this.windowRef = null;
 
         if (event.data.error) {
-          this.messaging.error(event.data.error);
+          this.messaging.error({
+            detail: event.data.error,
+            summary: event.data.error
+          });
+          reject('Failure during patreon connect');
         }
 
         resolve(null);
