@@ -2,7 +2,6 @@
 
   @if (!isClan) {
     <div class="p-field col-12 md:col-3">
-      <label>{{ 'clanwars.filters.region.label' | translate }}</label>
       <p-multiSelect appendTo="body" [options]="regions" [formControl]="listService.form.regions"
                      [placeholder]="'enums.region.$placeholder' | translate"
                      [filter]="false"
@@ -24,15 +23,14 @@
     </div>
 
     <div class="p-field col-12 md:col-3">
-      <label>{{ 'clanwars.filters.league.label' | translate }}</label>
       <p-multiSelect appendTo="body" [options]="leagues" [formControl]="listService.form.leagues"
-                     [placeholder]="'clanwars.filters.league.$placeholder' | translate"
+                     [placeholder]="'enums.clanLeague.$placeholder' | translate"
                      [filter]="false">
         <ng-template let-items pTemplate="selectedItems">
           @if (items?.length <= 0) {
-            {{ 'clanwars.filters.league.$placeholder' | translate }}
+            {{ 'enums.clanLeague.$placeholder' | translate }}
           } @else if (items?.length >= 5) {
-            {{ 'clanwars.filters.multiSelected' | translate: { count: items?.length } }}
+            {{ 'enums.clanLeague.multiSelected' | translate: { count: items?.length } }}
           } @else {
             @for (item of items; track item; let l = $last) {
               <span>{{ item | clanLeague | translate }}
@@ -47,7 +45,6 @@
     </div>
 
     <div class="p-field col-12 md:col-3">
-      <label>{{ 'clanwars.filters.division.label' | translate }}</label>
       <p-multiSelect appendTo="body" [options]="divisionOptions" [formControl]="listService.form.divisions"
                      [placeholder]="'clanwars.filters.division.$placeholder' | translate" [filter]="false">
         <ng-template let-items pTemplate="selectedItems">
@@ -67,18 +64,16 @@
     </div>
   } @else {
     <div class="p-field col-12 md:col-3" *ngIf="isClan">
-      <label>{{ 'clanwars.filters.team.label' | translate }}</label>
       <p-dropdown appendTo="body" [options]="teams" [formControl]="listService.form.team"
-                  [placeholder]="'clanwars.filters.team.$placeholder' | translate" [showClear]="true" ngSkipHydration>
+                  [placeholder]="'enums.team.$placeholder' | translate" [showClear]="true" ngSkipHydration>
       </p-dropdown>
     </div>
   }
 
   @if (isHistory) {
     <div class="p-field col-12 md:col-3" *ngIf="isHistory">
-      <label>{{ 'clanwars.filters.season.label' | translate }}</label>
       <p-dropdown appendTo="body" [options]="(seasons$ | async)!" [formControl]="listService.form.season"
-                  [placeholder]="'clanwars.filters.season.empty' | translate" [showClear]="true" ngSkipHydration>
+                  [placeholder]="'clanwars.filters.season.$placeholder' | translate" [showClear]="true" ngSkipHydration>
       </p-dropdown>
     </div>
   }

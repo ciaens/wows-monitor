@@ -12,8 +12,7 @@
 		},
 		"filters": {
 			"division": {
-				"$placeholder": null,
-				"label": null
+				"$placeholder": "Select a division"
 			},
 			"favorites": {
 				"placeholder": "Search for clans to add them as favorites"
@@ -22,30 +21,17 @@
 				"label": "Only update favorites",
 				"labelHistory": "Only show favorites"
 			},
-			"league": {
-				"$placeholder": null,
-				"label": null
-			},
 			"liveUpdate": {
 				"label": "Enable live update"
 			},
-			"multiSelected": null,
 			"notification": {
 				"label": "Enable notifications"
 			},
 			"notificationFavsOnly": {
 				"label": "Notify on favorites only"
 			},
-			"region": {
-				"label": null
-			},
 			"season": {
-				"empty": null,
-				"label": null
-			},
-			"team": {
-				"$placeholder": null,
-				"label": null
+				"$placeholder": "Select a season"
 			}
 		},
 		"history": {
@@ -70,7 +56,8 @@
 			"2": "Storm",
 			"3": "Gale",
 			"4": "Squall",
-			"$placeholder": "Select a league"
+			"$placeholder": "Select a league",
+			"multiSelected": "{{count}} selected"
 		},
 		"fetchingStatus": {
 			"1": "Idle",
@@ -112,6 +99,9 @@
 			"5": "INT",
 			"-1": "None",
 			"$placeholder": "Select a region"
+		},
+		"team": {
+			"$placeholder": "Select a team"
 		}
 	},
 	"identity": {
@@ -200,13 +190,13 @@
 		"pr": {
 			"poweredBy": "Personal Rating from wows-numbers.com"
 		},
-		"refreshedMatch": null,
+		"refreshedMatch": "Updated Stats",
 		"refreshStats": "Update Stats",
 		"season": "Season",
-		"testship": null
+		"testship": "Ship is in live testing"
 	},
 	"pathPicker": {
-		"addClient": null,
+		"addClient": "Add game client",
 		"additionalInfo": {
 			"clientVersion": "Client version",
 			"folderVersion": "Bin folder version",
@@ -222,7 +212,7 @@
 		"dialogHeader": "Select your game folder",
 		"multiClientSelect": "Select active client",
 		"pickFolder": "Select your game folder",
-		"removeClient": null
+		"removeClient": "Remove game client"
 	},
 	"profile": {
 		"devices": {
