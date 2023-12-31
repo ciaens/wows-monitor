@@ -21,7 +21,7 @@
      'legacy': layoutMode() === LayoutMode.Legacy,
      'compact': layoutMode() === LayoutMode.Compact
       }">
-    @if (!anonymScreenshot() && !screenshotService.takingScreenshot()) {
+    @if (!anonymScreenshot() && !screenshotService?.takingScreenshot()) {
       <div class="player-name">
         @if (player.account?.monitorUser) {
           @if (!highContrastMode()) {

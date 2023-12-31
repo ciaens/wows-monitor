@@ -1,31 +1,29 @@
 @if (gateway.fetchingStatus$ | async; as status) {
-  <ng-container *isDesktop>
-    <div class="iconWrapper status-{{status}}"
-         [pTooltip]="status | fetchingStatus | translate" tooltipPosition="bottom">
+  <div class="iconWrapper status-{{status}}"
+       [pTooltip]="status | fetchingStatus | translate" tooltipPosition="bottom">
 
-      @switch (status) {
-        @case (FetchingStatus.Idle) {
-          <fa-icon [icon]="circleIcon" size="2x" [fixedWidth]="true"></fa-icon>
-        }
-        @case (FetchingStatus.Fetching) {
-          <fa-icon [icon]="syncIcon" size="2x" [fixedWidth]="true" animation="spin"></fa-icon>
-        }
-        @case (FetchingStatus.Fetched) {
-          <fa-icon [icon]="checkIcon" size="2x" [fixedWidth]="true"></fa-icon>
-        }
+    @switch (status) {
+      @case (FetchingStatus.Idle) {
+        <fa-icon [icon]="circleIcon" size="2x" [fixedWidth]="true"></fa-icon>
       }
-    </div>
-    @if (gateway.match$ | async; as match) {
-      @if (statsService.refreshTimeout$ | async; as timeout) {
-        @if (!match.refreshed) {
-          <div class="iconWrapper"
-               [pTooltip]="(('monitor.refreshStats' | translate) + (timeout > -1 ? ' ('+ timeout +'s)' : ''))" tooltipPosition="bottom">
-            @if (status === FetchingStatus.Fetched) {
-              <fa-icon (click)="statsService.refreshStats()" [icon]="syncIcon" size="2x" [fixedWidth]="true"></fa-icon>
-            }
-          </div>
-        }
+      @case (FetchingStatus.Fetching) {
+        <fa-icon [icon]="syncIcon" size="2x" [fixedWidth]="true" animation="spin"></fa-icon>
+      }
+      @case (FetchingStatus.Fetched) {
+        <fa-icon [icon]="checkIcon" size="2x" [fixedWidth]="true"></fa-icon>
       }
     }
-  </ng-container>
+  </div>
+  @if (gateway.match$ | async; as match) {
+    @if (statsService.refreshTimeout$ | async; as timeout) {
+      @if (!match.refreshed) {
+        <div class="iconWrapper"
+             [pTooltip]="(('monitor.refreshStats' | translate) + (timeout > -1 ? ' ('+ timeout +'s)' : ''))" tooltipPosition="bottom">
+          @if (status === FetchingStatus.Fetched) {
+            <fa-icon (click)="statsService.refreshStats()" [icon]="syncIcon" size="2x" [fixedWidth]="true"></fa-icon>
+          }
+        </div>
+      }
+    }
+  }
 }

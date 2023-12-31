@@ -1,7 +1,7 @@
 <img [src]="tokenUrl$ | async" style="width: 100%" class="mb-4">
 <div class="p-inputgroup mb-4">
   <input type="text" pInputText [ngModel]="tokenCopyUrl$ | async" readonly #input>
-  <p-button (click)="copy(input)" type="button" icon="pi pi-copy"></p-button>
+  <button pButton type="button" icon="pi pi-copy" (click)="copy(input)"></button>
 </div>
 
 <p externalLink [innerHTML]="'webConnect.desktop.description' | translate"></p>

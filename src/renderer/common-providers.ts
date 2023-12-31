@@ -54,8 +54,6 @@ export function provideCommonProviders(): (Provider | EnvironmentProviders)[] {
     GatewayTokenService,
     TopbarTitleService,
     SettingsService,
-    StatsService,
-    ScreenshotService,
     provideAnimations(),
     provideHttpClient(),
 

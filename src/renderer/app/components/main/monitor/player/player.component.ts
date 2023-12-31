@@ -52,7 +52,7 @@ export class PlayerComponent {
 
   private readonly settingsService = inject(SettingsService);
   private readonly sanitizer = inject(DomSanitizer);
-  protected readonly screenshotService = inject(ScreenshotService);
+  protected readonly screenshotService = inject(ScreenshotService, { optional: true });
 
   @Input({ required: true })
   @InputObservable()
@@ -78,7 +78,7 @@ export class PlayerComponent {
     this.settingsService.form.monitorConfig.playerBackgrounds.value$.pipe(filterNotNull()),
     this.settingsService.form.monitorConfig.playerBackgroundsMode.value$.pipe(filterNotNull()),
     this.settingsService.form.monitorConfig.soloStats.value$.pipe(filterNotNull()),
-    this.player$.pipe(filterNotNull()),
+    this.player$.pipe(filterNotNull())
   ]).pipe(map(([playerBackgrounds, playerBackgroundsMode, soloStats, player]) => {
 
     const color = this.getColor(playerBackgroundsMode, playerBackgrounds, player, soloStats);

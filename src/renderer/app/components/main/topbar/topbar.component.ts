@@ -15,7 +15,7 @@ import { SettingsService } from '@services/settings.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
 import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
-import { filterNotNull, ShowOnDirective, StDatePipe } from '@stewie/framework';
+import { ShowOnDirective, StDatePipe } from '@stewie/framework';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { SidebarModule } from 'primeng/sidebar';
 import { TooltipModule } from 'primeng/tooltip';
@@ -68,7 +68,7 @@ export class TopbarComponent {
   private readonly document = inject(DOCUMENT);
   protected readonly settingsService = inject(SettingsService);
   protected readonly topbarTitleService = inject(TopbarTitleService);
-  protected readonly screenshotService = inject(ScreenshotService);
+  protected readonly screenshotService = inject(ScreenshotService, { optional: true });
 
   constructor() {
     this.document.documentElement.onfullscreenchange = () => {

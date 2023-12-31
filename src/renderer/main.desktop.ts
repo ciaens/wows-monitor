@@ -7,8 +7,10 @@ import { ElectronApiService } from '@services/electron/electron-api.service';
 import { ElectronDeviceUuidService } from '@services/electron/electron-device-uuid.service';
 import { ElectronLogger } from '@services/electron/electron-logger';
 import { ElectronTranslateLoader } from '@services/electron/electron-translate.loader';
+import { ScreenshotService } from '@services/electron/screenshot.service';
 import { provideElectronApi } from '@services/interfaces/electron-api.interface';
 import { provideLoggerType } from '@services/interfaces/logger';
+import { StatsService } from '@services/stats.service';
 import { API_URL, APP_URL, enumNameStorage, provideDefaultTranslate } from '@stewie/framework';
 import configuration from '../../configuration/appsettings.json';
 import type { ElectronApi } from '../preload/preload';
@@ -30,7 +32,9 @@ function provideDesktopProviders(isWindows: boolean): (EnvironmentProviders | Pr
       loader: ElectronTranslateLoader
     }),
     provideElectronApi(ElectronApiService),
-    provideDeviceUuidService(ElectronDeviceUuidService)
+    provideDeviceUuidService(ElectronDeviceUuidService),
+    ScreenshotService,
+    StatsService
   ];
 }
 

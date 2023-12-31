@@ -1,5 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 import { FetchingStatus } from '@generated/enums/fetching-status';
 import { GatewayBaseService } from '@generated/hubs/gateway-base-service';
 import { AppConfig } from '@generated/models/app-config';
@@ -16,6 +17,13 @@ import { JwtAuthService } from './jwt-auth.service';
 import { SettingsService } from './settings.service';
 import { CustomDefaultHttpClient, CustomWebSocketTransport } from './signalr-custom';
 
+marker('enums.gatewayStatus.0')
+marker('enums.gatewayStatus.1')
+marker('enums.gatewayStatus.2')
+marker('enums.gatewayStatus.3')
+marker('enums.gatewayStatus.4')
+marker('enums.gatewayStatus.5')
+marker('enums.gatewayStatus.6')
 
 @Injectable()
 export class GatewayService extends GatewayBaseService {
