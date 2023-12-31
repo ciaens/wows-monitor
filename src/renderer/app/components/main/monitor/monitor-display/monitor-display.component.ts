@@ -1,66 +1,65 @@
-import { AfterViewInit, Component, HostBinding, Inject, Input, OnInit, Optional, QueryList, ViewChildren } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  HostBinding, inject,
+  Inject,
+  Input,
+  OnInit,
+  Optional,
+  QueryList,
+  ViewChildren
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FontSize } from '@generated/enums/font-size';
+import { MatchGroup } from '@generated/enums/match-group';
 import { MatchAppModel } from '@generated/models/match-app-model';
 import { PlayerAppModel } from '@generated/models/player-app-model';
-import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
 import { TranslateService } from '@ngx-translate/core';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
-import { OverlayPanel } from 'primeng/overlaypanel';
+import { CardModule } from 'primeng/card';
+import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { map, startWith } from 'rxjs/operators';
+import { PlayerOverlayComponent } from '../player/player-overlay/player-overlay.component';
+import { TeamComponent } from '../team/team.component';
 
 @Component({
   selector: 'app-monitor-display',
-  templateUrl: './monitor-display.component.html'
+  templateUrl: './monitor-display.component.html',
+  standalone: true,
+  imports: [
+    CardModule,
+    AsyncPipe,
+    OverlayPanelModule,
+    TeamComponent,
+    PlayerOverlayComponent
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class MonitorDisplayComponent implements OnInit, AfterViewInit {
+export class MonitorDisplayComponent {
 
-  @Input()
-  matchInfo: MatchAppModel;
+  protected readonly settingsService = inject(SettingsService);
+
+  @Input({
+    required: true
+  })
+  matchInfo!: MatchAppModel;
 
   @HostBinding('class.monitor')
-  public classMonitor = true;
+  protected readonly classMonitor = true;
 
   @ViewChildren(OverlayPanel)
-  playerOverlays: QueryList<OverlayPanel>;
-  selectedPlayer: PlayerAppModel;
+  protected readonly playerOverlays!: QueryList<OverlayPanel>;
 
-  fontSizeClass$ = this.settingsService.form.monitorConfig.fontSize.valueChanges.pipe(
-    startWith(this.settingsService.form.monitorConfig.fontSize.value),
-    map((fz: FontSize) => 'fz-' + FontSize[fz]));
+  protected readonly fontSizeClass = toSignal(this.settingsService.form.monitorConfig.fontSize.value$.pipe(map((fz) => 'fz-' + FontSize[fz!])));
 
-  constructor(
-    private translateService: TranslateService,
-    public signalrService: GatewayService,
-    @Optional() @Inject(ElectronServiceToken) private electronService: ElectronService,
-    public settingsService: SettingsService
-  ) {
-
-  }
-
-  ngOnInit() {
-  }
-
-  ngAfterViewInit() {
-
-  }
 
   clickPlayer(event: MouseEvent, player: PlayerAppModel, panel: OverlayPanel) {
     if (player.bot) {
       return;
     }
-    // this.items = [
-    //   {
-    //     label: this.translateService.instant('monitor.playerPopup.wowsNumbers'),
-    //     command: () => this.openWowsNumbers(player)
-    //   },
-    //   {
-    //     label: this.translateService.instant('monitor.playerPopup.wowsKarma'),
-    //     command: () => this.openWowsKarma(player)
-    //   }
-    // ];
-    // this.contextMenu.toggle(event);
-
     for (const playerOverlay of this.playerOverlays) {
       if (playerOverlay.overlayVisible) {
         playerOverlay.hide();
@@ -69,4 +68,6 @@ export class MonitorDisplayComponent implements OnInit, AfterViewInit {
 
     panel.show(event);
   }
+
+  protected readonly MatchGroup = MatchGroup;
 }

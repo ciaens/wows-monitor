@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'replaceWhitespace'
+  name: 'replaceWhitespace',
+  standalone: true
 })
 export class ReplaceWhitespacePipe implements PipeTransform {
   transform(str: string, replaceChar = '-'): string {

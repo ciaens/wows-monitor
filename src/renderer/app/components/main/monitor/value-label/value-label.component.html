@@ -1,12 +1,15 @@
-<span [pTooltip]="(settingsService.form.monitorConfig.layoutMode.value$ | async) !== 2 ? null : label" tooltipPosition="top">
-  <ng-container *ngIf="(settingsService.form.monitorConfig.layoutMode.value$ | async) !== 2">
+<span [pTooltip]="(settingsService.layoutMode() !== LayoutMode.Compact ? undefined : label)!"
+      tooltipPosition="top">
+  @if (settingsService.layoutMode() !== LayoutMode.Compact) {
     {{label}}:&nbsp;
-  </ng-container>
-  <ng-container *ngIf="(settingsService.form.monitorConfig.layoutMode.value$ | async) === 2">
+  } @else {
     <fa-icon [icon]="icon" [fixedWidth]="true"></fa-icon>&nbsp;
-  </ng-container>
+  }
   <ng-content></ng-content>
-  <span *ngIf="solo" class="solo-icon">
-    <i class="pi pi-user"></i>
-  </span>
+  @if (solo) {
+    <span class="solo-icon">
+      <i class="pi pi-user"></i>
+    </span>
+  }
+
 </span>

@@ -1,36 +1,40 @@
 import { Component, inject, Input } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { StatType } from '@generated/enums/stat-type';
 import { TeamWinrate } from '@generated/enums/team-winrate';
 import { TeamAverageAppModel } from '@generated/models';
 import { SettingsService } from '@services/settings.service';
-import { InputObservable } from '@stewie/framework';
+import { filterNotNull, InputObservable } from '@stewie/framework';
 import { combineLatest, Observable, of } from 'rxjs';
-import { map, startWith } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 
 @Component({
   template: ''
 })
 export class TeamStatBaseComponent {
 
+  private readonly settings = inject(SettingsService);
+
   @Input()
   @InputObservable()
   teamAverages?: TeamAverageAppModel[];
-  teamAverages$!: Observable<TeamAverageAppModel[]>;
+  private readonly teamAverages$!: Observable<TeamAverageAppModel[]>;
 
-  private settings = inject(SettingsService);
+  private readonly soloStatsEnabled$ = this.statType != null
+    ? this.settings.form.monitorConfig.soloStats.value$.pipe(map((statsTypes: StatType[]) => statsTypes.includes(this.statType)))
+    : of(false);
 
+  protected readonly soloStatsEnabled = toSignal(this.soloStatsEnabled$);
 
-  soloStats$ = this.statType != null ? this.settings.form.monitorConfig.soloStats.valueChanges
-    .pipe(startWith(this.settings.form.monitorConfig.soloStats.value),
-      map((statsTypes: StatType[]) => statsTypes.includes(this.statType))) : of(false);
-
-  stats$ = combineLatest([
-    this.soloStats$,
-    this.teamAverages$
+  private readonly stats$ = combineLatest([
+    this.soloStatsEnabled$,
+    this.teamAverages$.pipe(filterNotNull())
   ]).pipe(map(([soloStats, teamAverages]) => this.getStats(teamAverages, soloStats)));
 
-  winrates$ = combineLatest([
-    this.settings.form.monitorConfig.teamWinrate.valueChanges.pipe(startWith(this.settings.form.monitorConfig.teamWinrate.value)),
+  protected readonly stats = toSignal(this.stats$);
+
+  private readonly winrates$ = combineLatest([
+    this.settings.form.monitorConfig.teamWinrate.value$,
     this.stats$
   ]).pipe(map(arr => {
     const teamWinrate = arr[0] as TeamWinrate;
@@ -43,9 +47,10 @@ export class TeamStatBaseComponent {
     return { ship: stats.shipWinrate, acc: stats.overallWinrate };
   }));
 
+  protected readonly winrates = toSignal(this.winrates$);
+
   constructor(private statType: StatType) {
   }
-
 
   private getStats(teamAverages: TeamAverageAppModel[], solo: boolean) {
     if (solo) {

@@ -1,32 +1,47 @@
-<div class="flex flex-grow-1 flex-column clan-overlay-content" *ngIf="clan">
+<div class="flex flex-grow-1 flex-column clan-overlay-content">
   <div class="flex flex-row flex-grow-1 justify-content-start align-items-center p-3"
        [ngStyle]="{ height: '4rem', background: clan.color, position: 'relative' }">
     <i class="overlaypanel-close pi pi-times" (click)="close($event)"></i>
-    <img *ngIf="clan.region >= 0" src="assets/region-{{clan.region}}.svg" style="height: 2rem" class="mr-2">
-    <strong class="p-dark-text mr-2">[{{clan.tag}}]</strong>
-    <strong class="p-dark-text" style="text-overflow: ellipsis; white-space: nowrap; overflow: hidden">{{clan.name}}</strong>
+    @if (clan.region >= 0) {
+      <img src="assets/region-{{clan.region}}.svg" style="height: 2rem" class="mr-2">
+    }
+    <strong class="p-dark-text mr-2">[{{ clan.tag }}]</strong>
+    <strong class="p-dark-text" style="text-overflow: ellipsis; white-space: nowrap; overflow: hidden">{{ clan.name }}</strong>
   </div>
 
 
   <div class="flex-grow-1 grid pt-3 pr-3 pl-3 pb-2">
 
-    <div class="col-12 md:col-6" *ngIf="clan.alphaRating">
-      <app-team-overlay-rating class="grid" [rating]="clan.alphaRating" [region]="clan.region" [leading]="clan.leadingRating.rank == clan.alphaRating?.rank"></app-team-overlay-rating>
-    </div>
-    <div class="col-12 md:col-6" *ngIf="clan.bravoRating">
-      <app-team-overlay-rating class="grid" [rating]="clan.bravoRating" [region]="clan.region" [leading]="clan.leadingRating.rank == clan.bravoRating?.rank"></app-team-overlay-rating>
-    </div>
+    @if (clan.alphaRating) {
+      <div class="col-12 md:col-6">
+        <app-team-overlay-rating class="grid"
+                                 [rating]="clan.alphaRating"
+                                 [region]="clan.region"
+                                 [leading]="clan.leadingRating?.rank == clan.alphaRating?.rank"></app-team-overlay-rating>
+      </div>
+    }
 
-    <div class="col-12"  *ngIf="clan.leadingRating">
-      <hr>
-    </div>
+    @if (clan.bravoRating) {
+      <div class="col-12 md:col-6">
+        <app-team-overlay-rating class="grid"
+                                 [rating]="clan.bravoRating"
+                                 [region]="clan.region"
+                                 [leading]="clan.leadingRating?.rank == clan.bravoRating?.rank"></app-team-overlay-rating>
+      </div>
+    }
 
-    <div class="col-12 md:col-6 flex justify-content-center" *ngIf="clan.leadingRating">
-      <a class="flex align-items-center" routerLink="/clanwars/{{clan.id}}/{{clan.leadingRating.seasonId}}">
-        <i class="pi pi-shield mr-2" style="font-size: 1.5rem"></i>
-        <span class="mr-2">{{ 'meta.clanwars.title' | translate }}</span>
-      </a>
-    </div>
+    @if (clan.leadingRating) {
+      <div class="col-12">
+        <hr>
+      </div>
+
+      <div class="col-12 md:col-6 flex justify-content-center">
+        <a class="flex align-items-center" [routerLink]="['/', 'clanwars', clan.id, clan.leadingRating.seasonId]">
+          <i class="pi pi-shield mr-2" style="font-size: 1.5rem"></i>
+          <span class="mr-2">{{ 'meta.clanwars.title' | translate }}</span>
+        </a>
+      </div>
+    }
 
     <div class="col-12 md:col-6 flex justify-content-center" externalLink>
       <a target="_blank" class="flex align-items-center"

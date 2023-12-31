@@ -2,15 +2,10 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { Region } from '@generated/enums/region';
 
 @Pipe({
-  name: 'wowsNumbers'
+  name: 'wowsNumbers',
+  standalone: true
 })
 export class WowsNumbersPipe implements PipeTransform {
-
-  private static pipe = new WowsNumbersPipe();
-
-  static staticTransform(region: Region) {
-    return this.pipe.transform(region);
-  }
 
   transform(region: Region): string {
     switch (region) {
