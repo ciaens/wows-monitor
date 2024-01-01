@@ -1,6 +1,7 @@
-import { RatingTeam } from '../enums';
 import { Pipe, PipeTransform } from '@angular/core';
 import { getEnumValueLabel } from '@stewie/framework';
+import { RatingTeam } from '../enums';
+
 @Pipe({
   name: 'ratingTeam',
   standalone: true

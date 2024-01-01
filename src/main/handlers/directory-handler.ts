@@ -1,3 +1,4 @@
+import { globalShortcut } from 'electron';
 import { XMLParser } from 'fast-xml-parser';
 import { readdir, readFile, stat } from 'fs/promises';
 import { join as pathJoin, normalize as pathNormalize } from 'path';
@@ -11,7 +12,6 @@ import { ElectronApiProxy } from '../electron-api-proxy';
 import { readJsonSync } from '../helper-functions/file-helpers';
 import mainLogger from '../logging/setup-logging';
 import { WindowManager } from '../window-manager';
-import { globalShortcut } from 'electron';
 
 export type PathBase = 'CWD' | 'EXE_PATH';
 

@@ -1,4 +1,4 @@
-import { app, shell } from 'electron';
+import { app } from 'electron';
 import { machineIdSync } from 'node-machine-id';
 import { isWindows } from './consts';
 import { handleClipboard } from './handlers/clipboard-handler';

@@ -1,7 +1,7 @@
 import { createLogger, Stream as BunyanStream } from 'bunyan';
 import { app } from 'electron';
-import {resolve, join} from 'path';
-import {existsSync, mkdirSync} from 'fs';
+import { existsSync, mkdirSync } from 'fs';
+import { join, resolve } from 'path';
 import { isDevelopment } from '../consts';
 import { ConsoleStream } from './console-stream';
 

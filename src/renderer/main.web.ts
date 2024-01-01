@@ -2,10 +2,13 @@ import { EnvironmentProviders, isDevMode, Provider } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideServiceWorker } from '@angular/service-worker';
 import { initEnumNames, storeEnumName } from '@generated/enums/enum-names';
+import { provideUpdateService } from '@interfaces/update.service';
 import { GatewayStatus } from '@models/gateway-status';
 import { BrowserDeviceUuidService } from '@services/browser/browser-device-uuid.service';
 import { BrowserLogger } from '@services/browser/browser-logger';
+import { ServiceWorkerUpdateService } from '@services/browser/service-worker-update.service';
 import { provideDeviceUuidService } from '@services/device-uuid.service';
+import { DummyUpdateService } from '@services/dummy-update.service';
 import { provideLoggerType } from '@services/interfaces/logger';
 import { enumNameStorage, fromConfiguration, provideDefaultTranslate, SsrTranslateLoader } from '@stewie/framework';
 import { AppWrapperComponent } from './app/app-wrapper.component';
@@ -23,7 +26,8 @@ function provideWebProviders(): (EnvironmentProviders | Provider)[] {
     }),
     provideLoggerType(BrowserLogger),
     provideServiceWorker('/ngsw-worker.js', { enabled: !isDevMode() }),
-    provideDeviceUuidService(BrowserDeviceUuidService)
+    provideDeviceUuidService(BrowserDeviceUuidService),
+    provideUpdateService(isDevMode() ? DummyUpdateService : ServiceWorkerUpdateService)
   ];
 }
 

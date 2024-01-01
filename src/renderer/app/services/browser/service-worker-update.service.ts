@@ -1,52 +1,42 @@
-import { inject, Inject } from '@angular/core';
+import { inject } from '@angular/core';
 import { SwUpdate } from '@angular/service-worker';
-import { environment } from '@environments/environment';
-import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
 import { UpdateService } from '@interfaces/update.service';
 import { MESSAGING } from '@stewie/framework';
 import { BehaviorSubject } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { messagingKeys } from '../../messaging-keys';
+import { IS_DESKTOP } from '../../tokens';
 
 export class ServiceWorkerUpdateService implements UpdateService {
 
-  private _$updateAvailable = new BehaviorSubject<boolean | null>(null);
-  private _$updateProgress = new BehaviorSubject<number>(0);
-
-  updateChecked = false;
-
-  get $updateAvailable() {
-    return this._$updateAvailable.asObservable();
-  }
-
-  get $updateProgress() {
-    return this._$updateProgress.asObservable();
-  }
-
   private messaging = inject(MESSAGING);
+  private swUpdate = inject(SwUpdate);
+  private isDesktop = inject(IS_DESKTOP);
 
-  constructor(
-    private swUpdate: SwUpdate,
-    @Inject(LoggerServiceToken) private logger: LoggerService) {
+  private readonly updateAvailableSubject = new BehaviorSubject<boolean | null>(null);
+  private readonly updateProgressSubject = new BehaviorSubject<number>(0);
 
-    this.swUpdate.versionUpdates.pipe(filter(e => e.type === 'VERSION_READY')).subscribe(event => {
-      if (environment.browser) {
+  readonly updateAvailable$ = this.updateAvailableSubject.asObservable();
+  readonly updateProgress$ = this.updateProgressSubject.asObservable();
+
+
+  constructor() {
+    this.swUpdate.versionUpdates.pipe(filter(e => e.type === 'VERSION_READY')).subscribe(() => {
+      if (!this.isDesktop) {
         this.messaging.warn(messagingKeys.restartForUpdate);
         setTimeout(() => this.quitAndInstall(), 3000);
       } else {
-        this._$updateAvailable.next(true);
+        this.updateAvailableSubject.next(true);
       }
     });
   }
 
   checkForUpdate() {
-    this.swUpdate.checkForUpdate();
+    this.swUpdate.checkForUpdate().then();
   }
 
   quitAndInstall() {
-    this.logger.debug('[Updater]', '(quitAndInstall)');
     this.swUpdate.activateUpdate().then(() => {
-      this.logger.debug('[Updater]', '(activateUpdate)');
       window.location.reload();
     });
   }

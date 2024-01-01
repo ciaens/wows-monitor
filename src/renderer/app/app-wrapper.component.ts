@@ -1,9 +1,16 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
+import { UPDATE_SERVICE } from '@interfaces/update.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
+import { SettingsService } from '@services/settings.service';
 import { AppInitService } from '@stewie/framework';
 import { ProgressBarModule } from 'primeng/progressbar';
+import { interval } from 'rxjs';
+import { skip, take } from 'rxjs/operators';
+import { IS_DESKTOP } from './tokens';
 
 @Component({
   selector: 'app-root',
@@ -20,39 +27,38 @@ import { ProgressBarModule } from 'primeng/progressbar';
 export class AppWrapperComponent {
 
   protected readonly appInit = inject(AppInitService);
+  protected readonly updateService = inject(UPDATE_SERVICE);
+  protected readonly isDesktop = inject(IS_DESKTOP);
+  protected readonly settingsService = inject(SettingsService);
+  protected readonly electronApi = inject(ELECTRON_API, { optional: true });
 
   protected readonly isUpdating = signal(false);
   protected readonly showReset = signal(false);
 
   constructor() {
-    this.appInit.initialized();
-    // if (environment.desktop) {
-    //   this.updateService.$updateAvailable.pipe(takeUntilDestroyed(), skip(1)).subscribe(available => this.handleUpdate(available));
-    //   this.updateService.checkForUpdate();
-    // } else {
-    //   this.appInit.initialized();
-    // }
-    //
-    // interval(10000).pipe(takeUntilDestroyed(), take(1)).subscribe(() => {
-    //   this.showReset = true;
-    // });
+    if (this.isDesktop) {
+      this.updateService.updateAvailable$.pipe(takeUntilDestroyed(), skip(1)).subscribe(available => this.handleUpdate(available));
+      this.updateService.checkForUpdate();
+    } else {
+      this.appInit.initialized();
+    }
+
+    interval(10000).pipe(takeUntilDestroyed(), take(1)).subscribe(() => {
+      this.showReset.set(true);
+    });
   }
 
-  // private handleUpdate(available?: boolean | null) {
-  //   if (available) {
-  //     this.ngZone.run(() => {
-  //       this.isUpdating = true;
-  //     });
-  //     setTimeout(() => this.updateService.quitAndInstall(), 2000);
-  //   } else {
-  //     this.ngZone.run(() => {
-  //       this.appInit.initialized();
-  //     });
-  //   }
-  // }
-  //
-  // async resetAndRestart() {
-  //   await this.settingsService.reset();
-  //   await this.electronService.ipcRenderer.invoke('restart');
-  // }
+  private handleUpdate(available?: boolean | null) {
+    if (available) {
+      this.isUpdating.set(true);
+      setTimeout(() => this.updateService.quitAndInstall(), 2000);
+    } else {
+      this.appInit.initialized();
+    }
+  }
+
+  async resetAndRestart() {
+    await this.settingsService.reset();
+    this.electronApi?.actions.restart();
+  }
 }

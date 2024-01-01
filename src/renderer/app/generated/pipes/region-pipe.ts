@@ -1,6 +1,7 @@
-import { Region } from '../enums';
 import { Pipe, PipeTransform } from '@angular/core';
 import { getEnumValueLabel } from '@stewie/framework';
+import { Region } from '../enums';
+
 @Pipe({
   name: 'region',
   standalone: true

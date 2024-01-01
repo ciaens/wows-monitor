@@ -1,11 +1,10 @@
 import { inject, Injectable, Injector, runInInjectionContext } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { AppConfigForm } from '@generated/forms/app-config.form';
 import { AppConfig } from '@generated/models/app-config';
 import { ConfigApiService } from '@generated/services/config-api.service';
 import { TranslateService } from '@ngx-translate/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
-import { AUTH_SERVICE, DynamicDialogService, filterNotNull, MESSAGING, StDatePipe } from '@stewie/framework';
+import { AUTH_SERVICE, DynamicDialogService, MESSAGING, StDatePipe } from '@stewie/framework';
 import { BehaviorSubject, firstValueFrom, interval, of, Subject } from 'rxjs';
 import { debounceTime, skipWhile, startWith, switchMap } from 'rxjs/operators';
 import { messagingKeys } from '../messaging-keys';

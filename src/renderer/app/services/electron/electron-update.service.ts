@@ -1,68 +1,56 @@
-import { Inject } from '@angular/core';
-import { ElectronService, ElectronServiceToken } from '@interfaces/electron.service';
-import { LoggerService, LoggerServiceToken } from '@interfaces/logger.service';
+import { inject } from '@angular/core';
 import { UpdateService } from '@interfaces/update.service';
 import { SettingsService } from '@services/settings.service';
 import { BehaviorSubject } from 'rxjs';
+import { IS_WINDOWS } from '../../tokens';
+import { ELECTRON_API } from '../interfaces/electron-api.interface';
 
 export class ElectronUpdateService implements UpdateService {
 
-  private _$updateAvailable = new BehaviorSubject<boolean>(null);
-  private _$updateProgress = new BehaviorSubject<number>(0);
+  private readonly electronApi = inject(ELECTRON_API);
+  private readonly settingsService = inject(SettingsService);
+  private readonly isWindows = inject(IS_WINDOWS);
 
-  updateChecked: boolean;
+  private readonly updateAvailableSubject = new BehaviorSubject<boolean | null>(null);
+  private readonly updateProgressSubject = new BehaviorSubject<number>(0);
 
-  get $updateAvailable() {
-    return this._$updateAvailable.asObservable();
-  }
+  readonly updateAvailable$ = this.updateAvailableSubject.asObservable();
+  readonly updateProgress$ = this.updateProgressSubject.asObservable();
 
-  get $updateProgress() {
-    return this._$updateProgress.asObservable();
-  }
-
-  constructor(
-    @Inject(ElectronServiceToken) private electronService: ElectronService,
-    private settingsService: SettingsService,
-    @Inject(LoggerServiceToken) private loggerService: LoggerService
-  ) {
-    electronService.ipcRenderer.on('checking-for-update', () => { });
-    electronService.ipcRenderer.on('update-available', () => {
-      loggerService.debug('update-available');
-      this._$updateAvailable.next(true);
+  constructor() {
+    this.electronApi.events.checkingForUpdate.subscribe();
+    this.electronApi.events.updateAvailable.subscribe(() => {
+      this.updateAvailableSubject.next(true);
     });
 
-    electronService.ipcRenderer.on('update-not-available', () => {
-      loggerService.debug('update-not-available');
-      this._$updateAvailable.next(false);
+    this.electronApi.events.updateNotAvailable.subscribe(() => {
+      this.updateAvailableSubject.next(false);
     });
 
-    electronService.ipcRenderer.on('update-error', (event) => {
-      loggerService.debug('update-error', event);
-      this._$updateAvailable.next(false);
+    this.electronApi.events.updateError.subscribe(() => {
+      this.updateAvailableSubject.next(false);
     });
 
-    electronService.ipcRenderer.on('download-progress', (event, progressObj: { percent: number }) => {
-      loggerService.debug('download-progress', progressObj.percent);
-      this._$updateProgress.next(progressObj.percent);
+    this.electronApi.events.downloadProgress.subscribe(info => {
+      this.updateProgressSubject.next(info.percent);
     });
 
-    electronService.ipcRenderer.on('update-downloaded', () => {
-      loggerService.debug('update-downloaded');
-      this._$updateAvailable.next(true);
+    this.electronApi.events.updateDownloaded.subscribe(info => {
+      this.updateAvailableSubject.next(true);
     });
   }
 
 
   async checkForUpdate() {
     await this.settingsService.waitForInitialized();
-    if (this.settingsService.form.monitorConfig.autoUpdate.value && this.electronService.isWindows()) {
-      this.electronService.ipcRenderer.send('checkForUpdate');
+    if (this.settingsService.form.monitorConfig.autoUpdate.value && this.isWindows) {
+      this.electronApi.actions.checkForUpdate();
     } else {
-      this._$updateAvailable.next(false);
+      this.updateAvailableSubject.next(false);
     }
   }
 
   quitAndInstall() {
-    this.electronService.ipcRenderer.send('quitAndInstall');
+    this.electronApi.actions.quitAndInstall();
   }
 }

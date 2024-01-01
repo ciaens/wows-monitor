@@ -1,12 +1,15 @@
-import { EnvironmentProviders, Provider, StaticProvider } from '@angular/core';
+import { EnvironmentProviders, isDevMode, Provider } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { initEnumNames, storeEnumName } from '@generated/enums/enum-names';
+import { provideUpdateService } from '@interfaces/update.service';
 import { GatewayStatus } from '@models/gateway-status';
 import { provideDeviceUuidService } from '@services/device-uuid.service';
+import { DummyUpdateService } from '@services/dummy-update.service';
 import { ElectronApiService } from '@services/electron/electron-api.service';
 import { ElectronDeviceUuidService } from '@services/electron/electron-device-uuid.service';
 import { ElectronLogger } from '@services/electron/electron-logger';
 import { ElectronTranslateLoader } from '@services/electron/electron-translate.loader';
+import { ElectronUpdateService } from '@services/electron/electron-update.service';
 import { ScreenshotService } from '@services/electron/screenshot.service';
 import { provideElectronApi } from '@services/interfaces/electron-api.interface';
 import { provideLoggerType } from '@services/interfaces/logger';
@@ -34,7 +37,8 @@ function provideDesktopProviders(isWindows: boolean): (EnvironmentProviders | Pr
     provideElectronApi(ElectronApiService),
     provideDeviceUuidService(ElectronDeviceUuidService),
     ScreenshotService,
-    StatsService
+    StatsService,
+    provideUpdateService(isDevMode() ? DummyUpdateService : ElectronUpdateService)
   ];
 }
 

@@ -1,4 +1,4 @@
-import { clipboard, shell } from 'electron';
+import { clipboard } from 'electron';
 import { toDataURL } from 'qrcode';
 import { ElectronApiProxy } from '../electron-api-proxy';
 

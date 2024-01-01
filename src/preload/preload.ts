@@ -10,6 +10,7 @@ import { type ScreenshotArgs } from './models/screenshot-args';
 
 const electronApi = {
   actions: {
+    restart: () => ipcRenderer.send('restart'),
     setPosition: (state: WindowState) => ipcRenderer.send('setPosition', state),
     checkForUpdate: () => ipcRenderer.send('checkForUpdate'),
     quitAndInstall: () => ipcRenderer.send('quitAndInstall'),

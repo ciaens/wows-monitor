@@ -1,4 +1,4 @@
-import { Inject, inject, Injectable, InjectionToken, Optional } from '@angular/core';
+import { Inject, Injectable, InjectionToken, Optional } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HistoryListRequestForm } from '@generated/forms/history-list-request.form';
 import { CWMatchAppModel, HistoryListRequest } from '@generated/models';

@@ -1,10 +1,9 @@
 /* tslint:disable */
+import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
+import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
 /* eslint-disable */
 import { FontSize, LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, StatType, TeamWinrate } from '../enums';
 import { MonitorConfig } from '../models';
-import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn, Validators } from '@angular/forms';
-import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
-
 
 
 export interface MonitorConfigFormControls {
@@ -99,29 +98,29 @@ export class MonitorConfigForm extends FormGroup<MonitorConfig> implements Monit
 
   override reset(model?: MonitorConfig | null, options?: Parameters<AbstractControl['reset']>[1]) {
     model = model ?? {} as MonitorConfig
-    this.autoUpdate?.reset(model.autoUpdate, options);    
-    this.anonymIp?.reset(model.anonymIp, options);    
-    this.enableAnalytics?.reset(model.enableAnalytics, options);    
-    this.allowBeta?.reset(model.allowBeta, options);    
-    this.layoutMode?.reset(model.layoutMode, options);    
-    this.layoutModeQuickSwitch?.reset(model.layoutModeQuickSwitch, options);    
-    this.playerBackgrounds?.reset(model.playerBackgrounds, options);    
-    this.playerBackgroundsQuickSwitch?.reset(model.playerBackgroundsQuickSwitch, options);    
-    this.playerBackgroundsMode?.reset(model.playerBackgroundsMode, options);    
-    this.playerBackgroundsModeQuickSwitch?.reset(model.playerBackgroundsModeQuickSwitch, options);    
-    this.highContrastMode?.reset(model.highContrastMode, options);    
-    this.fontSize?.reset(model.fontSize, options);    
-    this.coloredValues?.reset(model.coloredValues, options);    
-    this.teamWinrate?.reset(model.teamWinrate, options);    
-    this.teamWinrateQuickSwitch?.reset(model.teamWinrateQuickSwitch, options);    
-    this.overwriteReplaysDirectory?.reset(model.overwriteReplaysDirectory, options);    
-    this.closeToTray?.reset(model.closeToTray, options);    
-    this.anonymScreenshot?.reset(model.anonymScreenshot, options);    
-    this.screenshotPath?.reset(model.screenshotPath, options);    
-    this.soloStats?.reset(model.soloStats, options);    
-    this.showWowsKarma?.reset(model.showWowsKarma, options);    
+    this.autoUpdate?.reset(model.autoUpdate, options);
+    this.anonymIp?.reset(model.anonymIp, options);
+    this.enableAnalytics?.reset(model.enableAnalytics, options);
+    this.allowBeta?.reset(model.allowBeta, options);
+    this.layoutMode?.reset(model.layoutMode, options);
+    this.layoutModeQuickSwitch?.reset(model.layoutModeQuickSwitch, options);
+    this.playerBackgrounds?.reset(model.playerBackgrounds, options);
+    this.playerBackgroundsQuickSwitch?.reset(model.playerBackgroundsQuickSwitch, options);
+    this.playerBackgroundsMode?.reset(model.playerBackgroundsMode, options);
+    this.playerBackgroundsModeQuickSwitch?.reset(model.playerBackgroundsModeQuickSwitch, options);
+    this.highContrastMode?.reset(model.highContrastMode, options);
+    this.fontSize?.reset(model.fontSize, options);
+    this.coloredValues?.reset(model.coloredValues, options);
+    this.teamWinrate?.reset(model.teamWinrate, options);
+    this.teamWinrateQuickSwitch?.reset(model.teamWinrateQuickSwitch, options);
+    this.overwriteReplaysDirectory?.reset(model.overwriteReplaysDirectory, options);
+    this.closeToTray?.reset(model.closeToTray, options);
+    this.anonymScreenshot?.reset(model.anonymScreenshot, options);
+    this.screenshotPath?.reset(model.screenshotPath, options);
+    this.soloStats?.reset(model.soloStats, options);
+    this.showWowsKarma?.reset(model.showWowsKarma, options);
   }
-  
+
   override setValue(model?: MonitorConfig | null, options?: Parameters<AbstractControl['setValue']>[1]) {
     model = model ?? {} as MonitorConfig
     this.autoUpdate?.setValue(model.autoUpdate, options);
@@ -178,7 +177,7 @@ export class MonitorConfigForm extends FormGroup<MonitorConfig> implements Monit
       soloStats: this.soloStats.value,
       showWowsKarma: this.showWowsKarma.value,
     } as Partial<MonitorConfig>;
-    
+
     return { ...this.originalModel, ...model };
   }
 
@@ -206,7 +205,7 @@ export class MonitorConfigForm extends FormGroup<MonitorConfig> implements Monit
       soloStats: this.soloStats.getRawValue(),
       showWowsKarma: this.showWowsKarma.getRawValue(),
     } as Partial<MonitorConfig>;
-    
+
     return { ...this.originalModel, ...model };
   }
 }

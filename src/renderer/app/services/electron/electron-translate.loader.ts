@@ -2,7 +2,6 @@ import { inject } from '@angular/core';
 import { TranslateLoader } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { fromPromise } from 'rxjs/internal/observable/innerFrom';
-import { tap } from 'rxjs/operators';
 import { ELECTRON_API } from '../interfaces/electron-api.interface';
 
 export class ElectronTranslateLoader implements TranslateLoader {
