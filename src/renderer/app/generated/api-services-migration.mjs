@@ -45,6 +45,7 @@ const replacements = [
   ['.identityRefreshToken','.refreshToken'],
   ['.identityLogoutDevice','.logoutDevice'],
   ['.identityUserInfo','.userInfo'],
+  ['.matchHistoryDetail','.detail'],
   ['.matchHistoryList','.list'],
   ['.matchHistoryExport','.export'],
   ['.matchHistoryMaps','.maps'],

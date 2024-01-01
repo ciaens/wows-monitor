@@ -1,54 +1,99 @@
-import { Component, computed, Inject, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { AsyncPipe, JsonPipe, NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faChevronUp, faUserLock } from '@fortawesome/free-solid-svg-icons';
 import { MatchGroup, MatchHistoryExportMode, PatreonTier, Region } from '@generated/enums';
 import { SelectItem } from '@generated/models/select-item';
+import { MatchGroupPipe } from '@generated/pipes/match-group-pipe';
+import { RegionPipe } from '@generated/pipes/region-pipe';
 import { MatchHistoryApiService } from '@generated/services/match-history-api.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { MatchHistoryListService } from '@services/match-history-list.service';
-import { ScrollService } from '@services/scroll.service';
-import { AUTH_SERVICE, getEnumSelectItems } from '@stewie/framework';
+import { ShowOnScrollDirective } from '@shared/directives/show-on-scroll.directive';
+import { AUTH_SERVICE, getEnumSelectItems, getEnumValueSelectItems, ScrollService, StDatePipe } from '@stewie/framework';
 import { MenuItem } from 'primeng/api';
-import { map } from 'rxjs/operators';
+import { CalendarModule } from 'primeng/calendar';
+import { CardModule } from 'primeng/card';
+import { DropdownModule } from 'primeng/dropdown';
+import { MultiSelectModule } from 'primeng/multiselect';
+import { PaginatorModule } from 'primeng/paginator';
+import { SkeletonModule } from 'primeng/skeleton';
+import { SplitButtonModule } from 'primeng/splitbutton';
+import { TooltipModule } from 'primeng/tooltip';
+import { firstValueFrom } from 'rxjs';
+import { getRouteData } from '../../../rxjs-helpers';
+import { MatchItemComponent } from '../clanwars/match-item/match-item.component';
 
 @Component({
-  templateUrl: './match-history.component.html'
+  templateUrl: './match-history.component.html',
+  standalone: true,
+  imports: [
+    CalendarModule,
+    TranslateModule,
+    ReactiveFormsModule,
+    DropdownModule,
+    RegionPipe,
+    MultiSelectModule,
+    AsyncPipe,
+    CardModule,
+    MatchGroupPipe,
+    TooltipModule,
+    SplitButtonModule,
+    PaginatorModule,
+    ShowOnScrollDirective,
+    NgTemplateOutlet,
+    SkeletonModule,
+    MatchItemComponent,
+    FaIconComponent,
+    StDatePipe,
+    JsonPipe
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MatchHistoryComponent {
 
-  faLock = faUserLock;
-  faChevronUp = faChevronUp;
+  private readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
+  private readonly translate = inject(TranslateService);
+  private readonly matchHistoryApi = inject(MatchHistoryApiService);
+  protected readonly listService = inject(MatchHistoryListService);
+  protected readonly scrollService = inject(ScrollService);
 
-  maps = this.route.data.pipe(map(d => d['maps'] as SelectItem[]));
-  ships = this.route.data.pipe(map(d => d['ships'] as SelectItem[]));
+  protected readonly faLock = faUserLock;
+  protected readonly faChevronUp = faChevronUp;
 
-  // TODO
-  matchGroups = getEnumSelectItems(() => MatchGroup);
-  regions = getEnumSelectItems(() => Region);
+  protected readonly maps = toSignal(this.matchHistoryApi.maps());
+  protected readonly ships = toSignal(this.matchHistoryApi.ships());
+
+  protected readonly matchGroups = getEnumValueSelectItems(() => MatchGroup);
+  protected readonly regions = getEnumValueSelectItems(() => Region);
 
   protected readonly canExport = computed(() => this.authService.userInfo()?.patreonTier == PatreonTier.Tier2);
-  downloading = signal(false);
+  protected readonly downloading = signal(false);
 
-  constructor(private route: ActivatedRoute, public listService: MatchHistoryListService,
-              @Inject(AUTH_SERVICE) private authService: JwtAuthService,
-              private matchHistoryService: MatchHistoryApiService,
-              private translate: TranslateService,
-              public scrollService: ScrollService) {
-  }
-
-  exportItems: MenuItem[] = [{
+  protected readonly exportItems: MenuItem[] = [{
     label: this.translate.instant('matchHistory.exportJsonZip'),
     command: () => this.export(MatchHistoryExportMode.JsonSeparate)
   }];
 
-  export(exportMode: MatchHistoryExportMode = MatchHistoryExportMode.JsonCompiled) {
-    this.downloading = true;
-    this.matchHistoryService.export$Response({ exportMode: exportMode, body: this.listService.form.value })
-      .subscribe(x => {
-        (window as any)['saveAs'](x.body, this.getFileName(x.headers.get('content-disposition')!));
-      }, error => {
-      }, () => this.downloading = false);
+  constructor() {
+    this.listService.reload();
+  }
+
+  async export(exportMode: MatchHistoryExportMode = MatchHistoryExportMode.JsonCompiled) {
+    this.downloading.set(true);
+
+    try {
+      const response =
+        await firstValueFrom(this.matchHistoryApi.export$Response({ exportMode: exportMode, body: this.listService.form.value }));
+      (window as any)['saveAs'](response.body, this.getFileName(response.headers.get('content-disposition')!));
+    } catch (e) {
+      throw e;
+    } finally {
+      this.downloading.set(false);
+    }
   }
 
   private getFileName(header: string) {

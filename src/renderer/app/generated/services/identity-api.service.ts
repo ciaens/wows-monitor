@@ -97,12 +97,12 @@ export class IdentityApiService {
   static readonly PatreonConnectPath = '/identity/patreon/connect';
 
   patreonConnect$Response(params: {
-    authorization: string  
+    access_token: string  
   }, options?: RequestOptions): Observable<StrictHttpResponse<void>> {
 
     const rb = new RequestBuilder(this.rootUrl, IdentityApiService.PatreonConnectPath, 'get');
     if (params) {
-      rb.query('authorization', params['authorization'], {});
+      rb.query('access_token', params['access_token'], {});
     }
 
     return this.http.request(rb.build({
@@ -120,7 +120,7 @@ export class IdentityApiService {
   }
 
   patreonConnect(params: {
-    authorization: string  
+    access_token: string  
   }, options?: RequestOptions): Observable<void> {
 
     return this.patreonConnect$Response(params, options).pipe(

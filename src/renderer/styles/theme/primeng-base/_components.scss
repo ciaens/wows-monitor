@@ -8,7 +8,7 @@
 
     //Input
     @import './components/input/_autocomplete';
-    //@import './components/input/_calendar';
+    @import './components/input/_calendar';
     //@import './components/input/_cascadeselect';
     @import './components/input/_checkbox';
     @import './components/input/_chips';
@@ -33,7 +33,7 @@
     ////Button
     @import './components/button/_button';
     //@import './components/button/_speeddial';
-    //@import './components/button/_splitbutton';
+    @import './components/button/_splitbutton';
     //
     ////Data
     //@import './components/data/_carousel';
@@ -81,7 +81,7 @@
     //@import './components/menu/_slidemenu';
     //@import './components/menu/_steps';
     //@import './components/menu/_tabmenu';
-    //@import './components/menu/_tieredmenu';
+    @import './components/menu/_tieredmenu';
     //
     ////Messages
     //@import './components/messages/_inlinemessage';

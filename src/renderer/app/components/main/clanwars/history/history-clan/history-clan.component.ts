@@ -47,10 +47,7 @@ export class HistoryClanComponent {
   protected readonly clan$ = getRouteData<ClanInfoAppModel>('clan');
   protected readonly faLeft = faArrowLeft;
 
-  constructor(
-    public route: ActivatedRoute
-  ) {
-    console.log(history.state);
+  constructor() {
     routeParamInt('clanId').pipe(takeUntilDestroyed()).subscribe(clanId => this.listService.form.clanId.setValue(clanId?.toString()));
     routeParamInt('seasonId').pipe(takeUntilDestroyed()).subscribe(seasonId => this.listService.form.season.setValue(seasonId));
 

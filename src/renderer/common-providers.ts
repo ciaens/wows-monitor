@@ -11,6 +11,7 @@ import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { provideJwtInterceptor } from '@services/jwt.interceptor';
+import { MatchHistoryListService } from '@services/match-history-list.service';
 import { SettingsService } from '@services/settings.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
 import {
@@ -55,6 +56,7 @@ export function provideCommonProviders(): (Provider | EnvironmentProviders)[] {
     GatewayTokenService,
     TopbarTitleService,
     SettingsService,
+    MatchHistoryListService,
     provideAnimations(),
     provideHttpClient(),
     provideCoreServices(),

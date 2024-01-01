@@ -33,11 +33,11 @@ export default [
         canActivate: [authGuard],
         loadChildren: () => import('./profile/profile-routes')
       },
-      // {
-      //   path: 'match-history',
-      //   loadChildren: () => import('./match-history/match-history.module').then(m => m.MatchHistoryModule),
-      //   canActivate: [authGuardFn],
-      // }
+      {
+        path: 'match-history',
+        loadChildren: () => import('./match-history/match-history-routes'),
+        canActivate: [authGuard]
+      }
     ]
   }
 ] satisfies StRoute[];

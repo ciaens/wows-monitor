@@ -32,7 +32,7 @@
   </div>
 </p-card>
 
-@if (!listService.isFirstLoad()) {
+@if (!listService.firstLoading()) {
   @for (item of listService.result().items; track item) {
     <p-card class="no-padding">
       <app-match-item [match]="item" class="flex-grow-1"></app-match-item>

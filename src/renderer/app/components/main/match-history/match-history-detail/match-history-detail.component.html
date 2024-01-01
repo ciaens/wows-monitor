@@ -1,1 +1,4 @@
-<app-monitor-display [matchInfo]="matchInfo$ | async"></app-monitor-display>
+@if (matchInfo$ | async; as matchInfo) {
+  <app-monitor-display [matchInfo]="matchInfo"></app-monitor-display>
+
+}
