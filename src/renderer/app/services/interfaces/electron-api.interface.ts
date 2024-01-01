@@ -1,5 +1,6 @@
 import { InjectionToken, Provider, Type } from '@angular/core';
 import { Observable } from 'rxjs';
+
 import type {
   ElectronApi,
   EventChannels,

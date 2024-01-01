@@ -1,6 +1,7 @@
 import { app, BrowserWindow, screen } from 'electron';
 import { existsSync } from 'fs';
 import { join } from 'path';
+import { type WindowState } from '../preload/models/window-state';
 import { isWindows } from './consts';
 import { readJson, writeJson } from './helper-functions/file-helpers';
 import mainLogger from './logging/setup-logging';
@@ -8,14 +9,6 @@ import mainLogger from './logging/setup-logging';
 const logger = mainLogger.child({
   logger: 'WindowStateManager'
 });
-
-export interface WindowState {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  maximized: boolean;
-}
 
 export class WindowStateManager {
 

@@ -1,12 +1,12 @@
 import { contextBridge, ipcRenderer, type OpenDialogOptions, type OpenDialogReturnValue } from 'electron';
 import { type ProgressInfo, type UpdateDownloadedEvent, type UpdateInfo } from 'electron-updater';
-import { DirectoryStatus } from '../main/handlers/directory-handler';
-import { type WindowState } from '../main/window-state-manager';
-import { ArenaInfo } from '../renderer/app/generated/models/arena-info';
-import { GameVersion } from '../renderer/app/generated/models/game-version';
+import { type ArenaInfo } from '../renderer/app/generated/models/arena-info';
+import { type GameVersion } from '../renderer/app/generated/models/game-version';
 import { type CurrentWindowState } from './models/current-window-state';
-import { LogEvent } from './models/log-event';
+import { type DirectoryStatus } from './models/directory-status';
+import { type LogEvent } from './models/log-event';
 import { type ScreenshotArgs } from './models/screenshot-args';
+import { type WindowState } from './models/window-state';
 
 const electronApi = {
   actions: {

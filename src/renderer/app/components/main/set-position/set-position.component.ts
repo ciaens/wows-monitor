@@ -7,7 +7,7 @@ import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
 import { DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { debounceTime, skip } from 'rxjs/operators';
-import { type WindowState } from '../../../../../main/window-state-manager';
+import { type WindowState } from '../../../../../preload/models/window-state';
 
 class WindowStateFormGroup extends FormGroup<WindowState> {
 

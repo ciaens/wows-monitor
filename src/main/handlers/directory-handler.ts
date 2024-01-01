@@ -3,6 +3,7 @@ import { XMLParser } from 'fast-xml-parser';
 import { readdir, readFile, stat } from 'fs/promises';
 import { join as pathJoin, normalize as pathNormalize } from 'path';
 import { debounceTime } from 'rxjs/operators';
+import { DirectoryStatus } from '../../preload/models/directory-status';
 import { MatchGroup } from '../../renderer/app/generated/enums/match-group';
 import { Region } from '../../renderer/app/generated/enums/region';
 import { type ArenaInfo } from '../../renderer/app/generated/models/arena-info';
@@ -14,18 +15,6 @@ import mainLogger from '../logging/setup-logging';
 import { WindowManager } from '../window-manager';
 
 export type PathBase = 'CWD' | 'EXE_PATH';
-
-export interface DirectoryStatus {
-  replaysFolders: string[];
-  replaysFoldersFound: boolean;
-  replaysDirPath: string;
-  replaysVersioned: boolean;
-  clientVersion: string;
-  folderVersion: string;
-  replaysPathBase: PathBase;
-  preferencesPathBase: PathBase;
-  region: Region;
-}
 
 async function safeStat(path: string) {
   try {
@@ -41,12 +30,12 @@ function parseDate(value: string) {
   const dateParts = parts[0].split('.');
   const timeParts = parts[1].split(':');
 
-  return new Date(parseInt(dateParts[2]), parseInt(dateParts[1])-1, parseInt(dateParts[0]),
+  return new Date(parseInt(dateParts[2]), parseInt(dateParts[1]) - 1, parseInt(dateParts[0]),
     parseInt(timeParts[0]), parseInt(timeParts[1]), parseInt(timeParts[2]));
 }
 
 function parseMatchGroup(value: string): MatchGroup {
-  switch (value){
+  switch (value) {
     case 'pve':
       return MatchGroup.Pve;
     case 'pvp':
@@ -76,10 +65,10 @@ export class DirectoryHandler {
   constructor(private readonly apiProxy: ElectronApiProxy,
               private readonly windowManager: WindowManager) {
 
-    if(isDevelopment) {
+    if (isDevelopment) {
       globalShortcut.register('Alt+F6', () => {
         this.watcherCallback(true);
-      })
+      });
     }
 
     let watcherInterval: NodeJS.Timer | undefined;
