@@ -406,10 +406,10 @@
 				"summary": "API Error"
 			},
 			"patreonAlreadyConnected": {
-				"details": null
+				"details": "Patreon is already connected to another account"
 			},
 			"patreonError": {
-				"details": null
+				"details": "Error when connecting to patreon"
 			},
 			"unknown": {
 				"detail": "Unknown API Error occurred"

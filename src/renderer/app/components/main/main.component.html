@@ -2,14 +2,14 @@
   <app-titlebar *isWindows></app-titlebar>
 </ng-container>
 
-<app-topbar class="flex align-items-center justify-content-between p-2"></app-topbar>
-
 <ng-container *isDesktop>
-  <ngx-loading-bar class="desktop" color="var(--primary-color)" height="2px" [includeSpinner]="false"></ngx-loading-bar>
+  <ngx-loading-bar class="desktop" color="var(--primary-color)" [includeSpinner]="false"></ngx-loading-bar>
 </ng-container>
 <ng-container *isBrowser>
-  <ngx-loading-bar color="var(--primary-color)" height="2px" [includeSpinner]="false"></ngx-loading-bar>
+  <ngx-loading-bar color="var(--primary-color)" [includeSpinner]="false"></ngx-loading-bar>
 </ng-container>
+
+<app-topbar class="flex align-items-center justify-content-between p-2"></app-topbar>
 
 <main class="p-full-size flex flex-grow-1 flex-column scroll-container custom-scrollbar custom-scrollbar-light scroll-auto-hide
   pt-2 pr-2 pl-2 pb-0" #main>
