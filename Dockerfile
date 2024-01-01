@@ -31,5 +31,5 @@ FROM base AS final
 WORKDIR /app
 COPY --from=build /src/dist/browser ./browser
 COPY --from=build /src/dist/server ./server
-# COPY client/configuration ./configuration
+COPY /configuration ./configuration
 ENTRYPOINT ["node", "server/main.js"]

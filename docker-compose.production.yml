@@ -6,17 +6,9 @@ networks:
     driver_opts:
       com.docker.network.driver.mtu: 1340
 
-secrets:
-  Mssql_Password:
-    external: true
-    name: haushalt_mssql_password_v1
-  Google_ClientSecret:
-    external: true
-    name: haushalt_google_secret_v1
-
 services:
   app:
-    image: stewieoo/haushalt-app:${buildTag}
+    image: stewieoo/wows-monitor-app:${buildTag}
     user: node
     environment:
       - NODE_ENVIRONMENT=Production
@@ -26,34 +18,7 @@ services:
       labels:
         - "traefik.enable=true"
         - "traefik.docker.network=traefik-public"
-        - "traefik.http.routers.haushaltApp.rule=HostHeader(`haushalt.stewieoo.com`)"
-        - "traefik.http.routers.haushaltApp.entrypoints=http"
-        - "traefik.http.routers.haushaltApp.middlewares=gzip-compression@docker"
-        - "traefik.http.services.haushaltApp.loadbalancer.server.port=8080"
-  api:
-    image: stewieoo/haushalt-api:${buildTag}
-    user: app
-    environment:
-      - ASPNETCORE_ENVIRONMENT=Production
-      - Domain=https://haushalt.stewieoo.com
-    secrets:
-      - Mssql_Password
-      - Google_ClientSecret
-    deploy:
-      mode: replicated
-      replicas: 1
-      labels:
-        - "stewie.health.url=/health"
-        - "stewie.health.port=8081"
-        - "stewie.dbbackup.mssql=2"
-        - "prometheus.job=web-applications"
-        - "prometheus.port=9090"
-        - "prometheus.path=/metrics"
-        - "prometheus.label.application=haushalt"
-        - "prometheus.label.type=api"
-        - "traefik.enable=true"
-        - "traefik.docker.network=traefik-public"
-        - "traefik.http.routers.haushaltApi.rule=HostHeader(`haushalt.stewieoo.com`) && (PathPrefix(`/api`) || PathPrefix(`/gateway`))"
-        - "traefik.http.routers.haushaltApi.entrypoints=http"
-        - "traefik.http.routers.haushaltApi.middlewares=gzip-compression@docker,proxy-headers@docker"
-        - "traefik.http.services.haushaltApi.loadbalancer.server.port=8080"
+        - "traefik.http.routers.wowsMonitorApp.rule=HostHeader(`app.wows-monitor.com`)"
+        - "traefik.http.routers.wowsMonitorApp.entrypoints=http"
+        - "traefik.http.routers.wowsMonitorApp.middlewares=gzip-compression@docker"
+        - "traefik.http.services.wowsMonitorApp.loadbalancer.server.port=8080"
