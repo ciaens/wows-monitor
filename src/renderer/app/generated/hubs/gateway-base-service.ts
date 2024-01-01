@@ -1,6 +1,6 @@
 import { ApplicationRef, inject, NgZone } from '@angular/core';
 import { HubConnection, HubConnectionState } from '@microsoft/signalr';
-import { isBrowser } from '@stewie/framework';
+import { APP_STABLE_SERVICE, isBrowser } from '@stewie/framework';
 import { BehaviorSubject, firstValueFrom, Subject, timeout } from 'rxjs';
 import { first, shareReplay } from 'rxjs/operators';
 import { FetchingStatus } from '../enums';
@@ -10,8 +10,7 @@ export abstract class GatewayBaseService {
 
   protected isBrowser = isBrowser();
   private ngZone = inject(NgZone);
-  private appRef = inject(ApplicationRef);
-  private isStable$ = this.appRef.isStable.pipe(first(s => s), shareReplay(1));
+  private isStable$ = inject(APP_STABLE_SERVICE).isStable$.pipe(first(s => s));
 
   private connectedSubject = new BehaviorSubject(!this.isBrowser);
 

@@ -57,4 +57,9 @@ api.functions.isWindows()
   .then(isWindows => bootstrapApplication(AppWrapperComponent, {
     providers: provideDesktopProviders(isWindows)
   }))
-  .catch(err => console.error(err));
+  .catch(err => api.actions.log({
+    level: 'fatal',
+    source: 'App Bootstrap',
+    error: err,
+    message: ['App failed to bootstrap']
+  }));

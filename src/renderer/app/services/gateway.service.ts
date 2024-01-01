@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, isDevMode } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
 import { FetchingStatus } from '@generated/enums/fetching-status';
@@ -13,6 +13,7 @@ import { shareReplay, skipWhile, startWith, take } from 'rxjs/operators';
 import { messagingKeys } from '../messaging-keys';
 import { IS_DESKTOP } from '../tokens';
 import { GatewayTokenService } from './gateway-token.service';
+import { injectLogger } from './interfaces/logger';
 import { JwtAuthService } from './jwt-auth.service';
 import { SettingsService } from './settings.service';
 import { CustomDefaultHttpClient, CustomWebSocketTransport } from './signalr-custom';
@@ -33,6 +34,7 @@ export class GatewayService extends GatewayBaseService {
   private readonly messaging = inject(MESSAGING);
   private readonly gatewayTokenService = inject(GatewayTokenService);
   private readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
+  private readonly logger = injectLogger('GatewayService');
 
   private readonly settings?: GatewaySettings;
   private ownClientCount = 0;
@@ -48,7 +50,34 @@ export class GatewayService extends GatewayBaseService {
 
     const logger: ILogger = {
       log: (logLevel: LogLevel, message: string) => {
-        // TODO
+        if(isDevMode() && logLevel <= LogLevel.Debug)
+          return;
+        if(!isDevMode() && logLevel < LogLevel.Warning)
+          return;
+
+        switch (logLevel) {
+          case LogLevel.Trace:
+            this.logger.trace(message);
+            break;
+          case LogLevel.Debug:
+            this.logger.debug(message);
+            break;
+          case LogLevel.Information:
+            this.logger.info(message);
+            break;
+          case LogLevel.Warning:
+            this.logger.warn(message);
+            break;
+          case LogLevel.Error:
+            this.logger.error(message);
+            break;
+          case LogLevel.Critical:
+            this.logger.fatal(message);
+            break;
+          case LogLevel.None:
+            break;
+
+        }
       }
     };
 
@@ -113,8 +142,7 @@ export class GatewayService extends GatewayBaseService {
     });
 
     this.error$.subscribe(error => {
-      // TODO
-      // this.loggerService.error('Error in api', error);
+      this.logger.error(error, 'Gateway Api Error');
       this.updateFetchingStatusSubject.next(FetchingStatus.Idle);
       if (error.startsWith('apiError')) {
         this.messaging.error(messagingKeys.apiError.error(error));
@@ -160,7 +188,7 @@ export class GatewayService extends GatewayBaseService {
   }
 
   protected override logError(msg: string, error?: any) {
-    // TODO: logger
+    this.logger.error({err: error}, msg);
   }
 
   async sendConfigSave(config: AppConfig) {

@@ -1,10 +1,10 @@
+import { inject } from '@angular/core';
 import type { LogLevel } from 'bunyan';
-import type { Logger } from '../interfaces/logger';
+import { Logger, LOGGER_NAME } from '../interfaces/logger';
 
 export class BrowserLogger implements Logger {
 
-  constructor(private readonly name: string) {
-  }
+  private readonly name = inject(LOGGER_NAME);
 
   trace(error: Error, ...msg: any[]): void;
   trace(params: Object, ...msg: any[]): void;
@@ -59,6 +59,8 @@ export class BrowserLogger implements Logger {
     } else if (Array.isArray(params)) {
       // @ts-ignore
       logMethod(this.name, ...params);
+    } else {
+      logMethod(this.name, params);
     }
   }
 
@@ -67,7 +69,7 @@ export class BrowserLogger implements Logger {
 function getLogMethod(logLevel: LogLevel): typeof console.log {
   switch (logLevel) {
     case 'trace':
-      return console.trace.bind(console);
+      return console.debug.bind(console);
     case 'debug':
       return console.debug.bind(console);
     case 'info':

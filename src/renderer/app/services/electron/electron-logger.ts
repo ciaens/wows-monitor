@@ -72,6 +72,12 @@ export class ElectronLogger implements Logger {
         message: (params as any[]),
         source: this.name
       });
+    } else {
+      this.electronApi.actions.log({
+        level,
+        source: this.name,
+        message: [params]
+      });
     }
   }
 }

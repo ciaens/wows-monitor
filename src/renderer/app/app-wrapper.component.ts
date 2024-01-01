@@ -6,10 +6,10 @@ import { UPDATE_SERVICE } from '@interfaces/update.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
 import { SettingsService } from '@services/settings.service';
-import { AppInitService } from '@stewie/framework';
+import { APP_STABLE_SERVICE, AppInitService } from '@stewie/framework';
 import { ProgressBarModule } from 'primeng/progressbar';
-import { interval } from 'rxjs';
-import { skip, take } from 'rxjs/operators';
+import { interval, switchMap } from 'rxjs';
+import { first, skip, take } from 'rxjs/operators';
 import { IS_DESKTOP } from './tokens';
 
 @Component({
@@ -43,9 +43,10 @@ export class AppWrapperComponent {
       this.appInit.initialized();
     }
 
-    interval(10000).pipe(takeUntilDestroyed(), take(1)).subscribe(() => {
-      this.showReset.set(true);
-    });
+    inject(APP_STABLE_SERVICE).isStable$.pipe(first(s => s), switchMap(() => interval(10000)), takeUntilDestroyed(), take(1))
+      .subscribe(() => {
+        this.showReset.set(true);
+      });
   }
 
   private handleUpdate(available?: boolean | null) {
