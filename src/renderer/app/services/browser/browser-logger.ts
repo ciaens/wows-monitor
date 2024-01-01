@@ -48,14 +48,14 @@ export class BrowserLogger implements Logger {
     this.log('fatal', params, msg);
   }
 
-  private log(level: LogLevel, params?: Error | Object | any[], ...msg: any[]) {
+  private log(level: LogLevel, params?: Error | Object | any[], msg: any[] = []) {
 
     const logMethod = getLogMethod(level);
 
     if (params instanceof Error) {
-      logMethod(this.name, params, ...msg);
+      logMethod(this.name, ...[...msg, params]);
     } else if (typeof params === 'object') {
-      logMethod(this.name, params, ...msg);
+      logMethod(this.name, ...[...msg, params]);
     } else if (Array.isArray(params)) {
       // @ts-ignore
       logMethod(this.name, ...params);

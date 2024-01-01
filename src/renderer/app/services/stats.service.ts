@@ -106,11 +106,7 @@ export class StatsService {
 
     info.token = await this.gatewayTokenService.getToken();
 
-    try {
-      await firstValueFrom(this.statsApi.sendStats({ body: info }));
-    } catch (error) {
-      //TODO: log
-    }
+    await firstValueFrom(this.statsApi.sendStats({ body: info }));
   }
 
   private createHash(info: ArenaInfo): string {

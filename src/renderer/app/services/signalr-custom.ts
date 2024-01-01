@@ -32,8 +32,6 @@ export class CustomDefaultHttpClient extends DefaultHttpClient {
       request.url += '&gateway_token=' + gatewayToken;
     }
 
-    request.headers = { ...request.headers, 'x-testing': 'testing' };
-
     return super.send(request);
   }
 }

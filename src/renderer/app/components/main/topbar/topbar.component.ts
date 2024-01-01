@@ -86,9 +86,6 @@ export class TopbarComponent {
           && info.matchGroup !== MatchGroup.Brawl) {
           this.settingsService.form.forcePVP.enable({ emitEvent: false });
         }
-
-        //TODO: maybe enable again?
-        // this.cd.detectChanges();
       });
   }
 

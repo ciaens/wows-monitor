@@ -1,4 +1,4 @@
-import { EnvironmentProviders, isDevMode, Provider } from '@angular/core';
+import { EnvironmentProviders, Injector, isDevMode, Provider } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideServiceWorker } from '@angular/service-worker';
 import { initEnumNames, storeEnumName } from '@generated/enums/enum-names';

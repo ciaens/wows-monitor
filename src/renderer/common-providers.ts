@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { APP_ID, EnvironmentProviders, ErrorHandler, importProvidersFrom, InjectionToken, Provider } from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, withRouterConfig } from '@angular/router';
@@ -6,6 +6,7 @@ import { ApiModule } from '@generated/api.module';
 import { LOADING_BAR_CONFIG } from '@ngx-loading-bar/core';
 import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
 import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
+import { appVersionInterceptor } from '@services/app-version.interceptor';
 import { CustomErrorHandler } from '@services/error-handler';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
@@ -46,9 +47,6 @@ export function provideCommonProviders(): (Provider | EnvironmentProviders)[] {
     { provide: APP_ID, useValue: 'wows-monitor' },
     { provide: APP_VERSION, useValue: '1.3.0' },
     { provide: ErrorHandler, useClass: CustomErrorHandler },
-    // TODO: CI Cyclic
-    // { provide: HTTP_INTERCEPTORS, multi: true, useClass: ClientIdInterceptor },
-    // { provide: HTTP_INTERCEPTORS, multi: true, useClass: ClientVersionInterceptor },
     AppInitService,
     LastUrlService,
     provideLoadingBarConfiguration(),
@@ -58,7 +56,7 @@ export function provideCommonProviders(): (Provider | EnvironmentProviders)[] {
     SettingsService,
     MatchHistoryListService,
     provideAnimations(),
-    provideHttpClient(),
+    provideHttpClient(withFetch(), withInterceptors([appVersionInterceptor])),
     provideCoreServices(),
     provideAuthService(JwtAuthService, {}),
     provideJwtInterceptor(),

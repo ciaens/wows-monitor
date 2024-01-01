@@ -5,7 +5,7 @@ import { ConfigApiService } from '@generated/services/config-api.service';
 import { TranslateService } from '@ngx-translate/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { AUTH_SERVICE, DynamicDialogService, MESSAGING, StDatePipe } from '@stewie/framework';
-import { BehaviorSubject, firstValueFrom, interval, of, Subject } from 'rxjs';
+import { BehaviorSubject, firstValueFrom, interval, Subject } from 'rxjs';
 import { debounceTime, skipWhile, startWith, switchMap } from 'rxjs/operators';
 import { messagingKeys } from '../messaging-keys';
 
@@ -149,8 +149,8 @@ export class SettingsService {
     return true;
   }
 
-  reset() {
-    // TODO
-    return firstValueFrom(of());
+  async reset() {
+    const config = await firstValueFrom(this.configApi.default());
+    this.form.reset(config);
   }
 }
