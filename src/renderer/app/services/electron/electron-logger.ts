@@ -51,7 +51,7 @@ export class ElectronLogger implements Logger {
     this.log('fatal', params, ...msg);
   }
 
-  private log(level: LogLevel, params?: Error | Object | any[], ...msg: any[]) {
+  private log(level: LogLevel, params?: Error | Object | any[], msg: any[] = []) {
     if (params instanceof Error) {
       this.electronApi.actions.log({
         level,

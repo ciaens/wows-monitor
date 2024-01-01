@@ -29,6 +29,7 @@
             "outputPath": "release/app/dist/renderer",
             "index": "src/renderer/index.html",
             "main": "src/renderer/main.desktop.ts",
+            "ngswConfigPath": "src/renderer/ngsw-config.json",
             "polyfills": [
               "zone.js"
             ],
@@ -88,10 +89,12 @@
               "vendorChunk": true,
               "extractLicenses": false,
               "sourceMap": true,
-              "namedChunks": true
+              "namedChunks": true,
+              "serviceWorker": true
             },
             "web-prod": {
-              "outputPath": "dist/browser"
+              "outputPath": "dist/browser",
+              "serviceWorker": true
             }
           }
         },
