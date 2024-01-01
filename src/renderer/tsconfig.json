@@ -2,7 +2,7 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "../../",
+    "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
@@ -28,22 +28,22 @@
     ],
     "paths": {
       "@generated/*": [
-        "src/renderer/app/generated/*"
+        "app/generated/*"
       ],
       "@shared/*": [
-        "src/renderer/app/shared/*"
+        "app/shared/*"
       ],
       "@services/*": [
-        "src/renderer/app/services/*"
+        "app/services/*"
       ],
       "@interfaces/*": [
-        "src/renderer/app/interfaces/*"
+        "app/interfaces/*"
       ],
       "@components/*": [
-        "src/renderer/app/components/*"
+        "app/components/*"
       ],
       "@models/*": [
-        "src/renderer/app/models/*"
+        "app/models/*"
       ]
     }
   },

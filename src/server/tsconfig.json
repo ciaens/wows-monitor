@@ -1,9 +1,9 @@
 {
-  "extends": "../renderer/tsconfig.web.json",
   "compilerOptions": {
     "esModuleInterop": true,
     "outDir": "./out-tsc/app-server",
     "module": "commonjs",
+    "target": "ES2022",
     "types": ["node"]
   },
   "files": [

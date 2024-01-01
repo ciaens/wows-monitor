@@ -1,5 +1,6 @@
-import { PathBase } from '../../main/handlers/directory-handler';
 import { Region } from '../../renderer/app/generated/enums/region';
+
+export type PathBase = 'CWD' | 'EXE_PATH';
 
 export interface DirectoryStatus {
   replaysFolders: string[];

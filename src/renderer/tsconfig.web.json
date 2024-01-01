@@ -9,8 +9,5 @@
   },
   "files": [
     "main.web.ts"
-  ],
-  "include": [
-    "**/*.d.ts"
   ]
 }

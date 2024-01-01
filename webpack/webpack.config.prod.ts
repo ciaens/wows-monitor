@@ -58,7 +58,7 @@ export function getConfig(webpackPaths: WebpackPaths, externalDeps?: Object, plu
       extensions: ['.js', '.json', '.ts'],
       modules: [webpackPaths.srcPath, webpackPaths.rootNodeModulesPath],
       // There is no need to add aliases here, the paths in tsconfig get mirrored
-      plugins: [new TsconfigPathsPlugin({configFile: path.resolve(webpackPaths.srcPath, 'tsconfig.json')})],
+      plugins: [new TsconfigPathsPlugin({configFile: path.resolve(webpackPaths.srcMainPath, 'tsconfig.json')})],
       alias: {
         [path.resolve(webpackPaths.srcMainPath, 'paths.ts')]: path.resolve(webpackPaths.srcMainPath, 'paths.production.ts')
       }

@@ -14,8 +14,6 @@ import { readJsonSync } from '../helper-functions/file-helpers';
 import mainLogger from '../logging/setup-logging';
 import { WindowManager } from '../window-manager';
 
-export type PathBase = 'CWD' | 'EXE_PATH';
-
 async function safeStat(path: string) {
   try {
     return await stat(path);
