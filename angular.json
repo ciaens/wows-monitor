@@ -76,6 +76,7 @@
               ]
             },
             "desktop-prod": {
+              "baseHref": "./",
               "outputPath": "release/app/dist/renderer"
             },
             "web-dev": {

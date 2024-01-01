@@ -8,12 +8,31 @@ const logger = mainLogger.child({
   logger: 'UpdateHandler'
 });
 
+class UpdaterLogger {
+  info(message?: any): void {
+    logger.info(message);
+  }
+
+  warn(message?: any) {
+    logger.warn(message);
+  }
+
+  error(message?: any) {
+    logger.error(message);
+  }
+
+  debug(message: string) {
+    logger.debug(message);
+  }
+}
+
 export async function handleUpdates(windowManager: WindowManager, apiProxy: ElectronApiProxy) {
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = false;
   autoUpdater.channel = 'latest';
+  autoUpdater.logger = new UpdaterLogger();
 
-  if(!isPortable) {
+  if (!isPortable) {
     windowManager.windowOpened$.subscribe(async () => {
       try {
         const config = await windowManager.getConfig();
@@ -25,8 +44,6 @@ export async function handleUpdates(windowManager: WindowManager, apiProxy: Elec
   } else {
     logger.debug('Portable app detected');
   }
-
-
 
 
   apiProxy.actions.checkForUpdate$.subscribe(() => {

@@ -8,7 +8,7 @@
     "electron:renderer:serve": "ng serve",
     "electron:renderer:build": "ng run app:browser:desktop-prod",
     "electron:build": "ts-node ./webpack/clean.ts . && concurrently \"npm run electron:main:build\" \"npm run electron:renderer:build\"",
-    "electron:package": "electron:build && npm run electron:package:builder",
+    "electron:package": "npm run electron:build && npm run electron:package:builder",
     "electron:package:builder": "electron-builder build --publish never",
     "browser:watch": "ng run app:browser:web-dev --watch",
     "browser:server:watch": "ng run app:server:development --watch",
@@ -54,6 +54,7 @@
   "devDependencies": {
     "bunyan": "^1.8.15",
     "@types/bunyan": "^1.8.11",
+    "bunyan-rotating-file-stream": "^2.0.5",
     "@angular-devkit/build-angular": "^17.0.7",
     "@angular-devkit/schematics": "^17.0.7",
     "@angular/animations": "^17.0.7",

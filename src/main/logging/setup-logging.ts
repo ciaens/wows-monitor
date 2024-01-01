@@ -1,4 +1,5 @@
 import { createLogger, Stream as BunyanStream } from 'bunyan';
+import RotatingFileStream from 'bunyan-rotating-file-stream';
 import { app } from 'electron';
 import { existsSync, mkdirSync } from 'fs';
 import { join, resolve } from 'path';
@@ -7,8 +8,24 @@ import { ConsoleStream } from './console-stream';
 
 export const logPath = resolve(app.getPath('userData'), 'logs');
 
-if(!existsSync(logPath))
+if (!existsSync(logPath))
   mkdirSync(logPath);
+
+function getRotatingFileStream(count: number) {
+  return {
+    type: 'raw',
+    level: 'warn',
+    stream: new RotatingFileStream({
+      path: join(logPath, 'logs.log'),
+      period: '1d',          // daily rotation
+      totalFiles: count,
+      rotateExisting: true,  // Give ourselves a clean file when we start up, based on period
+      threshold: '10m',      // Rotate log files larger than 10 megabytes
+      totalSize: '20m',      // Don't keep more than 20mb of archived log files
+      gzip: false             // Compress the archive log files to save space
+    })
+  };
+}
 
 const streams: BunyanStream[] = isDevelopment
   ? [
@@ -17,26 +34,15 @@ const streams: BunyanStream[] = isDevelopment
       level: 'trace',
       stream: new ConsoleStream()
     },
-    {
-      level: 'warn',
-      type: 'rotating-file',
-      path: join(logPath, 'logs.log'),
-      count: 1,
-      period: '1d'
-    }
+    getRotatingFileStream(1) as any as BunyanStream
   ]
   : [
-    {
-      level: 'warn',
-      type: 'rotating-file',
-      path: join(logPath, 'logs.log'),
-      count: 7,
-      period: '1d'
-    }
+    getRotatingFileStream(7) as any as BunyanStream
   ];
 
 const mainLogger = createLogger({
   name: 'wows-monitor',
+  version: '1.3.0',
   level: isDevelopment ? 'trace' : 'warn',
   hostname: 'unused',
   streams
