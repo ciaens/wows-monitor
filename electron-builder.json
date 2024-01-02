@@ -60,8 +60,7 @@
     "icon": "assets/icons",
     "target": [
       "deb",
-      "pacman",
-      "flatpak"
+      "pacman"
     ]
   }
 }
