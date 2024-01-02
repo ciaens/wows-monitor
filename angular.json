@@ -93,6 +93,8 @@
               "serviceWorker": true
             },
             "web-prod": {
+              "main": "src/renderer/main.web.ts",
+              "tsConfig": "src/renderer/tsconfig.web.json",
               "outputPath": "dist/browser",
               "serviceWorker": true
             }

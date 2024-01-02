@@ -16,5 +16,6 @@
   "files": [
     "webpack/webpack.config.prod.ts",
     "webpack/webpack.config.preload.dev.ts",
+    "src/server/webpack.config.prod.ts"
   ]
 }

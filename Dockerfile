@@ -9,13 +9,14 @@ FROM stewieoo/nodebuild:latest as build
 
 WORKDIR /src
 
-COPY client/package.json .
-COPY client/.npmrc .
+COPY package.json .
+COPY .npmrc .
 RUN npm install
 
-COPY . .
+COPY angular.json .
+COPY src/ src/
 
-RUN npm run build:prod
+RUN npm run browser:build
 
 RUN gzip -9 -r -k /src/dist
 
