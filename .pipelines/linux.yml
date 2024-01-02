@@ -36,7 +36,7 @@ stages:
       - task: CopyFiles@2
         displayName: 'Copy files to staging'
         inputs:
-          SourceFolder: '$(Build.SourcesDirectory)/app/release/build'
+          SourceFolder: '$(Build.SourcesDirectory)/release/build'
           Contents: |
             wows-monitor-setup-$(tag).deb
             wows-monitor-setup-$(tag).pacman

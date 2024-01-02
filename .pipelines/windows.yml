@@ -37,7 +37,7 @@ stages:
       - task: CopyFiles@2
         displayName: 'Copy nsis-web to staging'
         inputs:
-          SourceFolder: '$(Build.SourcesDirectory)/app/release/build/nsis-web'
+          SourceFolder: '$(Build.SourcesDirectory)/release/build/nsis-web'
           Contents: '*'
           TargetFolder: '$(Build.ArtifactStagingDirectory)/releases'
 - stage: Deploy_Production
