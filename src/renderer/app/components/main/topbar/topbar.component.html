@@ -43,6 +43,8 @@
           }
           @if (matchInfo.history) {
             <small>&nbsp;({{ 'monitor.historyMatch' | translate }}&nbsp;-&nbsp;{{ matchInfo.date | stDate:'medium-s' | async }})</small>
+          } @else {
+            <small>&nbsp;({{ matchInfo.date | stDate:'medium-s' | async }})</small>
           }
         </span>
       </div>

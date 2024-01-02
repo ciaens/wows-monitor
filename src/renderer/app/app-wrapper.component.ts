@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, isDevMode, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { UPDATE_SERVICE } from '@interfaces/update.service';
@@ -36,7 +36,7 @@ export class AppWrapperComponent {
   protected readonly showReset = signal(false);
 
   constructor() {
-    if (this.isDesktop) {
+    if (this.isDesktop && !isDevMode()) {
       this.updateService.updateAvailable$.pipe(takeUntilDestroyed(), skip(1)).subscribe(available => this.handleUpdate(available));
       this.updateService.checkForUpdate();
     } else {

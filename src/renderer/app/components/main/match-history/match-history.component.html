@@ -141,7 +141,6 @@
 </ng-template>
 
 <ng-template #skeleton let-animation>
-  #{{animation}}#
   @for (x of [1, 2, 3, 4]; track x) {
     <div class="mb-3">
       <p-skeleton height="67px" [animation]="animation"></p-skeleton>

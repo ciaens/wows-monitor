@@ -4,7 +4,7 @@
   "scripts": {
     "electron:main:start": "cross-env NODE_ENV=development electronmon -r ts-node/register/transpile-only .",
     "electron:main:build": "cross-env NODE_ENV=production TS_NODE_TRANSPILE_ONLY=true webpack --config ./webpack/webpack.config.prod.ts",
-    "electron:preload:start": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack --project webpack/tsconfig.json --config ./webpack/webpack.config.preload.dev.ts",
+    "electron:preload:start": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack --config ./webpack/webpack.config.preload.dev.ts",
     "electron:renderer:serve": "ng serve",
     "electron:renderer:build": "ng run app:browser:desktop-prod",
     "electron:build": "ts-node ./webpack/clean.ts . && concurrently \"npm run electron:main:build\" \"npm run electron:renderer:build\"",
@@ -14,29 +14,6 @@
     "browser:server:watch": "ng run app:server:development --watch",
     "generate-client": "generate-angular",
     "translate-extract": "ngx-translate-extract --i ./src --parent ./node_modules/@stewie/framework/assets/i18n/en-default.json --ignore ./src/renderer/i18n/ignore.json --output ./src/renderer/i18n/en.json -f namespaced-json --sort --null-as-default-value true -c"
-  },
-  "scriptss": {
-    "postinstall": "electron-builder install-app-deps",
-    "ng": "ng",
-    "start": "npm-run-all -p electron:serve ng:serve",
-    "build": "npm run electron:serve-tsc && ng build",
-    "build:dev": "npm run build -- -c dev",
-    "build:prod": "npm run build -- -c production",
-    "build:web": "npm run build -- -c web",
-    "watch:dev": "ng run app:build:dev --watch",
-    "serve:web": "ng serve -c dev-web -o",
-    "watch:browser": "ng run app:build:dev-web --watch",
-    "watch:server": "ng run app:server:development --watch",
-    "electron:serve-tsc": "tsc -p tsconfig.serve.json",
-    "electron:serve": "npm run electron:serve-tsc && npx electron . --serve",
-    "electron:local": "npm run build:prod && npx electron .",
-    "electron:build": "npm run build:prod && npm run electron:build:e",
-    "electron:build:linux": "npm run build:prod && npm run electron:build:linux:e",
-    "electron:build:e": "electron-builder build --windows",
-    "electron:build:linux:e": "electron-builder build --linux",
-    "version": "conventional-changelog -i CHANGELOG.md -s -r 0 && git add CHANGELOG.md",
-    "translate-extract": "ngx-translate-extract --i ./src --output ./src/assets/i18n/en.json -f namespaced-json --sort --null-as-default-value true -c",
-    "generate-client": "generate-angular"
   },
   "electronmon": {
     "patterns": [

@@ -7,7 +7,7 @@ export class CustomErrorHandler implements ErrorHandler {
   private readonly logger = injectLogger('GlobalErrorHandler');
 
   handleError(error: any): void {
-    
+
     // Firefox privacy setting to disable cookies being saved. Produces error during SW Registration
     if (error?.code === 18) {
       return;
