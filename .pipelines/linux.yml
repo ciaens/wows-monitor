@@ -21,23 +21,22 @@ stages:
         displayName: 'Install Npm'
         inputs:
           command: 'ci'
-      - task: Npm@1
+      - task: Bash@3
         displayName: 'Build App'
         inputs:
-          command: 'custom'
-          customCommand: 'run electron:package:l'
-      - task: ArchiveFiles@2
-        displayName: 'Zip Portable'
-        inputs:
-          rootFolderOrFile: '$(Build.SourcesDirectory)/app/release/build/*.exe'
-          includeRootFolder: false
-          archiveType: 'zip'
-          archiveFile: '$(Build.ArtifactStagingDirectory)/releases/wows-monitor-portable-$(tag).zip'
-          replaceExistingArchive: true
+          targetType: 'inline'
+          script: |
+            docker run --rm -ti \
+              --env ELECTRON_CACHE="/root/.cache/electron" \
+              --env ELECTRON_BUILDER_CACHE="/root/.cache/electron-builder" \
+              -v ${PWD}:/project \
+              -v ~/.cache/electron:/root/.cache/electron \
+              -v ~/.cache/electron-builder:/root/.cache/electron-builder \
+              electronuserland/builder bash -c 'yarn electron:package:l'e
       - task: CopyFiles@2
-        displayName: 'Copy nsis-web to staging'
+        displayName: 'Copy files to staging'
         inputs:
-          SourceFolder: '$(Build.SourcesDirectory)/app/release/build/nsis-web'
+          SourceFolder: '$(Build.SourcesDirectory)/app/release/build/wows-monitor-setup*.*'
           Contents: '*'
           TargetFolder: '$(Build.ArtifactStagingDirectory)/releases'
 - stage: Deploy_Production

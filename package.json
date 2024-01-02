@@ -2,6 +2,7 @@
   "packageManager": "npm",
   "main": "./src/main/entry.ts",
   "scripts": {
+    "ts-node": "node_modules/ts-node/dist/bin.js",
     "electron:main:start": "cross-env NODE_ENV=development electronmon -r ts-node/register/transpile-only .",
     "electron:main:build": "cross-env NODE_ENV=production TS_NODE_TRANSPILE_ONLY=true webpack --config ./webpack/webpack.config.prod.ts",
     "electron:preload:start": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack --config ./webpack/webpack.config.preload.dev.ts",
