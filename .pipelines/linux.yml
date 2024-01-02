@@ -1,0 +1,63 @@
+name: 1.0$(Rev:.r)
+
+#trigger:
+#  branches:
+#    include:
+#      - main
+
+variables:
+  tag: '$(Build.SourceBranchName)'
+
+stages:
+- stage: Build
+  displayName: Build app
+  jobs:
+  - job: Build
+    displayName: Build
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+      - task: Npm@1
+        displayName: 'Install Npm'
+        inputs:
+          command: 'ci'
+      - task: Npm@1
+        displayName: 'Build App'
+        inputs:
+          command: 'custom'
+          customCommand: 'electron:package:l'
+      - task: ArchiveFiles@2
+        displayName: 'Zip Portable'
+        inputs:
+          rootFolderOrFile: '$(Build.SourcesDirectory)/app/release/build/*.exe'
+          includeRootFolder: false
+          archiveType: 'zip'
+          archiveFile: '$(Build.ArtifactStagingDirectory)/releases/wows-monitor-portable-$(tag).zip'
+          replaceExistingArchive: true
+      - task: CopyFiles@2
+        displayName: 'Copy nsis-web to staging'
+        inputs:
+          SourceFolder: '$(Build.SourcesDirectory)/app/release/build/nsis-web'
+          Contents: '*'
+          TargetFolder: '$(Build.ArtifactStagingDirectory)/releases'
+- stage: Deploy_Production
+  displayName: Deploy Production
+  jobs:
+  - deployment: Production
+    displayName: Deploy Production stewie-net
+    environment:
+      name: 'stewie-net'
+      resourceName: 'swarm-manager'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - checkout: 'none'
+            - task: Bash@3
+              displayName: Copy files to release folder
+              continueOnError: false
+              inputs:
+                targetType: 'inline'
+                script: |
+                  cd $(Pipeline.Workspace)/releases
+                  cp -r . /opt/wows-monitor/releases

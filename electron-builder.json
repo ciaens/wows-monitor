@@ -17,7 +17,7 @@
     "node_modules",
     "package.json"
   ],
-  "asar": false,
+  "asar": true,
   "asarUnpack": "**\\*.{node,dll}",
   "extraResources": [
 
@@ -52,16 +52,16 @@
   },
   "nsisWeb": {
     "artifactName": "wows-monitor-setup-${version}.${ext}"
+  },
+  "linux": {
+    "executableName": "wows-monitor",
+    "artifactName": "wows-monitor-setup-${version}.${ext}",
+    "category": "Utility.Monitor",
+    "icon": "assets/icons",
+    "target": [
+      "deb",
+      "pacman",
+      "flatpak"
+    ]
   }
-//  "linux": {
-//    "executableName": "wows-monitor",
-//    "artifactName": "wows-monitor-setup-${version}.${ext}",
-//    "category": "Utility.Monitor",
-//    "icon": "dist/desktop/assets/icons",
-//    "target": [
-//      "deb",
-//      "pacman",
-//      "flatpak"
-//    ]
-//  }
 }
