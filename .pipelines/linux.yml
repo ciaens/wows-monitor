@@ -40,25 +40,9 @@ stages:
           Contents: |
             wows-monitor-setup-$(tag).deb
             wows-monitor-setup-$(tag).pacman
-          TargetFolder: '$(Build.ArtifactStagingDirectory)/releases'
-- stage: Deploy_Production
-  displayName: Deploy Production
-  jobs:
-  - deployment: Production
-    displayName: Deploy Production stewie-net
-    environment:
-      name: 'stewie-net'
-      resourceName: 'swarm-manager'
-    strategy:
-      runOnce:
-        deploy:
-          steps:
-            - checkout: 'none'
-            - task: Bash@3
-              displayName: Copy files to release folder
-              continueOnError: false
-              inputs:
-                targetType: 'inline'
-                script: |
-                  cd $(Pipeline.Workspace)/releases
-                  cp -r . /opt/wows-monitor/releases
+          TargetFolder: '$(Build.ArtifactStagingDirectory)'
+      - task: PublishBuildArtifacts@1
+        displayName: Publish artifacts
+        inputs:
+          PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+          ArtifactName: 'releases'

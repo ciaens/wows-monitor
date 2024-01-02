@@ -32,14 +32,19 @@ stages:
           rootFolderOrFile: '$(Build.SourcesDirectory)/release/build/wows-monitor-$(tag).exe'
           includeRootFolder: false
           archiveType: 'zip'
-          archiveFile: '$(Build.ArtifactStagingDirectory)/releases/wows-monitor-portable-$(tag).zip'
+          archiveFile: '$(Build.ArtifactStagingDirectory)/wows-monitor-portable-$(tag).zip'
           replaceExistingArchive: true
       - task: CopyFiles@2
         displayName: 'Copy nsis-web to staging'
         inputs:
           SourceFolder: '$(Build.SourcesDirectory)/release/build/nsis-web'
           Contents: '*'
-          TargetFolder: '$(Build.ArtifactStagingDirectory)/releases'
+          TargetFolder: '$(Build.ArtifactStagingDirectory)'
+      - task: PublishBuildArtifacts@1
+        displayName: Publish artifacts
+        inputs:
+          PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+          ArtifactName: 'releases'
 - stage: Deploy_Production
   displayName: Deploy Production
   jobs:
