@@ -15,6 +15,7 @@ RUN npm install
 
 COPY angular.json .
 COPY src/ src/
+COPY tsconfig.json .
 
 RUN npm run browser:build
 

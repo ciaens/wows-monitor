@@ -29,7 +29,7 @@ stages:
       - task: ArchiveFiles@2
         displayName: 'Zip Portable'
         inputs:
-          rootFolderOrFile: '$(Build.SourcesDirectory)/app/release/build/wows-monitor-$(tag).exe'
+          rootFolderOrFile: '$(Build.SourcesDirectory)/release/build/wows-monitor-$(tag).exe'
           includeRootFolder: false
           archiveType: 'zip'
           archiveFile: '$(Build.ArtifactStagingDirectory)/releases/wows-monitor-portable-$(tag).zip'
