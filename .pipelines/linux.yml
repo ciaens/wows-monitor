@@ -25,7 +25,7 @@ stages:
         displayName: 'Build App'
         inputs:
           command: 'custom'
-          customCommand: 'electron:package:l'
+          customCommand: 'run electron:package:l'
       - task: ArchiveFiles@2
         displayName: 'Zip Portable'
         inputs:
