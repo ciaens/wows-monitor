@@ -26,7 +26,7 @@ stages:
         inputs:
           targetType: 'inline'
           script: |
-            docker run --rm -ti \
+            docker run --rm \
               --env ELECTRON_CACHE="/root/.cache/electron" \
               --env ELECTRON_BUILDER_CACHE="/root/.cache/electron-builder" \
               -v ${PWD}:/project \
