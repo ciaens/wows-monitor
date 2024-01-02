@@ -1,9 +1,9 @@
 name: 1.0$(Rev:.r)
 
-#trigger:
-#  branches:
-#    include:
-#      - main
+trigger:
+  branches:
+    include:
+      - release/*
 
 variables:
   tag: '$(Build.SourceBranchName)'
@@ -29,7 +29,7 @@ stages:
       - task: ArchiveFiles@2
         displayName: 'Zip Portable'
         inputs:
-          rootFolderOrFile: '$(Build.SourcesDirectory)/app/release/build/*.exe'
+          rootFolderOrFile: '$(Build.SourcesDirectory)/app/release/build/wows-monitor-$(tag).exe'
           includeRootFolder: false
           archiveType: 'zip'
           archiveFile: '$(Build.ArtifactStagingDirectory)/releases/wows-monitor-portable-$(tag).zip'

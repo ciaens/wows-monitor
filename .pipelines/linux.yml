@@ -1,10 +1,10 @@
 name: 1.0$(Rev:.r)
 
-#trigger:
-#  branches:
-#    include:
-#      - main
-
+trigger:
+  branches:
+    include:
+      - release/*
+      -
 variables:
   tag: '$(Build.SourceBranchName)'
 
@@ -32,7 +32,7 @@ stages:
               -v ${PWD}:/project \
               -v ~/.cache/electron:/root/.cache/electron \
               -v ~/.cache/electron-builder:/root/.cache/electron-builder \
-              electronuserland/builder bash -c 'yarn electron:package:l'e
+              electronuserland/builder bash -c 'yarn electron:package:l'
       - task: CopyFiles@2
         displayName: 'Copy files to staging'
         inputs:

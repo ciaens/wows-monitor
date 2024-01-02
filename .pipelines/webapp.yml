@@ -1,9 +1,9 @@
 name: 1.0$(Rev:.r)
 
-#trigger:
-#  branches:
-#    include:
-#      - main
+trigger:
+  branches:
+    include:
+      - release/*
 
 variables:
   tag: '$(Build.SourceBranchName)'
