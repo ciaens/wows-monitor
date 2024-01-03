@@ -1,6 +1,7 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { ClanRatingAppModel } from '@generated/models';
+import { ClanLeaguePipe } from '@generated/pipes/clan-league-pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { RomanPipe } from '@shared/pipes/roman.pipe';
 
@@ -11,7 +12,8 @@ import { RomanPipe } from '@shared/pipes/roman.pipe';
   imports: [
     TranslateModule,
     RomanPipe,
-    DecimalPipe
+    DecimalPipe,
+    ClanLeaguePipe
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })

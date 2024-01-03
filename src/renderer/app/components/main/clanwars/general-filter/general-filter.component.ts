@@ -5,6 +5,7 @@ import { ClanLeague } from '@generated/enums/clan-league';
 import { RatingTeam } from '@generated/enums/rating-team';
 import { Region } from '@generated/enums/region';
 import { ClanLeaguePipe } from '@generated/pipes/clan-league-pipe';
+import { RatingTeamPipe } from '@generated/pipes/rating-team-pipe';
 import { RegionPipe } from '@generated/pipes/region-pipe';
 import { ClansApiService } from '@generated/services/clans-api.service';
 import { TranslateModule } from '@ngx-translate/core';
@@ -28,7 +29,8 @@ import { MultiSelectModule } from 'primeng/multiselect';
     ClanLeaguePipe,
     RomanPipe,
     DropdownModule,
-    AsyncPipe
+    AsyncPipe,
+    RatingTeamPipe
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })

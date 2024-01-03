@@ -1,8 +1,9 @@
 /* tslint:disable */
-import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
-import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
 /* eslint-disable */
 import { LivefeedConfig } from '../models';
+import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
+
 
 
 export interface LivefeedConfigFormControls {
@@ -49,13 +50,13 @@ export class LivefeedConfigForm extends FormGroup<LivefeedConfig> implements Liv
 
   override reset(model?: LivefeedConfig | null, options?: Parameters<AbstractControl['reset']>[1]) {
     model = model ?? {} as LivefeedConfig
-    this.liveUpdate?.reset(model.liveUpdate, options);
-    this.notification?.reset(model.notification, options);
-    this.notificationFavsOnly?.reset(model.notificationFavsOnly, options);
-    this.entries?.reset(model.entries, options);
-    this.showFilters?.reset(model.showFilters, options);
+    this.liveUpdate?.reset(model.liveUpdate, options);    
+    this.notification?.reset(model.notification, options);    
+    this.notificationFavsOnly?.reset(model.notificationFavsOnly, options);    
+    this.entries?.reset(model.entries, options);    
+    this.showFilters?.reset(model.showFilters, options);    
   }
-
+  
   override setValue(model?: LivefeedConfig | null, options?: Parameters<AbstractControl['setValue']>[1]) {
     model = model ?? {} as LivefeedConfig
     this.liveUpdate?.setValue(model.liveUpdate, options);
@@ -80,7 +81,7 @@ export class LivefeedConfigForm extends FormGroup<LivefeedConfig> implements Liv
       entries: this.entries.value,
       showFilters: this.showFilters.value,
     } as Partial<LivefeedConfig>;
-
+    
     return { ...this.originalModel, ...model };
   }
 
@@ -92,7 +93,7 @@ export class LivefeedConfigForm extends FormGroup<LivefeedConfig> implements Liv
       entries: this.entries.getRawValue(),
       showFilters: this.showFilters.getRawValue(),
     } as Partial<LivefeedConfig>;
-
+    
     return { ...this.originalModel, ...model };
   }
 }

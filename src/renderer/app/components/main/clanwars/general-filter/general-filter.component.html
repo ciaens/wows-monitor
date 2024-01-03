@@ -66,6 +66,12 @@
     <div class="p-field col-12 md:col-3" *ngIf="isClan">
       <p-dropdown appendTo="body" [options]="teams" [formControl]="listService.form.team"
                   [placeholder]="'enums.team.$placeholder' | translate" [showClear]="true" ngSkipHydration>
+        <ng-template let-item pTemplate="selectedItem">
+          <span>{{ item?.value | ratingTeam | translate }}</span>
+        </ng-template>
+        <ng-template let-item pTemplate="item">
+          <span>{{ item.value | ratingTeam | translate }}</span>
+        </ng-template>
       </p-dropdown>
     </div>
   }

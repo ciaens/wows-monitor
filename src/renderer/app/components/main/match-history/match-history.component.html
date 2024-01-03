@@ -110,7 +110,16 @@
               <img style="width: 2.5rem" src="assets/region-{{item.region}}.svg">
             </div>
             <div class="flex flex-column">
-              <h3 class="m-0">{{ item.matchGroup | matchGroup | translate }} - {{ item.map.name }} - {{ item.shipName }}</h3>
+              <h3 class="m-0">
+                <span>{{ item.matchGroup | matchGroup | translate }}</span>
+                @if (item.useMatchGroup != null && item.useMatchGroup !== item.matchGroup) {
+                  <span> ({{item.useMatchGroup | matchGroup | translate}})</span>
+                }
+                <span> - </span>
+                <span>{{ item.map.name }}</span>
+                <span> - </span>
+                <span>{{ item.shipName }}</span>
+              </h3>
               @if (item.rankedSeason) {
                 <span>{{ 'monitor.season' | translate }} {{ item.rankedSeason }}</span>
               }

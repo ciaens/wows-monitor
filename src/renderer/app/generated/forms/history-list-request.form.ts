@@ -1,9 +1,10 @@
 /* tslint:disable */
-import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn, Validators } from '@angular/forms';
-import { FormControl, FormGroup, SortOrder, ValidatorGetter } from '@stewie/framework';
 /* eslint-disable */
 import { ClanLeague, RatingTeam, Region } from '../enums';
 import { HistoryListRequest } from '../models';
+import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn, Validators } from '@angular/forms';
+import { FormControl, FormGroup, SortOrder, ValidatorGetter } from '@stewie/framework';
+
 
 
 export interface HistoryListRequestFormControls {
@@ -74,21 +75,21 @@ export class HistoryListRequestForm extends FormGroup<HistoryListRequest> implem
 
   override reset(model?: HistoryListRequest | null, options?: Parameters<AbstractControl['reset']>[1]) {
     model = model ?? {} as HistoryListRequest
-    this.clanId?.reset(model.clanId, options);
-    this.clanIdLong?.reset(model.clanIdLong, options);
-    this.team?.reset(model.team, options);
-    this.clanIds?.reset(model.clanIds, options);
-    this.filterClanIds?.reset(model.filterClanIds, options);
-    this.regions?.reset(model.regions, options);
-    this.leagues?.reset(model.leagues, options);
-    this.divisions?.reset(model.divisions, options);
-    this.season?.reset(model.season, options);
-    this.page?.reset(model.page, options);
-    this.pageSize?.reset(model.pageSize, options);
-    this.sortColumn?.reset(model.sortColumn, options);
-    this.sortDirection?.reset(model.sortDirection, options);
+    this.clanId?.reset(model.clanId, options);    
+    this.clanIdLong?.reset(model.clanIdLong, options);    
+    this.team?.reset(model.team, options);    
+    this.clanIds?.reset(model.clanIds, options);    
+    this.filterClanIds?.reset(model.filterClanIds, options);    
+    this.regions?.reset(model.regions, options);    
+    this.leagues?.reset(model.leagues, options);    
+    this.divisions?.reset(model.divisions, options);    
+    this.season?.reset(model.season, options);    
+    this.page?.reset(model.page, options);    
+    this.pageSize?.reset(model.pageSize, options);    
+    this.sortColumn?.reset(model.sortColumn, options);    
+    this.sortDirection?.reset(model.sortDirection, options);    
   }
-
+  
   override setValue(model?: HistoryListRequest | null, options?: Parameters<AbstractControl['setValue']>[1]) {
     model = model ?? {} as HistoryListRequest
     this.clanId?.setValue(model.clanId, options);
@@ -129,7 +130,7 @@ export class HistoryListRequestForm extends FormGroup<HistoryListRequest> implem
       sortColumn: this.sortColumn.value,
       sortDirection: this.sortDirection.value,
     } as Partial<HistoryListRequest>;
-
+    
     return { ...this.originalModel, ...model };
   }
 
@@ -149,7 +150,7 @@ export class HistoryListRequestForm extends FormGroup<HistoryListRequest> implem
       sortColumn: this.sortColumn.getRawValue(),
       sortDirection: this.sortDirection.getRawValue(),
     } as Partial<HistoryListRequest>;
-
+    
     return { ...this.originalModel, ...model };
   }
 }

@@ -78,7 +78,8 @@
             },
             "desktop-prod": {
               "baseHref": "./",
-              "outputPath": "release/app/dist/renderer"
+              "outputPath": "release/app/dist/renderer",
+              "outputHashing": "all"
             },
             "web-dev": {
               "main": "src/renderer/main.web.ts",
@@ -96,7 +97,8 @@
               "main": "src/renderer/main.web.ts",
               "tsConfig": "src/renderer/tsconfig.web.json",
               "outputPath": "dist/browser",
-              "serviceWorker": true
+              "serviceWorker": true,
+              "outputHashing": "all"
             }
           }
         },

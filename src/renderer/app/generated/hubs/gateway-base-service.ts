@@ -1,16 +1,17 @@
 import { ApplicationRef, inject, NgZone } from '@angular/core';
 import { HubConnection, HubConnectionState } from '@microsoft/signalr';
-import { APP_STABLE_SERVICE, isBrowser } from '@stewie/framework';
-import { BehaviorSubject, firstValueFrom, Subject, timeout } from 'rxjs';
-import { first, shareReplay } from 'rxjs/operators';
+import { isBrowser } from '@stewie/framework';
+import { Subject, BehaviorSubject, firstValueFrom, timeout } from 'rxjs';
+import { shareReplay, first } from 'rxjs/operators';
 import { FetchingStatus } from '../enums';
 import { AppConfig, GatewaySettings, LivefeedAppModel, MatchAppModel } from '../models';
 
 export abstract class GatewayBaseService {
-
+  
   protected isBrowser = isBrowser();
   private ngZone = inject(NgZone);
-  private isStable$ = inject(APP_STABLE_SERVICE).isStable$.pipe(first(s => s));
+  private appRef = inject(ApplicationRef);
+  private isStable$ = this.appRef.isStable.pipe(first(s => s), shareReplay(1));
 
   private connectedSubject = new BehaviorSubject(!this.isBrowser);
 
@@ -48,7 +49,7 @@ export abstract class GatewayBaseService {
   protected constructor(private checkTimeout = 2000) {
     if(!this.isBrowser)
       return;
-
+    
     this.isStable$.subscribe(async () => {
       this.connection = await this.getConnection();
 
@@ -74,7 +75,7 @@ export abstract class GatewayBaseService {
       });
     })
   }
-
+  
   protected onConnected() {}
   protected onReconnecting(error?: (Error | undefined)) { }
   protected onReconnected(connectionId?: (string | undefined)) { }

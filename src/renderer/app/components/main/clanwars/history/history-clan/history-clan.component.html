@@ -54,7 +54,7 @@
       <app-match-item [match]="item" class="flex-grow-1" [clanId]="listService.form.clanId.value!"></app-match-item>
     </p-card>
   } @empty {
-    <ng-container *ngTemplateOutlet="skeleton"></ng-container>
+
   }
   <ng-container *ngTemplateOutlet="paginator"></ng-container>
 } @else {

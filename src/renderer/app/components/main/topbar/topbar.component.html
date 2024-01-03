@@ -28,7 +28,7 @@
     <ng-container *showOn="'tablet';">
       <div id="matchInfoWrapper" class="iconWrapper">
         <span style="display: inline-block">
-          <span>{{ matchInfo.matchGroup | matchGroup | translate }}</span>
+          <span>{{ (matchInfo.useMatchGroup ?? matchInfo.matchGroup) | matchGroup | translate }}</span>
           @if (matchInfo.matchGroup === MatchGroup.Clan) {
             <span>&nbsp;({{ 'monitor.season' | translate }} {{ matchInfo.clanSeasonId }})</span>
           }

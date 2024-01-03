@@ -10,6 +10,7 @@ export interface MatchAppModel {
   mapId: number;
   map: MapAppModel;
   matchGroup: MatchGroup;
+  useMatchGroup?: MatchGroup | null;
   date: string;
   region: Region;
   rankedSeason?: number | null;
