@@ -1,0 +1,8 @@
+@if (!cw) {
+  <app-value-label [label]="'monitor.labels.xp' | translate"
+                   [icon]="icon"
+                   [solo]="soloStatsEnabled()">
+    <strong>{{ stats()?.averageXp! | number:'0.0-0' }}</strong>
+  </app-value-label>
+}
+

@@ -1,0 +1,62 @@
+name: 1.0$(Rev:.r)
+
+trigger:
+  branches:
+    include:
+      - release/*
+
+variables:
+  tag: '$(Build.SourceBranchName)'
+
+stages:
+- stage: Build
+  displayName: Build images
+  jobs:
+  - job: Build
+    displayName: Build
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+      - task: Docker@2
+        displayName: Build App 
+        inputs:
+          command: buildAndPush
+          dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
+          buildContext: $(Build.SourcesDirectory)
+          containerRegistry: 'Docker Hub Push'
+          repository: stewieoo/wows-monitor-app
+          tags: latest,$(tag)
+      - task: CopyFiles@2
+        inputs:
+          SourceFolder: '$(Build.SourcesDirectory)'
+          Contents: 'docker-compose*.yml'
+          TargetFolder: '$(Build.ArtifactStagingDirectory)'
+      - task: PublishBuildArtifacts@1
+        displayName: Publish docker-compose
+        inputs:
+            PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+            ArtifactName: 'docker-compose'
+- stage: Deploy_Production
+  displayName: Deploy Docker Production
+  jobs:
+  - deployment: Production
+    displayName: Deploy Production stewie-net
+    environment:
+      name: 'stewie-net'
+      resourceName: 'swarm-manager'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - checkout: 'none'
+            - task: Bash@3
+              displayName: Docker Stack Deploy
+              continueOnError: false
+              env:
+                buildTag: ${{ variables.tag }}
+              inputs:
+                targetType: 'inline'
+                script: |
+                  cd $(Pipeline.Workspace)/docker-compose
+                  docker compose -f docker-compose.production.yml pull
+                  docker stack deploy --compose-file docker-compose.yml --compose-file docker-compose.production.yml --with-registry-auth wows-monitor-app

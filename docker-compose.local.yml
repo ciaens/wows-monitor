@@ -1,0 +1,26 @@
+﻿version: "3.8"
+
+services:
+  app:
+    image: stewieoo/wows-monitor-app:dev
+    container_name: wows-monitor_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: debug
+    volumes:
+      - ./dist:/app
+      - ./configuration:/app/configuration
+    environment:
+      - NODE_ENVIRONMENT=Development
+    ports:
+      - 5180:8080
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-public"
+      - "traefik.http.routers.wowsMonitorApp.rule=Host(`app-wows-monitor.docker.localhost`)"
+      - "traefik.http.routers.wowsMonitorApp.entrypoints=https"
+      - 'traefik.http.routers.wowsMonitorApp.tls=true'
+      - "traefik.http.routers.wowsMonitorApp.middlewares=gzip-compression@docker,proxy-headers@docker"
+      - "traefik.http.services.wowsMonitorApp.loadbalancer.server.port=8080"
+

@@ -1,0 +1,28 @@
+<div class="app-titlebar-draggable flex align-items-center justify-content-between">
+  <div class="flex flex-row align-items-center">
+    <img class="titlebar-icon ml-2 mr-2" src="assets/icons/favicon-light.ico" >
+    <span class="titlebar-title mr-4"> {{ 'appTitle' | translate }}</span>
+  </div>
+
+  @if (windowState$ | async; as windowState) {
+    <div class="icon-wrapper">
+      <div class="title-icon" (click)="minimize()">
+        <fa-icon [icon]="minimizeIcon"></fa-icon>
+      </div>
+
+      <div class="title-icon" (click)="maximize()">
+        @if (windowState.maximizable && !windowState.isMaximized) {
+          <fa-icon [icon]="maximizeIcon"></fa-icon>
+        }
+        @if (windowState.isMaximized) {
+          <fa-icon [icon]="restoreIcon"></fa-icon>
+        }
+      </div>
+
+      <div class="title-icon close" (click)="close()">
+        <fa-icon [icon]="closeIcon"></fa-icon>
+      </div>
+    </div>
+  }
+
+</div>

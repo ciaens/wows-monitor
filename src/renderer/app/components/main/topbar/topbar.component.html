@@ -1,0 +1,87 @@
+<div class="flex align-items-center">
+  <p-sidebar [visible]="sidebarVisible()"
+             (visibleChange)="sidebarVisible.set($event)"
+             appendTo="body"
+             [modal]="true"
+             [showCloseIcon]="false"
+             class="sidebar"
+             #navSideBar
+             (onHide)="navSideBar.destroyModal()">
+    <app-menu #appMenu [menuClickAction]="toggleSidebar"></app-menu>
+  </p-sidebar>
+  <div id="menuIconWrapper" class="iconWrapper" (click)="toggleSidebar()">
+    @if (appMenu.badge$ | async) {
+      <span class="badge">{{ appMenu.badgeCount$ | async }}</span>
+    }
+    <fa-icon id="menuIcon" [icon]="menuIcon" size="2x" [fixedWidth]="true"></fa-icon>
+  </div>
+
+  @if (topbarTitleService.currentMatch$ | async; as matchInfo) {
+    @if (matchInfo.history) {
+      <div class="iconWrapper" [routerLink]="'match-history'" [pTooltip]="'monitor.historyBack' | translate"
+           tooltipPosition="bottom">
+        <fa-icon id="backIcon" [icon]="backIcon" size="2x" [fixedWidth]="true"></fa-icon>
+      </div>
+    }
+
+
+    <ng-container *showOn="'tablet';">
+      <div id="matchInfoWrapper" class="iconWrapper">
+        <span style="display: inline-block">
+          <span>{{ (matchInfo.useMatchGroup ?? matchInfo.matchGroup) | matchGroup | translate }}</span>
+          @if (matchInfo.matchGroup === MatchGroup.Clan) {
+            <span>&nbsp;({{ 'monitor.season' | translate }} {{ matchInfo.clanSeasonId }})</span>
+          }
+          @if (matchInfo.matchGroup === MatchGroup.Ranked) {
+            <span>&nbsp;({{ 'monitor.season' | translate }} {{ matchInfo.rankedSeason }})</span>
+          }
+          <span>,&nbsp;{{ matchInfo.map.name }}</span>
+        </span>
+        <span style="display: inline-block">
+          @if (matchInfo.refreshed) {
+            <small>&nbsp;({{ 'monitor.refreshedMatch' | translate }})</small>
+          }
+          @if (matchInfo.history) {
+            <small>&nbsp;({{ 'monitor.historyMatch' | translate }}&nbsp;-&nbsp;{{ matchInfo.date | stDate:'medium-s' | async }})</small>
+          } @else {
+            <small>&nbsp;({{ matchInfo.date | stDate:'medium-s' | async }})</small>
+          }
+        </span>
+      </div>
+    </ng-container>
+  }
+</div>
+
+<div class="flex align-items-center justify-content-end states">
+  @if (settingsService.quickSwitchEnabled$ | async) {
+    <app-quick-switch class="ml-2 flex align-items-center"></app-quick-switch>
+  }
+
+  @if (screenshotService) {
+    <div class="iconWrapper ml-2" (click)="screenshotService.screenshot()">
+      <fa-icon [icon]="cameraIcon" size="2x" [fixedWidth]="true"
+               [pTooltip]="'screenshot' | translate"
+               tooltipPosition="bottom"></fa-icon>
+    </div>
+  }
+
+  <ng-container *isDesktop>
+    <span class="flex align-items-center ml-2">
+      <span [class.p-disabled]="settingsService.form.forcePVP.disabled">{{ 'monitor.forcePVP' | translate }}</span>
+      <p-inputSwitch class="ml-2" [formControl]="settingsService.form.forcePVP"></p-inputSwitch>
+    </span>
+  </ng-container>
+
+  <app-path-picker class="ml-2" *isDesktop></app-path-picker>
+  <app-status *isDesktop class="ml-2 flex align-items-center"></app-status>
+  <app-connection class="flex align-items-center"></app-connection>
+  <div class="iconWrapper ml-2" *isBrowser (click)="fullscreenSwitch()">
+    @if (isFullscreen()) {
+      <fa-icon [icon]="compressIcon" size="2x" [fixedWidth]="true"></fa-icon>
+    } @else {
+      <fa-icon [icon]="expandIcon" size="2x" [fixedWidth]="true"></fa-icon>
+    }
+  </div>
+</div>
+
+

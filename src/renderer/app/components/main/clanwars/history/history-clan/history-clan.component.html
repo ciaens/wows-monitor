@@ -1,0 +1,80 @@
+<p-card>
+  @if (clan$ | async; as clan) {
+    <div>
+      <div class="flex align-items-start justify-content-between mb-2">
+        <div>
+          <a [routerLink]="['/', 'clanwars']" class="mb-1">
+            <fa-icon [icon]="faLeft" [fixedWidth]="true"></fa-icon>
+            {{ 'clanwars.back' | translate }}
+          </a>
+
+          <h2 class="mb-0"><span [style.color]="clan.color | sanitizeCss">[{{ clan.tag }}]</span>&nbsp;{{ clan.name }}</h2>
+        </div>
+        <p-button [rounded]="true"
+                  icon="pi pi-refresh"
+                  size="large"
+                  [loading]="listService.loading()"
+                  (click)="listService.reload()"></p-button>
+      </div>
+      <app-general-filter [isHistory]="true" [isClan]="true"></app-general-filter>
+
+      <div class="grid">
+        <div class="col-12 mb-1 flex align-items-center justify-content-start">
+          @if (clan.leadingRating?.globalRank) {
+            <div id="global" class="info-row align-items-center mr-2">
+              <img class="globe" src="assets/globe.svg">
+              <span>#{{ clan.leadingRating?.globalRank }}</span>
+            </div>
+          }
+
+          @if (clan.leadingRating?.rank! > 0 || clan.rank > 0) {
+            <div id="region" class="info-row align-items-center">
+              <img class="region" src="assets/region-{{clan.region}}.svg">
+              <span>#{{ clan.leadingRating?.rank ? clan.leadingRating?.rank : clan.rank }}</span>
+            </div>
+          }
+        </div>
+        <div class="col-12 lg:col-6 mb-1 lg:mb-0">
+          <app-clanrating-info [rating]="clan.alphaRating"></app-clanrating-info>
+        </div>
+        <div class="col-12 lg:col-6 mb-1 lg:mb-0">
+          <app-clanrating-info [rating]="clan.bravoRating"></app-clanrating-info>
+        </div>
+      </div>
+
+      <ng-container *ngTemplateOutlet="paginator"></ng-container>
+    </div>
+  }
+
+</p-card>
+
+@if (!listService.firstLoading()) {
+  @for (item of listService.result().items; track item) {
+    <p-card class="no-padding">
+      <app-match-item [match]="item" class="flex-grow-1" [clanId]="listService.form.clanId.value!"></app-match-item>
+    </p-card>
+  } @empty {
+
+  }
+  <ng-container *ngTemplateOutlet="paginator"></ng-container>
+} @else {
+  <ng-container *ngTemplateOutlet="skeleton"></ng-container>
+}
+
+<ng-template #paginator>
+  <p-paginator [rows]="listService.form.pageSize.value"
+               [first]="listService.primeNgFirst()"
+               [totalRecords]="listService.totalCount()"
+               [rowsPerPageOptions]="[25, 50,75 ,100]"
+               dropdownAppendTo="body"
+               (onPageChange)="listService.primeNgLazyLoad($event)"></p-paginator>
+</ng-template>
+
+<ng-template #skeleton>
+  @for (x of [1, 2, 3, 4]; track x) {
+    <div class="mb-3">
+      <p-skeleton height="122px"></p-skeleton>
+    </div>
+  }
+</ng-template>
+

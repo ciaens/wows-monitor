@@ -1,0 +1,44 @@
+  <div class="iconWrapper ml-2" [class.p-disabled]="isDesktop && gateway.gatewayStatus() !== GatewayStatus.Connected" (click)="openQrDialog()"
+       [pTooltip]="'webConnect.desktop.title' | translate"
+       tooltipPosition="bottom">
+    <fa-icon [icon]="qrIcon" size="2x" [fixedWidth]="true"></fa-icon>
+  </div>
+
+  <p-overlayPanel #qrErrorDetails>
+    <ng-container *isBrowser>
+      <p>
+        {{ GatewayStatus.NoToken | gatewayStatus | translate }}
+      </p>
+    </ng-container>
+    <ng-container *isDesktop>
+      <p>
+        {{ 'service.issues.desktop' | translate }}
+      </p>
+    </ng-container>
+  </p-overlayPanel>
+
+  @if (gateway.gatewayStatus() == GatewayStatus.Disconnected || gateway.gatewayStatus() == GatewayStatus.NoToken || gateway.gatewayStatus() == GatewayStatus.HostDisconnected || gateway.gatewayStatus() == GatewayStatus.None) {
+    <div class="iconWrapper ml-2 state-{{gateway.gatewayStatus()}}" [pTooltip]="gateway.gatewayStatus() | gatewayStatus | translate"
+         tooltipPosition="bottom">
+      <fa-icon [icon]="connectionIcon" size="2x" [fixedWidth]="true"></fa-icon>
+    </div>
+  }
+
+
+  @if (gateway.gatewayStatus() === GatewayStatus.Disconnected) {
+    <div class="iconWrapper ml-2">
+      <p-button *showOn="'tablet'; else labelButton"
+                (click)="connect()"
+                icon="pi pi-replay"
+                severity="success">
+      </p-button>
+      <ng-template #labelButton>
+        <p-button (click)="connect()"
+                  icon="pi pi-replay"
+                  [label]="'service.reconnect' | translate"
+                  severity="success">
+        </p-button>
+      </ng-template>
+    </div>
+  }
+

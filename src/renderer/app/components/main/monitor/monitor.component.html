@@ -1,0 +1,35 @@
+<div class="floating-buttons">
+  <a routerLink="/settings" fragment="appearance">
+    <p-button [rounded]="true" [size]="'large'" styleClass="fa-button">
+      <ng-template pTemplate>
+        <fa-icon [icon]="faPaintBrush"></fa-icon>
+      </ng-template>
+    </p-button>
+  </a>
+</div>
+
+@if (gateway.match$ | async; as match) {
+  <app-monitor-display [matchInfo]="match"></app-monitor-display>
+} @else {
+  <div class="flex flex-grow-1 align-items-center justify-content-center">
+  <span style="font-size: 1.5rem" *isDesktop>
+    <fa-icon [icon]="faWifi" [fixedWidth]="true"></fa-icon>&nbsp;{{ 'monitor.empty' | translate }}
+  </span>
+    <ng-container *isBrowser>
+      <span style="font-size: 1.5rem;text-align: center;">
+        @if (gateway.gatewayStatus() == GatewayStatus.HostConnected) {
+          <span>
+            <fa-icon [icon]="faWifi" [fixedWidth]="true"></fa-icon>&nbsp;{{ 'monitor.empty' | translate }}
+          </span>
+        } @else {
+          <span>
+            <fa-icon [icon]="faQr" [fixedWidth]="true"></fa-icon>&nbsp;{{ 'monitor.emptyNoToken' | translate }}
+          </span>
+        }
+      </span>
+    </ng-container>
+  </div>
+}
+
+
+

@@ -1,0 +1,16 @@
+@if (!(appInit.isInitialized$ | async)) {
+  <div class="centered-logo-wrapper">
+    <div class="centered-logo">
+      <video src="assets/loader.webm" autoplay loop></video>
+      <span>{{ 'appTitle' | translate }}</span>
+      @if (isUpdating()) {
+        <div class="updating-progress">
+          <p-progressBar mode="indeterminate"></p-progressBar>
+        </div>
+        <span>Updating...</span>
+      }
+    </div>
+  </div>
+}
+
+<router-outlet></router-outlet>

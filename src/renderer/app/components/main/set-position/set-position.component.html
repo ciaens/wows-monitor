@@ -1,0 +1,34 @@
+<form class="p-fluid">
+
+  @if (form.disabled$()) {
+    <p>Can't set the position in maximized state</p>
+  }
+
+  <div class="field grid grid-nogutter">
+    <label class="col-4">Position Left</label>
+    <div class="col-8">
+      <p-inputNumber styleClass="w-full"  [formControl]="form.x"></p-inputNumber>
+    </div>
+  </div>
+
+  <div class="field grid grid-nogutter">
+    <label class="col-4">Position Top</label>
+    <div class="col-8">
+      <p-inputNumber styleClass="w-full" [formControl]="form.y"></p-inputNumber>
+    </div>
+  </div>
+
+  <div class="field grid grid-nogutter">
+    <label class="col-4">Width</label>
+    <div class="col-8">
+      <p-inputNumber styleClass="w-full"  [formControl]="form.width"></p-inputNumber>
+    </div>
+  </div>
+
+  <div class="field grid grid-nogutter">
+    <label class="col-4">Height</label>
+    <div class="col-8">
+      <p-inputNumber styleClass="w-full"  [formControl]="form.height"></p-inputNumber>
+    </div>
+  </div>
+</form>

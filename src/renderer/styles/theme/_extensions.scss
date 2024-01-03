@@ -1,0 +1,116 @@
+@mixin no-outline() {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+body .p-sidebar .p-sidebar-header {
+  display: none;
+}
+
+body .p-sidebar .p-sidebar-content {
+  padding: 0;
+}
+
+body .p-sidebar {
+  color: var(--text-color);
+}
+
+input::placeholder {
+  color: var(--text-color);
+}
+
+.p-button {
+  @include no-outline();
+
+  &.p-button-rounded.p-button-lg {
+    height: 3.5rem;
+    width: 3.5rem;
+  }
+
+  &.fa-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.p-highlight .p-checkbox .p-checkbox-box {
+  border-color: var(--primary-color)!important;
+}
+
+.p-multiselect-item {
+  &.p-highlight {
+    color: var(--text-color)!important;
+    background: transparent!important;
+  }
+}
+
+.p-inputswitch {
+  width: 3rem;
+  height: 1.75rem;
+  outline: none !important;
+  box-shadow: none !important;
+
+  .p-inputswitch-slider {
+    outline: none !important;
+    box-shadow: none !important;
+    background: var(--surface-d);
+    transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s;
+    border-radius: 30px;
+
+    &:before {
+      background: #b3b3b3;
+      width: 1.25rem;
+      height: 1.25rem;
+      left: .25rem;
+      margin-top: -.625rem;
+      border-radius: 50%;
+      transition-duration: .2s
+    }
+  }
+
+  &.p-inputswitch-checked {
+    .p-inputswitch-slider {
+      &:before {
+        transform: translateX(1.25rem)
+      }
+    }
+  }
+
+  &:not(.p-disabled):hover .p-inputswitch-slider {
+    background: var(--surface-c);
+  }
+
+  &.p-inputswitch-checked .p-inputswitch-slider {
+    background: var(--primary-color);
+  }
+
+  &.p-inputswitch-checked .p-inputswitch-slider:before {
+    background: var(--text-color);
+  }
+
+  &.p-inputswitch-checked:not(.p-disabled):hover .p-inputswitch-slider {
+    background: var(--primary-color);
+  }
+
+  &.p-error, .p-inputswitch.p-invalid {
+    border-color: var(--error-color-light);
+  }
+
+  &.ng-dirty.ng-invalid > .p-inputswitch {
+    border-color: var(--error-color-light);
+  }
+}
+
+.p-dialog {
+  .p-dialog-header-icon {
+    @include no-outline();
+  }
+
+  .p-dialog-content {
+    padding-top: .5rem;
+  }
+}
+
+
+

@@ -1,0 +1,14 @@
+﻿version: "3.8"
+
+networks:
+  internal:
+  traefik-public:
+    external: true
+
+services:
+  app:
+    networks:
+      - traefik-public
+      - internal
+    environment:
+      - PORT=8080

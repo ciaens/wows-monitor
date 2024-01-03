@@ -6,7 +6,6 @@
 
 # compiled output
 /dist
-/release
 /tmp
 /out-tsc
 app/*[.js, .map]
@@ -48,3 +47,7 @@ testem.log
 # System Files
 .DS_Store
 Thumbs.db
+
+!release
+release/build
+release/app/dist

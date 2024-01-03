@@ -1,0 +1,164 @@
+<div class="container small">
+  <p-card>
+    <div class="history-filter-card p-fluid">
+      <div class="flex align-items-center justify-content-between mb-2">
+        <h2 class="mb-0">{{ 'matchHistory.title' | translate }}</h2>
+      </div>
+      <div class="grid mb-2">
+        <div class="lg:col-3 col-12">
+          <div class="grid">
+            <div class="col-12">
+              <p-calendar [formControl]="listService.form.start" appendTo="body" [showButtonBar]="true"
+                          [placeholder]="'matchHistory.from' | translate" [showIcon]="true"></p-calendar>
+            </div>
+            <div class="col-12">
+              <p-calendar [formControl]="listService.form.end" appendTo="body" [showButtonBar]="true"
+                          [placeholder]="'matchHistory.until' | translate" [showIcon]="true"></p-calendar>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-3 col-12">
+          <div class="grid">
+            <div class="col-12">
+              <p-dropdown appendTo="body" [options]="regions" [formControl]="listService.form.region"
+                          [showClear]="true" [placeholder]="'matchHistory.region' | translate" ngSkipHydration>
+                <ng-template let-item pTemplate="item">
+                  <span>{{ item.value | region | translate }}</span>
+                </ng-template>
+              </p-dropdown>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-3 col-12">
+          <div class="grid">
+            <div class="col-12">
+              <p-multiSelect [options]="maps()!" [formControl]="listService.form.mapIds" appendTo="body" [showToggleAll]="true"
+                             [showHeader]="true"
+                             [placeholder]="'matchHistory.maps' | translate">
+
+              </p-multiSelect>
+            </div>
+            <div class="col-12">
+              <p-multiSelect [options]="ships()!"
+                             [virtualScroll]="true"
+                             [virtualScrollItemSize]="34"
+                             [formControl]="listService.form.shipIds" appendTo="body"
+                             [showToggleAll]="true"
+                             [showHeader]="true"
+                             [placeholder]="'matchHistory.ships' | translate">
+
+              </p-multiSelect>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-3 col-12">
+          <div class="grid">
+            <div class="col-12">
+              <p-multiSelect [options]="matchGroups" [formControl]="listService.form.matchGroups" appendTo="body" [showToggleAll]="true"
+                             [showHeader]="true"
+                             [placeholder]="'enums.matchGroup.$placeholder' | translate">
+                <ng-template let-value pTemplate="selectedItems">
+                  @for (v of value; let l = $last; track v) {
+                    <span>{{ v | matchGroup | translate }}
+                      @if (!l) {
+                        ,&nbsp;
+                      }
+                    </span>
+                  }
+                  @if (value?.length <= 0) {
+                    <span>{{ 'enums.matchGroup.$placeholder' | translate }}</span>
+                  }
+                </ng-template>
+                <ng-template let-group pTemplate="item">
+                  <span>{{ group.label | translate }}</span>
+                </ng-template>
+              </p-multiSelect>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 flex justify-content-end align-items-center">
+          <div class="mr-2" [pTooltip]="canExport() ? null : ('matchHistory.notEligableExport' | translate)" tooltipPosition="bottom">
+            <p-splitButton
+              [label]="'matchHistory.exportJson' | translate" icon="pi pi-cloud-download" (onClick)="export()"
+              [model]="exportItems" [disabled]="downloading() || !canExport()"></p-splitButton>
+          </div>
+          <div>
+            <p-button icon="pi pi-refresh" (click)="listService.form.reset()" [label]="'matchHistory.reset' | translate"></p-button>
+          </div>
+        </div>
+      </div>
+
+
+      <ng-container *ngTemplateOutlet="paginator"></ng-container>
+    </div>
+  </p-card>
+
+  @if (!listService.firstLoading()) {
+    @for (item of listService.result().items; track item.id) {
+      <div>
+        <p-card class="no-padding">
+          <div style="position:relative" class="match-history-item flex flex-grow-1 justify-content-start align-items-center p-3"
+               [class.p-cursor-pointer]="!item.notEligable"
+               [class.not-eligable]="item.notEligable" [pTooltip]="item.notEligable ? ('matchHistory.notEligable' | translate) : null"
+               tooltipPosition="top"
+               [routerLink]="item.notEligable ? null : [item.id]">
+            <div class="not-eligable-overlay justify-content-center align-items-center" [class.flex]="item.notEligable">
+              <fa-icon [icon]="faLock" [fixedWidth]="true"></fa-icon>
+            </div>
+
+            <div class="mr-2">
+              <img style="width: 2.5rem" src="assets/region-{{item.region}}.svg">
+            </div>
+            <div class="flex flex-column">
+              <h3 class="m-0">
+                <span>{{ item.matchGroup | matchGroup | translate }}</span>
+                @if (item.useMatchGroup != null && item.useMatchGroup !== item.matchGroup) {
+                  <span> ({{item.useMatchGroup | matchGroup | translate}})</span>
+                }
+                <span> - </span>
+                <span>{{ item.map.name }}</span>
+                <span> - </span>
+                <span>{{ item.shipName }}</span>
+              </h3>
+              @if (item.rankedSeason) {
+                <span>{{ 'monitor.season' | translate }} {{ item.rankedSeason }}</span>
+              }
+              @if (item.clanSeasonId) {
+                <span>{{ 'monitor.season' | translate }} {{ item.clanSeasonId }}</span>
+              }
+              <small>{{ item.date | stDate:'medium-s' | async }}</small>
+            </div>
+          </div>
+        </p-card>
+      </div>
+    } @empty {
+
+    }
+    <ng-container *ngTemplateOutlet="paginator"></ng-container>
+  } @else {
+    <ng-container *ngTemplateOutlet="skeleton; context: {$implicit: 'wave'}"></ng-container>
+  }
+</div>
+
+<ng-template #paginator>
+  <p-paginator [rows]="listService.form.pageSize.value"
+               [first]="listService.primeNgFirst()"
+               [totalRecords]="listService.totalCount()"
+               [rowsPerPageOptions]="[10, 20]"
+               dropdownAppendTo="body"
+               (onPageChange)="listService.primeNgLazyLoad($event)"></p-paginator>
+</ng-template>
+
+<ng-template #skeleton let-animation>
+  @for (x of [1, 2, 3, 4]; track x) {
+    <div class="mb-3">
+      <p-skeleton height="67px" [animation]="animation"></p-skeleton>
+    </div>
+  }
+</ng-template>
+
+<div class="floating-buttons force-show" *showOnScroll="300">
+  <p-button [rounded]="true" [size]="'large'" styleClass="fa-button" (click)="scrollService.scroll({top: 0, behavior: 'smooth'})">
+    <fa-icon [icon]="faChevronUp"></fa-icon>
+  </p-button>
+</div>

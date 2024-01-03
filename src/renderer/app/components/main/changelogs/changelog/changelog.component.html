@@ -1,0 +1,15 @@
+@if (changelog$ | async; as changelog) {
+  <div externalLink>
+    <app-showdown [markdown]="changelog.markdown"></app-showdown>
+
+    @if (ref) {
+      <div class="flex justify-content-end">
+        <p-button [label]="'changelogs.closeButton' | translate"
+
+                  (click)="ref.close()">
+        </p-button>
+      </div>
+    }
+  </div>
+}
+

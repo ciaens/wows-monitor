@@ -1,0 +1,12 @@
+{
+  "name": "wows-monitor",
+  "version": "1.3.0",
+  "description": "WoWs Monitor",
+  "homepage": "https://wows-monitor.com",
+  "author": {
+    "name": "stewie",
+    "email": "developer@stewieoo.com"
+  },
+  "main": "./dist/main/entry.js",
+  "dependencies": { }
+}

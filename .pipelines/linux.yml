@@ -1,0 +1,48 @@
+name: 1.0$(Rev:.r)
+
+trigger:
+  branches:
+    include:
+      - release/*
+      -
+variables:
+  tag: '$(Build.SourceBranchName)'
+
+stages:
+- stage: Build
+  displayName: Build app
+  jobs:
+  - job: Build
+    displayName: Build
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+      - task: Npm@1
+        displayName: 'Install Npm'
+        inputs:
+          command: 'ci'
+      - task: Bash@3
+        displayName: 'Build App'
+        inputs:
+          targetType: 'inline'
+          script: |
+            docker run --rm \
+              --env ELECTRON_CACHE="/root/.cache/electron" \
+              --env ELECTRON_BUILDER_CACHE="/root/.cache/electron-builder" \
+              -v ${PWD}:/project \
+              -v ~/.cache/electron:/root/.cache/electron \
+              -v ~/.cache/electron-builder:/root/.cache/electron-builder \
+              electronuserland/builder bash -c 'yarn electron:package:l'
+      - task: CopyFiles@2
+        displayName: 'Copy files to staging'
+        inputs:
+          SourceFolder: '$(Build.SourcesDirectory)/release/build'
+          Contents: |
+            wows-monitor-setup-$(tag).deb
+            wows-monitor-setup-$(tag).pacman
+          TargetFolder: '$(Build.ArtifactStagingDirectory)'
+      - task: PublishBuildArtifacts@1
+        displayName: Publish artifacts
+        inputs:
+          PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+          ArtifactName: 'releases'

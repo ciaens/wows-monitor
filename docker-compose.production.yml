@@ -1,0 +1,24 @@
+﻿version: "3.8"
+
+networks:
+  internal:
+    driver: overlay
+    driver_opts:
+      com.docker.network.driver.mtu: 1340
+
+services:
+  app:
+    image: stewieoo/wows-monitor-app:${buildTag}
+    user: node
+    environment:
+      - NODE_ENVIRONMENT=Production
+    deploy:
+      mode: replicated
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=traefik-public"
+        - "traefik.http.routers.wowsMonitorApp.rule=HostHeader(`app.wows-monitor.com`)"
+        - "traefik.http.routers.wowsMonitorApp.entrypoints=http"
+        - "traefik.http.routers.wowsMonitorApp.middlewares=gzip-compression@docker"
+        - "traefik.http.services.wowsMonitorApp.loadbalancer.server.port=8080"

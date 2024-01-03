@@ -1,0 +1,86 @@
+<div class="flex flex-grow-1 flex-column justify-content-between">
+  <div>
+    <div class="menu-topbar pt-2 pb-2 pl-3 pr-3 flex align-items-center" [routerLink]="'/'" (click)="menuClickAction ? menuClickAction() : {}">
+      <img src="assets/logo.svg" alt="logo" class="mr-4">
+      <span style="font-size: 1.2rem">{{ 'appTitle' | translate }}</span>
+    </div>
+    <div class="menu-statusbar flex pt-1 pb-1">
+      <div class="statusbar-users pl-3 pr-2">
+        <fa-icon [icon]="usersIcon" class="mr-1"></fa-icon>
+        <span class="mr-1">{{ gateway.overallClientCount$ | async }}</span>
+        <span>{{ 'labels.liveUsers' | translate }}</span>
+      </div>
+      <div class="statusbar-matches pl-2 pr-2">
+        <fa-icon [icon]="matchesIcon" class="mr-1"></fa-icon>
+        <span class="mr-1">{{ gateway.matchCount$ | async }}</span>
+        <span>{{ 'labels.liveMatches' | translate }}</span>
+      </div>
+    </div>
+
+    <div class="menu-wrapper">
+      <ul>
+        @for (entry of menu; track menu) {
+          <li *showMenuEntry="entry" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <a [routerLink]="entry.routerLink!" (click)="menuClick($event, entry)">
+              @if (entry.icon) {
+                <fa-icon [icon]="entry.icon"></fa-icon>
+              }
+              {{ entry.key | translate }}
+              @if (entry.badge$ && (entry.badge$ | async)) {
+                <span class="badge">{{ entry.badgeCount$! | async }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="menu-user-section flex align-items-center justify-content-center" [class.authenticated]="authService.isAuthenticated$ | async">
+    @if(!(authService.isAuthenticated$ | async)) {
+      <div class="p-fluid flex-grow-1">
+        <p-button [label]="'identity.labels.login' | translate"
+                  icon="pi pi-sign-in"
+                  styleClass="w-full"
+                  (click)="selectingRegion = true"></p-button>
+      </div>
+    } @else {
+      <div class="flex flex-grow-1 align-items-center justify-content-between"
+         style="font-size: 1.2rem;min-width: 0"
+         routerLink="/profile" (click)="menuClickAction ? menuClickAction() : {}">
+        @if (authService.userInfo$ | async; as userInfo) {
+          <span class="flex flex-grow-1 align-items-center mr-1" style="min-width: 0">
+            <img style="height: 2rem;" class="mr-2" src="assets/region-{{ userInfo.region }}.svg">
+              <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ userInfo.username }}</span>
+            </span>
+          <i class="pi pi-cog"></i>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+
+<p-blockUI #blockUI [blocked]="selectingRegion">
+  <p-button [rounded]="true"
+            [outlined]="false"
+            [text]="true"
+            size="large"
+            styleClass="region-select-close"
+            icon="pi pi-times"
+            (click)="selectingRegion = false;blockUI.destroyModal()"></p-button>
+  <div class="grid">
+    <div class="col-12 md:col-6 flex align-items-center justify-content-center">
+      <img class="region-select-icon" src="assets/region-0.svg" (click)="login($event, 0, blockUI)">
+    </div>
+    <div class="col-12 md:col-6 flex align-items-center justify-content-center">
+      <img class="region-select-icon" src="assets/region-1.svg" (click)="login($event, 1, blockUI)">
+    </div>
+    <div class="col-12 md:col-6 flex align-items-center justify-content-center">
+      <img class="region-select-icon" src="assets/region-2.svg" (click)="login($event, 2, blockUI)">
+    </div>
+    <div class="col-12 md:col-6 flex align-items-center justify-content-center">
+      <img class="region-select-icon" src="assets/region-3.svg" (click)="login($event, 3, blockUI)">
+    </div>
+  </div>
+</p-blockUI>

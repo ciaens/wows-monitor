@@ -1,0 +1,5 @@
+<app-value-label [label]="'monitor.labels.frags' | translate"
+                 [icon]="icon"
+                 [solo]="soloStatsEnabled()">
+  <strong [style.color]="stats()?.averageFragsColor! | sanitizeCss">{{ stats()?.averageFrags! | number:'0.0-2' }}</strong>
+</app-value-label>

@@ -1,0 +1,86 @@
+<div [class.history]="isHistory" [class.clan]="isClan" class="grid p-fluid ">
+
+  @if (!isClan) {
+    <div class="p-field col-12 md:col-3">
+      <p-multiSelect appendTo="body" [options]="regions" [formControl]="listService.form.regions"
+                     [placeholder]="'enums.region.$placeholder' | translate"
+                     [filter]="false"
+                     [maxSelectedLabels]="3">
+        <ng-template let-items pTemplate="selectedItems">
+          @if (items?.length <= 0) {
+            {{ 'enums.region.$placeholder' | translate }}
+          } @else {
+            @for (item of items; track item; let l = $last) {
+              <span>{{ item | region | translate }}
+                <ng-container *ngIf="!l">,&nbsp;</ng-container></span>
+            }
+          }
+        </ng-template>
+        <ng-template let-item pTemplate="item">
+          <span>{{ item.value | region | translate }}</span>
+        </ng-template>
+      </p-multiSelect>
+    </div>
+
+    <div class="p-field col-12 md:col-3">
+      <p-multiSelect appendTo="body" [options]="leagues" [formControl]="listService.form.leagues"
+                     [placeholder]="'enums.clanLeague.$placeholder' | translate"
+                     [filter]="false">
+        <ng-template let-items pTemplate="selectedItems">
+          @if (items?.length <= 0) {
+            {{ 'enums.clanLeague.$placeholder' | translate }}
+          } @else if (items?.length >= 5) {
+            {{ 'enums.clanLeague.multiSelected' | translate: { count: items?.length } }}
+          } @else {
+            @for (item of items; track item; let l = $last) {
+              <span>{{ item | clanLeague | translate }}
+                <ng-container *ngIf="!l">,&nbsp;</ng-container></span>
+            }
+          }
+        </ng-template>
+        <ng-template let-item pTemplate="item">
+          {{ item.value | clanLeague | translate }}
+        </ng-template>
+      </p-multiSelect>
+    </div>
+
+    <div class="p-field col-12 md:col-3">
+      <p-multiSelect appendTo="body" [options]="divisionOptions" [formControl]="listService.form.divisions"
+                     [placeholder]="'clanwars.filters.division.$placeholder' | translate" [filter]="false">
+        <ng-template let-items pTemplate="selectedItems">
+          @if (items?.length <= 0) {
+            {{ 'clanwars.filters.division.$placeholder' | translate }}
+          } @else {
+            @for (item of items; track item; let l = $last) {
+              <span>Division {{ item | roman }}
+                <ng-container *ngIf="!l">,&nbsp;</ng-container></span>
+            }
+          }
+        </ng-template>
+        <ng-template let-item pTemplate="item">
+          <span>Division {{ item.value | roman }}</span>
+        </ng-template>
+      </p-multiSelect>
+    </div>
+  } @else {
+    <div class="p-field col-12 md:col-3" *ngIf="isClan">
+      <p-dropdown appendTo="body" [options]="teams" [formControl]="listService.form.team"
+                  [placeholder]="'enums.team.$placeholder' | translate" [showClear]="true" ngSkipHydration>
+        <ng-template let-item pTemplate="selectedItem">
+          <span>{{ item?.value | ratingTeam | translate }}</span>
+        </ng-template>
+        <ng-template let-item pTemplate="item">
+          <span>{{ item.value | ratingTeam | translate }}</span>
+        </ng-template>
+      </p-dropdown>
+    </div>
+  }
+
+  @if (isHistory) {
+    <div class="p-field col-12 md:col-3" *ngIf="isHistory">
+      <p-dropdown appendTo="body" [options]="(seasons$ | async)!" [formControl]="listService.form.season"
+                  [placeholder]="'clanwars.filters.season.$placeholder' | translate" [showClear]="true" ngSkipHydration>
+      </p-dropdown>
+    </div>
+  }
+</div>

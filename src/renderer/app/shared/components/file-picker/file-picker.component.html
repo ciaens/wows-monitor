@@ -1,0 +1,14 @@
+@if (control){
+  <div class="p-inputgroup">
+    <input pInputText [title]="control.value$ | async" type="text"
+           class="file-input"
+           [attr.readonly]="true"
+           [formControl]="control">
+
+    <button type="button" pButton icon="pi pi-folder" (click)="selectPath()"></button>
+    @if (control.value$ | async; as value) {
+      <button type="button" pButton icon="pi pi-times" (click)="control.setValue(null)"></button>
+    }
+  </div>
+
+}

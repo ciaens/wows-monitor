@@ -1,0 +1,7 @@
+<app-value-label [label]="'monitor.labels.pr' | translate"
+                 [icon]="icon"
+                 [solo]="soloStatsEnabled()">
+  <span [pTooltip]="'monitor.pr.poweredBy' | translate" tooltipPosition="bottom">
+    <strong [style.color]="stats()?.personalRatingColor! | sanitizeCss">{{ stats()?.personalRating! }}</strong>
+  </span>
+</app-value-label>

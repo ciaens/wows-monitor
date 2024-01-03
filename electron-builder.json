@@ -1,40 +1,34 @@
 {
+  "extraMetadata": {
+    "name": "wows-monitor"
+  },
   "productName": "wows-monitor",
+  "appId": "com.wows-monitor.app",
+  "buildDependenciesFromSource": true,
+  "electronVersion": "26.6.2",
+  "copyright": "Copyright © 2024 WoWs Monitor",
   "directories": {
-    "output": "release"
+    "app": "release/app",
+//    "buildResources": "assets",
+    "output": "release/build"
   },
   "files": [
-    "**/*",
-    "!**/*.ts",
-    "!*.map",
-    "!package.json",
-    "!package-lock.json",
-    "!pnpm-lock.json"
+    "dist",
+    "node_modules",
+    "package.json"
   ],
+  "asar": true,
+  "asarUnpack": "**\\*.{node,dll}",
   "extraResources": [
-    {
-      "from": "dist/desktop",
-      "to": "dist/desktop",
-      "filter": [
-        "**/*"
-      ]
-    },
-    {
-      "from": "favicon-tray.ico",
-      "to": ""
-    },
-    {
-      "from": "favicon-tray.png",
-      "to": ""
-    }
+
   ],
   "generateUpdatesFilesForAllChannels": true,
   "win": {
     "verifyUpdateCodeSignature": false,
     "publisherName": [
-      "Benjamin Heilmann"
+      "stewie"
     ],
-    "icon": "dist/desktop/assets/icons",
+    "icon": "assets/icons",
     "target": [
       {
         "target": "nsis-web",
@@ -49,7 +43,7 @@
     ],
     "publish": {
       "provider": "generic",
-      "url": "https://api.wows-monitor.com/releases"
+      "url": "https://api-wows-monitor.docker.localhost/releases"
     }
   },
   "portable": {
@@ -63,11 +57,10 @@
     "executableName": "wows-monitor",
     "artifactName": "wows-monitor-setup-${version}.${ext}",
     "category": "Utility.Monitor",
-    "icon": "dist/desktop/assets/icons",
+    "icon": "assets/icons",
     "target": [
       "deb",
-      "pacman",
-      "flatpak"
+      "pacman"
     ]
   }
 }

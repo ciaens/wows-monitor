@@ -1,0 +1,6 @@
+<app-value-label [label]="'monitor.labels.winrate' | translate"
+                 [icon]="icon"
+                 [solo]="soloStatsEnabled()">
+  <strong>{{ winrates()?.ship!  | number:'0.0-2' }}%</strong>
+</app-value-label>
+

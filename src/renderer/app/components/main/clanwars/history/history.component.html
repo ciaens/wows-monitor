@@ -1,0 +1,65 @@
+<p-card>
+  <div class="history-filter-card p-fluid">
+    <div class="flex align-items-center justify-content-between mb-2">
+      <h2 class="mb-0">{{ 'clanwars.history.title' | translate }}</h2>
+      <p-button [rounded]="true"
+                size="large"
+                icon="pi pi-refresh"
+                [loading]="listService.loading()"
+                (click)="listService.reload()"></p-button>
+    </div>
+    <app-general-filter [isHistory]="true"></app-general-filter>
+    <div class="grid mb-2">
+      <div class="col-12 md:col-3">
+        <app-clan-search class="p-field" [placeholder]="'clanwars.clansearch.placeholder' | translate"
+                         (clanSelected)="clanSelected($event)">
+        </app-clan-search>
+      </div>
+      <div class="col-12 md:col-3 flex align-items-start justify-content-end">
+        <div class="p-field flex align-items-center">
+          <label class="mr-2">
+            {{ 'clanwars.filters.favsOnly.labelHistory' | translate }}
+          </label>
+          <p-inputSwitch [formControl]="listService.form.filterClanIds"></p-inputSwitch>
+        </div>
+      </div>
+      <div class="col-12 md:col-6">
+        <app-favorite-input [control]="listService.form.clanIds"></app-favorite-input>
+      </div>
+    </div>
+
+    <ng-container *ngTemplateOutlet="paginator"></ng-container>
+  </div>
+</p-card>
+
+@if (!listService.firstLoading()) {
+  @for (item of listService.result().items; track item) {
+    <p-card class="no-padding">
+      <app-match-item [match]="item" class="flex-grow-1"></app-match-item>
+    </p-card>
+  } @empty {
+    <ng-container *ngTemplateOutlet="skeleton"></ng-container>
+  }
+  <ng-container *ngTemplateOutlet="paginator"></ng-container>
+} @else {
+  <ng-container *ngTemplateOutlet="skeleton"></ng-container>
+}
+
+<ng-template #paginator>
+  <p-paginator [rows]="listService.form.pageSize.value"
+               [first]="listService.primeNgFirst()"
+               [totalRecords]="listService.totalCount()"
+               [rowsPerPageOptions]="[25, 50,75 ,100]"
+               dropdownAppendTo="body"
+               (onPageChange)="listService.primeNgLazyLoad($event)"></p-paginator>
+</ng-template>
+
+<ng-template #skeleton>
+  @for (x of [1, 2, 3, 4]; track x) {
+    <div class="mb-3">
+      <p-skeleton height="122px"></p-skeleton>
+    </div>
+  }
+</ng-template>
+
+

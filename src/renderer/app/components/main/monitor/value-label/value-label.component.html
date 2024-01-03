@@ -1,0 +1,15 @@
+<span [pTooltip]="(layoutMode() !== LayoutMode.Compact ? undefined : label)!"
+      tooltipPosition="top">
+  @if (layoutMode() !== LayoutMode.Compact) {
+    {{label}}:&nbsp;
+  } @else {
+    <fa-icon [icon]="icon" [fixedWidth]="true"></fa-icon>&nbsp;
+  }
+  <ng-content></ng-content>
+  @if (solo) {
+    <span class="solo-icon">
+      <i class="pi pi-user"></i>
+    </span>
+  }
+
+</span>

@@ -1,0 +1,10 @@
+<div class="container small">
+  <router-outlet></router-outlet>
+</div>
+
+<div class="floating-buttons force-show" *showOnScroll="300">
+  <p-button [rounded]="true" [size]="'large'" styleClass="fa-button" (click)="scrollService.scroll({top: 0, behavior: 'smooth'})">
+    <fa-icon [icon]="faChevronUp"></fa-icon>
+  </p-button>
+</div>
+

@@ -1,0 +1,289 @@
+<div class="floating-buttons">
+  <a routerLink="/">
+    <p-button [rounded]="true" [size]="'large'" styleClass="fa-button">
+      <ng-template pTemplate>
+        <fa-icon [icon]="faDesktop"></fa-icon>
+      </ng-template>
+    </p-button>
+  </a>
+</div>
+
+
+<div class="container small settings">
+  <p-card>
+    <h2>{{ 'settings.header' | translate }}</h2>
+    <section name="general" *isDesktop>
+      <h3>{{ 'settings.general.title' | translate }}</h3>
+      <ng-container *isWindows>
+        <article>
+          <caption>
+            {{ 'settings.general.autoUpdate.caption' | translate }}
+          </caption>
+          <summary>
+            {{ 'settings.general.autoUpdate.summary' | translate }}
+          </summary>
+          <div class="input-wrap">
+            <p-inputSwitch [formControl]="monitorConfig.autoUpdate"></p-inputSwitch>
+          </div>
+        </article>
+        <article>
+          <caption>
+            {{ 'settings.general.allowBeta.caption' | translate }}
+          </caption>
+          <summary>
+            {{ 'settings.general.allowBeta.summary' | translate }}
+          </summary>
+          <div class="input-wrap">
+            <p-inputSwitch [formControl]="monitorConfig.allowBeta"></p-inputSwitch>
+          </div>
+        </article>
+      </ng-container>
+      <article>
+        <caption>
+          {{ 'settings.general.closeToTray.caption' | translate }}
+        </caption>
+        <summary>
+          {{ 'settings.general.closeToTray.summary' | translate }}
+        </summary>
+        <div class="input-wrap">
+          <p-inputSwitch [formControl]="monitorConfig.closeToTray"></p-inputSwitch>
+        </div>
+      </article>
+    </section>
+    <section>
+      <a id="appearance"></a>
+      <h3>{{ 'settings.appearance.title' | translate }}</h3>
+      <article>
+        <caption>
+          {{ 'settings.appearance.fontsize.caption' | translate }}
+        </caption>
+        <summary>
+          {{ 'settings.appearance.fontsize.summary' | translate }}
+        </summary>
+        <div class="input-wrap">
+          <p-selectButton [options]="fontSizeOptions" [formControl]="monitorConfig.fontSize">
+            <ng-template let-item pTemplate>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
+            </ng-template>
+          </p-selectButton>
+        </div>
+      </article>
+      <article>
+        <caption>
+          {{ 'settings.appearance.layoutMode.caption' | translate }}
+        </caption>
+        <summary>
+          {{ 'settings.appearance.layoutMode.summary' | translate }}
+        </summary>
+        <div class="input-wrap">
+          <p-selectButton [options]="layoutModeOptions" [formControl]="monitorConfig.layoutMode">
+            <ng-template let-item pTemplate>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
+            </ng-template>
+          </p-selectButton>
+          <div class="quick-switch">
+            <span>{{ 'settings.appearance.quickSwitch' | translate }}</span>
+            <p-inputSwitch [formControl]="monitorConfig.layoutModeQuickSwitch"></p-inputSwitch>
+          </div>
+        </div>
+      </article>
+      <article>
+        <caption>
+          {{ 'settings.appearance.highContrastMode.caption' | translate }}
+        </caption>
+        <summary>
+          {{ 'settings.appearance.highContrastMode.summary' | translate }}
+        </summary>
+        <div class="input-wrap">
+          <p-inputSwitch [formControl]="monitorConfig.highContrastMode"></p-inputSwitch>
+        </div>
+      </article>
+      <article>
+        <caption>
+          {{ 'settings.appearance.playerBackgroundsMode.caption' | translate }}
+        </caption>
+        <summary>
+          {{ 'settings.appearance.playerBackgroundsMode.summary' | translate }}
+        </summary>
+        <div class="input-wrap">
+          <p-selectButton [options]="playerBackgroundsModeOptions" [formControl]="monitorConfig.playerBackgroundsMode">
+            <ng-template let-item pTemplate>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
+            </ng-template>
+          </p-selectButton>
+          <div class="quick-switch">
+            <span>{{ 'settings.appearance.quickSwitch' | translate }}</span>
+            <p-inputSwitch [formControl]="monitorConfig.playerBackgroundsModeQuickSwitch"></p-inputSwitch>
+          </div>
+        </div>
+      </article>
+      <article [class.disabled]="monitorConfig.playerBackgroundsMode.value === 0">
+        <caption>
+          {{ 'settings.appearance.playerBackgrounds.caption' | translate }}
+        </caption>
+        <summary>
+          {{ 'settings.appearance.playerBackgrounds.summary' | translate }}
+        </summary>
+        <div class="input-wrap">
+          <p-selectButton [options]="playerBackgroundsOptions" [formControl]="monitorConfig.playerBackgrounds">
+            <ng-template let-item pTemplate>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
+            </ng-template>
+          </p-selectButton>
+          <div class="quick-switch">
+            <span>{{ 'settings.appearance.quickSwitch' | translate }}</span>
+            <p-inputSwitch [formControl]="monitorConfig.playerBackgroundsQuickSwitch"></p-inputSwitch>
+          </div>
+
+        </div>
+      </article>
+      <article>
+        <caption>
+          {{ 'settings.appearance.coloredValues.caption' | translate }}
+        </caption>
+        <summary>
+          {{ 'settings.appearance.coloredValues.summary' | translate }}
+        </summary>
+        <div class="input-wrap">
+          <p-inputSwitch [formControl]="monitorConfig.coloredValues"></p-inputSwitch>
+        </div>
+      </article>
+      <article>
+        <caption>
+          {{ 'settings.appearance.soloStats.caption' | translate }}
+        </caption>
+        <summary>
+          {{ 'settings.appearance.soloStats.summary' | translate }}
+        </summary>
+        <div class="input-wrap">
+          <p-multiSelect [style]="{ minWidth: '200px' }"
+                         appendTo="body"
+                         [options]="soloStatsOptions"
+                         [formControl]="monitorConfig.soloStats"
+                         [showToggleAll]="true"
+                         [showHeader]="false"
+                         [filter]="false"
+                         [placeholder]="'settings.appearance.soloStats.placeholder' | translate">
+            <ng-template let-types pTemplate="selectedItems">
+              <span>{{ 'settings.appearance.soloStats.itemsSelected' | translate:{ count: types?.length ?? 0 } }}</span>
+            </ng-template>
+            <ng-template let-type pTemplate="item">
+              {{ type.label | translate }}
+            </ng-template>
+          </p-multiSelect>
+        </div>
+      </article>
+      <article>
+        <caption>
+          {{ 'settings.appearance.teamWinrate.caption' | translate }}
+        </caption>
+        <summary>
+          <div [innerHTML]="'settings.appearance.teamWinrate.summary' | translate | sanitizeHtml"></div>
+          <span>&nbsp;</span>
+          <a (click)="showExaplanationDialog.set(true)">{{ 'settings.appearance.teamWinrate.explanation' | translate }}</a>
+        </summary>
+        <p-dialog [header]="'settings.appearance.teamWinrate.explanation' | translate"
+                  [dismissableMask]="true"
+                  (visibleChange)="showExaplanationDialog.set($event)"
+                  [visible]="showExaplanationDialog()" [style]="{'max-width': '600px'}"
+                  [modal]="true"
+                  [draggable]="false">
+          <p externalLink>
+            <strong>Average (Mean) and Median</strong> <br>
+            <a href="https://www.purplemath.com/modules/meanmode.htm">https://www.purplemath.com/modules/meanmode.htm</a>
+          </p>
+          <p>
+            <strong>Weighted</strong> <br>
+            Weighted calculates the average by taking all wins divided by all battles, so that players with less battles
+            have less impact on the end result. However, it caps the battles at 40. Meaning all players with more than
+            40 battles are weighted equally.
+          </p>
+          <pre>
+total_wins = 0.0
+total_battles = 0.0
+for player in players:
+    if player.battles < 40:
+        total_wins += player.wins
+        total_battles += player.battles
+    else:
+        total_wins += 40*(player.wins/player.battles)
+        total_battles += 40
+weighted_WR = total_wins/total_battles
+        </pre>
+        </p-dialog>
+        <div class="input-wrap">
+          <p-selectButton [options]="teamWinrateOptions" [formControl]="monitorConfig.teamWinrate">
+            <ng-template let-item pTemplate>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
+            </ng-template>
+          </p-selectButton>
+          <div class="quick-switch">
+            <span>{{ 'settings.appearance.quickSwitch' | translate }}</span>
+            <p-inputSwitch [formControl]="monitorConfig.teamWinrateQuickSwitch"></p-inputSwitch>
+          </div>
+        </div>
+      </article>
+      <article>
+        <caption>
+          {{ 'settings.screenshots.showWowsKarma.caption' | translate }}
+        </caption>
+        <summary externalLink [innerHTML]="'settings.screenshots.showWowsKarma.summary' | translate | sanitizeHtml">
+        </summary>
+        <div class="input-wrap">
+          <p-inputSwitch [formControl]="monitorConfig.showWowsKarma"></p-inputSwitch>
+        </div>
+      </article>
+    </section>
+    <section *isDesktop>
+      <h3>{{ 'settings.screenshots.title' | translate }}</h3>
+      <article>
+        <caption>
+          {{ 'settings.screenshots.anonymScreenshot.caption' | translate }}
+        </caption>
+        <summary>
+          {{ 'settings.screenshots.anonymScreenshot.summary' | translate }}
+        </summary>
+        <div class="input-wrap">
+          <p-inputSwitch [formControl]="monitorConfig.anonymScreenshot"></p-inputSwitch>
+        </div>
+      </article>
+      <article>
+        <caption>
+          {{ 'settings.screenshots.screenshotPath.caption' | translate }}
+        </caption>
+        <summary>
+          {{ 'settings.screenshots.screenshotPath.summary' | translate }}
+        </summary>
+        <div class="input-wrap">
+          <app-file-picker [control]="monitorConfig.screenshotPath"></app-file-picker>
+        </div>
+      </article>
+    </section>
+    <section *isDesktop>
+      <h3>{{ 'settings.miscellaneous.title' | translate }}</h3>
+<!--      <article>-->
+<!--        <caption>-->
+<!--          {{ 'settings.miscellaneous.overwriteReplaysDirectory.caption' | translate }}-->
+<!--        </caption>-->
+<!--        <summary>-->
+<!--          {{ 'settings.miscellaneous.overwriteReplaysDirectory.summary' | translate }}-->
+<!--        </summary>-->
+<!--        <div class="input-wrap">-->
+<!--          <app-file-picker [control]="monitorConfig.overwriteReplaysDirectory"-->
+<!--                           [defaultPath]="settingsService.form.selectedDirectory.value"></app-file-picker>-->
+<!--        </div>-->
+<!--      </article>-->
+      <article *isWindows>
+        <caption>
+          {{ 'settings.miscellaneous.logs.caption' | translate }}
+        </caption>
+        <summary>
+          {{ 'settings.miscellaneous.logs.summary' | translate }}
+        </summary>
+        <div class="input-wrap">
+          <p-button (click)="openLogs()" [label]="'settings.miscellaneous.logs.button' | translate"></p-button>
+        </div>
+      </article>
+    </section>
+  </p-card>
+</div>
