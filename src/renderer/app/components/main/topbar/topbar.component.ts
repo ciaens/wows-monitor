@@ -106,8 +106,4 @@ export class TopbarComponent {
       }
     }
   }
-
-  toggleSidebar = () => {
-    this.sidebarVisible.set(!this.sidebarVisible());
-  };
 }

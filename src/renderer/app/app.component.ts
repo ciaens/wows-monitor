@@ -9,8 +9,4 @@ import { RouterOutlet } from '@angular/router';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class AppComponent {
-  constructor() {
-    throw {'asd': 'asd'};
-  }
-}
+export class AppComponent {}

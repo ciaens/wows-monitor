@@ -7,9 +7,9 @@
              class="sidebar"
              #navSideBar
              (onHide)="navSideBar.destroyModal()">
-    <app-menu #appMenu [menuClickAction]="toggleSidebar"></app-menu>
+    <app-menu #appMenu [visibleSignal]="sidebarVisible"></app-menu>
   </p-sidebar>
-  <div id="menuIconWrapper" class="iconWrapper" (click)="toggleSidebar()">
+  <div id="menuIconWrapper" class="iconWrapper" (click)="sidebarVisible.set(true)">
     @if (appMenu.badge$ | async) {
       <span class="badge">{{ appMenu.badgeCount$ | async }}</span>
     }

@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, Input, Renderer2 } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Input, Renderer2, WritableSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
@@ -56,7 +56,7 @@ export class MenuComponent {
 
 
   @Input()
-  menuClickAction?: () => void;
+  visibleSignal?: WritableSignal<boolean>;
 
   protected readonly menu: MenuEntry[] = [
     {
@@ -136,8 +136,8 @@ export class MenuComponent {
       event.stopPropagation();
       event.cancelBubble = true;
       this.selectingRegion = true;
-    } else if (this.menuClickAction) {
-      this.menuClickAction();
+    } else if (this.visibleSignal) {
+      this.visibleSignal.set(false);
     }
   }
 

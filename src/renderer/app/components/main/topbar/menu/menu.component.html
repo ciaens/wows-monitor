@@ -1,6 +1,6 @@
 <div class="flex flex-grow-1 flex-column justify-content-between">
   <div>
-    <div class="menu-topbar pt-2 pb-2 pl-3 pr-3 flex align-items-center" [routerLink]="'/'" (click)="menuClickAction ? menuClickAction() : {}">
+    <div class="menu-topbar pt-2 pb-2 pl-3 pr-3 flex align-items-center" [routerLink]="'/'" (click)="visibleSignal ? visibleSignal.set(false) : {}">
       <img src="assets/logo.svg" alt="logo" class="mr-4">
       <span style="font-size: 1.2rem">{{ 'appTitle' | translate }}</span>
     </div>
@@ -47,7 +47,7 @@
     } @else {
       <div class="flex flex-grow-1 align-items-center justify-content-between"
          style="font-size: 1.2rem;min-width: 0"
-         routerLink="/profile" (click)="menuClickAction ? menuClickAction() : {}">
+         routerLink="/profile" (click)="visibleSignal ? visibleSignal.set(false) : {}">
         @if (authService.userInfo$ | async; as userInfo) {
           <span class="flex flex-grow-1 align-items-center mr-1" style="min-width: 0">
             <img style="height: 2rem;" class="mr-2" src="assets/region-{{ userInfo.region }}.svg">
