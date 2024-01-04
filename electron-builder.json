@@ -43,7 +43,7 @@
     ],
     "publish": {
       "provider": "generic",
-      "url": "https://api-wows-monitor.docker.localhost/releases"
+      "url": "https://api.wows-monitor.com/releases"
     }
   },
   "portable": {

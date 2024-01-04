@@ -1,1 +1,146 @@
-{"matchGroup": "coop", "gameMode": 7, "filtersByShipConfigName": {}, "clientVersionFromExe": "12,11,1,7814610", "mapBorder": null, "scenarioUiCategoryId": 0, "eventType": "", "mapDisplayName": "37_Ridge", "mapId": 21, "clientVersionFromXml": "12,11,1,7814610", "weatherParams": {"0": ["PCOW001_Sunny"], "1": ["PCOW010_Rain_Logic", "PCOW005_Evening"]}, "disabledShipClasses": [], "playersPerTeam": 12, "duration": 1200, "gameTypeGameParamId": 0, "name": "12x12", "scenario": "domination_3point", "playerID": 0, "vehicles": [{"shipId": 4074682352, "relation": 1, "id": 806153354, "name": "Nutellanase"}, {"shipId": 4179507152, "relation": 1, "id": 805999502, "name": "orangenhain"}, {"shipId": 3761157968, "relation": 2, "id": 940580756, "name": "57Bolo"}, {"shipId": 3750672176, "relation": 2, "id": 806216091, "name": "TigerAlfons1"}, {"shipId": 3761125136, "relation": 2, "id": 940887582, "name": "Romarios_UA"}, {"shipId": 3761190640, "relation": 1, "id": 806557988, "name": "_walera_"}, {"shipId": 4273911792, "relation": 2, "id": 806352425, "name": "worldfab"}, {"shipId": 4074714832, "relation": 1, "id": 806114994, "name": "FleshNBone8"}, {"shipId": 4178524144, "relation": 0, "id": 940083119, "name": "_Yook_"}, {"shipId": 3551409616, "relation": 1, "id": 806209714, "name": "SanyaBKP"}, {"shipId": 3750704848, "relation": 2, "id": 806116510, "name": "Donnami"}, {"shipId": 3750704848, "relation": 1, "id": 940829881, "name": "jmsbewsher"}, {"shipId": 4180555728, "relation": 2, "id": 940714301, "name": "Patriarch99"}, {"shipId": 3760142160, "relation": 2, "id": 805987397, "name": "Blattloos"}, {"shipId": 4180588336, "relation": 1, "id": 940599126, "name": "scan5920"}, {"shipId": 3749623504, "relation": 1, "id": 940214231, "name": "hachicidi"}, {"shipId": 3760076208, "relation": 2, "id": 940415962, "name": "Hildebrandt_steel"}, {"shipId": 3761190704, "relation": 2, "id": 806411867, "name": "Klarakorn32"}, {"shipId": 4276041712, "relation": 2, "id": 806536799, "name": "2crazy4uu"}, {"shipId": 3761125360, "relation": 1, "id": 806055781, "name": "ysuria"}, {"shipId": 3761190704, "relation": 1, "id": 806377190, "name": "trik90sk"}, {"shipId": 4178523856, "relation": 2, "id": 806131947, "name": "Jansus"}, {"shipId": 4179539760, "relation": 2, "id": 940680814, "name": "KaptanOrtaKapi"}, {"shipId": 4180588336, "relation": 1, "id": 806668298, "name": "CptCabanis"}], "gameType": "RandomBattle", "dateTime": "10.12.2023 12:32:37", "mapName": "spaces/37_Ridge", "playerName": "_Yook_", "scenarioConfigId": 203, "teamsCount": 2, "playerVehicle": "PASB111-Maine", "battleDuration": 1200, "battleItemTrees": {}}
+{
+  "matchGroup": "cooperative",
+  "gameMode": 7,
+  "filtersByShipConfigName": {},
+  "clientVersionFromExe": "12,11,1,7814610",
+  "mapBorder": null,
+  "scenarioUiCategoryId": 2,
+  "eventType": "",
+  "mapDisplayName": "28_naval_mission",
+  "mapId": 17,
+  "clientVersionFromXml": "12,11,1,7814610",
+  "weatherParams": {
+    "0": [
+      "PCOW001_Sunny"
+    ],
+    "1": [
+      "PCOW005_Evening"
+    ]
+  },
+  "disabledShipClasses": [],
+  "playersPerTeam": 9,
+  "duration": 1200,
+  "gameTypeGameParamId": 0,
+  "name": "9x9",
+  "scenario": "domination_3point_coop",
+  "playerID": 0,
+  "vehicles": [
+    {
+      "shipId": 3969857328,
+      "relation": 1,
+      "id": 268540923,
+      "name": "Task1960"
+    },
+    {
+      "shipId": 3760109296,
+      "relation": 1,
+      "id": 402960232,
+      "name": "COY4"
+    },
+    {
+      "shipId": 3760109296,
+      "relation": 1,
+      "id": 403214443,
+      "name": "MalMaleficar"
+    },
+    {
+      "shipId": 4179539376,
+      "relation": 0,
+      "id": 268811989,
+      "name": "RenamedUser_1020639670"
+    },
+    {
+      "shipId": 4179539920,
+      "relation": 1,
+      "id": 402847448,
+      "name": "tlra3"
+    },
+    {
+      "shipId": 4179539760,
+      "relation": 1,
+      "id": 402992443,
+      "name": "Jose_Luis_Vargas_JV"
+    },
+    {
+      "shipId": 4273911792,
+      "relation": 1,
+      "id": 403300029,
+      "name": "vonmods"
+    },
+    {
+      "shipId": 4179605200,
+      "relation": 1,
+      "id": 268808353,
+      "name": ":Yegorov:"
+    },
+    {
+      "shipId": 4179506384,
+      "relation": 1,
+      "id": 268808354,
+      "name": ":Scheer:"
+    },
+    {
+      "shipId": 3760109296,
+      "relation": 2,
+      "id": 268808355,
+      "name": ":Pratt:"
+    },
+    {
+      "shipId": 4179539760,
+      "relation": 2,
+      "id": 268808356,
+      "name": ":Kuznetsov:"
+    },
+    {
+      "shipId": 4259231440,
+      "relation": 2,
+      "id": 268808357,
+      "name": ":Goltz:"
+    },
+    {
+      "shipId": 4179539376,
+      "relation": 2,
+      "id": 268808358,
+      "name": ":Tianpei:"
+    },
+    {
+      "shipId": 3969857328,
+      "relation": 2,
+      "id": 268808359,
+      "name": ":Cunningham:"
+    },
+    {
+      "shipId": 4179539920,
+      "relation": 2,
+      "id": 268808360,
+      "name": ":Radford:"
+    },
+    {
+      "shipId": 4273911792,
+      "relation": 2,
+      "id": 268808361,
+      "name": ":Scheer:"
+    },
+    {
+      "shipId": 4179605200,
+      "relation": 2,
+      "id": 268808362,
+      "name": ":Spruance:"
+    },
+    {
+      "shipId": 4281219056,
+      "relation": 2,
+      "id": 268808363,
+      "name": ":Feldt:"
+    }
+  ],
+  "gameType": "CooperativeBattle",
+  "dateTime": "03.01.2024 18:33:02",
+  "mapName": "spaces/28_naval_mission",
+  "playerName": "RenamedUser_1020639670",
+  "scenarioConfigId": 184,
+  "teamsCount": 2,
+  "playerVehicle": "PSSC110-Castilla",
+  "battleDuration": 1200,
+  "battleItemTrees": {}
+}

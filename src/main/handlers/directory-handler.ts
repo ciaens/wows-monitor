@@ -83,7 +83,7 @@ export class DirectoryHandler {
       watcherInterval = setInterval(() => {
         this.watcherCallback().then();
       }, 5000);
-      this.watcherCallback().then();
+      setTimeout(() => this.watcherCallback().then(), 1000);
 
       preferencesInterval = setInterval(() => {
         this.preferencesCallback(path, versions).then();
@@ -112,6 +112,7 @@ export class DirectoryHandler {
           const infoFile = readJsonSync<ArenaInfo>(infoFilePath);
           infoFile.dateTime = parseDate(infoFile.dateTime).toJSON();
           infoFile.matchGroup = parseMatchGroup(infoFile.matchGroup as any as string);
+          infoFile.region = this.directoryStatus.region;
           this.apiProxy.sendEvent('infoFileUpdated', infoFile);
         }
       }
