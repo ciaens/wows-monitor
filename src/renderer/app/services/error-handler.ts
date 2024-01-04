@@ -16,7 +16,12 @@ export class CustomErrorHandler implements ErrorHandler {
     // if (error instanceof HttpErrorResponse || error?.rejection instanceof HttpErrorResponse) {
     //   // Ignored
     // } else {
-    this.logger.error(error, 'Error occurred in render process');
+    if(error instanceof Error) {
+      this.logger.error(error, 'Error occurred in render process');
+    } else {
+      this.logger.error({error: error}, 'Error occurred in render process');
+    }
+
     this.messaging.error({
       summary: 'uimessages.clientError.summary',
       detail: 'uimessages.clientError.detail'

@@ -67,6 +67,13 @@ export class ElectronLogger implements Logger {
         message: Array.isArray(msg) ? msg : [msg],
         source: this.name
       });
+    } else if (params && params['error']) {
+      this.electronApi.actions.log({
+        level,
+        error: params['error'],
+        message: Array.isArray(msg) ? msg : [msg],
+        source: this.name
+      });
     } else if (typeof params === 'object') {
       this.electronApi.actions.log({
         level,

@@ -54,6 +54,8 @@ export class BrowserLogger implements Logger {
 
     if (params instanceof Error) {
       logMethod(this.name, ...[...msg, params]);
+    } else if (params && params['error']) {
+      logMethod(this.name, ...[...msg, params['error']]);
     } else if (typeof params === 'object') {
       logMethod(this.name, ...[...msg, params]);
     } else if (Array.isArray(params)) {
