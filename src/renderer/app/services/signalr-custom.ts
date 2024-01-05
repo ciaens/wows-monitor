@@ -12,7 +12,7 @@ export class CustomWebSocketTransport extends WebSocketTransport {
   override async connect(url: string, transferFormat: TransferFormat): Promise<void> {
     const gatewayToken = await this.gatewayTokenService.getToken();
     if (gatewayToken?.length > 0) {
-      url += '&gateway_token=' + gatewayToken;
+      url += '&gateway_token=' + encodeURIComponent(gatewayToken);
     }
 
     return super.connect(url, transferFormat);
@@ -29,7 +29,7 @@ export class CustomDefaultHttpClient extends DefaultHttpClient {
   override async send(request: HttpRequest): Promise<HttpResponse> {
     const gatewayToken = await this.gatewayTokenService.getToken();
     if (gatewayToken?.length > 0) {
-      request.url += '&gateway_token=' + gatewayToken;
+      request.url += '&gateway_token=' + encodeURIComponent(gatewayToken);
     }
 
     return super.send(request);
