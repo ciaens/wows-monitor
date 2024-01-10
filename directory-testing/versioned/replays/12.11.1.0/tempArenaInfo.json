@@ -1,146 +1,186 @@
 {
-  "matchGroup": "cooperative",
+  "matchGroup": "pvp",
   "gameMode": 7,
   "filtersByShipConfigName": {},
   "clientVersionFromExe": "12,11,1,7814610",
   "mapBorder": null,
-  "scenarioUiCategoryId": 2,
+  "scenarioUiCategoryId": 0,
   "eventType": "",
-  "mapDisplayName": "28_naval_mission",
-  "mapId": 17,
+  "mapDisplayName": "20_NE_two_brothers",
+  "mapId": 13,
   "clientVersionFromXml": "12,11,1,7814610",
   "weatherParams": {
     "0": [
-      "PCOW001_Sunny"
+      "PCOW003_Cloudy"
     ],
     "1": [
-      "PCOW005_Evening"
+      "PCOW008_Morning"
+    ],
+    "2": [
+      "PCOW010_Rain_Logic",
+      "PCOW003_Cloudy"
     ]
   },
   "disabledShipClasses": [],
-  "playersPerTeam": 9,
+  "playersPerTeam": 12,
   "duration": 1200,
   "gameTypeGameParamId": 0,
-  "name": "9x9",
-  "scenario": "domination_3point_coop",
+  "name": "12x12",
+  "scenario": "domination_4point",
   "playerID": 0,
   "vehicles": [
     {
+      "shipId": 4074715120,
+      "relation": 2,
+      "id": 806961416,
+      "name": "Bl4ck"
+    },
+    {
       "shipId": 3969857328,
       "relation": 1,
-      "id": 268540923,
-      "name": "Task1960"
+      "id": 940777097,
+      "name": "vivi77290"
     },
     {
-      "shipId": 3760109296,
+      "shipId": 4074714928,
+      "relation": 2,
+      "id": 940887182,
+      "name": "kiwis_2412"
+    },
+    {
+      "shipId": 4178458320,
       "relation": 1,
-      "id": 402960232,
-      "name": "COY4"
+      "id": 806978191,
+      "name": "DODGEthisMF"
     },
     {
-      "shipId": 3760109296,
+      "shipId": 4178458320,
+      "relation": 2,
+      "id": 940585247,
+      "name": "Jaaay05"
+    },
+    {
+      "shipId": 4179572688,
+      "relation": 2,
+      "id": 806745765,
+      "name": "testysz"
+    },
+    {
+      "shipId": 4282267344,
       "relation": 1,
-      "id": 403214443,
-      "name": "MalMaleficar"
+      "id": 940856875,
+      "name": "gammelsokken"
     },
     {
-      "shipId": 4179539376,
+      "shipId": 3760076080,
+      "relation": 2,
+      "id": 941232300,
+      "name": "D_Vold"
+    },
+    {
+      "shipId": 4180555056,
+      "relation": 1,
+      "id": 941008053,
+      "name": "Ice_Thor_B1"
+    },
+    {
+      "shipId": 4277090288,
+      "relation": 1,
+      "id": 940720569,
+      "name": "LordPoiet"
+    },
+    {
+      "shipId": 4074157872,
+      "relation": 1,
+      "id": 806992863,
+      "name": "Yves_Dorcel"
+    },
+    {
+      "shipId": 4179539920,
+      "relation": 2,
+      "id": 806650314,
+      "name": "Fruchtfurz"
+    },
+    {
+      "shipId": 4075730384,
+      "relation": 1,
+      "id": 940872903,
+      "name": "Phetas_1"
+    },
+    {
+      "shipId": 3760142288,
+      "relation": 1,
+      "id": 940569033,
+      "name": "neo25_gsm"
+    },
+    {
+      "shipId": 3750672176,
+      "relation": 2,
+      "id": 940932682,
+      "name": "Jabberrider"
+    },
+    {
+      "shipId": 3760142288,
+      "relation": 2,
+      "id": 940917580,
+      "name": "Kampfboje"
+    },
+    {
+      "shipId": 4179539696,
+      "relation": 1,
+      "id": 806752847,
+      "name": "dkmmkw"
+    },
+    {
+      "shipId": 4179539920,
+      "relation": 1,
+      "id": 941287391,
+      "name": "htht_HS"
+    },
+    {
+      "shipId": 3539941360,
       "relation": 0,
-      "id": 268811989,
-      "name": "RenamedUser_1020639670"
+      "id": 940875886,
+      "name": "REEEdamel"
     },
     {
-      "shipId": 4179539920,
+      "shipId": 4179506640,
+      "relation": 2,
+      "id": 940612605,
+      "name": "Thwackerblaster"
+    },
+    {
+      "shipId": 4075763504,
+      "relation": 2,
+      "id": 806731380,
+      "name": "Rathgriz"
+    },
+    {
+      "shipId": 3969824208,
+      "relation": 2,
+      "id": 941287542,
+      "name": "thangueoai128"
+    },
+    {
+      "shipId": 4179015632,
+      "relation": 2,
+      "id": 806725753,
+      "name": "Wneuf"
+    },
+    {
+      "shipId": 4180620752,
       "relation": 1,
-      "id": 402847448,
-      "name": "tlra3"
-    },
-    {
-      "shipId": 4179539760,
-      "relation": 1,
-      "id": 402992443,
-      "name": "Jose_Luis_Vargas_JV"
-    },
-    {
-      "shipId": 4273911792,
-      "relation": 1,
-      "id": 403300029,
-      "name": "vonmods"
-    },
-    {
-      "shipId": 4179605200,
-      "relation": 1,
-      "id": 268808353,
-      "name": ":Yegorov:"
-    },
-    {
-      "shipId": 4179506384,
-      "relation": 1,
-      "id": 268808354,
-      "name": ":Scheer:"
-    },
-    {
-      "shipId": 3760109296,
-      "relation": 2,
-      "id": 268808355,
-      "name": ":Pratt:"
-    },
-    {
-      "shipId": 4179539760,
-      "relation": 2,
-      "id": 268808356,
-      "name": ":Kuznetsov:"
-    },
-    {
-      "shipId": 4259231440,
-      "relation": 2,
-      "id": 268808357,
-      "name": ":Goltz:"
-    },
-    {
-      "shipId": 4179539376,
-      "relation": 2,
-      "id": 268808358,
-      "name": ":Tianpei:"
-    },
-    {
-      "shipId": 3969857328,
-      "relation": 2,
-      "id": 268808359,
-      "name": ":Cunningham:"
-    },
-    {
-      "shipId": 4179539920,
-      "relation": 2,
-      "id": 268808360,
-      "name": ":Radford:"
-    },
-    {
-      "shipId": 4273911792,
-      "relation": 2,
-      "id": 268808361,
-      "name": ":Scheer:"
-    },
-    {
-      "shipId": 4179605200,
-      "relation": 2,
-      "id": 268808362,
-      "name": ":Spruance:"
-    },
-    {
-      "shipId": 4281219056,
-      "relation": 2,
-      "id": 268808363,
-      "name": ":Feldt:"
+      "id": 806704893,
+      "name": "Donar79"
     }
   ],
-  "gameType": "CooperativeBattle",
-  "dateTime": "03.01.2024 18:33:02",
-  "mapName": "spaces/28_naval_mission",
-  "playerName": "RenamedUser_1020639670",
-  "scenarioConfigId": 184,
+  "gameType": "RandomBattle",
+  "dateTime": "05.01.2024 21:27:44",
+  "mapName": "spaces/20_NE_two_brothers",
+  "playerName": "REEEdamel",
+  "scenarioConfigId": 142,
   "teamsCount": 2,
-  "playerVehicle": "PSSC110-Castilla",
+  "playerVehicle": "PASB720-Rhode-Island",
   "battleDuration": 1200,
   "battleItemTrees": {}
 }
