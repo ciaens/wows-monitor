@@ -192,7 +192,6 @@ export class GatewayService extends GatewayBaseService {
   }
 
   async sendConfigSave(config: AppConfig) {
-    await firstValueFrom(interval(300).pipe(startWith(0), skipWhile(() => this.connection?.state !== HubConnectionState.Connected), take(1)));
     await this.sendConfig(config);
   }
 

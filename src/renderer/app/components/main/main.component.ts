@@ -85,7 +85,7 @@ export class MainComponent implements AfterViewInit {
 
     this.settingsService.settingsSaved$.pipe(debounceTime(300)).subscribe(() => {
       if (this.authService.isAuthenticated() && this.authService.userInfo()?.syncSettings) {
-        this.gateway.sendConfigSave(this.settingsService.form.value);
+        this.gateway.sendConfigSave(this.settingsService.form.getRawValue());
       }
     });
 

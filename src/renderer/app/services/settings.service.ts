@@ -136,17 +136,23 @@ export class SettingsService {
   }
 
   async save(fromGateway: boolean = false, fromAuth = false): Promise<any> {
-    if (!fromGateway && this.authService.isAuthenticated()) {
-      const lastSave = await firstValueFrom(this.configApi.save({ body: this._form?.value! }));
-      this._form?.lastSave.setValue(new Date(lastSave), { emitEvent: false });
-    } else {
-      this._form?.lastSave.setValue(new Date().toJSON(), { emitEvent: false });
+    if(!this._form)
+      return;
+
+    if(!fromGateway) {
+      if (this.authService.isAuthenticated()) {
+        const lastSave = await firstValueFrom(this.configApi.save({ body: this._form.getRawValue()! }));
+        this._form.lastSave.setValue(new Date(lastSave), { emitEvent: false });
+      } else {
+        this._form.lastSave.setValue(new Date().toJSON(), { emitEvent: false });
+      }
     }
 
-    localStorage.setItem('config', JSON.stringify(this._form?.value));
+
+    localStorage.setItem('config', JSON.stringify(this._form.getRawValue()));
 
     if (fromGateway) {
-      this.settingsUpdatedFromGatewaySubject.next(this._form!.value);
+      this.settingsUpdatedFromGatewaySubject.next(this._form.getRawValue());
     }
 
     if (!fromGateway && !fromAuth) {
