@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { ChangelogApiService } from '@generated/services/changelog-api.service';
 import { LoadingBarModule } from '@ngx-loading-bar/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ChangelogService } from '@services/changelog.service';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
@@ -47,7 +48,7 @@ export class MainComponent implements AfterViewInit {
   private readonly gatewayTokenService = inject(GatewayTokenService);
   private readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
   private readonly settingsService = inject(SettingsService);
-  private readonly changelogApi = inject(ChangelogApiService);
+  private readonly changelogService = inject(ChangelogService);
   private readonly translate = inject(TranslateService);
   private readonly scrollService = inject(ScrollService);
 
@@ -99,7 +100,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   showChangelogs() {
-    this.changelogApi.latest(this.settingsService.form.monitorConfig.allowBeta.value ? { channel: 'beta' } : {})
+    this.changelogService.latestChangelog$
       .pipe(filterNotNull())
       .subscribe(changelog => {
         if (!this.settingsService.form.seenChangelogs.value || !this.settingsService.form.seenChangelogs.value.some(id => id == changelog.id)) {

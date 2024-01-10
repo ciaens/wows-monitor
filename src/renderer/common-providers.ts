@@ -7,6 +7,7 @@ import { LOADING_BAR_CONFIG } from '@ngx-loading-bar/core';
 import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
 import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
 import { appVersionInterceptor } from '@services/app-version.interceptor';
+import { ChangelogService } from '@services/changelog.service';
 import { CustomErrorHandler } from '@services/error-handler';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
@@ -49,6 +50,7 @@ export function provideCommonProviders(): (Provider | EnvironmentProviders)[] {
     { provide: ErrorHandler, useClass: CustomErrorHandler },
     AppInitService,
     LastUrlService,
+    ChangelogService,
     provideLoadingBarConfiguration(),
     GatewayService,
     GatewayTokenService,

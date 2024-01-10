@@ -10,7 +10,7 @@
 
 @if (gateway.match$ | async; as match) {
 
-  @if (!match.statsUnavailable) {
+  @if (match.statsUnavailable) {
     <div class="secondary-container">
       <p-messages severity="warn">
         <ng-template pTemplate>
