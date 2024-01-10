@@ -2,7 +2,11 @@
   <p-card>
     <h2>About wows-monitor</h2>
     <p>
-      Version: <strong>{{version}}</strong>
+      <span>Version:&nbsp;</span>
+      <strong>{{version}}</strong>
+      @if (isPortable){
+        <span>&nbsp;-&nbsp;Portable</span>
+      }
     </p>
     <p>
       This app was created with <a href="https://electronjs.org/">Electron</a> and <a

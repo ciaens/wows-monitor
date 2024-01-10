@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 import { CardModule } from 'primeng/card';
 import { APP_VERSION } from '../../../../common-providers';
+import { IS_PORTABLE } from '../../../tokens';
 
 @Component({
   selector: 'app-about',
@@ -16,4 +17,5 @@ import { APP_VERSION } from '../../../../common-providers';
 export class AboutComponent {
 
   protected readonly version = inject(APP_VERSION);
+  protected readonly isPortable = inject(IS_PORTABLE, { optional: true });
 }

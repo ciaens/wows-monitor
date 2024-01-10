@@ -1,6 +1,6 @@
 import { app } from 'electron';
 import { machineIdSync } from 'node-machine-id';
-import { isWindows } from './consts';
+import { isPortable, isWindows } from './consts';
 import { handleClipboard } from './handlers/clipboard-handler';
 import { DirectoryHandler } from './handlers/directory-handler';
 import { handleExternalLinks } from './handlers/external-link-handler';
@@ -39,7 +39,7 @@ async function bootstrapInternal() {
   const windowManager = new WindowManager();
   const apiProxy = await windowManager.createWindow();
   const directoryHandler = new DirectoryHandler(apiProxy, windowManager);
-  apiProxy.handleFunction('isWindows', async () => isWindows);
+  apiProxy.handleFunction('getEnvState', async () => ({ isWindows, isPortable }));
   apiProxy.handleFunction('getDeviceId', async () => machineIdSync(true));
 
   handleLogging(apiProxy);

@@ -29,7 +29,7 @@ const electronApi = {
     }) => ipcRenderer.send('directoryChanged', params)
   },
   functions: {
-    isWindows: () => ipcRenderer.invoke('isWindows') as Promise<boolean>,
+    getEnvState: () => ipcRenderer.invoke('getEnvState') as Promise<{isWindows: boolean, isPortable: boolean}>,
     getTranslation: (lang: string) => ipcRenderer.invoke('getTranslation', lang) as Promise<Object>,
     getWindowState: () => ipcRenderer.invoke('getWindowState') as Promise<CurrentWindowState>,
     openFileDialog: (options: OpenDialogOptions) => ipcRenderer.invoke('openFileDialog', options) as Promise<OpenDialogReturnValue>,

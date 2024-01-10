@@ -18,15 +18,16 @@ import { API_URL, APP_URL, enumNameStorage, provideDefaultTranslate } from '@ste
 import configuration from '../../configuration/appsettings.json';
 import type { ElectronApi } from '../preload/preload';
 import { AppWrapperComponent } from './app/app-wrapper.component';
-import { IS_DESKTOP, IS_WINDOWS } from './app/tokens';
+import { IS_DESKTOP, IS_PORTABLE, IS_WINDOWS } from './app/tokens';
 import { provideCommonProviders } from './common-providers';
 
-function provideDesktopProviders(isWindows: boolean): (EnvironmentProviders | Provider)[] {
+function provideDesktopProviders(isWindows: boolean, isPortable: boolean): (EnvironmentProviders | Provider)[] {
   return [
     { provide: API_URL, useValue: configuration.client.apiUrl },
     { provide: APP_URL, useValue: configuration.client.appUrl },
     { provide: IS_DESKTOP, useValue: true },
     { provide: IS_WINDOWS, useValue: isWindows },
+    { provide: IS_PORTABLE, useValue: isPortable },
     provideCommonProviders(),
     provideLoggerType(ElectronLogger),
     provideDefaultTranslate({
@@ -53,9 +54,9 @@ window.addEventListener('keydown', event => {
 
 const api = (window as any)['electronApi'] as ElectronApi;
 
-api.functions.isWindows()
-  .then(isWindows => bootstrapApplication(AppWrapperComponent, {
-    providers: provideDesktopProviders(isWindows)
+api.functions.getEnvState()
+  .then(({ isWindows, isPortable }) => bootstrapApplication(AppWrapperComponent, {
+    providers: provideDesktopProviders(isWindows, isPortable)
   }))
   .catch(err => api.actions.log({
     level: 'fatal',
