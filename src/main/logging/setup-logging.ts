@@ -42,7 +42,7 @@ const streams: BunyanStream[] = isDevelopment
 
 const mainLogger = createLogger({
   name: 'wows-monitor',
-  version: '1.3.2',
+  version: '1.3.3',
   level: isDevelopment ? 'trace' : 'warn',
   hostname: 'unused',
   streams

@@ -45,7 +45,7 @@ export const APP_VERSION = new InjectionToken<string>('APP_VERSION');
 export function provideCommonProviders(): (Provider | EnvironmentProviders)[] {
   return [
     { provide: APP_ID, useValue: 'wows-monitor' },
-    { provide: APP_VERSION, useValue: '1.3.2' },
+    { provide: APP_VERSION, useValue: '1.3.3' },
     { provide: ErrorHandler, useClass: CustomErrorHandler },
     AppInitService,
     LastUrlService,
