@@ -1,11 +1,11 @@
-import { Component, inject, Input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, inject, Input } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { StatType } from '@generated/enums/stat-type';
 import { TeamWinrate } from '@generated/enums/team-winrate';
 import { TeamAverageAppModel } from '@generated/models';
 import { SettingsService } from '@services/settings.service';
 import { filterNotNull, InputObservable } from '@stewie/framework';
-import { combineLatest, Observable, of } from 'rxjs';
+import { combineLatest, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 @Component({
@@ -13,28 +13,31 @@ import { map } from 'rxjs/operators';
 })
 export class TeamStatBaseComponent {
 
-  private readonly settings = inject(SettingsService);
+  private readonly settingsService = inject(SettingsService);
 
   @Input()
   @InputObservable()
   teamAverages?: TeamAverageAppModel[];
   private readonly teamAverages$!: Observable<TeamAverageAppModel[]>;
 
-  private readonly soloStatsEnabled$ = this.statType != null
-    ? this.settings.form.monitorConfig.soloStats.value$.pipe(map((statsTypes: StatType[]) => statsTypes.includes(this.statType)))
-    : of(false);
+  protected readonly soloStatsEnabled = computed(() => {
+    const config = this.settingsService.monitorConfig();
+    if (!config || this.statType == null)
+      return false;
 
-  protected readonly soloStatsEnabled = toSignal(this.soloStatsEnabled$, { requireSync: true });
+    return config.soloStats.includes(this.statType!);
+  });
+
 
   private readonly stats$ = combineLatest([
-    this.soloStatsEnabled$,
+    toObservable(this.soloStatsEnabled),
     this.teamAverages$.pipe(filterNotNull())
   ]).pipe(map(([soloStats, teamAverages]) => this.getStats(teamAverages, soloStats)));
 
   protected readonly stats = toSignal(this.stats$);
 
   private readonly winrates$ = combineLatest([
-    this.settings.form.monitorConfig.teamWinrate.value$,
+    toObservable(computed(() => this.settingsService.monitorConfig()?.teamWinrate)),
     this.stats$
   ]).pipe(map(arr => {
     const teamWinrate = arr[0] as TeamWinrate;

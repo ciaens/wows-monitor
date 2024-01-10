@@ -1,4 +1,5 @@
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+
 marker('enums.clanLeague.0');
 marker('enums.clanLeague.1');
 marker('enums.clanLeague.2');

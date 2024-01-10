@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { StatBaseComponent } from '@components/main/monitor/player/stat-base/stat-base.component';
 import { faHeart } from '@fortawesome/free-solid-svg-icons/faHeart';
 import { TranslateModule } from '@ngx-translate/core';
@@ -23,8 +23,10 @@ import { ValueLabelComponent } from '../../value-label/value-label.component';
 })
 export class StatKarmaComponent extends StatBaseComponent {
 
+  private readonly showWowsKarma$ = toObservable(computed(() => this.settingsService.monitorConfig()?.showWowsKarma));
+
   private readonly karma$ = combineLatest([
-    this.settingsService.form.monitorConfig.showWowsKarma.value$,
+    this.showWowsKarma$,
     this.player$.pipe(filterNotNull())
   ]).pipe(
     map(([enabled, player]) => {
@@ -37,7 +39,7 @@ export class StatKarmaComponent extends StatBaseComponent {
 
   protected readonly karma = toSignal(this.karma$);
 
-  private readonly  karmaColor$ = combineLatest([this.settingsService.form.monitorConfig.showWowsKarma.value$, this.karma$]).pipe(
+  private readonly  karmaColor$ = combineLatest([this.showWowsKarma$, this.karma$]).pipe(
     map(([enabled, karma]) => {
       if (enabled) {
         if (karma === 0) {

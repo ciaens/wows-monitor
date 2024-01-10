@@ -73,6 +73,8 @@ export class DirectoryHandler {
     let preferencesInterval: NodeJS.Timer | undefined;
 
     this.apiProxy.actions.directoryChanged$.pipe(debounceTime(1000)).subscribe(async ({ path, versions }) => {
+      logger.trace({ path }, 'Directory change detected');
+
       if (watcherInterval)
         clearInterval(watcherInterval);
       if (preferencesInterval)
@@ -99,6 +101,11 @@ export class DirectoryHandler {
 
 
   private async watcherCallback(force: boolean = false) {
+    logger.trace({
+      directoryStatusExists: !!this.directoryStatus,
+      replaysFoldersFound: this.directoryStatus?.replaysFoldersFound
+    }, 'File watcher callback');
+
     if (!this.directoryStatus || !this.directoryStatus?.replaysFoldersFound)
       return;
 
@@ -107,6 +114,7 @@ export class DirectoryHandler {
       const fileStats = await safeStat(infoFilePath);
       if (fileStats) {
         const changeDate = fileStats.mtime;
+        logger.trace({ infoFilePath, force, changeDate, lastInfoChangeDate: this.lastInfoChangeDate }, 'Temp file found');
         if (force || !this.lastInfoChangeDate || changeDate > this.lastInfoChangeDate) {
           this.lastInfoChangeDate = changeDate;
           const infoFile = readJsonSync<ArenaInfo>(infoFilePath);
@@ -114,7 +122,12 @@ export class DirectoryHandler {
           infoFile.matchGroup = parseMatchGroup(infoFile.matchGroup as any as string);
           infoFile.region = this.directoryStatus.region;
           this.apiProxy.sendEvent('infoFileUpdated', infoFile);
+          logger.trace({ infoFilePath }, 'Temp file is new. Sending to renderer');
+        } else {
+          logger.trace({ infoFilePath }, 'Temp file is not new');
         }
+      } else {
+        logger.trace({ infoFilePath }, 'Temp file not found');
       }
     }
   }

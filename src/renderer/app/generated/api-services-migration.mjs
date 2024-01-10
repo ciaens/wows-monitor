@@ -59,7 +59,6 @@ const replacements = [
   ['.statsSendStats','.sendStats'],
   ['.statsRefreshStats','.refreshStats'],
   ['.webConnectToken','.token'],
-  ['.webConnectTokenImage','.tokenImage'],
   ['@generated/models/region','@generated/enums/region'],
   ['@generated/models/match-history-export-mode','@generated/enums/match-history-export-mode'],
   ['@generated/models/fetching-status','@generated/enums/fetching-status'],

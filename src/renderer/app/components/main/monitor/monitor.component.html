@@ -9,6 +9,17 @@
 </div>
 
 @if (gateway.match$ | async; as match) {
+
+  @if (!match.statsUnavailable) {
+    <div class="secondary-container">
+      <p-messages severity="warn">
+        <ng-template pTemplate>
+          {{ 'monitor.statsUnavailable' | translate }}
+        </ng-template>
+      </p-messages>
+    </div>
+  }
+
   <app-monitor-display [matchInfo]="match"></app-monitor-display>
 } @else {
   <div class="flex flex-grow-1 align-items-center justify-content-center">

@@ -1,6 +1,6 @@
 import { ErrorHandler, inject } from '@angular/core';
 import { MESSAGING } from '@stewie/framework';
-import { injectLogger, LOGGER } from './interfaces/logger';
+import { injectLogger } from './interfaces/logger';
 
 export class CustomErrorHandler implements ErrorHandler {
   private readonly messaging = inject(MESSAGING);

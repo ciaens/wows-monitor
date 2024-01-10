@@ -1,16 +1,16 @@
-import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { API_URL, apiUrlKey, injectState } from '@stewie/framework';
-import { StrictHttpResponse } from '../strict-http-response';
-import { RequestBuilder, RequestOptions } from '../request-builder';
 import { Observable } from 'rxjs';
-import { map, filter } from 'rxjs/operators';
+import { filter, map } from 'rxjs/operators';
 import { Region } from '../enums';
 import { ClanInfoAppModel, ClanSeasonAppModel, CWClanSearchAppModel, CWMatchAppModel, HistoryListRequest, PagedResult } from '../models';
+import { RequestBuilder, RequestOptions } from '../request-builder';
+import { StrictHttpResponse } from '../strict-http-response';
 
 @Injectable()
 export class ClansApiService {
-  
+
   private apiUrl = injectState(API_URL, apiUrlKey);
   private rootUrl = this.apiUrl ?? '';
 
@@ -19,7 +19,7 @@ export class ClansApiService {
   static readonly AutocompletePath = '/clans/autocomplete';
 
   autocomplete$Response(params: {
-    query: string  
+    query: string
   }, options?: RequestOptions): Observable<StrictHttpResponse<CWClanSearchAppModel[]>> {
 
     const rb = new RequestBuilder(this.rootUrl, ClansApiService.AutocompletePath, 'post');
@@ -42,7 +42,7 @@ export class ClansApiService {
   }
 
   autocomplete(params: {
-    query: string  
+    query: string
   }, options?: RequestOptions): Observable<CWClanSearchAppModel[]> {
 
     return this.autocomplete$Response(params, options).pipe(
@@ -52,7 +52,7 @@ export class ClansApiService {
   static readonly ResolveIdsPath = '/clans/resolve-ids';
 
   resolveIds$Response(params: {
-    ids: string  
+    ids: string
   }, options?: RequestOptions): Observable<StrictHttpResponse<CWClanSearchAppModel[]>> {
 
     const rb = new RequestBuilder(this.rootUrl, ClansApiService.ResolveIdsPath, 'post');
@@ -75,7 +75,7 @@ export class ClansApiService {
   }
 
   resolveIds(params: {
-    ids: string  
+    ids: string
   }, options?: RequestOptions): Observable<CWClanSearchAppModel[]> {
 
     return this.resolveIds$Response(params, options).pipe(
@@ -85,7 +85,7 @@ export class ClansApiService {
   static readonly SeasonsPath = '/clans/seasons';
 
   seasons$Response(params: {
-    region?: Region | null  
+    region?: Region | null
   }, options?: RequestOptions): Observable<StrictHttpResponse<ClanSeasonAppModel[]>> {
 
     const rb = new RequestBuilder(this.rootUrl, ClansApiService.SeasonsPath, 'get');
@@ -108,7 +108,7 @@ export class ClansApiService {
   }
 
   seasons(params: {
-    region?: Region | null  
+    region?: Region | null
   }, options?: RequestOptions): Observable<ClanSeasonAppModel[]> {
 
     return this.seasons$Response(params, options).pipe(
@@ -118,8 +118,8 @@ export class ClansApiService {
   static readonly DetailPath = '/clans/detail/{id}';
 
   detail$Response(params: {
-    id: number  
-    seasonId?: number | null  
+    id: number
+    seasonId?: number | null
   }, options?: RequestOptions): Observable<StrictHttpResponse<ClanInfoAppModel>> {
 
     const rb = new RequestBuilder(this.rootUrl, ClansApiService.DetailPath, 'get');
@@ -143,8 +143,8 @@ export class ClansApiService {
   }
 
   detail(params: {
-    id: number  
-    seasonId?: number | null  
+    id: number
+    seasonId?: number | null
   }, options?: RequestOptions): Observable<ClanInfoAppModel> {
 
     return this.detail$Response(params, options).pipe(
@@ -154,7 +154,7 @@ export class ClansApiService {
   static readonly HistoryPath = '/clans/history';
 
   history$Response(params: {
-    body: HistoryListRequest  
+    body: HistoryListRequest
   }, options?: RequestOptions): Observable<StrictHttpResponse<PagedResult<CWMatchAppModel>>> {
 
     const rb = new RequestBuilder(this.rootUrl, ClansApiService.HistoryPath, 'post');
@@ -177,7 +177,7 @@ export class ClansApiService {
   }
 
   history(params: {
-    body: HistoryListRequest  
+    body: HistoryListRequest
   }, options?: RequestOptions): Observable<PagedResult<CWMatchAppModel>> {
 
     return this.history$Response(params, options).pipe(

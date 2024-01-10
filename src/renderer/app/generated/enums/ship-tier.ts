@@ -9,4 +9,5 @@ export enum ShipTier {
   VIII = 8,
   IX = 9,
   X = 10,
+  XI = 11,
 }

@@ -143,7 +143,11 @@ export class JwtAuthService implements AuthService {
     }
 
     const deviceId = await this.uuid.getUuid();
-    await firstValueFrom(this.identityApi.logoutDevice({ deviceId }));
+
+    try {
+      await firstValueFrom(this.identityApi.logoutDevice({ deviceId }));
+    }
+    catch {}
 
     sessionStorage.removeItem('token');
     localStorage.removeItem('refreshToken');
@@ -204,9 +208,10 @@ export class JwtAuthService implements AuthService {
     const deviceId = await this.uuid.getUuid();
 
     try {
-      const response = await firstValueFrom(this.identityApi.refreshToken({ refreshToken: refreshToken!, deviceId }));
-      this.token = response.accessToken;
-      this.refreshToken = response.refreshToken;
+      const model = await firstValueFrom(this.identityApi.refreshToken({ refreshToken: refreshToken!, deviceId }));
+      this.token = model.accessToken;
+      this.refreshToken = model.refreshToken;
+      return model;
     } catch (error) {
       await this.logout(undefined, true);
     }

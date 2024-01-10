@@ -1,12 +1,14 @@
 import { inject, Injectable, Injector, runInInjectionContext } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { AppConfigForm } from '@generated/forms/app-config.form';
 import { AppConfig } from '@generated/models/app-config';
+import { MonitorConfig } from '@generated/models/monitor-config';
 import { ConfigApiService } from '@generated/services/config-api.service';
 import { TranslateService } from '@ngx-translate/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
-import { AUTH_SERVICE, DynamicDialogService, MESSAGING, StDatePipe } from '@stewie/framework';
-import { BehaviorSubject, firstValueFrom, interval, Subject } from 'rxjs';
-import { debounceTime, skipWhile, startWith, switchMap } from 'rxjs/operators';
+import { AUTH_SERVICE, DynamicDialogService, filterNotNull, MESSAGING, StDatePipe } from '@stewie/framework';
+import { BehaviorSubject, firstValueFrom, interval, merge, Subject } from 'rxjs';
+import { debounceTime, map, shareReplay, skipWhile, startWith, switchMap } from 'rxjs/operators';
 import { messagingKeys } from '../messaging-keys';
 
 @Injectable()
@@ -23,10 +25,20 @@ export class SettingsService {
   private readonly formSubject = new BehaviorSubject<AppConfigForm | null>(null);
   private readonly quickSwitchEnabledSubject = new BehaviorSubject<boolean>(false);
   private readonly settingsSavedSubject = new Subject<void>();
+  private readonly settingsUpdatedFromGatewaySubject = new Subject<AppConfig>();
 
   readonly form$ = this.formSubject.asObservable();
   readonly quickSwitchEnabled$ = this.quickSwitchEnabledSubject.asObservable();
   readonly settingsSaved$ = this.settingsSavedSubject.asObservable();
+  private readonly monitorConfig$ = this.form$.pipe(filterNotNull(), switchMap(f => f.monitorConfig.value$));
+  readonly monitorConfig = toSignal(merge(this.settingsUpdatedFromGatewaySubject.pipe(map(c => c.monitorConfig)), this.monitorConfig$)
+    .pipe(
+      map((config) => {
+        return { ...config } as MonitorConfig;
+      }),
+      shareReplay(1)
+    )
+  );
 
   private readonly messaging = inject(MESSAGING);
   private readonly configApi = inject(ConfigApiService);
@@ -124,15 +136,17 @@ export class SettingsService {
   }
 
   async save(fromGateway: boolean = false, fromAuth = false): Promise<any> {
-
-    if (!fromGateway) {
+    if (!fromGateway && this.authService.isAuthenticated()) {
+      const lastSave = await firstValueFrom(this.configApi.save({ body: this._form?.value! }));
+      this._form?.lastSave.setValue(new Date(lastSave), { emitEvent: false });
+    } else {
       this._form?.lastSave.setValue(new Date().toJSON(), { emitEvent: false });
     }
-    const config = this._form?.value;
-    localStorage.setItem('config', JSON.stringify(config));
 
-    if (!fromGateway && this.authService.isAuthenticated()) {
-      await firstValueFrom(this.configApi.save({ body: config! }));
+    localStorage.setItem('config', JSON.stringify(this._form?.value));
+
+    if (fromGateway) {
+      this.settingsUpdatedFromGatewaySubject.next(this._form!.value);
     }
 
     if (!fromGateway && !fromAuth) {

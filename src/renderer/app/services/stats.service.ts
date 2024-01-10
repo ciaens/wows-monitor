@@ -12,6 +12,7 @@ import { debounceTime, map } from 'rxjs/operators';
 import { StatsApiService } from '../generated/services';
 import { GatewayTokenService } from './gateway-token.service';
 import { ELECTRON_API } from './interfaces/electron-api.interface';
+import { injectLogger } from './interfaces/logger';
 
 @Injectable()
 export class StatsService {
@@ -21,6 +22,7 @@ export class StatsService {
   private readonly gatewayTokenService = inject(GatewayTokenService);
   private readonly statsApi = inject(StatsApiService);
   private readonly electronApi = inject(ELECTRON_API);
+  private readonly logger = injectLogger('StatsService');
 
   private lastInfo?: ArenaInfo;
   private lastHash?: string;
@@ -52,6 +54,7 @@ export class StatsService {
       .subscribe(() => this.resendState());
 
     this.electronApi.events.infoFileUpdated.subscribe(info => {
+      this.logger.trace({ gatewayStatus: this.gateway.gatewayStatus() }, 'New temp file event triggered');
       if (this.gateway.gatewayStatus() !== GatewayStatus.Connected)
         return;
 
@@ -95,6 +98,9 @@ export class StatsService {
     this.lastInfo = { ...info };
 
     const hash = this.createHash(info);
+
+    this.logger.trace({ lastHash: this.lastHash, hash, force }, 'Triggered sending stats to api');
+
     if (!force && hash === this.lastHash) {
       return;
     }

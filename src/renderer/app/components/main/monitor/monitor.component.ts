@@ -12,6 +12,7 @@ import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
 import { SharedModule } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
+import { MessagesModule } from 'primeng/messages';
 import { MonitorDisplayComponent } from './monitor-display/monitor-display.component';
 
 @Component({
@@ -26,17 +27,19 @@ import { MonitorDisplayComponent } from './monitor-display/monitor-display.compo
     IsDesktopDirective,
     IsBrowserDirective,
     TranslateModule,
-    MonitorDisplayComponent
+    MonitorDisplayComponent,
+    MessagesModule
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    'class': 'monitor'
+  }
 })
 export class MonitorComponent implements OnDestroy {
 
   protected readonly gateway = inject(GatewayService);
   private readonly topbarTitleService = inject(TopbarTitleService);
 
-  @HostBinding('class.monitor')
-  protected readonly classMonitor = true;
   protected readonly faWifi = faWifi;
   protected readonly faQr = faQrcode;
   protected readonly faPaintBrush = faPaintBrush;

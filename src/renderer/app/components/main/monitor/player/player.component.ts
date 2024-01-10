@@ -1,6 +1,6 @@
 import { NgClass, NgStyle } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, EventEmitter, inject, Input, Output, SecurityContext } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { DomSanitizer } from '@angular/platform-browser';
 import { LayoutMode } from '@generated/enums/layout-mode';
 import { PlayerBackgrounds } from '@generated/enums/player-backgrounds';
@@ -74,10 +74,15 @@ export class PlayerComponent {
   @Output()
   clickPlayer = new EventEmitter();
 
+  private readonly config = this.settingsService.monitorConfig;
+  private readonly playerBackgrounds = computed(() => this.config()?.playerBackgrounds);
+  private readonly playerBackgroundsMode = computed(() => this.config()?.playerBackgroundsMode);
+  private readonly soloStats = computed(() => this.config()?.soloStats);
+
   private readonly colorObs$ = combineLatest([
-    this.settingsService.form.monitorConfig.playerBackgrounds.value$.pipe(filterNotNull()),
-    this.settingsService.form.monitorConfig.playerBackgroundsMode.value$.pipe(filterNotNull()),
-    this.settingsService.form.monitorConfig.soloStats.value$.pipe(filterNotNull()),
+    toObservable(this.playerBackgrounds).pipe(filterNotNull()),
+    toObservable(this.playerBackgroundsMode).pipe(filterNotNull()),
+    toObservable(this.soloStats).pipe(filterNotNull()),
     this.player$.pipe(filterNotNull())
   ]).pipe(map(([playerBackgrounds, playerBackgroundsMode, soloStats, player]) => {
 
@@ -94,7 +99,7 @@ export class PlayerComponent {
     };
   }), shareReplay(1));
 
-  private config = toSignal(this.settingsService.form.monitorConfig.value$);
+
 
   protected readonly backgroundColor = toSignal(this.colorObs$.pipe(map(d => d.background)));
   protected readonly borderColor = toSignal(this.colorObs$.pipe(map(d => d.border)));

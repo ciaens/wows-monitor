@@ -47,6 +47,21 @@ body {
   }
 }
 
+.secondary-container {
+  position: relative;
+  max-width: 1650px;
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  &.small {
+    max-width: 960px;
+  }
+
+  &.extra-small {
+    max-width: 700px;
+  }
+}
+
 .container {
   position: relative;
   width: 100%;
@@ -69,14 +84,16 @@ body {
 
 /* For devices larger than 1000px */
 @media (min-width: 992px) {
-  .container {
+  .container,
+  .secondary-container{
     width: 100%;
   }
 }
 
 /* Larger than Desktop HD */
 @media (min-width: 1200px) {
-  .container {
+  .container,
+  .secondary-container{
     &.small {
       max-width: 1200px;
     }

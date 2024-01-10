@@ -21,7 +21,13 @@
      'legacy': layoutMode() === LayoutMode.Legacy,
      'compact': layoutMode() === LayoutMode.Compact
       }">
-    @if (!anonymScreenshot() && !screenshotService?.takingScreenshot()) {
+    @if (anonymScreenshot() && screenshotService?.takingScreenshot()) {
+      <div class="player-name">
+        <strong>
+          <span>{{ 'monitor.labels.anonymName' | translate:{ index: index + 1 } }}</span>
+        </strong>
+      </div>
+    } @else {
       <div class="player-name">
         @if (player.account?.monitorUser) {
           @if (!highContrastMode()) {
@@ -37,14 +43,7 @@
           <span>{{ player.name }}</span>
         </strong>
       </div>
-    } @else {
-      <div class="player-name">
-        <strong>
-          <span>{{ 'monitor.labels.anonymName' | translate:{ index: index + 1 } }}</span>
-        </strong>
-      </div>
     }
-
 
     <stat-acc-wr [player]="player"></stat-acc-wr>
     <stat-acc-battles [player]="player"></stat-acc-battles>

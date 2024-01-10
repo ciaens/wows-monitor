@@ -1,5 +1,6 @@
 <div class="container {{fontSizeClass()}}"
      (click)="$event.preventDefault();$event.stopPropagation()">
+
   <p-card id="monitor-friendly-clan" class="no-padding">
     <app-team class="flex flex-grow-1 flex-column"
               [clan]="matchInfo.friendlyClan" [averages]="[matchInfo.friendlyTeam, matchInfo.friendlyTeamSolo]"

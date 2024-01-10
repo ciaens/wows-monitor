@@ -1,6 +1,7 @@
-import { FetchingStatus } from '../enums';
 import { Pipe, PipeTransform } from '@angular/core';
 import { getEnumValueLabel } from '@stewie/framework';
+import { FetchingStatus } from '../enums';
+
 @Pipe({
   name: 'fetchingStatus',
   standalone: true

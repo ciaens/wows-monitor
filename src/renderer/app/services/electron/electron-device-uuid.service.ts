@@ -5,8 +5,9 @@ import { ELECTRON_API } from '../interfaces/electron-api.interface';
 export class ElectronDeviceUuidService implements DeviceUuidService {
 
   private readonly electronApi = inject(ELECTRON_API);
+  private uuid?: string;
 
   async getUuid() {
-    return await this.electronApi.invoke('getDeviceId');
+    return this.uuid ??= await this.electronApi.invoke('getDeviceId');
   }
 }

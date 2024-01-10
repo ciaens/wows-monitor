@@ -118,7 +118,6 @@
 		"exportJsonZip": "Export as separate json (zipped)",
 		"from": "From",
 		"maps": "Maps",
-		"matchGroups": "Gamemodes",
 		"notEligable": "To view matches older than 3 days please subscribe to my Patreon (Tier 1, Erie).",
 		"notEligableExport": "To export matches please subscribe to my Patreon (Tier 2, Phoenix).",
 		"region": "Region",
@@ -193,6 +192,7 @@
 		"refreshedMatch": "Updated Stats",
 		"refreshStats": "Update Stats",
 		"season": "Season",
+		"statsUnavailable": "No stats could be found for the current match. Very likely due to a WG api timeout.",
 		"testship": "Ship is in live testing"
 	},
 	"pathPicker": {

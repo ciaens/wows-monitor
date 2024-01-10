@@ -3,10 +3,13 @@ import * as deviceUuid from 'device-uuid';
 
 export class BrowserDeviceUuidService implements DeviceUuidService {
 
-  private static readonly uuid = new deviceUuid.DeviceUUID().parse();
-
+  private static readonly uuidAgent = new deviceUuid.DeviceUUID().parse();
+  private uuid?: string;
   async getUuid() {
-    const uuid = BrowserDeviceUuidService.uuid;
+    if(this.uuid)
+      return this.uuid;
+
+    const uuid = BrowserDeviceUuidService.uuidAgent;
     const dua = [
       uuid.language,
       uuid.platform,
@@ -30,7 +33,7 @@ export class BrowserDeviceUuidService implements DeviceUuidService {
       uuid.pixelDepth,
       uuid.isTouchScreen
     ];
-    return this.toGuid(uuid.hashMD5(dua.join(':')));
+    return this.uuid = this.toGuid(uuid.hashMD5(dua.join(':')));
   }
 
   private toGuid(md5Hash: string){

@@ -2,7 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
-  Component,
+  Component, computed,
   HostBinding, inject,
   Inject,
   Input,
@@ -20,6 +20,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
 import { CardModule } from 'primeng/card';
+import { MessageModule } from 'primeng/message';
+import { MessagesModule } from 'primeng/messages';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { map, startWith } from 'rxjs/operators';
 import { PlayerOverlayComponent } from '../player/player-overlay/player-overlay.component';
@@ -55,7 +57,10 @@ export class MonitorDisplayComponent {
   @ViewChildren(OverlayPanel)
   protected readonly playerOverlays!: QueryList<OverlayPanel>;
 
-  protected readonly fontSizeClass = toSignal(this.settingsService.form.monitorConfig.fontSize.value$.pipe(map((fz) => 'fz-' + FontSize[fz!])));
+  protected readonly fontSizeClass = computed(() => {
+    const config = this.settingsService.monitorConfig();
+    return config ? 'fz-' + FontSize[config.fontSize!] : '';
+  })
 
 
   clickPlayer(event: MouseEvent, player: PlayerAppModel, panel: OverlayPanel) {

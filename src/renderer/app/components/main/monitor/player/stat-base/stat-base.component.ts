@@ -1,5 +1,5 @@
-import { Component, Inject, inject, Input, Optional } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, Inject, inject, Input, Optional } from '@angular/core';
+import { toSignal, toObservable } from '@angular/core/rxjs-interop';
 import { StatType } from '@generated/enums/stat-type';
 import { PlayerAppModel } from '@generated/models';
 import { SettingsService } from '@services/settings.service';
@@ -23,14 +23,17 @@ export class StatBaseComponent {
   @Input()
   cw: boolean = false;
 
-  private readonly soloStatsEnabled$ = this.statType != null ? this.settingsService.form.monitorConfig.soloStats.value$
-    .pipe(map((statsTypes: StatType[]) => statsTypes.includes(this.statType!))) : of(false);
+  protected readonly soloStatsEnabled = computed(() => {
+    const config = this.settingsService.monitorConfig();
+    if (!config || this.statType == null)
+      return false;
 
-  protected readonly soloStatsEnabled = toSignal(this.soloStatsEnabled$, { requireSync: true });
+    return config.soloStats.includes(this.statType!);
+  });
 
   private readonly stats$ = combineLatest([
     this.player$.pipe(filterNotNull()),
-    this.soloStatsEnabled$
+    toObservable(this.soloStatsEnabled)
   ]).pipe(map(([player, soloStats]) => this.getStats(player, soloStats)));
 
   protected readonly stats = toSignal(this.stats$);

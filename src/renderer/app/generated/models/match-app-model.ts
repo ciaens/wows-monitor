@@ -6,6 +6,7 @@ import { ClanInfoAppModel, MapAppModel, PlayerAppModel, TeamAverageAppModel } fr
 export interface MatchAppModel {
   id: number;
   refreshed: boolean;
+  statsUnavailable: boolean;
   history: boolean;
   mapId: number;
   map: MapAppModel;

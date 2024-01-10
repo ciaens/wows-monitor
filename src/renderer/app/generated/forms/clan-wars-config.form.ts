@@ -1,10 +1,9 @@
 /* tslint:disable */
+import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
+import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
 /* eslint-disable */
 import { ClanLeague, Region } from '../enums';
 import { ClanWarsConfig } from '../models';
-import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn, Validators } from '@angular/forms';
-import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
-
 
 
 export interface ClanWarsConfigFormControls {
@@ -54,14 +53,14 @@ export class ClanWarsConfigForm extends FormGroup<ClanWarsConfig> implements Cla
 
   override reset(model?: ClanWarsConfig | null, options?: Parameters<AbstractControl['reset']>[1]) {
     model = model ?? {} as ClanWarsConfig
-    this.favClanIds?.reset(model.favClanIds, options);    
-    this.onlyShowFavs?.reset(model.onlyShowFavs, options);    
-    this.leagues?.reset(model.leagues, options);    
-    this.divisions?.reset(model.divisions, options);    
-    this.regions?.reset(model.regions, options);    
-    this.season?.reset(model.season, options);    
+    this.favClanIds?.reset(model.favClanIds, options);
+    this.onlyShowFavs?.reset(model.onlyShowFavs, options);
+    this.leagues?.reset(model.leagues, options);
+    this.divisions?.reset(model.divisions, options);
+    this.regions?.reset(model.regions, options);
+    this.season?.reset(model.season, options);
   }
-  
+
   override setValue(model?: ClanWarsConfig | null, options?: Parameters<AbstractControl['setValue']>[1]) {
     model = model ?? {} as ClanWarsConfig
     this.favClanIds?.setValue(model.favClanIds, options);
@@ -88,7 +87,7 @@ export class ClanWarsConfigForm extends FormGroup<ClanWarsConfig> implements Cla
       regions: this.regions.value,
       season: this.season.value,
     } as Partial<ClanWarsConfig>;
-    
+
     return { ...this.originalModel, ...model };
   }
 
@@ -101,7 +100,7 @@ export class ClanWarsConfigForm extends FormGroup<ClanWarsConfig> implements Cla
       regions: this.regions.getRawValue(),
       season: this.season.getRawValue(),
     } as Partial<ClanWarsConfig>;
-    
+
     return { ...this.originalModel, ...model };
   }
 }
