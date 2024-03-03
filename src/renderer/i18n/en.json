@@ -402,8 +402,10 @@
 				"details": "Account is already connected to another user"
 			},
 			"contentEmpty": {
-				"detail": "Error when sending match",
-				"summary": "API Error"
+				"detail": "Error when sending match to api"
+			},
+			"noRegion": {
+				"detail": "No region could be determined"
 			},
 			"patreonAlreadyConnected": {
 				"details": "Patreon is already connected to another account"
@@ -414,12 +416,17 @@
 			"unknown": {
 				"detail": "Unknown API Error occurred"
 			},
+			"unknownMap": {
+				"detail": "Map could not be found (Either WG Api issue or not synced yet)"
+			},
+			"unknownPlayers": {
+				"detail": "Player information could not be found (WG Api issue)"
+			},
 			"wgError": {
-				"details": "An error occurred when verifying your Wargaming identity"
+				"details": "An error occurred when verifying your WG identity"
 			},
 			"wrongRegion": {
-				"detail": "No Accounts found. Wrong Region?",
-				"summary": "API Error"
+				"detail": "Player informatino could not be found (Probably wrong region)"
 			}
 		},
 		"clientConnected": {
