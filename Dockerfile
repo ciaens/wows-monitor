@@ -9,6 +9,7 @@ FROM stewieoo/nodebuild:latest as build
 
 WORKDIR /src
 
+COPY package-lock.json .
 COPY package.json .
 COPY .npmrc .
 RUN npm install
