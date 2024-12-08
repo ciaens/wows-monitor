@@ -152,6 +152,7 @@ export class GatewayService extends GatewayBaseService {
     });
 
     this.match$.pipe(filterNotNull()).subscribe(info => {
+      console.log(info);
       this.messaging.success(messagingKeys.matchUpdated);
       this.updateFetchingStatusSubject.next(FetchingStatus.Fetched);
       if (this.isDesktop && this.ownClientCount > 0) {
