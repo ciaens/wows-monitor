@@ -67,7 +67,7 @@ export class MonitorDisplayComponent {
       return;
     }
     for (const playerOverlay of this.playerOverlays) {
-      if (playerOverlay.overlayVisible()) {
+      if (playerOverlay.overlayVisible) {
         playerOverlay.hide();
       }
     }

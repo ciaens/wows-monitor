@@ -23,8 +23,7 @@
     "transpileOnly": true,
     "compilerOptions": {
       "module": "commonjs",
-      "moduleResolution": "node10",
-      "ignoreDeprecations": "6.0"
+      "moduleResolution": "node10"
     }
   }
 }
