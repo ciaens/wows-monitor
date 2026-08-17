@@ -2,7 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, Input, Renderer2, WritableSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import {
   faCog,
@@ -17,12 +17,12 @@ import {
 import { Region } from '@generated/enums/region';
 import { ChangelogApiService } from '@generated/services';
 import { MenuEntry } from '@interfaces/menu-entry';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { GatewayService } from '@services/gateway.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
 import { ShowMenuEntryDirective } from '@shared/directives/show-menu-entry.directive';
-import { AUTH_SERVICE } from '@stewie/framework';
+import { AUTH_SERVICE } from '@stewie/framework/common';
 import { BlockUI, BlockUIModule } from 'primeng/blockui';
 import { ButtonModule } from 'primeng/button';
 import { BehaviorSubject, combineLatest, of } from 'rxjs';
@@ -34,7 +34,7 @@ import { map, startWith } from 'rxjs/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     FaIconComponent,
-    TranslateModule,
+    TranslocoPipe,
     RouterLink,
     AsyncPipe,
     RouterLinkActive,

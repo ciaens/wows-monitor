@@ -4,7 +4,7 @@ import { HistoryListRequestForm } from '@generated/forms/history-list-request.fo
 import { CWMatchAppModel, HistoryListRequest } from '@generated/models';
 import { ClansApiService } from '@generated/services';
 import { SettingsService } from '@services/settings.service';
-import { BaseListService } from '@stewie/framework';
+import { BaseListService } from '@stewie/framework/common';
 import { startWith } from 'rxjs/operators';
 
 export const IS_CLAN_HISTORY_DETAIL = new InjectionToken<boolean>('IS_CLAN_HISTORY_DETAIL')

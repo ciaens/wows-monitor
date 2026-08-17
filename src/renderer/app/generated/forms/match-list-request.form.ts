@@ -1,6 +1,6 @@
 /* tslint:disable */
 import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn, Validators } from '@angular/forms';
-import { DateFormControl, FormControl, FormGroup, SortOrder, ValidatorGetter } from '@stewie/framework';
+import { DateFormControl, FormControl, FormGroup, SortOrder, ValidatorGetter } from '@stewie/framework/common';
 /* eslint-disable */
 import { MatchGroup, Region } from '../enums';
 import { MatchListRequest } from '../models';

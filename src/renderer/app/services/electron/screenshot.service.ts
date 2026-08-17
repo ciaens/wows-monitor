@@ -2,7 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
-import { filterNotNull, MESSAGING } from '@stewie/framework';
+import { filterNotNull, MESSAGING } from '@stewie/framework/common';
 import type { Rectangle } from 'electron';
 import { firstValueFrom, interval } from 'rxjs';
 import { messagingKeys } from '../../messaging-keys';

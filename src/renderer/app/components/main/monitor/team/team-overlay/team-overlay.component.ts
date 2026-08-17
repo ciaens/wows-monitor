@@ -2,11 +2,11 @@ import { NgStyle } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ClanInfoAppModel } from '@generated/models';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 import { ReplaceWhitespacePipe } from '@shared/pipes/replace-whitespaces.pipe';
 import { WowsNumbersPipe } from '@shared/pipes/wows-numbers.pipe';
-import { OverlayPanel } from 'primeng/overlaypanel';
+import { Popover } from 'primeng/popover';
 import { TeamOverlayRatingComponent } from './team-overlay-rating/team-overlay-rating.component';
 
 @Component({
@@ -16,7 +16,7 @@ import { TeamOverlayRatingComponent } from './team-overlay-rating/team-overlay-r
   imports: [
     NgStyle,
     RouterLink,
-    TranslateModule,
+    TranslocoPipe,
     ExternalLinkDirective,
     WowsNumbersPipe,
     ReplaceWhitespacePipe,
@@ -26,7 +26,7 @@ import { TeamOverlayRatingComponent } from './team-overlay-rating/team-overlay-r
 })
 export class TeamOverlayComponent {
 
-  private readonly panel = inject(OverlayPanel);
+  private readonly panel = inject(Popover);
 
   @Input({ required: true })
   clan!: ClanInfoAppModel;

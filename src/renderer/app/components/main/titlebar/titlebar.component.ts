@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faWindowClose, faWindowMaximize, faWindowMinimize, faWindowRestore } from '@fortawesome/free-solid-svg-icons';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ChangelogService } from '@services/changelog.service';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
 import { SettingsService } from '@services/settings.service';
@@ -34,7 +34,7 @@ function parseVersion(version: string): number {
   templateUrl: './titlebar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    TranslateModule,
+    TranslocoPipe,
     AsyncPipe,
     FaIconComponent,
     ExternalLinkDirective

@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { StatBaseComponent } from '@components/main/monitor/player/stat-base/stat-base.component';
 import { faHeart } from '@fortawesome/free-solid-svg-icons/faHeart';
-import { TranslateModule } from '@ngx-translate/core';
-import { filterNotNull, SanitizeCssPipe } from '@stewie/framework';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { filterNotNull, SanitizeCssPipe } from '@stewie/framework/common';
 import { TooltipModule } from 'primeng/tooltip';
 import { combineLatest } from 'rxjs';
 import { map, shareReplay, startWith } from 'rxjs/operators';
@@ -15,7 +15,7 @@ import { ValueLabelComponent } from '../../value-label/value-label.component';
   standalone: true,
   imports: [
     ValueLabelComponent,
-    TranslateModule,
+    TranslocoPipe,
     TooltipModule,
     SanitizeCssPipe
   ],

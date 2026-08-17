@@ -4,7 +4,10 @@
     "outDir": "./out-tsc/app-server",
     "module": "commonjs",
     "target": "ES2022",
-    "types": ["node"]
+    "types": [
+      "node"
+    ],
+    "moduleResolution": "node"
   },
   "files": [
     "server.ts"

@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CwHistoryListService } from '@services/cw-history-list.service';
 import { LivefeedService } from '@services/livefeed.service';
-import { InputSwitchModule } from 'primeng/inputswitch';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { FavoriteInputComponent } from './favorite-input/favorite-input.component';
 
 @Component({
@@ -11,8 +11,8 @@ import { FavoriteInputComponent } from './favorite-input/favorite-input.componen
   templateUrl: './livefeed-filter.component.html',
   standalone: true,
   imports: [
-    InputSwitchModule,
-    TranslateModule,
+    ToggleSwitchModule,
+    TranslocoPipe,
     ReactiveFormsModule,
     FavoriteInputComponent
   ],

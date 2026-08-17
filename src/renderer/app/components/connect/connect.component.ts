@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { GatewayTokenService } from '@services/gateway-token.service';
-import { injectRouter } from '@stewie/framework';
+import { injectRouter } from '@stewie/framework/common';
 
 @Component({
   template: '',

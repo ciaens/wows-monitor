@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faFolder } from '@fortawesome/free-solid-svg-icons';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { DirectoryService } from '@services/electron/directory.service';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
 import { DialogService } from 'primeng/dynamicdialog';
@@ -14,7 +14,7 @@ import { PathPickerDialogComponent } from './path-picker-dialog/path-picker-dial
   templateUrl: './path-picker.component.html',
   standalone: true,
   imports: [
-    TranslateModule,
+    TranslocoPipe,
     TooltipModule,
     FaIconComponent
   ],
@@ -24,7 +24,7 @@ export class PathPickerComponent {
 
   private readonly ds = inject(DirectoryService);
   private readonly dialogService = inject(DialogService);
-  private readonly translate = inject(TranslateService);
+  private readonly translate = inject(TranslocoService);
   private readonly electronApi = inject(ELECTRON_API);
   protected readonly status = toSignal(this.electronApi.events.directoryStatus);
 
@@ -33,7 +33,7 @@ export class PathPickerComponent {
   openDialog() {
     this.dialogService.open(PathPickerDialogComponent, {
       styleClass: 'dialogPopup desktop',
-      header: this.translate.instant('pathPicker.dialogHeader'),
+      header: this.translate.translate('pathPicker.dialogHeader'),
       showHeader: true,
       dismissableMask: true,
       style: {

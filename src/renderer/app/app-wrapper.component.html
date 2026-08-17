@@ -2,10 +2,10 @@
   <div class="centered-logo-wrapper">
     <div class="centered-logo">
       <video src="assets/loader.webm" autoplay loop></video>
-      <span>{{ 'appTitle' | translate }}</span>
+      <span>{{ 'appTitle' | transloco }}</span>
       @if (isUpdating()) {
         <div class="updating-progress">
-          <p-progressBar mode="indeterminate"></p-progressBar>
+          <p-progressbar mode="indeterminate"></p-progressbar>
         </div>
         <span>Updating...</span>
       }

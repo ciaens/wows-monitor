@@ -2,10 +2,11 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
 import { ChangelogAppModel } from '@generated/models/changelog-app-model';
 import { ChangelogApiService } from '@generated/services';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ShowdownComponent } from '@shared/components/showdown/showdown.component';
 import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
-import { filterNotNull, InputObservable, shareReplayRefCount, switchMapCatchError } from '@stewie/framework';
+import { filterNotNull, shareReplayRefCount, switchMapCatchError } from '@stewie/framework/common';
+import { InputObservable } from '@shared/framework-compat';
 import { ButtonModule } from 'primeng/button';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { BehaviorSubject, merge, Observable } from 'rxjs';
@@ -16,7 +17,7 @@ import { BehaviorSubject, merge, Observable } from 'rxjs';
   imports: [
     ExternalLinkDirective,
     ButtonModule,
-    TranslateModule,
+    TranslocoPipe,
     AsyncPipe,
     ShowdownComponent
   ],

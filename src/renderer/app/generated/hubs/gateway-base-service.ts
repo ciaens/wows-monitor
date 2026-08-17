@@ -1,6 +1,6 @@
 import { ApplicationRef, inject, NgZone } from '@angular/core';
 import { HubConnection, HubConnectionState } from '@microsoft/signalr';
-import { isBrowser } from '@stewie/framework';
+import { isBrowser } from '@stewie/framework/common';
 import { BehaviorSubject, firstValueFrom, Subject, timeout } from 'rxjs';
 import { first, shareReplay } from 'rxjs/operators';
 import { FetchingStatus } from '../enums';

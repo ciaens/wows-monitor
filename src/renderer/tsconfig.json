@@ -2,10 +2,10 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "strict": true,
     "noImplicitOverride": true,
@@ -13,14 +13,15 @@
     "noImplicitReturns": false,
     "noImplicitAny": false,
     "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
     "sourceMap": true,
     "declaration": false,
-    "downlevelIteration": true,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",
-    "module": "ES2022",
+    "module": "preserve",
     "useDefineForClassFields": false,
     "lib": [
       "ES2022",
@@ -28,22 +29,22 @@
     ],
     "paths": {
       "@generated/*": [
-        "app/generated/*"
+        "./app/generated/*"
       ],
       "@shared/*": [
-        "app/shared/*"
+        "./app/shared/*"
       ],
       "@services/*": [
-        "app/services/*"
+        "./app/services/*"
       ],
       "@interfaces/*": [
-        "app/interfaces/*"
+        "./app/interfaces/*"
       ],
       "@components/*": [
-        "app/components/*"
+        "./app/components/*"
       ],
       "@models/*": [
-        "app/models/*"
+        "./app/models/*"
       ]
     }
   },

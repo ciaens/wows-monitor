@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-import { SortOrder } from '@stewie/framework';
+import { SortOrder } from '@stewie/framework/common';
 
 export interface BaseListRequest<TModel> {
   page: number;

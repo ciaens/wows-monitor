@@ -1,11 +1,13 @@
-@layer normalize, theme;
+@layer normalize, theme, primeng;
 
 @import "../../../node_modules/normalize.css/normalize.css" layer(normalize);
 @import "../../../node_modules/primeflex/primeflex.css" layer(theme);
 @import "../../../node_modules/primeicons/primeicons.css" layer(theme);
-@import "../../../node_modules/primeng/resources/primeng.min.css" layer(theme);
-@import "../../../node_modules/@stewie/framework/styles/base.scss";
-@import "../../../node_modules/@stewie/framework/styles/base-full-page.scss";
+// PrimeNG 18+ component styles are injected at runtime from the design-token preset
+// (providePrimeNG in common-providers.ts, cssLayer 'primeng').
+// Vendored copies of the @stewie/framework 17 base styles (22 changed layout semantics of ng-component).
+@import "vendor/framework17-base";
+@import "vendor/framework17-base-full-page";
 
 @import "theme/theme";
 @import 'components/base.scss';

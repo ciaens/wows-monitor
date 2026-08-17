@@ -36,6 +36,8 @@ export function getConfig(webpackPaths: WebpackPaths, externalDeps?: Object, plu
           use: {
             loader: 'ts-loader',
             options: {
+              // src/main/tsconfig.json: bundler resolution (needed for @stewie/framework exports maps)
+              configFile: path.resolve(webpackPaths.srcMainPath, 'tsconfig.json'),
               // Remove this line to enable type checking in webpack builds
               // transpileOnly: true,
               compilerOptions: {

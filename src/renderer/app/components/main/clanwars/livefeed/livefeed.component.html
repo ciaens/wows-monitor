@@ -1,7 +1,7 @@
 <p-card>
   <div class="livefeed-filter-card" [class.my-hidden]="!service.form.showFilters.value">
     <div class="flex align-items-center justify-content-between mb-2">
-      <h2 class="mb-0">{{ 'clanwars.livefeed.title' | translate }}</h2>
+      <h2 class="mb-0">{{ 'clanwars.livefeed.title' | transloco }}</h2>
       <p-button [rounded]="true"
                 size="large"
                 styleClass="show-hide-filters"
@@ -9,7 +9,7 @@
                 (click)="service.form.showFilters.setValue(!service.form.showFilters.value)"></p-button>
     </div>
 
-    @if (service.form.showFilters.value$ | async) {
+    @if (service.form.showFilters.$.value | async) {
       <div [@showHideAnimation] class="livefeed-filters">
         <app-general-filter></app-general-filter>
         <app-livefeed-filter></app-livefeed-filter>

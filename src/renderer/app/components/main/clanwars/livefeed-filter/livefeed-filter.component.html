@@ -4,30 +4,30 @@
     <div class="grid">
       <div class="p-field flex align-items-center justify-content-end col-12 sm:col-6">
         <label class="mr-2">
-          {{ 'clanwars.filters.liveUpdate.label' | translate }}
+          {{ 'clanwars.filters.liveUpdate.label' | transloco }}
         </label>
-        <p-inputSwitch [formControl]="service.form.liveUpdate"></p-inputSwitch>
+        <p-toggleswitch [formControl]="service.form.liveUpdate"></p-toggleswitch>
       </div>
       <div class="p-field flex align-items-center justify-content-end col-12 sm:col-6"
-           [class.p-disabled]="service.form.notification.disabled$()">
+           [class.p-disabled]="service.form.notification._.disabled()">
         <label class="mr-2">
-          {{ 'clanwars.filters.notification.label' | translate }}
+          {{ 'clanwars.filters.notification.label' | transloco }}
         </label>
-        <p-inputSwitch [formControl]="service.form.notification"></p-inputSwitch>
+        <p-toggleswitch [formControl]="service.form.notification"></p-toggleswitch>
       </div>
       <div class="p-field flex align-items-center justify-content-end col-12 sm:col-6"
-           [class.p-disabled]="service.form.notificationFavsOnly.disabled$()">
+           [class.p-disabled]="service.form.notificationFavsOnly._.disabled()">
         <label class="mr-2">
-          {{ 'clanwars.filters.notificationFavsOnly.label' | translate }}
+          {{ 'clanwars.filters.notificationFavsOnly.label' | transloco }}
         </label>
-        <p-inputSwitch [formControl]="service.form.notificationFavsOnly">
-        </p-inputSwitch>
+        <p-toggleswitch [formControl]="service.form.notificationFavsOnly">
+        </p-toggleswitch>
       </div>
       <div class="p-field flex align-items-center justify-content-end col-12 sm:col-6">
         <label class="mr-2">
-          {{ 'clanwars.filters.favsOnly.label' | translate }}
+          {{ 'clanwars.filters.favsOnly.label' | transloco }}
         </label>
-        <p-inputSwitch [formControl]="listService.form.filterClanIds"></p-inputSwitch>
+        <p-toggleswitch [formControl]="listService.form.filterClanIds"></p-toggleswitch>
       </div>
     </div>
   </div>

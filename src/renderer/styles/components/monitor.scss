@@ -67,14 +67,14 @@
 
 }
 
-.p-overlaypanel.no-tip {
+.p-popover.no-tip {
   &:after,
   &:before {
     display: none;
   }
 }
 
-.p-overlaypanel.no-padding {
+.p-popover.no-padding {
   border: none;
   border-radius: 3px;
 
@@ -89,7 +89,7 @@
     font-size: 1.2rem;
   }
 
-  .p-overlaypanel-content {
+  .p-popover-content {
     padding: 0;
     display: flex;
     flex: 1;

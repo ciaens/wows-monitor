@@ -4,7 +4,8 @@ import { StatType } from '@generated/enums/stat-type';
 import { TeamWinrate } from '@generated/enums/team-winrate';
 import { TeamAverageAppModel } from '@generated/models';
 import { SettingsService } from '@services/settings.service';
-import { filterNotNull, InputObservable } from '@stewie/framework';
+import { filterNotNull } from '@stewie/framework/common';
+import { InputObservable } from '@shared/framework-compat';
 import { combineLatest, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 

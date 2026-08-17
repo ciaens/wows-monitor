@@ -3,12 +3,12 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { ChangelogAppModel } from '@generated/models';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { SettingsService } from '@services/settings.service';
-import { ShowOnDirective } from '@stewie/framework';
+import { ShowOnDirective } from '@shared/framework-compat';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
-import { DropdownModule } from 'primeng/dropdown';
+import { SelectModule } from 'primeng/select';
 import { firstValueFrom } from 'rxjs';
 import { getRouteData } from '../../../rxjs-helpers';
 import { ChangelogComponent } from './changelog/changelog.component';
@@ -19,10 +19,10 @@ import { ChangelogComponent } from './changelog/changelog.component';
   imports: [
     CardModule,
     ShowOnDirective,
-    DropdownModule,
+    SelectModule,
     AsyncPipe,
     ButtonModule,
-    TranslateModule,
+    TranslocoPipe,
     ChangelogComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush

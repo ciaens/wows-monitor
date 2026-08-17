@@ -4,7 +4,7 @@ import { PlayerAppModel } from '@generated/models/player-app-model';
 import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 import { WowsKarmaPipe } from '@shared/pipes/wows-karma.pipe';
 import { WowsNumbersPipe } from '@shared/pipes/wows-numbers.pipe';
-import { OverlayPanel } from 'primeng/overlaypanel';
+import { Popover } from 'primeng/popover';
 
 @Component({
   selector: 'app-player-overlay',
@@ -20,7 +20,7 @@ import { OverlayPanel } from 'primeng/overlaypanel';
 })
 export class PlayerOverlayComponent {
 
-  private readonly panel = inject(OverlayPanel);
+  private readonly panel = inject(Popover);
 
   @Input({required: true})
   player!: PlayerAppModel;

@@ -7,11 +7,12 @@ import { PlayerBackgrounds } from '@generated/enums/player-backgrounds';
 import { PlayerBackgroundsMode } from '@generated/enums/player-backgrounds-mode';
 import { StatType } from '@generated/enums/stat-type';
 import { PlayerAppModel } from '@generated/models';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ScreenshotService } from '@services/electron/screenshot.service';
 import { SettingsService } from '@services/settings.service';
 import { RomanPipe } from '@shared/pipes/roman.pipe';
-import { filterNotNull, InputObservable, SanitizeCssPipe } from '@stewie/framework';
+import { filterNotNull, SanitizeCssPipe } from '@stewie/framework/common';
+import { InputObservable } from '@shared/framework-compat';
 import { combineLatest, Observable } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
 import { StatAccBattlesComponent } from './stat-acc-battles/stat-acc-battles.component';
@@ -32,7 +33,7 @@ import { StatShipXpComponent } from './stat-ship-xp/stat-ship-xp.component';
   imports: [
     NgClass,
     NgStyle,
-    TranslateModule,
+    TranslocoPipe,
     SanitizeCssPipe,
     RomanPipe,
     StatAccWrComponent,

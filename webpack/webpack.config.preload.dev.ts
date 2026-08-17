@@ -31,6 +31,7 @@ function getConfig(webpackPaths: WebpackPaths, externalDeps?: Object){
           use: {
             loader: 'ts-loader',
             options: {
+              configFile: path.resolve(webpackPaths.srcMainPath, 'tsconfig.json'),
               // Remove this line to enable type checking in webpack builds
               transpileOnly: true,
               compilerOptions: {

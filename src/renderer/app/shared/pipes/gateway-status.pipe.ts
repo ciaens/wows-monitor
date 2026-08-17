@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { GatewayStatus } from '@models/gateway-status';
-import { getEnumValueLabel } from '@stewie/framework';
+import { getEnumValueLabel } from '@shared/framework-compat';
 
 @Pipe({
   name: 'gatewayStatus',

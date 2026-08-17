@@ -1,24 +1,24 @@
   <div class="iconWrapper ml-2" [class.p-disabled]="isDesktop && gateway.gatewayStatus() !== GatewayStatus.Connected" (click)="openQrDialog()"
-       [pTooltip]="'webConnect.desktop.title' | translate"
+       [pTooltip]="'webConnect.desktop.title' | transloco"
        tooltipPosition="bottom">
     <fa-icon [icon]="qrIcon" size="2x" [fixedWidth]="true"></fa-icon>
   </div>
 
-  <p-overlayPanel #qrErrorDetails>
+  <p-popover #qrErrorDetails>
     <ng-container *isBrowser>
       <p>
-        {{ GatewayStatus.NoToken | gatewayStatus | translate }}
+        {{ GatewayStatus.NoToken | gatewayStatus | transloco }}
       </p>
     </ng-container>
     <ng-container *isDesktop>
       <p>
-        {{ 'service.issues.desktop' | translate }}
+        {{ 'service.issues.desktop' | transloco }}
       </p>
     </ng-container>
-  </p-overlayPanel>
+  </p-popover>
 
   @if (gateway.gatewayStatus() == GatewayStatus.Disconnected || gateway.gatewayStatus() == GatewayStatus.NoToken || gateway.gatewayStatus() == GatewayStatus.HostDisconnected || gateway.gatewayStatus() == GatewayStatus.None) {
-    <div class="iconWrapper ml-2 state-{{gateway.gatewayStatus()}}" [pTooltip]="gateway.gatewayStatus() | gatewayStatus | translate"
+    <div class="iconWrapper ml-2 state-{{gateway.gatewayStatus()}}" [pTooltip]="gateway.gatewayStatus() | gatewayStatus | transloco"
          tooltipPosition="bottom">
       <fa-icon [icon]="connectionIcon" size="2x" [fixedWidth]="true"></fa-icon>
     </div>
@@ -35,7 +35,7 @@
       <ng-template #labelButton>
         <p-button (click)="connect()"
                   icon="pi pi-replay"
-                  [label]="'service.reconnect' | translate"
+                  [label]="'service.reconnect' | transloco"
                   severity="success">
         </p-button>
       </ng-template>

@@ -1,7 +1,7 @@
 import { animate, style, transition, trigger } from '@angular/animations';
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { LivefeedService } from '@services/livefeed.service';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
@@ -17,7 +17,7 @@ import { MatchItemComponent } from '../match-item/match-item.component';
   imports: [
     CardModule,
     ButtonModule,
-    TranslateModule,
+    TranslocoPipe,
     GeneralFilterComponent,
     AsyncPipe,
     MatchItemComponent,

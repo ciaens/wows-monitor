@@ -17,12 +17,12 @@
   }
 
   <p-card id="monitor-friendly" class="no-padding"
-          [class.high-contrast-mode]="settingsService.form.monitorConfig.highContrastMode.value$ | async">
+          [class.high-contrast-mode]="settingsService.form.monitorConfig.highContrastMode.$.value | async">
     <div class="flex flex-grow-1 flex-column">
       @for (player of matchInfo.friendly; track player.accountId; let l = $last; let f = $first; let i = $index) {
-        <p-overlayPanel #overlayPanel appendTo="body" styleClass="no-padding no-tip">
+        <p-popover #overlayPanel appendTo="body" styleClass="no-padding no-tip">
           <app-player-overlay [player]="player"></app-player-overlay>
-        </p-overlayPanel>
+        </p-popover>
 
         <app-player (clickPlayer)="clickPlayer($event, player, overlayPanel);"
                     [player]="player" [cw]="matchInfo.matchGroup == MatchGroup.Clan" class="player-card" [last]="l" [first]="f" [index]="i">
@@ -37,9 +37,9 @@
   <p-card id="monitor-enemy" class="no-padding" [class.high-contrast-mode]="settingsService.form.monitorConfig.highContrastMode.value">
     <div class="flex flex-grow-1 flex-column">
       @for (player of matchInfo.enemy; track player.accountId; let l = $last; let f = $first; let i = $index) {
-        <p-overlayPanel #overlayPanel appendTo="body" styleClass="no-padding no-tip">
+        <p-popover #overlayPanel appendTo="body" styleClass="no-padding no-tip">
           <app-player-overlay [player]="player"></app-player-overlay>
-        </p-overlayPanel>
+        </p-popover>
 
         <app-player (clickPlayer)="clickPlayer($event, player, overlayPanel);"
                     [player]="player" [cw]="matchInfo.matchGroup == MatchGroup.Clan" class="player-card" [last]="l" [first]="f" [index]="i">

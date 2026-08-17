@@ -1,13 +1,12 @@
-import { inject, Injectable, Renderer2 } from '@angular/core';
+import { inject, Injectable, Renderer2, Signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Region } from '@generated/enums/region';
 import { TokenAppModel } from '@generated/models';
 import { CustomUserInfoResult } from '@generated/models/custom-user-info-result';
 import { IdentityApiService } from '@generated/services/identity-api.service';
 import { DEVICE_UUID_SERVICE } from '@services/device-uuid.service';
-import { API_URL, MESSAGING } from '@stewie/framework';
-import { AuthService } from '@stewie/framework/lib/auth/auth.service';
-import { BehaviorSubject, firstValueFrom } from 'rxjs';
+import { API_URL, AuthEvent, type AuthService, MESSAGING, UserUpdatedEvent } from '@stewie/framework/common';
+import { BehaviorSubject, firstValueFrom, Observable, Subject } from 'rxjs';
 
 
 @Injectable()
@@ -17,13 +16,17 @@ export class JwtAuthService implements AuthService {
   private readonly isAuthenticatedSubject = new BehaviorSubject<boolean>(false);
   private readonly isLoadedSubject = new BehaviorSubject(false);
 
-  readonly userInfo$ = this.userInfoSubject.asObservable();
+  // typed non-null to satisfy the framework AuthService interface; may emit null when logged out
+  readonly userInfo$ = this.userInfoSubject.asObservable() as Observable<CustomUserInfoResult>;
   readonly isAuthenticated$ = this.isAuthenticatedSubject.asObservable();
   readonly isLoaded$ = this.isLoadedSubject.asObservable();
 
-  readonly userInfo = toSignal(this.userInfoSubject.asObservable());
+  readonly userInfo = toSignal(this.userInfoSubject.asObservable()) as Signal<CustomUserInfoResult | undefined>;
   readonly isAuthenticated = toSignal(this.isAuthenticatedSubject.asObservable());
   readonly isLoaded = toSignal(this.isLoadedSubject.asObservable());
+
+  private readonly eventsSubject = new Subject<AuthEvent>();
+  readonly events$ = this.eventsSubject.asObservable();
 
   private windowRef?: Window | null;
   private listener?: () => void;
@@ -57,6 +60,10 @@ export class JwtAuthService implements AuthService {
     localStorage.setItem('refreshToken', value!);
   }
 
+  isInAnyRole(roles?: string[] | null): boolean {
+    return !!roles?.some(r => this.isInRole(r));
+  }
+
   isInRole(role: string): boolean {
     return this.userInfoSubject.value?.roles?.includes(role.toLowerCase()) ?? false;
   }
@@ -71,6 +78,7 @@ export class JwtAuthService implements AuthService {
       }
 
       this.userInfoSubject.next(userInfo);
+      this.eventsSubject.next(new UserUpdatedEvent(userInfo));
       this.isAuthenticatedSubject.next(userInfo.isAuthenticated);
       this.isLoadedSubject.next(true);
       return userInfo;

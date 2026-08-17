@@ -3,17 +3,17 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RegionPipe } from '@generated/pipes/region-pipe';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
 import { SettingsService } from '@services/settings.service';
-import { SanitizeHtmlPipe } from '@stewie/framework';
+import { SanitizeHtmlPipe } from '@stewie/framework/common';
 import { SelectItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
-import { DropdownModule } from 'primeng/dropdown';
+import { SelectModule } from 'primeng/select';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { InputTextModule } from 'primeng/inputtext';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { PopoverModule } from 'primeng/popover';
 import { TableModule } from 'primeng/table';
 import { TooltipModule } from 'primeng/tooltip';
 import { map } from 'rxjs/operators';
@@ -23,16 +23,16 @@ import { map } from 'rxjs/operators';
   templateUrl: './path-picker-dialog.component.html',
   standalone: true,
   imports: [
-    TranslateModule,
+    TranslocoPipe,
     SanitizeHtmlPipe,
     InputTextModule,
     AsyncPipe,
     ButtonModule,
-    DropdownModule,
+    SelectModule,
     ReactiveFormsModule,
     TableModule,
     TooltipModule,
-    OverlayPanelModule,
+    PopoverModule,
     InputGroupModule,
     InputGroupAddonModule
   ],
@@ -42,8 +42,8 @@ export class PathPickerDialogComponent {
 
   private readonly electronApi = inject(ELECTRON_API);
   protected readonly settingsService = inject(SettingsService);
-  private readonly translateService = inject(TranslateService);
-  protected readonly paths = toSignal(this.settingsService.form.clients.value$.pipe(map(v => v ?? []),
+  private readonly translateService = inject(TranslocoService);
+  protected readonly paths = toSignal(this.settingsService.form.clients.$.value.pipe(map(v => v ?? []),
     map(v => v.filter(p => p))), { requireSync: true });
   protected readonly options = computed(() => {
     return this.paths().map(p => ({ value: p, label: p } as SelectItem));
@@ -56,16 +56,16 @@ export class PathPickerDialogComponent {
 
     return [
       {
-        label: this.translateService.get('pathPicker.additionalInfo.region'),
-        value: this.translateService.instant(new RegionPipe().transform(ad.region) ?? 'enums.region.-1')
+        label: this.translateService.selectTranslate('pathPicker.additionalInfo.region'),
+        value: this.translateService.translate(new RegionPipe().transform(ad.region) ?? 'enums.region.-1')
       },
-      { label: this.translateService.get('pathPicker.additionalInfo.clientVersion'), value: ad.clientVersion },
-      { label: this.translateService.get('pathPicker.additionalInfo.folderVersion'), value: ad.folderVersion },
-      { label: this.translateService.get('pathPicker.additionalInfo.replaysPathBase'), value: ad.replaysPathBase },
-      { label: this.translateService.get('pathPicker.additionalInfo.preferencesPathBase'), value: ad.preferencesPathBase },
-      { label: this.translateService.get('pathPicker.additionalInfo.replaysFoldersFound'), value: ad.replaysFoldersFound ?? false },
-      { label: this.translateService.get('pathPicker.additionalInfo.replaysVersioned'), value: ad.replaysVersioned },
-      { label: this.translateService.get('pathPicker.additionalInfo.replaysFolders'), value: ad.replaysFolders?.join('\r\n') }
+      { label: this.translateService.selectTranslate('pathPicker.additionalInfo.clientVersion'), value: ad.clientVersion },
+      { label: this.translateService.selectTranslate('pathPicker.additionalInfo.folderVersion'), value: ad.folderVersion },
+      { label: this.translateService.selectTranslate('pathPicker.additionalInfo.replaysPathBase'), value: ad.replaysPathBase },
+      { label: this.translateService.selectTranslate('pathPicker.additionalInfo.preferencesPathBase'), value: ad.preferencesPathBase },
+      { label: this.translateService.selectTranslate('pathPicker.additionalInfo.replaysFoldersFound'), value: ad.replaysFoldersFound ?? false },
+      { label: this.translateService.selectTranslate('pathPicker.additionalInfo.replaysVersioned'), value: ad.replaysVersioned },
+      { label: this.translateService.selectTranslate('pathPicker.additionalInfo.replaysFolders'), value: ad.replaysFolders?.join('\r\n') }
     ];
   }));
 

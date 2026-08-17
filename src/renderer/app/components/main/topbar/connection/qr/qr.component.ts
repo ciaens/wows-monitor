@@ -2,10 +2,10 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
-import { APP_URL, MESSAGING, shareReplayRefCount } from '@stewie/framework';
+import { APP_URL, MESSAGING, shareReplayRefCount } from '@stewie/framework/common';
 import { ButtonModule } from 'primeng/button';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { InputTextModule } from 'primeng/inputtext';
@@ -21,7 +21,7 @@ import { messagingKeys } from '../../../../../messaging-keys';
     AsyncPipe,
     FormsModule,
     InputTextModule,
-    TranslateModule,
+    TranslocoPipe,
     ButtonModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush

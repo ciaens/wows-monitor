@@ -2,7 +2,7 @@ import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, inject, 
 import { RouterOutlet } from '@angular/router';
 import { ChangelogApiService } from '@generated/services/changelog-api.service';
 import { LoadingBarModule } from '@ngx-loading-bar/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ChangelogService } from '@services/changelog.service';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { GatewayService } from '@services/gateway.service';
@@ -12,7 +12,8 @@ import { SettingsService } from '@services/settings.service';
 import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
 import { IsWindowsDirective } from '@shared/directives/is-windows.directive';
-import { AUTH_SERVICE, filterNotNull, ScrollService } from '@stewie/framework';
+import { AUTH_SERVICE, filterNotNull } from '@stewie/framework/common';
+import { ScrollService } from '@shared/framework-compat';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ToastModule } from 'primeng/toast';
 import { pairwise } from 'rxjs';
@@ -35,7 +36,7 @@ import { TopbarComponent } from './topbar/topbar.component';
     IsBrowserDirective,
     RouterOutlet,
     ToastModule,
-    TranslateModule
+    TranslocoPipe
   ],
   standalone: true
 })
@@ -49,7 +50,7 @@ export class MainComponent implements AfterViewInit {
   private readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
   private readonly settingsService = inject(SettingsService);
   private readonly changelogService = inject(ChangelogService);
-  private readonly translate = inject(TranslateService);
+  private readonly translate = inject(TranslocoService);
   private readonly scrollService = inject(ScrollService);
 
   @ViewChild('main')
@@ -106,10 +107,10 @@ export class MainComponent implements AfterViewInit {
         if (!this.settingsService.form.seenChangelogs.value || !this.settingsService.form.seenChangelogs.value.some(id => id == changelog.id)) {
           const ref = this.dialogService.open(ChangelogComponent, {
             styleClass: 'custom-popup ' + (this.isDesktop ? 'desktop' : 'browser'),
-            header: this.translate.instant('changelogs.dialogHeader', { version: changelog.version }),
+            header: this.translate.translate('changelogs.dialogHeader', { version: changelog.version }),
             data: changelog
           });
-          ref.onClose.subscribe(() => {
+          ref?.onClose.subscribe(() => {
             this.settingsService.form.seenChangelogs.value.push(changelog.id);
             this.settingsService.form.seenChangelogs.updateValueAndValidity({ emitEvent: true });
           });

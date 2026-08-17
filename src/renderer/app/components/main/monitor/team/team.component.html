@@ -9,13 +9,13 @@
 
 <span class="team-overall-wrapper grid">
   <span class="col-6 md:col-12 xl:col-6 inner pb-0">
-    <strong>{{ 'monitor.labels.averageShips' | translate }}</strong>
+    <strong>{{ 'monitor.labels.averageShips' | transloco }}</strong>
     <team-stat-ship-xp [teamAverages]="averages"></team-stat-ship-xp>
     <team-stat-ship-wr [teamAverages]="averages"></team-stat-ship-wr>
     <team-stat-ship-battles [teamAverages]="averages"></team-stat-ship-battles>
   </span>
   <span class="col-6 md:col-12 xl:col-6 inner pb-0">
-    <strong>{{ 'monitor.labels.averageAccounts' | translate }}</strong>
+    <strong>{{ 'monitor.labels.averageAccounts' | transloco }}</strong>
     <team-stat-acc-xp [teamAverages]="averages"></team-stat-acc-xp>
     <team-stat-acc-wr [teamAverages]="averages"></team-stat-acc-wr>
     <team-stat-acc-battles [teamAverages]="averages"></team-stat-acc-battles>
@@ -23,8 +23,8 @@
 </span>
 
 
-<p-overlayPanel #clansOverlay appendTo="body" styleClass="no-padding no-tip" [ariaCloseLabel]="clan?.name!">
+<p-popover #clansOverlay appendTo="body" styleClass="no-padding no-tip" [ariaCloseLabel]="clan?.name!">
   @if (clan) {
     <app-team-overlay [clan]="clan"></app-team-overlay>
   }
-</p-overlayPanel>
+</p-popover>

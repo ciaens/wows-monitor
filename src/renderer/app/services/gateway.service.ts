@@ -1,13 +1,13 @@
 import { inject, Injectable, isDevMode } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { FetchingStatus } from '@generated/enums/fetching-status';
 import { GatewayBaseService } from '@generated/hubs/gateway-base-service';
 import { AppConfig } from '@generated/models/app-config';
 import { GatewaySettings } from '@generated/models/gateway-settings';
 import { HubConnection, HubConnectionBuilder, HubConnectionState, ILogger, LogLevel } from '@microsoft/signalr';
 import { GatewayStatus } from '@models/gateway-status';
-import { API_URL, AUTH_SERVICE, filterNotNull, MESSAGING } from '@stewie/framework';
+import { API_URL, AUTH_SERVICE, filterNotNull, MESSAGING } from '@stewie/framework/common';
 import { BehaviorSubject, firstValueFrom, interval } from 'rxjs';
 import { shareReplay, skipWhile, startWith, take } from 'rxjs/operators';
 import { messagingKeys } from '../messaging-keys';

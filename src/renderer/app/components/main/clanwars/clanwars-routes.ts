@@ -1,7 +1,7 @@
-import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { CwHistoryListService } from '@services/cw-history-list.service';
 import { LivefeedService } from '@services/livefeed.service';
-import { StRoutes } from '@stewie/framework';
+import { StRoutes } from '@stewie/framework/common';
 import { ClanwarsComponent } from './clanwars.component';
 import { HistoryClanComponent } from './history/history-clan/history-clan.component';
 import { historyClanResolver } from './history/history-clan/history-clan.resolver';

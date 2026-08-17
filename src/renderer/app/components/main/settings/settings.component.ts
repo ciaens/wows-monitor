@@ -4,7 +4,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faDesktop } from '@fortawesome/free-solid-svg-icons';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
 import { SettingsService } from '@services/settings.service';
 import { FilePickerComponent } from '@shared/components/file-picker/file-picker.component';
@@ -12,11 +12,11 @@ import { ExternalLinkDirective } from '@shared/directives/external-link.directiv
 import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
 import { IsWindowsDirective } from '@shared/directives/is-windows.directive';
-import { SanitizeHtmlPipe } from '@stewie/framework';
+import { SanitizeHtmlPipe } from '@stewie/framework/common';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { DialogModule } from 'primeng/dialog';
-import { InputSwitchModule } from 'primeng/inputswitch';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import {
@@ -36,11 +36,11 @@ import {
   imports: [
     FaIconComponent,
     RouterLink,
-    TranslateModule,
+    TranslocoPipe,
     CardModule,
     IsWindowsDirective,
     IsDesktopDirective,
-    InputSwitchModule,
+    ToggleSwitchModule,
     ReactiveFormsModule,
     IsBrowserDirective,
     SelectButtonModule,

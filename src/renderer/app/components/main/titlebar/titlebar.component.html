@@ -2,7 +2,7 @@
   <div class="flex flex-row align-items-center">
     <img class="titlebar-icon ml-2 mr-2" src="assets/icons/favicon-light.ico" >
     <span class="titlebar-title mr-4">
-      <span>{{ 'appTitle' | translate }}</span>
+      <span>{{ 'appTitle' | transloco }}</span>
       <span>&nbsp;{{ appVersion }}</span>
       @if ((isPortable || !autoUpdateEnabled()) && updateAvailable()) {
         <a class="update-available ml-2" externalLink href="https://wows-monitor.com/downloads">UPDATE AVAILABLE</a>

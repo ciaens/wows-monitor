@@ -1,6 +1,6 @@
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { API_URL, apiUrlKey, injectState } from '@stewie/framework';
+import { API_URL, apiUrlKey, injectState } from '@stewie/framework/common';
 import { Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { GameVersion } from '../models';

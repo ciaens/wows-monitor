@@ -3,12 +3,12 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ClansApiService } from '@generated/services/clans-api.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CwHistoryListService } from '@services/cw-history-list.service';
-import { shareReplayRefCount } from '@stewie/framework';
+import { shareReplayRefCount } from '@stewie/framework/common';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
-import { InputSwitchModule } from 'primeng/inputswitch';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { PaginatorModule } from 'primeng/paginator';
 import { SkeletonModule } from 'primeng/skeleton';
 import { ClanSearchComponent } from '../clan-search/clan-search.component';
@@ -21,7 +21,7 @@ import { MatchItemComponent } from '../match-item/match-item.component';
   templateUrl: './history.component.html',
   standalone: true,
   imports: [
-    TranslateModule,
+    TranslocoPipe,
     CardModule,
     ButtonModule,
     PaginatorModule,
@@ -31,7 +31,7 @@ import { MatchItemComponent } from '../match-item/match-item.component';
     MatchItemComponent,
     GeneralFilterComponent,
     ClanSearchComponent,
-    InputSwitchModule,
+    ToggleSwitchModule,
     FavoriteInputComponent,
     ReactiveFormsModule
   ],

@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { StRoutes } from '@stewie/framework';
+import { StRoutes } from '@stewie/framework/common';
 import { MainComponent } from './main.component';
 
 const routes: StRoutes = [

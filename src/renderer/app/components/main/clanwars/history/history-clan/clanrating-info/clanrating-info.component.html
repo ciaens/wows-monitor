@@ -1,27 +1,27 @@
 @if (rating) {
   <div class="claninfo-rating info-row align-items-center">
     <img class="team" src="assets/team-{{rating.teamNumber}}.svg">
-    <span>{{ rating.league | clanLeague | translate }}&nbsp;{{ rating.division | roman }}</span>
+    <span>{{ rating.league | clanLeague | transloco }}&nbsp;{{ rating.division | roman }}</span>
     <span>|</span>
     <span>
     <strong style="font-size: 1.1em">{{rating.publicRating}}</strong>&nbsp;
-    <span style="font-size: 1.1em">{{'clanwars.labels.points' | translate}}</span>
+    <span style="font-size: 1.1em">{{'clanwars.labels.points' | transloco}}</span>
   </span>
   </div>
 
   @if (rating.battlesCount > 0) {
     <div class="info-row flex-column sm:flex-row align-items-start">
   <span class="mb-1 sm:mb-0">
-    <strong>{{'clanwars.labels.battles' | translate}}</strong>&nbsp;{{rating.battlesCount}}
+    <strong>{{'clanwars.labels.battles' | transloco}}</strong>&nbsp;{{rating.battlesCount}}
   </span>
       <span class="mb-1 sm:mb-0">
-    <strong>{{'clanwars.labels.winrate' | translate}}</strong>&nbsp;{{rating.winsCount / rating.battlesCount * 100 | number:'0.0-2'}}%
+    <strong>{{'clanwars.labels.winrate' | transloco}}</strong>&nbsp;{{rating.winsCount / rating.battlesCount * 100 | number:'0.0-2'}}%
   </span>
       <span class="mb-1 sm:mb-0">
-    <strong>{{'clanwars.labels.winstreak' | translate}}</strong>&nbsp;{{rating.currentWinningStreak}}
+    <strong>{{'clanwars.labels.winstreak' | transloco}}</strong>&nbsp;{{rating.currentWinningStreak}}
   </span>
       <span>
-    <strong>{{'clanwars.labels.longestWinstreak' | translate}}</strong>&nbsp;{{rating.longestWinningStreak}}
+    <strong>{{'clanwars.labels.longestWinstreak' | transloco}}</strong>&nbsp;{{rating.longestWinningStreak}}
   </span>
     </div>
   }

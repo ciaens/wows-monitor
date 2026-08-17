@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TeamStatBaseComponent } from '@components/main/monitor/team/team-stat-base/team-stat-base.component';
 import { faLightbulb } from '@fortawesome/free-solid-svg-icons/faLightbulb';
 import { StatType } from '@generated/enums/stat-type';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ValueLabelComponent } from '../../value-label/value-label.component';
 
 @Component({
@@ -12,7 +12,7 @@ import { ValueLabelComponent } from '../../value-label/value-label.component';
   standalone: true,
   imports: [
     ValueLabelComponent,
-    TranslateModule,
+    TranslocoPipe,
     DecimalPipe
   ],
   changeDetection: ChangeDetectionStrategy.OnPush

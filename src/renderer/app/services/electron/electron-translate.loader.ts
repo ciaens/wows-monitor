@@ -1,15 +1,15 @@
-import { inject } from '@angular/core';
-import { TranslateLoader } from '@ngx-translate/core';
-import { Observable } from 'rxjs';
-import { fromPromise } from 'rxjs/internal/observable/innerFrom';
+import { inject, Injectable } from '@angular/core';
+import { Translation, TranslocoLoader } from '@jsverse/transloco';
+import { from, Observable } from 'rxjs';
 import { ELECTRON_API } from '../interfaces/electron-api.interface';
 
-export class ElectronTranslateLoader implements TranslateLoader {
+/** Loads the merged i18n JSON (app en.json + framework en-default.json) from the Electron main process over IPC. */
+@Injectable({ providedIn: 'root' })
+export class ElectronTranslateLoader implements TranslocoLoader {
 
-    private readonly electronApi = inject(ELECTRON_API);
+  private readonly electronApi = inject(ELECTRON_API);
 
-    getTranslation(lang: string): Observable<any> {
-        return fromPromise(this.electronApi.invoke('getTranslation', lang));
-    }
-
+  getTranslation(lang: string): Observable<Translation> {
+    return from(this.electronApi.invoke('getTranslation', lang) as Promise<Translation>);
+  }
 }

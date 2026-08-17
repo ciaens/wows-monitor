@@ -1,4 +1,4 @@
-<app-value-label [label]="'monitor.labels.accBattles' | translate"
+<app-value-label [label]="'monitor.labels.accBattles' | transloco"
                  [icon]="icon"
                  [solo]="soloStatsEnabled()">
   <strong [style.color]="stats()?.battlesColor! | sanitizeCss">{{ stats()?.battles! | number:'0.0-0' }}</strong>

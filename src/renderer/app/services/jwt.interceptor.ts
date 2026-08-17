@@ -1,7 +1,7 @@
 import { HTTP_INTERCEPTORS, HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { inject, Injectable, INJECTOR, Provider } from '@angular/core';
 import { JwtAuthService } from '@services/jwt-auth.service';
-import { AUTH_SERVICE } from '@stewie/framework';
+import { AUTH_SERVICE } from '@stewie/framework/common';
 
 import { BehaviorSubject, from, Observable, throwError } from 'rxjs';
 import { catchError, filter, switchMap, take } from 'rxjs/operators';

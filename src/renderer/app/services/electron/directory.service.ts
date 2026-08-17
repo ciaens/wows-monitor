@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { GameVersionApiService } from '@generated/services/game-version-api.service';
-import { filterNotNull } from '@stewie/framework';
+import { filterNotNull } from '@stewie/framework/common';
 import { combineLatestWith, debounceTime, shareReplay } from 'rxjs/operators';
 import { ELECTRON_API } from '../interfaces/electron-api.interface';
 import { SettingsService } from '../settings.service';
@@ -16,7 +16,7 @@ export class DirectoryService {
   constructor() {
     this.settingsService.waitForInitialized()
       .then(() => {
-        this.settingsService.form.selectedDirectory.value$.pipe(
+        this.settingsService.form.selectedDirectory.$.value.pipe(
           filterNotNull(),
           debounceTime(100),
           combineLatestWith(this.gameVersions$)
