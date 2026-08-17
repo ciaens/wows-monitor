@@ -8,5 +8,6 @@
     "email": "developer@stewieoo.com"
   },
   "main": "./dist/main/entry.js",
-  "dependencies": {}
+  "dependencies": {},
+  "desktopName": "wows-monitor.desktop"
 }

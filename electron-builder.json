@@ -25,9 +25,11 @@
   "generateUpdatesFilesForAllChannels": true,
   "win": {
     "verifyUpdateCodeSignature": false,
-    "publisherName": [
-      "stewie"
-    ],
+    "signtoolOptions": {
+      "publisherName": [
+        "stewie"
+      ]
+    },
     "icon": "assets/icons",
     "target": [
       {
@@ -55,9 +57,10 @@
   },
   "linux": {
     "executableName": "wows-monitor",
+    "syncDesktopName": true,
     "artifactName": "wows-monitor-setup-${version}.${ext}",
     "category": "Utility.Monitor",
-    "icon": "assets/icons",
+    "icon": "assets/icons/android-chrome-512x512.png",
     "target": [
       "deb",
       "pacman"

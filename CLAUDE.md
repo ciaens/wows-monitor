@@ -32,7 +32,7 @@ npm run electron:main:start             # electronmon + ts-node running src/main
 
 # Desktop production build / package
 npm run electron:build                  # clean + webpack main/preload + ng build → release/app/dist/{main,renderer}
-npm run electron:package:l              # build + electron-builder → release/build/*.deb and *.pacman
+npm run electron:package:l              # build + electron-builder → release/build/wows-monitor-setup-<v>.{deb,pacman} (+ linux-unpacked/); first run downloads fpm/7zip/Electron zip. Version comes from release/app/package.json
 npm run electron:package:builder:l      # electron-builder only (skip rebuild)
 
 # Browser (PWA + express host, what the Dockerfile builds)
