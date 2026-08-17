@@ -5,7 +5,7 @@
   "productName": "wows-monitor",
   "appId": "com.wows-monitor.app",
   "buildDependenciesFromSource": true,
-  "electronVersion": "26.6.2",
+  "electronVersion": "43.4.0",
   "copyright": "Copyright © 2024 WoWs Monitor",
   "directories": {
     "app": "release/app",

@@ -69,8 +69,8 @@ export class DirectoryHandler {
       });
     }
 
-    let watcherInterval: NodeJS.Timer | undefined;
-    let preferencesInterval: NodeJS.Timer | undefined;
+    let watcherInterval: NodeJS.Timeout | undefined;
+    let preferencesInterval: NodeJS.Timeout | undefined;
 
     this.apiProxy.actions.directoryChanged$.pipe(debounceTime(1000)).subscribe(async ({ path, versions }) => {
       logger.trace({ path }, 'Directory change detected');
