@@ -47,7 +47,6 @@ export class ScreenshotService {
       filename += '-' + this.getDateString() + '.png';
 
       this.electronApi.actions.takeScreenshot({
-        path: screenshotPath,
         fileName: filename,
         rect
       });

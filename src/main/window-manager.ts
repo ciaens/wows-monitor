@@ -1,8 +1,10 @@
-import { app, BrowserWindow, type HandlerDetails, Menu, Tray, type WebContents } from 'electron';
+import { app, BrowserWindow, type HandlerDetails, Menu, shell, Tray, type WebContents } from 'electron';
+import configuration from '../../configuration/appsettings.json';
 import { Subject } from 'rxjs';
 import { type AppConfig } from '../renderer/app/generated/models/app-config';
 import { isDevelopment, isWindows } from './consts';
 import { ElectronApiProxy } from './electron-api-proxy';
+import { isAppUrl, sameOrigin, toSafeExternalUrl } from './helper-functions/url-helpers';
 import mainLogger from './logging/setup-logging';
 import paths from './paths';
 import { WindowStateManager } from './window-state-manager';
@@ -105,6 +107,21 @@ export class WindowManager {
     this.window.webContents.on('did-create-window', (childWindow) => childWindow.removeMenu());
     this.window.webContents.setWindowOpenHandler(windowOpenHandler);
 
+    // The main window must only ever show our own bundle: a navigation to any other origin would
+    // hand `window.electronApi` (the whole IPC surface) to that origin. Remote http(s) targets are
+    // opened in the system browser instead; everything else is dropped.
+    const guardNavigation = (event: Electron.Event, url: string) => {
+      if (isAppUrl(url, paths.html))
+        return;
+      event.preventDefault();
+      const external = toSafeExternalUrl(url);
+      logger.warn({ url, openedExternally: !!external }, 'Blocked navigation of the main window');
+      if (external)
+        shell.openExternal(external);
+    };
+    this.window.webContents.on('will-navigate', guardNavigation);
+    this.window.webContents.on('will-redirect', guardNavigation);
+
     proxy.handleFunction('getWindowState', async () => {
       return {
         maximizable: this.window.maximizable,
@@ -177,6 +194,17 @@ export class WindowManager {
 }
 
 function windowOpenHandler(details: HandlerDetails): ReturnType<Parameters<WebContents['setWindowOpenHandler']>[0]> {
+  // Only the API origin may open a child window (Wargaming / Patreon auth popups, which post
+  // their result back to the opener). Any other target=_blank / window.open goes to the system
+  // browser if it is http(s), and is dropped otherwise.
+  if (!sameOrigin(details.url, configuration.client.apiUrl)) {
+    const external = toSafeExternalUrl(details.url);
+    logger.debug({ url: details.url, openedExternally: !!external }, 'Denied child window');
+    if (external)
+      shell.openExternal(external);
+    return { action: 'deny' };
+  }
+
   let featuresObj: any = {};
   const features = !details.features
     ? []
@@ -197,7 +225,8 @@ function windowOpenHandler(details: HandlerDetails): ReturnType<Parameters<WebCo
       center: true,
       webPreferences: {
         sandbox: true,
-        contextIsolation: false
+        contextIsolation: true,
+        nodeIntegration: false
       }
     }
   };

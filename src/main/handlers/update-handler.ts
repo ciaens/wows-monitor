@@ -1,5 +1,5 @@
 import { autoUpdater } from 'electron-updater';
-import { isDevelopment, isPortable } from '../consts';
+import { isDevelopment, isPortable, isWindows } from '../consts';
 import { ElectronApiProxy } from '../electron-api-proxy';
 import mainLogger from '../logging/setup-logging';
 import { WindowManager } from '../window-manager';
@@ -27,32 +27,34 @@ class UpdaterLogger {
 }
 
 export async function handleUpdates(windowManager: WindowManager, apiProxy: ElectronApiProxy) {
+  // Auto-update is a Windows-only feature (the renderer only triggers it there). Gate it in the
+  // main process too so the IPC actions can never reach electron-updater on Linux, where the
+  // deb/pacman updaters would install a package via pkexec/sudo, or in dev/portable builds.
+  if (!isWindows || isPortable || isDevelopment) {
+    apiProxy.actions.checkForUpdate$.subscribe(() => apiProxy.sendEvent('updateNotAvailable', null));
+    apiProxy.actions.quitAndInstall$.subscribe(() => logger.warn('quitAndInstall ignored: updates are disabled on this platform/build'));
+    logger.debug({ isWindows, isPortable, isDevelopment }, 'Updater disabled');
+    return;
+  }
+
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = false;
   autoUpdater.channel = 'latest';
   autoUpdater.logger = new UpdaterLogger();
 
-  if (!isPortable) {
-    windowManager.windowOpened$.subscribe(async () => {
-      try {
-        const config = await windowManager.getConfig();
-        autoUpdater.channel = config?.monitorConfig?.allowBeta ? 'beta' : 'latest';
-      } catch (error) {
-        logger.warn(error, 'Error when setting update channel');
-      }
-    });
-  } else {
-    logger.debug('Portable app detected');
-  }
+  windowManager.windowOpened$.subscribe(async () => {
+    try {
+      const config = await windowManager.getConfig();
+      autoUpdater.channel = config?.monitorConfig?.allowBeta ? 'beta' : 'latest';
+    } catch (error) {
+      logger.warn(error, 'Error when setting update channel');
+    }
+  });
 
 
   apiProxy.actions.checkForUpdate$.subscribe(() => {
     logger.trace('checkForUpdate called');
-    if (isDevelopment || isPortable) {
-      apiProxy.sendEvent('updateNotAvailable', null);
-    } else {
-      autoUpdater.checkForUpdates();
-    }
+    autoUpdater.checkForUpdates();
   });
 
   apiProxy.actions.quitAndInstall$.subscribe(() => {

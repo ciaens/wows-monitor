@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { BypassHtmlPipe, filterNotNull, InputObservable, shareReplayRefCount } from '@stewie/framework';
+import { filterNotNull, InputObservable, shareReplayRefCount } from '@stewie/framework';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { getShowdownConverter } from './showdown-converter';
@@ -10,8 +10,7 @@ import { getShowdownConverter } from './showdown-converter';
   templateUrl: './showdown.component.html',
   standalone: true,
   imports: [
-    AsyncPipe,
-    BypassHtmlPipe
+    AsyncPipe
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })

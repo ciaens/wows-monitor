@@ -57,3 +57,6 @@ release/app/dist
 
 # local planning docs (agent reports)
 /plans
+
+# Claude Code agent worktrees
+/.claude/worktrees/

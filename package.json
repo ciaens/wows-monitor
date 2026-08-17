@@ -86,7 +86,6 @@
     "fast-xml-parser": "^5.11.0",
     "file-saver": "^2.0.5",
     "node-fetch": "^3.3.2",
-    "node-machine-id": "^1.1.12",
     "normalize.css": "^8.0.1",
     "picocolors": "^1.1.1",
     "primeflex": "^3.3.1",

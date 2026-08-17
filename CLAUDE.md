@@ -89,9 +89,12 @@ Same Angular app, two entry points selected by Angular configuration: `main.desk
 - `electron-builder.json` Linux targets: `deb` + `pacman`; CI (`.pipelines/linux.yml`) builds inside `electronuserland/builder`. Windows-only Electron APIs (`setAppUserModelId`, tray) are called unconditionally — harmless but note when debugging.
 - The `x-app-platform` header sent to the API is `windows` or `linux` (`services/app-version.interceptor.ts`); the API may gate behaviour on it.
 
-### Things noticed while reading (unaudited-code checklist)
+### Security posture (audited Aug 2026 — full report in the git-ignored `plans/audit-report.md`)
 
-- `getDeviceId` returns `node-machine-id`'s `machineIdSync(true)` and is sent to the API as the device UUID.
-- `WindowManager.windowOpenHandler` allows any `window.open` from the renderer with `contextIsolation: false` (sandboxed).
-- `src/server/run-server.ts` sets `NODE_TLS_REJECT_UNAUTHORIZED=0` (browser-host server only, not the desktop app).
-- Every uploaded `ArenaInfo` contains all player names/ship IDs of the current match; that upload is the app's core function, not incidental.
+Hardening applied on top of upstream; keep these invariants when touching main/preload:
+- `getDeviceId` is a random per-install UUID persisted in `userData/device-id.json` (`src/main/device-id.ts`), **not** the machine id.
+- `src/main/helper-functions/url-helpers.ts`: only http(s) URLs may reach `shell.openExternal`; the main window refuses `will-navigate`/`will-redirect` away from its own page (`isAppUrl`); `window.open` is only allowed for the API origin (auth popups, `contextIsolation: true`), everything else is opened externally + denied.
+- Screenshot handler takes the target folder from the saved config, not from IPC, and only writes `basename(fileName)` ending in `.png`; clipboard uses the default (CLIPBOARD) buffer, not `'selection'`.
+- Updater IPC is short-circuited in main unless Windows + non-portable + production (`update-handler.ts`).
+- Changelog markdown (showdown, unsanitised) goes through Angular's sanitizer — do not reintroduce `bypassHtml`/`bypassSecurityTrustHtml` on API-supplied content.
+- Still by design: every uploaded `ArenaInfo` contains all player names/ship IDs of the current match; the API can push settings (incl. paths) when sync is on; `index.html` loads Google Fonts and has no CSP; `src/server/run-server.ts` sets `NODE_TLS_REJECT_UNAUTHORIZED=0` (browser-host server only).

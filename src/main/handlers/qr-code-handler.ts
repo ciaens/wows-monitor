@@ -1,4 +1,3 @@
-import { clipboard } from 'electron';
 import { toDataURL } from 'qrcode';
 import { ElectronApiProxy } from '../electron-api-proxy';
 
@@ -15,7 +14,6 @@ export function handleQrCode(apiProxy: ElectronApiProxy) {
       errorCorrectionLevel: 'H'
     });
 
-    clipboard.readText('selection');
     cache.set(token, dataUrl);
     return dataUrl;
   });
