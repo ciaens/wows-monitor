@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-wows-monitor is an Electron + Angular 17 desktop app (with a secondary browser/PWA build) for World of Warships. It watches the game's `replays/tempArenaInfo.json`, uploads the match roster to a **closed-source centralized .NET API** (`https://api.wows-monitor.com`, see `configuration/appsettings.json`) and displays the player stats the API sends back over SignalR. Almost all business logic lives server-side; this repo is the client. Upstream is unmaintained since early 2024 (v1.3.4).
+wows-monitor is an Electron + Angular 21 desktop app (with a secondary browser/PWA build) for World of Warships. It watches the game's `replays/tempArenaInfo.json`, uploads the match roster to a **closed-source centralized .NET API** (`https://api.wows-monitor.com`, see `configuration/appsettings.json`) and displays the player stats the API sends back over SignalR. Almost all business logic lives server-side; this repo is the client. Upstream is unmaintained since early 2024 (v1.3.4).
 
 Working context for this checkout: the developer is on **Linux**, the goal is to get the app running natively on Linux, and the code has **not been audited yet — treat it as untrusted** (don't assume behaviour is benign because the tool is popular; verify before running anything that talks to the network or the filesystem). Local game install (Wine prefix):
 - WGC exe: `/mnt/data-nvme/world-of-warships/drive_c/ProgramData/Wargaming.net/GameCenter/wgc.exe`
@@ -14,10 +14,12 @@ Working context for this checkout: the developer is on **Linux**, the goal is to
 
 Toolchain: npm (`.npmrc` pins `@stewie/*` to a public Azure Artifacts feed — required for `@stewie/framework`, the maintainer's private Angular helper lib). Node 26 locally; `@types/node` 22.
 
-**Dependency pins that must not be loosened (Aug 2026 refresh):**
-- `@stewie/framework` is pinned **exactly to `17.0.20`**. From 17.0.22 onward the lib is built on `@ngneat/transloco` (later `@jsverse/transloco`) instead of `@ngx-translate`, and 17.0.2x builds also target Angular 17.1's two-arg `InputSignal<R,W>` typing — either breaks compilation. Its `peerDependencies` metadata still claims ngx-translate for a few versions after the switch, so don't trust `npm view`; the feed is actively maintained (22.x for Angular 22, June 2026) but every newer line requires the transloco migration.
-- Angular is held at 17.3.x (TypeScript `~5.4`, PrimeNG 17.18.x, `@ngx-translate/core` 15). Every remaining `npm audit` high/critical (Angular XSS/XSRF advisories, `@angular/cli` transitive `tar`/`node-gyp`, build-time `vite`/`postcss`/`piscina`) is only fixable by moving to Angular ≥20/22 = framework 22 + transloco + PrimeNG 22 migration — a separate project. `showdown` (changelog markdown) has unfixed ReDoS/XSS advisories; it only renders API-supplied changelogs.
-- Electron is `43.4.0` (from 26.6.2; smoke-tested: main/preload/renderer bootstrap fine on Linux) — keep `electron-builder.json#electronVersion` in sync with `package.json` when bumping. `electron-builder` 26, `electron-updater` 6.8, `fast-xml-parser` 5 (only `XMLParser.parse` is used; verified against the real `engine_config.xml`).
+**Dependency constraints (branch `upgrade/angular-22`, Aug 2026 — stack is Angular 21):**
+- Stack: Angular 21.2 / TypeScript 5.9 / `@angular/build:application` (esbuild) / `@stewie/framework` **21.0.49** (entry points `/common`, `/auth`, `/translate`, `/translate-meta`, `/ssr`, `/timezone`; the root entry exports nothing) / `@jsverse/transloco` 8 / **PrimeNG 21.1.9** (+`@primeuix/themes` 2, design-token preset in `common-providers.ts`).
+- **PrimeNG must stay ≤ 21.1.9**: PrimeNG 22 switched from MIT to the PrimeUI license (`@primeui/license-manager`) — without a registered key it logs `[PrimeUI] invalid license` and injects a permanent banner. PrimeNG 21 pins Angular to ^21, hence Angular 21 rather than 22 (framework 22.0.1 would otherwise be a drop-in: same entry points).
+- `@stewie/framework` peer/API notes: it imports `radash` without declaring it (kept in devDependencies); APIs removed after 17 are ported in `src/renderer/app/shared/framework-compat/` (enum helpers, `StDatePipe`, `LastUrlService`, `APP_STABLE_SERVICE`, `InputObservable`, `ShowOnDirective`, 17-style `ScrollService`/`DynamicDialogService`, `MessageWrapperService`). Form controls expose `control.$.value` (Observable) / `control._.disabled()` (Signal) instead of 17's `value$`/`disabled$()`.
+- Electron is `43.4.0` (Node 24 inside) — keep `electron-builder.json#electronVersion` in sync; `electron-builder` 26, `electron-updater` 6.8, `fast-xml-parser` 5. Dev entry is `src/main/entry.dev.cjs` (Electron ≥28 loads a non-`.js` entry through the ESM loader, bypassing ts-node). `src/main/tsconfig.json` uses `bundler` resolution (needed for the framework's `exports` map) with a `ts-node` override back to CommonJS for the dev loop; ts-loader in `webpack/*.ts` is pinned to that tsconfig.
+- `showdown` (changelog markdown) has unfixed advisories and is the only remaining `npm audit` finding.
 - npm 12 blocks install scripts not on its allowlist; the only ones that matter here are `electron` (binary download) and `esbuild` — check `npm install-scripts ls` if `npx electron --version` fails after `npm ci`.
 
 ```sh
@@ -39,7 +41,7 @@ npm run browser:build                   # web-prod + src/server webpack → dist
 
 # Codegen / i18n
 npm run generate-client                 # regenerate src/renderer/app/generated from the API's swagger at http://localhost:5080 (angular-generator.json) — needs the private API running locally
-npm run translate-extract               # rebuild src/renderer/i18n/en.json from marker()/template usages
+npm run translate-extract               # transloco-keys-manager extract → src/renderer/i18n/en.json (review the diff: it reshapes/prunes keys; needs `prettier` installed to format)
 ```
 
 There is **no test runner and no lint config** in this repo (schematics set `skipTests: true`; no karma/jest/eslint). Type-checking is the only automated check: `npx tsc --noEmit -p src/main/tsconfig.json` for the main process, `ng build` for the renderer (strict templates on).
@@ -53,7 +55,7 @@ Version string is hard-coded in four places and bumped by hand together: `README
 ```
 src/main/      Electron main (Node)  ── ipcMain ──┐
 src/preload/   contextBridge  ─── window.electronApi ─┤  (contextIsolation: true)
-src/renderer/  Angular 17 standalone app ─────────────┘
+src/renderer/  Angular 21 standalone app ─────────────┘
 src/server/    express host for the browser build only (not part of the desktop app)
 ```
 
@@ -79,7 +81,7 @@ Same Angular app, two entry points selected by Angular configuration: `main.desk
 ### Generated code and framework lib
 
 - `src/renderer/app/generated/**` is produced by `generate-angular` from the API's OpenAPI — models, enums, `*ApiService`s, reactive `*.form.ts` classes (`AppConfigForm` is the settings model), and the SignalR base service. Don't hand-edit; the API itself is not in this repo, so regeneration is normally impossible — treat these files as fixed contracts.
-- `@stewie/framework` supplies auth (`AUTH_SERVICE`/`JwtAuthService`), `MESSAGING` toasts, translate/meta, `DynamicDialogService`, `API_URL`/`APP_URL` tokens, `StRoute`, etc. Look in `node_modules/@stewie/framework` when a symbol isn't found locally.
+- `@stewie/framework` supplies auth (`AUTH_SERVICE`/`JwtAuthService`), `MESSAGING` toasts, translate-meta, form base classes, `API_URL`/`APP_URL` tokens, `StRoute`, etc. — import from its entry points (`@stewie/framework/common` etc.); look in `node_modules/@stewie/framework/types` when a symbol isn't found locally, and in `src/renderer/app/shared/framework-compat` for the ported 17 APIs. Translations are transloco (`| transloco`, `TranslocoService`, loaders `ElectronTranslateLoader` over IPC / `BrowserTranslateLoader` via `/i18n/:lang`).
 - Path aliases (`src/renderer/tsconfig.json`): `@generated/*`, `@shared/*`, `@services/*`, `@interfaces/*`, `@components/*`, `@models/*`. Main-process code imports renderer types directly by relative path (`../../renderer/app/generated/...`) — types only.
 
 ### Linux-relevant facts
