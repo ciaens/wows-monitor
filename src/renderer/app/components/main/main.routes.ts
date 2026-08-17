@@ -1,5 +1,6 @@
 import { DirectoryService } from '@services/electron/directory.service';
-import { authGuard, StRoute } from '@stewie/framework';
+import { StRoute } from '@stewie/framework/common';
+import { authGuard } from '@stewie/framework/auth';
 import { MainComponent } from './main.component';
 
 export default [

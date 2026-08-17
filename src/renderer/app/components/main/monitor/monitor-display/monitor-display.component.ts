@@ -16,13 +16,12 @@ import { FontSize } from '@generated/enums/font-size';
 import { MatchGroup } from '@generated/enums/match-group';
 import { MatchAppModel } from '@generated/models/match-app-model';
 import { PlayerAppModel } from '@generated/models/player-app-model';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
 import { CardModule } from 'primeng/card';
 import { MessageModule } from 'primeng/message';
-import { MessagesModule } from 'primeng/messages';
-import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
+import { Popover, PopoverModule } from 'primeng/popover';
 import { map, startWith } from 'rxjs/operators';
 import { PlayerOverlayComponent } from '../player/player-overlay/player-overlay.component';
 import { PlayerComponent } from '../player/player.component';
@@ -35,7 +34,7 @@ import { TeamComponent } from '../team/team.component';
   imports: [
     CardModule,
     AsyncPipe,
-    OverlayPanelModule,
+    PopoverModule,
     TeamComponent,
     PlayerOverlayComponent,
     PlayerComponent
@@ -54,8 +53,8 @@ export class MonitorDisplayComponent {
   @HostBinding('class.monitor')
   protected readonly classMonitor = true;
 
-  @ViewChildren(OverlayPanel)
-  protected readonly playerOverlays!: QueryList<OverlayPanel>;
+  @ViewChildren(Popover)
+  protected readonly playerOverlays!: QueryList<Popover>;
 
   protected readonly fontSizeClass = computed(() => {
     const config = this.settingsService.monitorConfig();
@@ -63,12 +62,12 @@ export class MonitorDisplayComponent {
   })
 
 
-  clickPlayer(event: MouseEvent, player: PlayerAppModel, panel: OverlayPanel) {
+  clickPlayer(event: MouseEvent, player: PlayerAppModel, panel: Popover) {
     if (player.bot) {
       return;
     }
     for (const playerOverlay of this.playerOverlays) {
-      if (playerOverlay.overlayVisible) {
+      if (playerOverlay.overlayVisible()) {
         playerOverlay.hide();
       }
     }

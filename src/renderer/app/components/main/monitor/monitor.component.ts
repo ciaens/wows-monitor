@@ -5,14 +5,14 @@ import { RouterLink } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faDesktop, faPaintBrush, faQrcode, faWifi } from '@fortawesome/free-solid-svg-icons';
 import { GatewayStatus } from '@models/gateway-status';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { GatewayService } from '@services/gateway.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
 import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
 import { SharedModule } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
-import { MessagesModule } from 'primeng/messages';
+import { MessageModule } from 'primeng/message';
 import { MonitorDisplayComponent } from './monitor-display/monitor-display.component';
 
 @Component({
@@ -26,9 +26,9 @@ import { MonitorDisplayComponent } from './monitor-display/monitor-display.compo
     AsyncPipe,
     IsDesktopDirective,
     IsBrowserDirective,
-    TranslateModule,
+    TranslocoPipe,
     MonitorDisplayComponent,
-    MessagesModule
+    MessageModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {

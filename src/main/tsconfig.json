@@ -1,19 +1,30 @@
 {
   "compilerOptions": {
     "incremental": true,
-    "target": "es2021",
-    "module": "commonjs",
-    "lib": ["dom", "es2021"],
+    "target": "es2022",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "lib": [
+      "dom",
+      "es2022"
+    ],
     "strict": true,
     "sourceMap": true,
-    "baseUrl": ".",
-    "moduleResolution": "node",
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "allowJs": true,
+    "skipLibCheck": true,
     "resolveJsonModule": true
   },
   "include": [
     "**/*.ts"
-  ]
+  ],
+  "ts-node": {
+    "transpileOnly": true,
+    "compilerOptions": {
+      "module": "commonjs",
+      "moduleResolution": "node10",
+      "ignoreDeprecations": "6.0"
+    }
+  }
 }

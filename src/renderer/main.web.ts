@@ -10,7 +10,10 @@ import { ServiceWorkerUpdateService } from '@services/browser/service-worker-upd
 import { provideDeviceUuidService } from '@services/device-uuid.service';
 import { DummyUpdateService } from '@services/dummy-update.service';
 import { provideLoggerType } from '@services/interfaces/logger';
-import { enumNameStorage, fromConfiguration, provideDefaultTranslate, SsrTranslateLoader } from '@stewie/framework';
+import { provideTransloco } from '@jsverse/transloco';
+import { BrowserTranslateLoader } from '@services/browser/browser-translate.loader';
+import { enumNameStorage } from '@shared/framework-compat';
+import { providersFromConfiguration } from '@stewie/framework/common';
 import { AppWrapperComponent } from './app/app-wrapper.component';
 import { IS_DESKTOP } from './app/tokens';
 import { provideCommonProviders } from './common-providers';
@@ -19,10 +22,16 @@ function provideWebProviders(): (EnvironmentProviders | Provider)[] {
   return [
     { provide: IS_DESKTOP, useValue: false },
     provideCommonProviders(),
-    provideDefaultTranslate({
-      useDefaultLang: true,
-      defaultLanguage: 'en',
-      loader: SsrTranslateLoader
+    provideTransloco({
+      config: {
+        availableLangs: ['en'],
+        defaultLang: 'en',
+        fallbackLang: 'en',
+        missingHandler: { useFallbackTranslation: true, logMissingKey: isDevMode() },
+        reRenderOnLangChange: false,
+        prodMode: !isDevMode()
+      },
+      loader: BrowserTranslateLoader
     }),
     provideLoggerType(BrowserLogger),
     provideServiceWorker('/ngsw-worker.js', { enabled: !isDevMode() }),
@@ -36,7 +45,7 @@ function bootstrap() {
   initEnumNames(enumNameStorage);
   storeEnumName(enumNameStorage, () => GatewayStatus, 'GatewayStatus');
 
-  fromConfiguration()
+  providersFromConfiguration()
     .then(providers =>
       bootstrapApplication(AppWrapperComponent, {
         providers: [

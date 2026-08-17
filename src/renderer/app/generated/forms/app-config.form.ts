@@ -1,6 +1,6 @@
 /* tslint:disable */
 import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn } from '@angular/forms';
-import { DateFormControl, FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
+import { DateFormControl, FormControl, FormGroup, ValidatorGetter } from '@stewie/framework/common';
 /* eslint-disable */
 import { ClanWarsConfigForm, LivefeedConfigForm, MonitorConfigForm } from '../forms';
 import { AppConfig } from '../models';

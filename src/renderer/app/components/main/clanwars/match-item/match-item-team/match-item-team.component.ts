@@ -5,10 +5,10 @@ import { faStar as faStar } from '@fortawesome/free-regular-svg-icons';
 import { faCaretDown, faCaretUp, faSort, faStar as faStarSolid, IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { CWClanAppModel, CWHistoryEntryAppModel } from '@generated/models';
 import { ClanLeaguePipe } from '@generated/pipes/clan-league-pipe';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { AddPlusPipe } from '@shared/pipes/add-plus.pipe';
 import { RomanPipe } from '@shared/pipes/roman.pipe';
-import { SanitizeCssPipe } from '@stewie/framework';
+import { SanitizeCssPipe } from '@stewie/framework/common';
 
 @Component({
   selector: 'app-match-item-team',
@@ -16,7 +16,7 @@ import { SanitizeCssPipe } from '@stewie/framework';
   standalone: true,
   imports: [
     SanitizeCssPipe,
-    TranslateModule,
+    TranslocoPipe,
     RomanPipe,
     AddPlusPipe,
     FaIconComponent,

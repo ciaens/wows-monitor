@@ -1,7 +1,7 @@
 <p-card>
   <div class="history-filter-card p-fluid">
     <div class="flex align-items-center justify-content-between mb-2">
-      <h2 class="mb-0">{{ 'clanwars.history.title' | translate }}</h2>
+      <h2 class="mb-0">{{ 'clanwars.history.title' | transloco }}</h2>
       <p-button [rounded]="true"
                 size="large"
                 icon="pi pi-refresh"
@@ -11,16 +11,16 @@
     <app-general-filter [isHistory]="true"></app-general-filter>
     <div class="grid mb-2">
       <div class="col-12 md:col-3">
-        <app-clan-search class="p-field" [placeholder]="'clanwars.clansearch.placeholder' | translate"
+        <app-clan-search class="p-field" [placeholder]="'clanwars.clansearch.placeholder' | transloco"
                          (clanSelected)="clanSelected($event)">
         </app-clan-search>
       </div>
       <div class="col-12 md:col-3 flex align-items-start justify-content-end">
         <div class="p-field flex align-items-center">
           <label class="mr-2">
-            {{ 'clanwars.filters.favsOnly.labelHistory' | translate }}
+            {{ 'clanwars.filters.favsOnly.labelHistory' | transloco }}
           </label>
-          <p-inputSwitch [formControl]="listService.form.filterClanIds"></p-inputSwitch>
+          <p-toggleswitch [formControl]="listService.form.filterClanIds"></p-toggleswitch>
         </div>
       </div>
       <div class="col-12 md:col-6">

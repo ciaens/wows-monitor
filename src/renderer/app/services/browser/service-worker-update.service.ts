@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { SwUpdate } from '@angular/service-worker';
 import { UpdateService } from '@interfaces/update.service';
-import { MESSAGING } from '@stewie/framework';
+import { MESSAGING } from '@stewie/framework/common';
 import { BehaviorSubject } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { messagingKeys } from '../../messaging-keys';

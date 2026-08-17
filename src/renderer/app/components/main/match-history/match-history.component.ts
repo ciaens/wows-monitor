@@ -9,15 +9,18 @@ import { SelectItem } from '@generated/models/select-item';
 import { MatchGroupPipe } from '@generated/pipes/match-group-pipe';
 import { RegionPipe } from '@generated/pipes/region-pipe';
 import { MatchHistoryApiService } from '@generated/services/match-history-api.service';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { MatchHistoryListService } from '@services/match-history-list.service';
 import { ShowOnScrollDirective } from '@shared/directives/show-on-scroll.directive';
-import { AUTH_SERVICE, getEnumSelectItems, getEnumValueSelectItems, ScrollService, StDatePipe } from '@stewie/framework';
+import { AUTH_SERVICE } from '@stewie/framework/common';
+import { getEnumSelectItems, getEnumValueSelectItems, ScrollService, StDatePipe } from '@shared/framework-compat';
 import { MenuItem } from 'primeng/api';
-import { CalendarModule } from 'primeng/calendar';
+import { DatePickerModule } from 'primeng/datepicker';
+import { RouterLink } from '@angular/router';
+import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
-import { DropdownModule } from 'primeng/dropdown';
+import { SelectModule } from 'primeng/select';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { PaginatorModule } from 'primeng/paginator';
 import { SkeletonModule } from 'primeng/skeleton';
@@ -31,10 +34,10 @@ import { MatchItemComponent } from '../clanwars/match-item/match-item.component'
   templateUrl: './match-history.component.html',
   standalone: true,
   imports: [
-    CalendarModule,
-    TranslateModule,
+    DatePickerModule,
+    TranslocoPipe,
     ReactiveFormsModule,
-    DropdownModule,
+    SelectModule,
     RegionPipe,
     MultiSelectModule,
     AsyncPipe,
@@ -46,6 +49,8 @@ import { MatchItemComponent } from '../clanwars/match-item/match-item.component'
     ShowOnScrollDirective,
     NgTemplateOutlet,
     SkeletonModule,
+    ButtonModule,
+    RouterLink,
     MatchItemComponent,
     FaIconComponent,
     StDatePipe,
@@ -56,7 +61,7 @@ import { MatchItemComponent } from '../clanwars/match-item/match-item.component'
 export class MatchHistoryComponent {
 
   private readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
-  private readonly translate = inject(TranslateService);
+  private readonly translate = inject(TranslocoService);
   private readonly matchHistoryApi = inject(MatchHistoryApiService);
   protected readonly listService = inject(MatchHistoryListService);
   protected readonly scrollService = inject(ScrollService);
@@ -74,7 +79,7 @@ export class MatchHistoryComponent {
   protected readonly downloading = signal(false);
 
   protected readonly exportItems: MenuItem[] = [{
-    label: this.translate.instant('matchHistory.exportJsonZip'),
+    label: this.translate.translate('matchHistory.exportJsonZip'),
     command: () => this.export(MatchHistoryExportMode.JsonSeparate)
   }];
 

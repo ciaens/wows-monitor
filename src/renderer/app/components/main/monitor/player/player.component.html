@@ -24,7 +24,7 @@
     @if (anonymScreenshot() && screenshotService?.takingScreenshot()) {
       <div class="player-name">
         <strong>
-          <span>{{ 'monitor.labels.anonymName' | translate:{ index: index + 1 } }}</span>
+          <span>{{ 'monitor.labels.anonymName' | transloco:{ index: index + 1 } }}</span>
         </strong>
       </div>
     } @else {
@@ -65,14 +65,14 @@
 
     <div id="message">
       @if (player.hidden) {
-        {{ 'monitor.hidden' | translate }}
+        {{ 'monitor.hidden' | transloco }}
       } @else if (player.bot) {
-        {{ 'monitor.bot' | translate }}
+        {{ 'monitor.bot' | transloco }}
       } @else if (!player.shipStats || player.shipStats.battles <= 0) {
         @if (player.shipInfo?.testship) {
-          {{ 'monitor.testship' | translate }}
+          {{ 'monitor.testship' | transloco }}
         } @else {
-          {{ 'monitor.noBattles' | translate }}
+          {{ 'monitor.noBattles' | transloco }}
         }
       }
     </div>

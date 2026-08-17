@@ -3,7 +3,8 @@ import { toSignal, toObservable } from '@angular/core/rxjs-interop';
 import { StatType } from '@generated/enums/stat-type';
 import { PlayerAppModel } from '@generated/models';
 import { SettingsService } from '@services/settings.service';
-import { filterNotNull, InputObservable } from '@stewie/framework';
+import { filterNotNull } from '@stewie/framework/common';
+import { InputObservable } from '@shared/framework-compat';
 import { combineLatest, Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 

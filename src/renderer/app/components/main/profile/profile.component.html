@@ -1,16 +1,16 @@
 <div class="container extra-small profile">
   <p-card>
-    <h2>{{ 'profile.header' | translate }}</h2>
+    <h2>{{ 'profile.header' | transloco }}</h2>
     @if (profile$ | async; as data) {
-      <h3>{{ 'profile.settings.header' | translate }}</h3>
+      <h3>{{ 'profile.settings.header' | transloco }}</h3>
       <p class="mb-0">
-        {{ 'profile.settings.description' | translate }}
+        {{ 'profile.settings.description' | transloco }}
       </p>
       <div class="flex justify-content-end mb-4">
-        <p-inputSwitch [(ngModel)]="data.syncSettings" (ngModelChange)="setSync($event)"></p-inputSwitch>
+        <p-toggleswitch [(ngModel)]="data.syncSettings" (ngModelChange)="setSync($event)"></p-toggleswitch>
       </div>
 
-      <h3>{{ 'profile.patreon.header' | translate }}</h3>
+      <h3>{{ 'profile.patreon.header' | transloco }}</h3>
       <p>
         You can connect your patreon account and get benefits if you subscribed to the specific tiers.
       </p>
@@ -23,7 +23,7 @@
       @if (!data.patreonConnected) {
         <div class="flex justify-content-end">
           <p-button severity="success" icon="pi pi-user-plus" (click)="connectPatreon()"
-                    [label]="'profile.patreon.connect' | translate"></p-button>
+                    [label]="'profile.patreon.connect' | transloco"></p-button>
         </div>
       } @else {
         @if (patreonAccount$ | async; as patreonInfo) {
@@ -31,8 +31,8 @@
             <p-table [value]="patreonInfo" styleClass="p-datatable-sm">
               <ng-template pTemplate="header">
                 <tr>
-                  <th style="width: 15rem;">{{ 'profile.patreon.name' | translate }}</th>
-                  <th style="width: 5rem;">{{ 'profile.patreon.tier' | translate }}</th>
+                  <th style="width: 15rem;">{{ 'profile.patreon.name' | transloco }}</th>
+                  <th style="width: 5rem;">{{ 'profile.patreon.tier' | transloco }}</th>
                   <th></th>
                 </tr>
               </ng-template>
@@ -41,15 +41,15 @@
                   <td class="text-left" style="overflow: hidden;text-overflow: ellipsis">{{ acc.patreonName }}</td>
                   <td class="text-left">
                     @if (acc.patreonTier != null) {
-                      {{ 'profile.patreon.tiers.' + acc.patreonTier | translate }}
+                      {{ 'profile.patreon.tiers.' + acc.patreonTier | transloco }}
                     } @else {
-                      {{ 'profile.patreon.noTier' | translate }}
+                      {{ 'profile.patreon.noTier' | transloco }}
                     }
                   </td>
                   <td class="text-right">
                     @if (data.requiresPatreonRefresh) {
-                      <p-button severity="warning" styleClass="mr-2" icon="pi pi-refresh"
-                                (click)="connectPatreon()" [label]="'profile.patreon.refresh' | translate"></p-button>
+                      <p-button severity="warn" styleClass="mr-2" icon="pi pi-refresh"
+                                (click)="connectPatreon()" [label]="'profile.patreon.refresh' | transloco"></p-button>
                     }
                     <p-button severity="danger" [rounded]="true" icon="pi pi-trash" (click)="deletePatreonAccount()"></p-button>
                   </td>
@@ -60,7 +60,7 @@
         }
       }
 
-      <h3>{{ 'profile.wgAccounts.header' | translate }}</h3>
+      <h3>{{ 'profile.wgAccounts.header' | transloco }}</h3>
       <p>
         You can connect multiple Wargaming accounts. <br>
         <br>
@@ -76,10 +76,10 @@
         <p-table [value]="data.wargamingAccounts" styleClass="p-datatable-sm">
           <ng-template pTemplate="header">
             <tr>
-              <th style="width: 4.6rem;">{{ 'profile.wgAccounts.region' | translate }}</th>
-              <th>{{ 'profile.wgAccounts.name' | translate }}</th>
-              <th style="width: 4.2rem;">{{ 'profile.wgAccounts.public' | translate }}</th>
-              <th style="width: 5rem;">{{ 'profile.wgAccounts.primary' | translate }}</th>
+              <th style="width: 4.6rem;">{{ 'profile.wgAccounts.region' | transloco }}</th>
+              <th>{{ 'profile.wgAccounts.name' | transloco }}</th>
+              <th style="width: 4.2rem;">{{ 'profile.wgAccounts.public' | transloco }}</th>
+              <th style="width: 5rem;">{{ 'profile.wgAccounts.primary' | transloco }}</th>
               <th style="width: 6.5rem;"></th>
             </tr>
           </ng-template>
@@ -100,7 +100,7 @@
               <td class="p-text-right">
                 @if (!acc.primary) {
                   <p-button [rounded]="true" styleClass="mr-2" icon="pi pi-check" (click)="setPrimary(acc.id)"
-                            [pTooltip]="'profile.wgAccounts.setPrimary' | translate" tooltipPosition="top"></p-button>
+                            [pTooltip]="'profile.wgAccounts.setPrimary' | transloco" tooltipPosition="top"></p-button>
 
                   @if (data.wargamingAccounts.length > 1) {
                     <p-button severity="danger" [rounded]="true" icon="pi pi-trash" (click)="deleteWgAccount(acc.id)"></p-button>
@@ -112,19 +112,19 @@
         </p-table>
       </div>
       <div class="flex justify-content-end mb-4">
-        <p-button severity="success" icon="pi pi-plus" [label]="'profile.wgAccounts.add' | translate"
+        <p-button severity="success" icon="pi pi-plus" [label]="'profile.wgAccounts.add' | transloco"
                   (click)="selectingRegion.set(true)"></p-button>
       </div>
 
-      <h3>{{ 'profile.devices.header' | translate }}</h3>
+      <h3>{{ 'profile.devices.header' | transloco }}</h3>
 
       <div class="mb-3 mb-4">
         <p-table [value]="data.devices" styleClass="p-datatable-sm">
           <ng-template pTemplate="header">
             <tr>
-              <th style="width: 8.5rem;">{{ 'profile.devices.ip' | translate }}</th>
-              <th>{{ 'profile.devices.name' | translate }}</th>
-              <th style="width: 11.5rem;">{{ 'profile.devices.lastLogin' | translate }}</th>
+              <th style="width: 8.5rem;">{{ 'profile.devices.ip' | transloco }}</th>
+              <th>{{ 'profile.devices.name' | transloco }}</th>
+              <th style="width: 11.5rem;">{{ 'profile.devices.lastLogin' | transloco }}</th>
               <th style="width: 4.5rem;"></th>
             </tr>
           </ng-template>
@@ -155,14 +155,14 @@
       </div>
 
       <div class="flex justify-content-start">
-        <p-button severity="danger" icon="pi pi-sign-out" [label]="'profile.logout' | translate" (click)="logout()"></p-button>
+        <p-button severity="danger" icon="pi pi-sign-out" [label]="'profile.logout' | transloco" (click)="logout()"></p-button>
       </div>
     }
 
   </p-card>
 </div>
 
-<p-blockUI [blocked]="selectingRegion()">
+<p-blockui [blocked]="selectingRegion()">
   <p-button [rounded]="true" [outlined]="true"
             size="large"
             styleClass="region-select-close"
@@ -182,5 +182,5 @@
       <img class="region-select-icon" src="assets/region-3.svg" (click)="login($event, 3)">
     </div>
   </div>
-</p-blockUI>
+</p-blockui>
 

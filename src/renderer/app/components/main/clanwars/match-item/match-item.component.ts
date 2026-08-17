@@ -10,7 +10,7 @@ import {
   WritableSignal
 } from '@angular/core';
 import { CWMatchAppModel } from '@generated/models';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { MatchItemTeamComponent } from './match-item-team/match-item-team.component';
 
 export function InputSignal() {
@@ -51,7 +51,7 @@ export function InputSignal() {
   imports: [
     MatchItemTeamComponent,
     DatePipe,
-    TranslateModule
+    TranslocoPipe
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })

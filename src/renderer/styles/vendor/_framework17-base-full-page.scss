@@ -1,0 +1,72 @@
+.p-full-size {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+html {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+body, app-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100vw;
+}
+
+body {
+  overflow: hidden;
+}
+
+ng-component {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.loading-logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  max-width: 80%;
+}
+
+.p-field small,
+.field small {
+  display: block;
+}
+
+.scroll-container {
+  flex-grow: 1;
+  overflow-y: overlay;
+  @supports (-moz-appearance:none) {
+    overflow-y: auto;
+  }
+  height: 0;
+}
+
+//.p-datatable, .p-treetable {
+//  display: flex;
+//  flex-direction: column;
+//
+//  .p-datatable-wrapper,
+//  .p-treetable-wrapper {
+//    display: flex;
+//    flex-direction: column;
+//
+//    table {
+//      table-layout: auto;
+//    }
+//  }
+//}
+
+.p-selectable {
+  cursor: default;
+}

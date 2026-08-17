@@ -1,5 +1,5 @@
-import { marker } from '@biesbjerg/ngx-translate-extract-marker';
-import { StRoutes } from '@stewie/framework';
+import { marker } from '@jsverse/transloco-keys-manager/marker';
+import { StRoutes } from '@stewie/framework/common';
 import { MatchHistoryDetailComponent } from './match-history-detail/match-history-detail.component';
 import { matchHistoryDetailResolver } from './match-history-detail/match-history-detail.resolver';
 import { MatchHistoryComponent } from './match-history.component';

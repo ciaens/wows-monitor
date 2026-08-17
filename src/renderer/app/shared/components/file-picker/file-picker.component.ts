@@ -2,7 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
-import { FormControl } from '@stewie/framework';
+import { FormControl } from '@stewie/framework/common';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 

@@ -3,11 +3,12 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faToggleOff } from '@fortawesome/free-solid-svg-icons';
 import { LayoutMode, PlayerBackgrounds, PlayerBackgroundsMode, TeamWinrate } from '@generated/enums';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { SettingsService } from '@services/settings.service';
-import { filterNotNull } from '@stewie/framework';
+import { filterNotNull } from '@stewie/framework/common';
 import { MenuItem } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
+import { TooltipModule } from 'primeng/tooltip';
 import { switchMap } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 
@@ -17,9 +18,10 @@ import { map, startWith } from 'rxjs/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     MenuModule,
+    TooltipModule,
     FaIconComponent,
     AsyncPipe,
-    TranslateModule
+    TranslocoPipe
   ],
   standalone: true
 })
@@ -28,7 +30,7 @@ export class QuickSwitchComponent {
   protected readonly faToggleOff = faToggleOff;
 
   private readonly settingsService = inject(SettingsService);
-  private readonly translate = inject(TranslateService);
+  private readonly translate = inject(TranslocoService);
 
   protected readonly items$ = this.settingsService.form$.pipe(
     filterNotNull(),
@@ -37,25 +39,25 @@ export class QuickSwitchComponent {
       const items = [] as MenuItem[];
       if (config.layoutModeQuickSwitch)
         items.push({
-          label: this.translate.instant('settings.appearance.layoutMode.caption'),
+          label: this.translate.translate('settings.appearance.layoutMode.caption'),
           command: () => this.switchLayoutMode()
         });
 
       if (config.playerBackgroundsModeQuickSwitch)
         items.push({
-          label: this.translate.instant('settings.appearance.playerBackgroundsMode.caption'),
+          label: this.translate.translate('settings.appearance.playerBackgroundsMode.caption'),
           command: () => this.switchPlayerBackgroundsMode()
         });
 
       if (config.playerBackgroundsQuickSwitch)
         items.push({
-          label: this.translate.instant('settings.appearance.playerBackgrounds.caption'),
+          label: this.translate.translate('settings.appearance.playerBackgrounds.caption'),
           command: () => this.switchPlayerBackgrounds()
         });
 
       if (config.teamWinrateQuickSwitch)
         items.push({
-          label: this.translate.instant('settings.appearance.teamWinrate.caption'),
+          label: this.translate.translate('settings.appearance.teamWinrate.caption'),
           command: () => this.switchTeamWinrate()
         });
 

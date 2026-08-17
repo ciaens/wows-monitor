@@ -5,9 +5,10 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { ClanInfoAppModel } from '@generated/models';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CwHistoryListService, IS_CLAN_HISTORY_DETAIL } from '@services/cw-history-list.service';
-import { LastUrlService, routeParamInt, SanitizeCssPipe } from '@stewie/framework';
+import { routeParamInt, SanitizeCssPipe } from '@stewie/framework/common';
+import { LastUrlService } from '@shared/framework-compat';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { PaginatorModule } from 'primeng/paginator';
@@ -27,7 +28,7 @@ import { ClanratingInfoComponent } from './clanrating-info/clanrating-info.compo
     AsyncPipe,
     CardModule,
     FaIconComponent,
-    TranslateModule,
+    TranslocoPipe,
     SanitizeCssPipe,
     ButtonModule,
     GeneralFilterComponent,

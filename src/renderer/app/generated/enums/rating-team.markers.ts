@@ -1,4 +1,4 @@
-import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { marker } from '@jsverse/transloco-keys-manager/marker';
 
 marker('enums.ratingTeam.0');
 marker('enums.ratingTeam.1');

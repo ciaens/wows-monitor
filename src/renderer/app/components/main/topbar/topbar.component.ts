@@ -8,16 +8,16 @@ import { faBars, faCamera, faChevronLeft, faCompress, faExpand } from '@fortawes
 import { FetchingStatus } from '@generated/enums/fetching-status';
 import { MatchGroup } from '@generated/enums/match-group';
 import { MatchGroupPipe } from '@generated/pipes/match-group-pipe';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ScreenshotService } from '@services/electron/screenshot.service';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
 import { TopbarTitleService } from '@services/topbar-title.service';
 import { IsBrowserDirective } from '@shared/directives/is-browser.directive';
 import { IsDesktopDirective } from '@shared/directives/is-desktop.directive';
-import { ShowOnDirective, StDatePipe } from '@stewie/framework';
-import { InputSwitchModule } from 'primeng/inputswitch';
-import { SidebarModule } from 'primeng/sidebar';
+import { ShowOnDirective, StDatePipe } from '@shared/framework-compat';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
+import { DrawerModule } from 'primeng/drawer';
 import { TooltipModule } from 'primeng/tooltip';
 import { combineLatest } from 'rxjs';
 import { ConnectionComponent } from './connection/connection.component';
@@ -31,18 +31,18 @@ import { StatusComponent } from './status/status.component';
   templateUrl: './topbar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    SidebarModule,
+    DrawerModule,
     MenuComponent,
     FaIconComponent,
     AsyncPipe,
     RouterLink,
     TooltipModule,
-    TranslateModule,
+    TranslocoPipe,
     ShowOnDirective,
     MatchGroupPipe,
     StDatePipe,
     QuickSwitchComponent,
-    InputSwitchModule,
+    ToggleSwitchModule,
     IsDesktopDirective,
     ReactiveFormsModule,
     StatusComponent,

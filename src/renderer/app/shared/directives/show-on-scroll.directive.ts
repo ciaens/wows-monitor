@@ -1,6 +1,7 @@
 import { Directive, inject, Input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { injectChangeDetectorRef, injectTemplateRef, injectViewContainerRef, ScrollService } from '@stewie/framework';
+import { injectChangeDetectorRef, injectTemplateRef, injectViewContainerRef } from '@stewie/framework/common';
+import { ScrollService } from '@shared/framework-compat';
 import { debounceTime } from 'rxjs/operators';
 
 @Directive({

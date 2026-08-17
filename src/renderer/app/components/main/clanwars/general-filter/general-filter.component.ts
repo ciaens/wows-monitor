@@ -8,12 +8,13 @@ import { ClanLeaguePipe } from '@generated/pipes/clan-league-pipe';
 import { RatingTeamPipe } from '@generated/pipes/rating-team-pipe';
 import { RegionPipe } from '@generated/pipes/region-pipe';
 import { ClansApiService } from '@generated/services/clans-api.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CwHistoryListService } from '@services/cw-history-list.service';
 import { RomanPipe } from '@shared/pipes/roman.pipe';
-import { getEnumSelectItems, shareReplayRefCount } from '@stewie/framework';
+import { shareReplayRefCount } from '@stewie/framework/common';
+import { getEnumSelectItems } from '@shared/framework-compat';
 import { SelectItem } from 'primeng/api';
-import { DropdownModule } from 'primeng/dropdown';
+import { SelectModule } from 'primeng/select';
 import { MultiSelectModule } from 'primeng/multiselect';
 
 @Component({
@@ -21,14 +22,14 @@ import { MultiSelectModule } from 'primeng/multiselect';
   templateUrl: './general-filter.component.html',
   standalone: true,
   imports: [
-    TranslateModule,
+    TranslocoPipe,
     MultiSelectModule,
     ReactiveFormsModule,
     NgIf,
     RegionPipe,
     ClanLeaguePipe,
     RomanPipe,
-    DropdownModule,
+    SelectModule,
     AsyncPipe,
     RatingTeamPipe
   ],

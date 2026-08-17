@@ -1,4 +1,4 @@
-import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { FontSize } from '@generated/enums/font-size';
 import { LayoutMode } from '@generated/enums/layout-mode';
 import { PlayerBackgrounds } from '@generated/enums/player-backgrounds';

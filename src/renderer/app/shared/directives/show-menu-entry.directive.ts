@@ -2,7 +2,7 @@ import { DestroyRef, Directive, inject, Input, OnInit, TemplateRef, ViewContaine
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MenuEntry } from '@interfaces/menu-entry';
 import { JwtAuthService } from '@services/jwt-auth.service';
-import { AUTH_SERVICE } from '@stewie/framework';
+import { AUTH_SERVICE } from '@stewie/framework/common';
 import { IS_DESKTOP } from '../../tokens';
 
 @Directive({

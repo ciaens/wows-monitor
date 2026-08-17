@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { WebConnectApiService } from '@generated/services/web-connect-api.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { SettingsService } from '@services/settings.service';
-import { AUTH_SERVICE } from '@stewie/framework';
+import { AUTH_SERVICE } from '@stewie/framework/common';
 import { BehaviorSubject, firstValueFrom, Subject } from 'rxjs';
 import { IS_DESKTOP } from '../tokens';
 

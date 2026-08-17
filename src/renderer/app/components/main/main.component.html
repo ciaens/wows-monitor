@@ -16,11 +16,11 @@
   <router-outlet></router-outlet>
 </main>
 
-<p-toast position="bottom-right" [styleClass]="'p-toast-custom'">
+<p-toast position="bottom-right" styleClass="p-toast-custom">
   <ng-template let-message pTemplate="message">
     <div class="p-toast-message-text">
 
-      <div class="p-toast-title">{{ message.detail | translate:message?.data?.translateParams }}</div>
+      <div class="p-toast-title">{{ message.detail | transloco:message?.data?.translateParams }}</div>
     </div>
   </ng-template>
 </p-toast>

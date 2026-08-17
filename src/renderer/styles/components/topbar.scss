@@ -36,13 +36,13 @@ app-topbar {
   }
 }
 
-body .p-sidebar {
+body .p-drawer {
   padding: 0;
   border: 0;
 
   display: flex;
 
-  .p-sidebar-content {
+  .p-drawer-content {
     display: flex;
     flex: 1;
     flex-direction: column;

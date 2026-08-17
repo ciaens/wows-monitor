@@ -2,7 +2,7 @@ import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { ClanRatingAppModel } from '@generated/models';
 import { ClanLeaguePipe } from '@generated/pipes/clan-league-pipe';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { RomanPipe } from '@shared/pipes/roman.pipe';
 
 @Component({
@@ -10,7 +10,7 @@ import { RomanPipe } from '@shared/pipes/roman.pipe';
   templateUrl: './clanrating-info.component.html',
   standalone: true,
   imports: [
-    TranslateModule,
+    TranslocoPipe,
     RomanPipe,
     DecimalPipe,
     ClanLeaguePipe

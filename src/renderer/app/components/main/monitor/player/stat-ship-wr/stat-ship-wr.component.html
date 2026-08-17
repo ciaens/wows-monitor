@@ -1,4 +1,4 @@
-<app-value-label [label]="'monitor.labels.winrate' | translate"
+<app-value-label [label]="'monitor.labels.winrate' | transloco"
                  [icon]="icon"
                  [solo]="soloStatsEnabled()">
   <strong [style.color]="stats()?.winrateColor! | sanitizeCss">{{ stats()?.winrate! | number:'0.0-2' }}%</strong>

@@ -6,7 +6,7 @@ import { ArenaInfo } from '@generated/models/arena-info';
 import { GatewayStatus } from '@models/gateway-status';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
-import { filterNotNull } from '@stewie/framework';
+import { filterNotNull } from '@stewie/framework/common';
 import { BehaviorSubject, firstValueFrom, interval, pairwise, Subject, Subscription } from 'rxjs';
 import { debounceTime, map } from 'rxjs/operators';
 import { StatsApiService } from '../generated/services';

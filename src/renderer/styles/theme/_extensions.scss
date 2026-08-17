@@ -3,15 +3,15 @@
   box-shadow: none !important;
 }
 
-body .p-sidebar .p-sidebar-header {
+body .p-drawer .p-drawer-header {
   display: none;
 }
 
-body .p-sidebar .p-sidebar-content {
+body .p-drawer .p-drawer-content {
   padding: 0;
 }
 
-body .p-sidebar {
+body .p-drawer {
   color: var(--text-color);
 }
 
@@ -45,13 +45,13 @@ input::placeholder {
   }
 }
 
-.p-inputswitch {
+.p-toggleswitch {
   width: 3rem;
   height: 1.75rem;
   outline: none !important;
   box-shadow: none !important;
 
-  .p-inputswitch-slider {
+  .p-toggleswitch-slider {
     outline: none !important;
     box-shadow: none !important;
     background: var(--surface-d);
@@ -69,35 +69,35 @@ input::placeholder {
     }
   }
 
-  &.p-inputswitch-checked {
-    .p-inputswitch-slider {
+  &.p-toggleswitch-checked {
+    .p-toggleswitch-slider {
       &:before {
         transform: translateX(1.25rem)
       }
     }
   }
 
-  &:not(.p-disabled):hover .p-inputswitch-slider {
+  &:not(.p-disabled):hover .p-toggleswitch-slider {
     background: var(--surface-c);
   }
 
-  &.p-inputswitch-checked .p-inputswitch-slider {
+  &.p-toggleswitch-checked .p-toggleswitch-slider {
     background: var(--primary-color);
   }
 
-  &.p-inputswitch-checked .p-inputswitch-slider:before {
+  &.p-toggleswitch-checked .p-toggleswitch-slider:before {
     background: var(--text-color);
   }
 
-  &.p-inputswitch-checked:not(.p-disabled):hover .p-inputswitch-slider {
+  &.p-toggleswitch-checked:not(.p-disabled):hover .p-toggleswitch-slider {
     background: var(--primary-color);
   }
 
-  &.p-error, .p-inputswitch.p-invalid {
+  &.p-error, .p-toggleswitch.p-invalid {
     border-color: var(--error-color-light);
   }
 
-  &.ng-dirty.ng-invalid > .p-inputswitch {
+  &.ng-dirty.ng-invalid > .p-toggleswitch {
     border-color: var(--error-color-light);
   }
 }

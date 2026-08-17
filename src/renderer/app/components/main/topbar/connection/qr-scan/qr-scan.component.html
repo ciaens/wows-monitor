@@ -3,11 +3,11 @@
   @if (enabled() && hasPermission()) {
     <div class="grid">
       <div class="col-12 md:col-4 mb-1 md:mb-0 flex align-items-center justify-content-start">
-        <label>{{ 'webConnect.browser.chooseVideo' | translate }}</label>
+        <label>{{ 'webConnect.browser.chooseVideo' | transloco }}</label>
       </div>
       <div class="col-12 md:col-8">
-        <p-dropdown [options]="devices()" [ngModel]="selectedDevice()" (ngModelChange)="selectedDevice.set($event)"
-                    [style]="{'width':'100%'}"></p-dropdown>
+        <p-select [options]="devices()" [ngModel]="selectedDevice()" (ngModelChange)="selectedDevice.set($event)"
+                    [style]="{'width':'100%'}"></p-select>
       </div>
     </div>
   } @else {
@@ -19,7 +19,7 @@
   @if (!hasPermission()) {
     <div class="flex align-items-center justify-content-center">
       <p>
-        {{ 'webConnect.issues.permission' | translate }}
+        {{ 'webConnect.issues.permission' | transloco }}
       </p>
     </div>
   }
@@ -35,10 +35,10 @@
 
   @if (enabled() && hasPermission()) {
     <div>
-      <p>{{ 'webConnect.browser.description' | translate }}</p>
+      <p>{{ 'webConnect.browser.description' | transloco }}</p>
       <ol class="no-list-ui">
-        <li>{{ 'webConnect.browser.step1' | translate }}</li>
-        <li>{{ 'webConnect.browser.step2' | translate }}</li>
+        <li>{{ 'webConnect.browser.step1' | transloco }}</li>
+        <li>{{ 'webConnect.browser.step2' | transloco }}</li>
       </ol>
     </div>
   }

@@ -1,4 +1,4 @@
-import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { marker } from '@jsverse/transloco-keys-manager/marker';
 
 marker('uimessages.apiError.alreadyConnected.details');
 marker('uimessages.apiError.wgError.details');

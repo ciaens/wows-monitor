@@ -2,7 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GatewayService } from '@services/gateway.service';
 import { SettingsService } from '@services/settings.service';
-import { MESSAGING } from '@stewie/framework';
+import { MESSAGING } from '@stewie/framework/common';
 import { combineLatest } from 'rxjs';
 import { LivefeedAppModel } from '../generated/models';
 import { messagingKeys } from '../messaging-keys';
@@ -20,7 +20,7 @@ export class LivefeedService {
   readonly form = this.settingsService.form.livefeedConfig;
 
   constructor() {
-    this.form.liveUpdate.value$.pipe(takeUntilDestroyed()).subscribe(value => {
+    this.form.liveUpdate.$.value.pipe(takeUntilDestroyed()).subscribe(value => {
       if (value) {
         this.form.notification.enable();
       } else {
@@ -29,7 +29,7 @@ export class LivefeedService {
       this.gateway.sendSettings({ liveUpdate: value! });
     });
 
-    combineLatest([this.form.liveUpdate.value$, this.form.notification.value$]).pipe(takeUntilDestroyed())
+    combineLatest([this.form.liveUpdate.$.value, this.form.notification.$.value]).pipe(takeUntilDestroyed())
       .subscribe(([liveUpdate, notification]) => {
         if (!liveUpdate || !notification) {
           this.form.notificationFavsOnly.disable();

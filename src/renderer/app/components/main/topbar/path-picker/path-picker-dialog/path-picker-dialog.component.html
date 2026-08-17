@@ -1,16 +1,16 @@
-<p class="mb-2" [innerHTML]="'pathPicker.description' | translate | sanitizeHtml"></p>
+<p class="mb-2" [innerHTML]="'pathPicker.description' | transloco | sanitizeHtml"></p>
 
 @if (paths().length <= 1) {
   <div class="input-wrap p-fluid mb-4">
     <div class="p-inputgroup">
-      <input pInputText [title]="settingsService.form.selectedDirectory.value$ | async" type="text" [disabled]="true"
-             [value]="settingsService.form.selectedDirectory.value$ | async">
+      <input pInputText [title]="settingsService.form.selectedDirectory.$.value | async" type="text" [disabled]="true"
+             [value]="settingsService.form.selectedDirectory.$.value | async">
       <button type="button" pButton icon="pi pi-folder" (click)="pickPath()"></button>
       @if (paths().length >= 1) {
         <button type="button"
                 class="p-button-success"
                 pButton icon="pi pi-plus"
-                [pTooltip]="'pathPicker.addClient' | translate"
+                [pTooltip]="'pathPicker.addClient' | transloco"
                 (click)="addClient()"></button>
       }
     </div>
@@ -18,20 +18,20 @@
 }
 
 @if (paths().length! > 1) {
-  <h3>{{ 'pathPicker.multiClientSelect' | translate }}</h3>
+  <h3>{{ 'pathPicker.multiClientSelect' | transloco }}</h3>
   <div class="input-wrap p-fluid mb-4">
-    <p-inputGroup>
-      <p-dropdown [options]="options()"
+    <p-inputgroup>
+      <p-select [options]="options()"
                   styleClass="w-full"
                   [formControl]="settingsService.form.selectedDirectory"
-                  appendTo="body" ngSkipHydration></p-dropdown>
+                  appendTo="body" ngSkipHydration></p-select>
       <button type="button" class="p-button-danger" ngSkipHydration
-              [pTooltip]="'pathPicker.removeClient' | translate"
+              [pTooltip]="'pathPicker.removeClient' | transloco"
               pButton icon="pi pi-trash" (click)="overlay.show($event)"></button>
-    </p-inputGroup>
+    </p-inputgroup>
   </div>
 
-  <p-overlayPanel #overlay appendTo="body">
+  <p-popover #overlay appendTo="body">
     @for (path of paths(); track path; let i = $index; let l = $last) {
       <div class="flex align-items-center" [class.mb-2]="!l">
         <p-button severity="danger"
@@ -41,10 +41,10 @@
         {{ path }}
       </div>
     }
-  </p-overlayPanel>
+  </p-popover>
 }
 @if (additionalInformation$ | async; as info) {
-  <h3>{{ 'pathPicker.additionalInfo.title' | translate }}</h3>
+  <h3>{{ 'pathPicker.additionalInfo.title' | transloco }}</h3>
   <table>
     <tbody>
 

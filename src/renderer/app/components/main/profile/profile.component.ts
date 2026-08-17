@@ -3,21 +3,22 @@ import { ChangeDetectionStrategy, Component, inject, Renderer2, signal } from '@
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { Region } from '@generated/enums/region';
 import { ProfileAppModel } from '@generated/models';
 import { IdentityApiService } from '@generated/services/identity-api.service';
 import { ProfileApiService } from '@generated/services/profile-api.service';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { DEVICE_UUID_SERVICE } from '@services/device-uuid.service';
 import { JwtAuthService } from '@services/jwt-auth.service';
 import { DeviceNamePipe } from '@shared/pipes/device-name.pipe';
-import { AUTH_SERVICE, DynamicDialogService, MESSAGING, shareReplayRefCount, StDatePipe } from '@stewie/framework';
+import { AUTH_SERVICE, MESSAGING, shareReplayRefCount } from '@stewie/framework/common';
+import { DynamicDialogService, StDatePipe } from '@shared/framework-compat';
 import { BlockUIModule } from 'primeng/blockui';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { CheckboxModule } from 'primeng/checkbox';
-import { InputSwitchModule } from 'primeng/inputswitch';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { TableModule } from 'primeng/table';
 import { TooltipModule } from 'primeng/tooltip';
 import { firstValueFrom, from, merge, Observable, Subject } from 'rxjs';
@@ -32,10 +33,10 @@ marker('profile.patreon.tiers.2');
   templateUrl: './profile.component.html',
   standalone: true,
   imports: [
-    TranslateModule,
+    TranslocoPipe,
     CardModule,
     AsyncPipe,
-    InputSwitchModule,
+    ToggleSwitchModule,
     FormsModule,
     ButtonModule,
     TableModule,
@@ -54,7 +55,7 @@ export class ProfileComponent {
   private readonly identityApi = inject(IdentityApiService);
   private readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
   private readonly dynamicDialogService = inject(DynamicDialogService);
-  private readonly translate = inject(TranslateService);
+  private readonly translate = inject(TranslocoService);
   private readonly renderer = inject(Renderer2);
   private readonly router = inject(Router);
 
@@ -103,7 +104,7 @@ export class ProfileComponent {
       content: marker('profile.wgAccounts.delete.content'),
       translate: true,
       config: {
-        header: this.translate.instant('profile.wgAccounts.delete.header')
+        header: this.translate.translate('profile.wgAccounts.delete.header')
       },
       buttons: [
         {
@@ -146,7 +147,7 @@ export class ProfileComponent {
       content: marker('profile.devices.logout.content'),
       translate: true,
       config: {
-        header: this.translate.instant('profile.devices.logout.header')
+        header: this.translate.translate('profile.devices.logout.header')
       },
       buttons: [
         {
@@ -183,7 +184,7 @@ export class ProfileComponent {
       content: marker('profile.patreon.delete.content'),
       translate: true,
       config: {
-        header: this.translate.instant('profile.patreon.delete.header')
+        header: this.translate.translate('profile.patreon.delete.header')
       },
       buttons: [
         {

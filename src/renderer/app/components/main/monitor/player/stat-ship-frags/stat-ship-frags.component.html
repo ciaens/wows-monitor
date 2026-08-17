@@ -1,4 +1,4 @@
-<app-value-label [label]="'monitor.labels.frags' | translate"
+<app-value-label [label]="'monitor.labels.frags' | transloco"
                  [icon]="icon"
                  [solo]="soloStatsEnabled()">
   <strong [style.color]="stats()?.averageFragsColor! | sanitizeCss">{{ stats()?.averageFrags! | number:'0.0-2' }}</strong>

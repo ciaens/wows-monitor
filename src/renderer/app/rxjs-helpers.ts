@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { filterNotNull } from '@stewie/framework';
+import { filterNotNull } from '@stewie/framework/common';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 

@@ -11,178 +11,178 @@
 
 <div class="container small settings">
   <p-card>
-    <h2>{{ 'settings.header' | translate }}</h2>
+    <h2>{{ 'settings.header' | transloco }}</h2>
     <section name="general" *isDesktop>
-      <h3>{{ 'settings.general.title' | translate }}</h3>
+      <h3>{{ 'settings.general.title' | transloco }}</h3>
       <ng-container *isWindows>
         <article>
           <caption>
-            {{ 'settings.general.autoUpdate.caption' | translate }}
+            {{ 'settings.general.autoUpdate.caption' | transloco }}
           </caption>
           <summary>
-            {{ 'settings.general.autoUpdate.summary' | translate }}
+            {{ 'settings.general.autoUpdate.summary' | transloco }}
           </summary>
           <div class="input-wrap">
-            <p-inputSwitch [formControl]="monitorConfig.autoUpdate"></p-inputSwitch>
+            <p-toggleswitch [formControl]="monitorConfig.autoUpdate"></p-toggleswitch>
           </div>
         </article>
         <article>
           <caption>
-            {{ 'settings.general.allowBeta.caption' | translate }}
+            {{ 'settings.general.allowBeta.caption' | transloco }}
           </caption>
           <summary>
-            {{ 'settings.general.allowBeta.summary' | translate }}
+            {{ 'settings.general.allowBeta.summary' | transloco }}
           </summary>
           <div class="input-wrap">
-            <p-inputSwitch [formControl]="monitorConfig.allowBeta"></p-inputSwitch>
+            <p-toggleswitch [formControl]="monitorConfig.allowBeta"></p-toggleswitch>
           </div>
         </article>
       </ng-container>
       <article>
         <caption>
-          {{ 'settings.general.closeToTray.caption' | translate }}
+          {{ 'settings.general.closeToTray.caption' | transloco }}
         </caption>
         <summary>
-          {{ 'settings.general.closeToTray.summary' | translate }}
+          {{ 'settings.general.closeToTray.summary' | transloco }}
         </summary>
         <div class="input-wrap">
-          <p-inputSwitch [formControl]="monitorConfig.closeToTray"></p-inputSwitch>
+          <p-toggleswitch [formControl]="monitorConfig.closeToTray"></p-toggleswitch>
         </div>
       </article>
     </section>
     <section>
       <a id="appearance"></a>
-      <h3>{{ 'settings.appearance.title' | translate }}</h3>
+      <h3>{{ 'settings.appearance.title' | transloco }}</h3>
       <article>
         <caption>
-          {{ 'settings.appearance.fontsize.caption' | translate }}
+          {{ 'settings.appearance.fontsize.caption' | transloco }}
         </caption>
         <summary>
-          {{ 'settings.appearance.fontsize.summary' | translate }}
+          {{ 'settings.appearance.fontsize.summary' | transloco }}
         </summary>
         <div class="input-wrap">
-          <p-selectButton [options]="fontSizeOptions" [formControl]="monitorConfig.fontSize">
+          <p-selectbutton [options]="fontSizeOptions" [formControl]="monitorConfig.fontSize">
             <ng-template let-item pTemplate>
-              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | transloco }}</span>
             </ng-template>
-          </p-selectButton>
+          </p-selectbutton>
         </div>
       </article>
       <article>
         <caption>
-          {{ 'settings.appearance.layoutMode.caption' | translate }}
+          {{ 'settings.appearance.layoutMode.caption' | transloco }}
         </caption>
         <summary>
-          {{ 'settings.appearance.layoutMode.summary' | translate }}
+          {{ 'settings.appearance.layoutMode.summary' | transloco }}
         </summary>
         <div class="input-wrap">
-          <p-selectButton [options]="layoutModeOptions" [formControl]="monitorConfig.layoutMode">
+          <p-selectbutton [options]="layoutModeOptions" [formControl]="monitorConfig.layoutMode">
             <ng-template let-item pTemplate>
-              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | transloco }}</span>
             </ng-template>
-          </p-selectButton>
+          </p-selectbutton>
           <div class="quick-switch">
-            <span>{{ 'settings.appearance.quickSwitch' | translate }}</span>
-            <p-inputSwitch [formControl]="monitorConfig.layoutModeQuickSwitch"></p-inputSwitch>
+            <span>{{ 'settings.appearance.quickSwitch' | transloco }}</span>
+            <p-toggleswitch [formControl]="monitorConfig.layoutModeQuickSwitch"></p-toggleswitch>
           </div>
         </div>
       </article>
       <article>
         <caption>
-          {{ 'settings.appearance.highContrastMode.caption' | translate }}
+          {{ 'settings.appearance.highContrastMode.caption' | transloco }}
         </caption>
         <summary>
-          {{ 'settings.appearance.highContrastMode.summary' | translate }}
+          {{ 'settings.appearance.highContrastMode.summary' | transloco }}
         </summary>
         <div class="input-wrap">
-          <p-inputSwitch [formControl]="monitorConfig.highContrastMode"></p-inputSwitch>
+          <p-toggleswitch [formControl]="monitorConfig.highContrastMode"></p-toggleswitch>
         </div>
       </article>
       <article>
         <caption>
-          {{ 'settings.appearance.playerBackgroundsMode.caption' | translate }}
+          {{ 'settings.appearance.playerBackgroundsMode.caption' | transloco }}
         </caption>
         <summary>
-          {{ 'settings.appearance.playerBackgroundsMode.summary' | translate }}
+          {{ 'settings.appearance.playerBackgroundsMode.summary' | transloco }}
         </summary>
         <div class="input-wrap">
-          <p-selectButton [options]="playerBackgroundsModeOptions" [formControl]="monitorConfig.playerBackgroundsMode">
+          <p-selectbutton [options]="playerBackgroundsModeOptions" [formControl]="monitorConfig.playerBackgroundsMode">
             <ng-template let-item pTemplate>
-              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | transloco }}</span>
             </ng-template>
-          </p-selectButton>
+          </p-selectbutton>
           <div class="quick-switch">
-            <span>{{ 'settings.appearance.quickSwitch' | translate }}</span>
-            <p-inputSwitch [formControl]="monitorConfig.playerBackgroundsModeQuickSwitch"></p-inputSwitch>
+            <span>{{ 'settings.appearance.quickSwitch' | transloco }}</span>
+            <p-toggleswitch [formControl]="monitorConfig.playerBackgroundsModeQuickSwitch"></p-toggleswitch>
           </div>
         </div>
       </article>
       <article [class.disabled]="monitorConfig.playerBackgroundsMode.value === 0">
         <caption>
-          {{ 'settings.appearance.playerBackgrounds.caption' | translate }}
+          {{ 'settings.appearance.playerBackgrounds.caption' | transloco }}
         </caption>
         <summary>
-          {{ 'settings.appearance.playerBackgrounds.summary' | translate }}
+          {{ 'settings.appearance.playerBackgrounds.summary' | transloco }}
         </summary>
         <div class="input-wrap">
-          <p-selectButton [options]="playerBackgroundsOptions" [formControl]="monitorConfig.playerBackgrounds">
+          <p-selectbutton [options]="playerBackgroundsOptions" [formControl]="monitorConfig.playerBackgrounds">
             <ng-template let-item pTemplate>
-              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | transloco }}</span>
             </ng-template>
-          </p-selectButton>
+          </p-selectbutton>
           <div class="quick-switch">
-            <span>{{ 'settings.appearance.quickSwitch' | translate }}</span>
-            <p-inputSwitch [formControl]="monitorConfig.playerBackgroundsQuickSwitch"></p-inputSwitch>
+            <span>{{ 'settings.appearance.quickSwitch' | transloco }}</span>
+            <p-toggleswitch [formControl]="monitorConfig.playerBackgroundsQuickSwitch"></p-toggleswitch>
           </div>
 
         </div>
       </article>
       <article>
         <caption>
-          {{ 'settings.appearance.coloredValues.caption' | translate }}
+          {{ 'settings.appearance.coloredValues.caption' | transloco }}
         </caption>
         <summary>
-          {{ 'settings.appearance.coloredValues.summary' | translate }}
+          {{ 'settings.appearance.coloredValues.summary' | transloco }}
         </summary>
         <div class="input-wrap">
-          <p-inputSwitch [formControl]="monitorConfig.coloredValues"></p-inputSwitch>
+          <p-toggleswitch [formControl]="monitorConfig.coloredValues"></p-toggleswitch>
         </div>
       </article>
       <article>
         <caption>
-          {{ 'settings.appearance.soloStats.caption' | translate }}
+          {{ 'settings.appearance.soloStats.caption' | transloco }}
         </caption>
         <summary>
-          {{ 'settings.appearance.soloStats.summary' | translate }}
+          {{ 'settings.appearance.soloStats.summary' | transloco }}
         </summary>
         <div class="input-wrap">
-          <p-multiSelect [style]="{ minWidth: '200px' }"
+          <p-multiselect [style]="{ minWidth: '200px' }"
                          appendTo="body"
                          [options]="soloStatsOptions"
                          [formControl]="monitorConfig.soloStats"
                          [showToggleAll]="true"
                          [showHeader]="false"
                          [filter]="false"
-                         [placeholder]="'settings.appearance.soloStats.placeholder' | translate">
+                         [placeholder]="'settings.appearance.soloStats.placeholder' | transloco">
             <ng-template let-types pTemplate="selectedItems">
-              <span>{{ 'settings.appearance.soloStats.itemsSelected' | translate:{ count: types?.length ?? 0 } }}</span>
+              <span>{{ 'settings.appearance.soloStats.itemsSelected' | transloco:{ count: types?.length ?? 0 } }}</span>
             </ng-template>
             <ng-template let-type pTemplate="item">
-              {{ type.label | translate }}
+              {{ type.label | transloco }}
             </ng-template>
-          </p-multiSelect>
+          </p-multiselect>
         </div>
       </article>
       <article>
         <caption>
-          {{ 'settings.appearance.teamWinrate.caption' | translate }}
+          {{ 'settings.appearance.teamWinrate.caption' | transloco }}
         </caption>
         <summary>
-          <div [innerHTML]="'settings.appearance.teamWinrate.summary' | translate | sanitizeHtml"></div>
+          <div [innerHTML]="'settings.appearance.teamWinrate.summary' | transloco | sanitizeHtml"></div>
           <span>&nbsp;</span>
-          <a (click)="showExaplanationDialog.set(true)">{{ 'settings.appearance.teamWinrate.explanation' | translate }}</a>
+          <a (click)="showExaplanationDialog.set(true)">{{ 'settings.appearance.teamWinrate.explanation' | transloco }}</a>
         </summary>
-        <p-dialog [header]="'settings.appearance.teamWinrate.explanation' | translate"
+        <p-dialog [header]="'settings.appearance.teamWinrate.explanation' | transloco"
                   [dismissableMask]="true"
                   (visibleChange)="showExaplanationDialog.set($event)"
                   [visible]="showExaplanationDialog()" [style]="{'max-width': '600px'}"
@@ -212,47 +212,47 @@ weighted_WR = total_wins/total_battles
         </pre>
         </p-dialog>
         <div class="input-wrap">
-          <p-selectButton [options]="teamWinrateOptions" [formControl]="monitorConfig.teamWinrate">
+          <p-selectbutton [options]="teamWinrateOptions" [formControl]="monitorConfig.teamWinrate">
             <ng-template let-item pTemplate>
-              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | translate }}</span>
+              <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | transloco }}</span>
             </ng-template>
-          </p-selectButton>
+          </p-selectbutton>
           <div class="quick-switch">
-            <span>{{ 'settings.appearance.quickSwitch' | translate }}</span>
-            <p-inputSwitch [formControl]="monitorConfig.teamWinrateQuickSwitch"></p-inputSwitch>
+            <span>{{ 'settings.appearance.quickSwitch' | transloco }}</span>
+            <p-toggleswitch [formControl]="monitorConfig.teamWinrateQuickSwitch"></p-toggleswitch>
           </div>
         </div>
       </article>
       <article>
         <caption>
-          {{ 'settings.screenshots.showWowsKarma.caption' | translate }}
+          {{ 'settings.screenshots.showWowsKarma.caption' | transloco }}
         </caption>
-        <summary externalLink [innerHTML]="'settings.screenshots.showWowsKarma.summary' | translate | sanitizeHtml">
+        <summary externalLink [innerHTML]="'settings.screenshots.showWowsKarma.summary' | transloco | sanitizeHtml">
         </summary>
         <div class="input-wrap">
-          <p-inputSwitch [formControl]="monitorConfig.showWowsKarma"></p-inputSwitch>
+          <p-toggleswitch [formControl]="monitorConfig.showWowsKarma"></p-toggleswitch>
         </div>
       </article>
     </section>
     <section *isDesktop>
-      <h3>{{ 'settings.screenshots.title' | translate }}</h3>
+      <h3>{{ 'settings.screenshots.title' | transloco }}</h3>
       <article>
         <caption>
-          {{ 'settings.screenshots.anonymScreenshot.caption' | translate }}
+          {{ 'settings.screenshots.anonymScreenshot.caption' | transloco }}
         </caption>
         <summary>
-          {{ 'settings.screenshots.anonymScreenshot.summary' | translate }}
+          {{ 'settings.screenshots.anonymScreenshot.summary' | transloco }}
         </summary>
         <div class="input-wrap">
-          <p-inputSwitch [formControl]="monitorConfig.anonymScreenshot"></p-inputSwitch>
+          <p-toggleswitch [formControl]="monitorConfig.anonymScreenshot"></p-toggleswitch>
         </div>
       </article>
       <article>
         <caption>
-          {{ 'settings.screenshots.screenshotPath.caption' | translate }}
+          {{ 'settings.screenshots.screenshotPath.caption' | transloco }}
         </caption>
         <summary>
-          {{ 'settings.screenshots.screenshotPath.summary' | translate }}
+          {{ 'settings.screenshots.screenshotPath.summary' | transloco }}
         </summary>
         <div class="input-wrap">
           <app-file-picker [control]="monitorConfig.screenshotPath"></app-file-picker>
@@ -260,13 +260,13 @@ weighted_WR = total_wins/total_battles
       </article>
     </section>
     <section *isDesktop>
-      <h3>{{ 'settings.miscellaneous.title' | translate }}</h3>
+      <h3>{{ 'settings.miscellaneous.title' | transloco }}</h3>
 <!--      <article>-->
 <!--        <caption>-->
-<!--          {{ 'settings.miscellaneous.overwriteReplaysDirectory.caption' | translate }}-->
+<!--          {{ 'settings.miscellaneous.overwriteReplaysDirectory.caption' | transloco }}-->
 <!--        </caption>-->
 <!--        <summary>-->
-<!--          {{ 'settings.miscellaneous.overwriteReplaysDirectory.summary' | translate }}-->
+<!--          {{ 'settings.miscellaneous.overwriteReplaysDirectory.summary' | transloco }}-->
 <!--        </summary>-->
 <!--        <div class="input-wrap">-->
 <!--          <app-file-picker [control]="monitorConfig.overwriteReplaysDirectory"-->
@@ -275,13 +275,13 @@ weighted_WR = total_wins/total_battles
 <!--      </article>-->
       <article *isWindows>
         <caption>
-          {{ 'settings.miscellaneous.logs.caption' | translate }}
+          {{ 'settings.miscellaneous.logs.caption' | transloco }}
         </caption>
         <summary>
-          {{ 'settings.miscellaneous.logs.summary' | translate }}
+          {{ 'settings.miscellaneous.logs.summary' | transloco }}
         </summary>
         <div class="input-wrap">
-          <p-button (click)="openLogs()" [label]="'settings.miscellaneous.logs.button' | translate"></p-button>
+          <p-button (click)="openLogs()" [label]="'settings.miscellaneous.logs.button' | transloco"></p-button>
         </div>
       </article>
     </section>

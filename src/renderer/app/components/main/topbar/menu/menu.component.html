@@ -2,18 +2,18 @@
   <div>
     <div class="menu-topbar pt-2 pb-2 pl-3 pr-3 flex align-items-center" [routerLink]="'/'" (click)="visibleSignal ? visibleSignal.set(false) : {}">
       <img src="assets/logo.svg" alt="logo" class="mr-4">
-      <span style="font-size: 1.2rem">{{ 'appTitle' | translate }}</span>
+      <span style="font-size: 1.2rem">{{ 'appTitle' | transloco }}</span>
     </div>
     <div class="menu-statusbar flex pt-1 pb-1">
       <div class="statusbar-users pl-3 pr-2">
         <fa-icon [icon]="usersIcon" class="mr-1"></fa-icon>
         <span class="mr-1">{{ gateway.overallClientCount$ | async }}</span>
-        <span>{{ 'labels.liveUsers' | translate }}</span>
+        <span>{{ 'labels.liveUsers' | transloco }}</span>
       </div>
       <div class="statusbar-matches pl-2 pr-2">
         <fa-icon [icon]="matchesIcon" class="mr-1"></fa-icon>
         <span class="mr-1">{{ gateway.matchCount$ | async }}</span>
-        <span>{{ 'labels.liveMatches' | translate }}</span>
+        <span>{{ 'labels.liveMatches' | transloco }}</span>
       </div>
     </div>
 
@@ -25,7 +25,7 @@
               @if (entry.icon) {
                 <fa-icon [icon]="entry.icon"></fa-icon>
               }
-              {{ entry.key | translate }}
+              {{ entry.key | transloco }}
               @if (entry.badge$ && (entry.badge$ | async)) {
                 <span class="badge">{{ entry.badgeCount$! | async }}</span>
               }
@@ -39,7 +39,7 @@
   <div class="menu-user-section flex align-items-center justify-content-center" [class.authenticated]="authService.isAuthenticated$ | async">
     @if(!(authService.isAuthenticated$ | async)) {
       <div class="p-fluid flex-grow-1">
-        <p-button [label]="'identity.labels.login' | translate"
+        <p-button [label]="'identity.labels.login' | transloco"
                   icon="pi pi-sign-in"
                   styleClass="w-full"
                   (click)="selectingRegion = true"></p-button>
@@ -61,7 +61,7 @@
 </div>
 
 
-<p-blockUI #blockUI [blocked]="selectingRegion">
+<p-blockui #blockUI [blocked]="selectingRegion">
   <p-button [rounded]="true"
             [outlined]="false"
             [text]="true"
@@ -83,4 +83,4 @@
       <img class="region-select-icon" src="assets/region-3.svg" (click)="login($event, 3, blockUI)">
     </div>
   </div>
-</p-blockUI>
+</p-blockui>

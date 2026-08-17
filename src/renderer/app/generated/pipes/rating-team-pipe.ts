@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { getEnumValueLabel } from '@stewie/framework';
+import { getEnumValueLabel } from '@shared/framework-compat';
 import { RatingTeam } from '../enums';
 
 @Pipe({

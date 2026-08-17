@@ -1,7 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input, OnInit, signal } from '@angular/core';
 import { ResolveClansPipe } from '@shared/pipes/resolve-clans.pipe';
-import { FormControl } from '@stewie/framework';
+import { FormControl } from '@stewie/framework/common';
 import { ChipModule } from 'primeng/chip';
 import { ClanSearchComponent } from '../../clan-search/clan-search.component';
 

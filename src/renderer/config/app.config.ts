@@ -1,3 +1,3 @@
-import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { marker } from '@jsverse/transloco-keys-manager/marker';
 
 marker('appTitle')

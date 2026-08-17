@@ -1,6 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { filterNotNull, InputObservable, shareReplayRefCount } from '@stewie/framework';
+import { filterNotNull, shareReplayRefCount } from '@stewie/framework/common';
+import { InputObservable } from '@shared/framework-compat';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { getShowdownConverter } from './showdown-converter';

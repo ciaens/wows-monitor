@@ -1,6 +1,6 @@
 /* tslint:disable */
 import { AbstractControl, AbstractControlOptions, AsyncValidatorFn, ValidatorFn, Validators } from '@angular/forms';
-import { FormControl, FormGroup, SortOrder, ValidatorGetter } from '@stewie/framework';
+import { FormControl, FormGroup, SortOrder, ValidatorGetter } from '@stewie/framework/common';
 /* eslint-disable */
 import { ClanLeague, RatingTeam, Region } from '../enums';
 import { HistoryListRequest } from '../models';

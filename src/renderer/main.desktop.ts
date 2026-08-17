@@ -14,7 +14,9 @@ import { ScreenshotService } from '@services/electron/screenshot.service';
 import { provideElectronApi } from '@services/interfaces/electron-api.interface';
 import { provideLoggerType } from '@services/interfaces/logger';
 import { StatsService } from '@services/stats.service';
-import { API_URL, APP_URL, enumNameStorage, provideDefaultTranslate } from '@stewie/framework';
+import { provideTransloco } from '@jsverse/transloco';
+import { enumNameStorage } from '@shared/framework-compat';
+import { API_URL, APP_URL } from '@stewie/framework/common';
 import configuration from '../../configuration/appsettings.json';
 import type { ElectronApi } from '../preload/preload';
 import { AppWrapperComponent } from './app/app-wrapper.component';
@@ -30,9 +32,15 @@ function provideDesktopProviders(isWindows: boolean, isPortable: boolean): (Envi
     { provide: IS_PORTABLE, useValue: isPortable },
     provideCommonProviders(),
     provideLoggerType(ElectronLogger),
-    provideDefaultTranslate({
-      useDefaultLang: true,
-      defaultLanguage: 'en',
+    provideTransloco({
+      config: {
+        availableLangs: ['en'],
+        defaultLang: 'en',
+        fallbackLang: 'en',
+        missingHandler: { useFallbackTranslation: true, logMissingKey: isDevMode() },
+        reRenderOnLangChange: false,
+        prodMode: !isDevMode()
+      },
       loader: ElectronTranslateLoader
     }),
     provideElectronApi(ElectronApiService),

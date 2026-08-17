@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControlOptions, AsyncValidatorFn, ReactiveFormsModule, ValidatorFn } from '@angular/forms';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
-import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework';
+import { FormControl, FormGroup, ValidatorGetter } from '@stewie/framework/common';
 import { DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { debounceTime, skip } from 'rxjs/operators';
@@ -62,7 +62,7 @@ export class SetPositionComponent {
 
   constructor() {
     this.form = new WindowStateFormGroup(this.config.data as WindowState);
-    this.form.value$.pipe(skip(1), takeUntilDestroyed(), debounceTime(150))
+    this.form.$.value.pipe(skip(1), takeUntilDestroyed(), debounceTime(150))
       .subscribe(state => {
         this.electronApi.actions.setPosition({
           x: state.x ?? 0,

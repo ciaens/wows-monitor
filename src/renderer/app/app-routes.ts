@@ -1,4 +1,4 @@
-import { StRoute } from '@stewie/framework';
+import { StRoute } from '@stewie/framework/common';
 import { appCanActivate } from './app.activator';
 import { AppComponent } from './app.component';
 

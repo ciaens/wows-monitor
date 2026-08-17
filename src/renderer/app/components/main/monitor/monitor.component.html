@@ -12,11 +12,11 @@
 
   @if (match.statsUnavailable) {
     <div class="secondary-container">
-      <p-messages severity="warn">
+      <p-message severity="warn">
         <ng-template pTemplate>
-          {{ 'monitor.statsUnavailable' | translate }}
+          {{ 'monitor.statsUnavailable' | transloco }}
         </ng-template>
-      </p-messages>
+      </p-message>
     </div>
   }
 
@@ -24,17 +24,17 @@
 } @else {
   <div class="flex flex-grow-1 align-items-center justify-content-center">
   <span style="font-size: 1.5rem" *isDesktop>
-    <fa-icon [icon]="faWifi" [fixedWidth]="true"></fa-icon>&nbsp;{{ 'monitor.empty' | translate }}
+    <fa-icon [icon]="faWifi" [fixedWidth]="true"></fa-icon>&nbsp;{{ 'monitor.empty' | transloco }}
   </span>
     <ng-container *isBrowser>
       <span style="font-size: 1.5rem;text-align: center;">
         @if (gateway.gatewayStatus() == GatewayStatus.HostConnected) {
           <span>
-            <fa-icon [icon]="faWifi" [fixedWidth]="true"></fa-icon>&nbsp;{{ 'monitor.empty' | translate }}
+            <fa-icon [icon]="faWifi" [fixedWidth]="true"></fa-icon>&nbsp;{{ 'monitor.empty' | transloco }}
           </span>
         } @else {
           <span>
-            <fa-icon [icon]="faQr" [fixedWidth]="true"></fa-icon>&nbsp;{{ 'monitor.emptyNoToken' | translate }}
+            <fa-icon [icon]="faQr" [fixedWidth]="true"></fa-icon>&nbsp;{{ 'monitor.emptyNoToken' | transloco }}
           </span>
         }
       </span>

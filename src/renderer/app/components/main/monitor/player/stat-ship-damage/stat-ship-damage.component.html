@@ -1,4 +1,4 @@
-<app-value-label [label]="'monitor.labels.damage' | translate"
+<app-value-label [label]="'monitor.labels.damage' | transloco"
                  [icon]="icon"
                  [solo]="soloStatsEnabled()">
   <strong [style.color]="stats()?.averageDamageColor! | sanitizeCss">{{ stats()?.averageDamage! | number:'0.0-0' }}</strong>

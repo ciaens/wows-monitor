@@ -2,7 +2,7 @@ import { DecimalPipe, NgStyle } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { Region } from '@generated/enums/region';
 import { ClanRatingAppModel } from '@generated/models';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { RomanPipe } from '@shared/pipes/roman.pipe';
 
 @Component({
@@ -11,7 +11,7 @@ import { RomanPipe } from '@shared/pipes/roman.pipe';
   standalone: true,
   imports: [
     NgStyle,
-    TranslateModule,
+    TranslocoPipe,
     RomanPipe,
     DecimalPipe
   ],

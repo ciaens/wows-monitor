@@ -4,9 +4,10 @@ import { AppConfigForm } from '@generated/forms/app-config.form';
 import { AppConfig } from '@generated/models/app-config';
 import { MonitorConfig } from '@generated/models/monitor-config';
 import { ConfigApiService } from '@generated/services/config-api.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { JwtAuthService } from '@services/jwt-auth.service';
-import { AUTH_SERVICE, DynamicDialogService, filterNotNull, MESSAGING, StDatePipe } from '@stewie/framework';
+import { AUTH_SERVICE, filterNotNull, MESSAGING } from '@stewie/framework/common';
+import { DynamicDialogService, StDatePipe } from '@shared/framework-compat';
 import { BehaviorSubject, firstValueFrom, interval, merge, Subject } from 'rxjs';
 import { debounceTime, map, shareReplay, skipWhile, startWith, switchMap } from 'rxjs/operators';
 import { messagingKeys } from '../messaging-keys';
@@ -30,7 +31,7 @@ export class SettingsService {
   readonly form$ = this.formSubject.asObservable();
   readonly quickSwitchEnabled$ = this.quickSwitchEnabledSubject.asObservable();
   readonly settingsSaved$ = this.settingsSavedSubject.asObservable();
-  private readonly monitorConfig$ = this.form$.pipe(filterNotNull(), switchMap(f => f.monitorConfig.value$));
+  private readonly monitorConfig$ = this.form$.pipe(filterNotNull(), switchMap(f => f.monitorConfig.$.value));
   readonly monitorConfig = toSignal(merge(this.settingsUpdatedFromGatewaySubject.pipe(map(c => c.monitorConfig)), this.monitorConfig$)
     .pipe(
       map((config) => {
@@ -44,7 +45,7 @@ export class SettingsService {
   private readonly configApi = inject(ConfigApiService);
   private readonly authService = inject<JwtAuthService>(AUTH_SERVICE);
   private readonly dynamicDialog = inject(DynamicDialogService);
-  private readonly translate = inject(TranslateService);
+  private readonly translate = inject(TranslocoService);
   private readonly injector = inject(Injector);
   private readonly datePipe = new StDatePipe();
 
@@ -68,11 +69,11 @@ export class SettingsService {
       // lastSave difference
       const dialogResult = await this.dynamicDialog.open({
         config: {
-          header: this.translate.instant('settings.remoteConfig.header'),
+          header: this.translate.translate('settings.remoteConfig.header'),
           closable: false,
           modal: true
         },
-        content: this.translate.instant('settings.remoteConfig.content'),
+        content: this.translate.translate('settings.remoteConfig.content'),
         buttons: [
           {
             id: 'local',

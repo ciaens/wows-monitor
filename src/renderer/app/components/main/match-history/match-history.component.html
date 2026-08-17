@@ -2,88 +2,88 @@
   <p-card>
     <div class="history-filter-card p-fluid">
       <div class="flex align-items-center justify-content-between mb-2">
-        <h2 class="mb-0">{{ 'matchHistory.title' | translate }}</h2>
+        <h2 class="mb-0">{{ 'matchHistory.title' | transloco }}</h2>
       </div>
       <div class="grid mb-2">
         <div class="lg:col-3 col-12">
           <div class="grid">
             <div class="col-12">
-              <p-calendar [formControl]="listService.form.start" appendTo="body" [showButtonBar]="true"
-                          [placeholder]="'matchHistory.from' | translate" [showIcon]="true"></p-calendar>
+              <p-datepicker [formControl]="listService.form.start" appendTo="body" [showButtonBar]="true"
+                          [placeholder]="'matchHistory.from' | transloco" [showIcon]="true"></p-datepicker>
             </div>
             <div class="col-12">
-              <p-calendar [formControl]="listService.form.end" appendTo="body" [showButtonBar]="true"
-                          [placeholder]="'matchHistory.until' | translate" [showIcon]="true"></p-calendar>
+              <p-datepicker [formControl]="listService.form.end" appendTo="body" [showButtonBar]="true"
+                          [placeholder]="'matchHistory.until' | transloco" [showIcon]="true"></p-datepicker>
             </div>
           </div>
         </div>
         <div class="lg:col-3 col-12">
           <div class="grid">
             <div class="col-12">
-              <p-dropdown appendTo="body" [options]="regions" [formControl]="listService.form.region"
-                          [showClear]="true" [placeholder]="'matchHistory.region' | translate" ngSkipHydration>
+              <p-select appendTo="body" [options]="regions" [formControl]="listService.form.region"
+                          [showClear]="true" [placeholder]="'matchHistory.region' | transloco" ngSkipHydration>
                 <ng-template let-item pTemplate="item">
-                  <span>{{ item.value | region | translate }}</span>
+                  <span>{{ item.value | region | transloco }}</span>
                 </ng-template>
-              </p-dropdown>
+              </p-select>
             </div>
           </div>
         </div>
         <div class="lg:col-3 col-12">
           <div class="grid">
             <div class="col-12">
-              <p-multiSelect [options]="maps()!" [formControl]="listService.form.mapIds" appendTo="body" [showToggleAll]="true"
+              <p-multiselect [options]="maps()!" [formControl]="listService.form.mapIds" appendTo="body" [showToggleAll]="true"
                              [showHeader]="true"
-                             [placeholder]="'matchHistory.maps' | translate">
+                             [placeholder]="'matchHistory.maps' | transloco">
 
-              </p-multiSelect>
+              </p-multiselect>
             </div>
             <div class="col-12">
-              <p-multiSelect [options]="ships()!"
+              <p-multiselect [options]="ships()!"
                              [virtualScroll]="true"
                              [virtualScrollItemSize]="34"
                              [formControl]="listService.form.shipIds" appendTo="body"
                              [showToggleAll]="true"
                              [showHeader]="true"
-                             [placeholder]="'matchHistory.ships' | translate">
+                             [placeholder]="'matchHistory.ships' | transloco">
 
-              </p-multiSelect>
+              </p-multiselect>
             </div>
           </div>
         </div>
         <div class="lg:col-3 col-12">
           <div class="grid">
             <div class="col-12">
-              <p-multiSelect [options]="matchGroups" [formControl]="listService.form.matchGroups" appendTo="body" [showToggleAll]="true"
+              <p-multiselect [options]="matchGroups" [formControl]="listService.form.matchGroups" appendTo="body" [showToggleAll]="true"
                              [showHeader]="true"
-                             [placeholder]="'enums.matchGroup.$placeholder' | translate">
+                             [placeholder]="'enums.matchGroup.$placeholder' | transloco">
                 <ng-template let-value pTemplate="selectedItems">
                   @for (v of value; let l = $last; track v) {
-                    <span>{{ v | matchGroup | translate }}
+                    <span>{{ v | matchGroup | transloco }}
                       @if (!l) {
                         ,&nbsp;
                       }
                     </span>
                   }
                   @if (value?.length <= 0) {
-                    <span>{{ 'enums.matchGroup.$placeholder' | translate }}</span>
+                    <span>{{ 'enums.matchGroup.$placeholder' | transloco }}</span>
                   }
                 </ng-template>
                 <ng-template let-group pTemplate="item">
-                  <span>{{ group.label | translate }}</span>
+                  <span>{{ group.label | transloco }}</span>
                 </ng-template>
-              </p-multiSelect>
+              </p-multiselect>
             </div>
           </div>
         </div>
         <div class="col-12 flex justify-content-end align-items-center">
-          <div class="mr-2" [pTooltip]="canExport() ? null : ('matchHistory.notEligableExport' | translate)" tooltipPosition="bottom">
-            <p-splitButton
-              [label]="'matchHistory.exportJson' | translate" icon="pi pi-cloud-download" (onClick)="export()"
-              [model]="exportItems" [disabled]="downloading() || !canExport()"></p-splitButton>
+          <div class="mr-2" [pTooltip]="canExport() ? undefined : ('matchHistory.notEligableExport' | transloco)" tooltipPosition="bottom">
+            <p-splitbutton
+              [label]="'matchHistory.exportJson' | transloco" icon="pi pi-cloud-download" (onClick)="export()"
+              [model]="exportItems" [disabled]="downloading() || !canExport()"></p-splitbutton>
           </div>
           <div>
-            <p-button icon="pi pi-refresh" (click)="listService.form.reset()" [label]="'matchHistory.reset' | translate"></p-button>
+            <p-button icon="pi pi-refresh" (click)="listService.form.reset()" [label]="'matchHistory.reset' | transloco"></p-button>
           </div>
         </div>
       </div>
@@ -99,7 +99,7 @@
         <p-card class="no-padding">
           <div style="position:relative" class="match-history-item flex flex-grow-1 justify-content-start align-items-center p-3"
                [class.p-cursor-pointer]="!item.notEligable"
-               [class.not-eligable]="item.notEligable" [pTooltip]="item.notEligable ? ('matchHistory.notEligable' | translate) : null"
+               [class.not-eligable]="item.notEligable" [pTooltip]="item.notEligable ? ('matchHistory.notEligable' | transloco) : undefined"
                tooltipPosition="top"
                [routerLink]="item.notEligable ? null : [item.id]">
             <div class="not-eligable-overlay justify-content-center align-items-center" [class.flex]="item.notEligable">
@@ -111,9 +111,9 @@
             </div>
             <div class="flex flex-column">
               <h3 class="m-0">
-                <span>{{ item.matchGroup | matchGroup | translate }}</span>
+                <span>{{ item.matchGroup | matchGroup | transloco }}</span>
                 @if (item.useMatchGroup != null && item.useMatchGroup !== item.matchGroup) {
-                  <span> ({{item.useMatchGroup | matchGroup | translate}})</span>
+                  <span> ({{item.useMatchGroup | matchGroup | transloco}})</span>
                 }
                 <span> - </span>
                 <span>{{ item.map.name }}</span>
@@ -121,10 +121,10 @@
                 <span>{{ item.shipName }}</span>
               </h3>
               @if (item.rankedSeason) {
-                <span>{{ 'monitor.season' | translate }} {{ item.rankedSeason }}</span>
+                <span>{{ 'monitor.season' | transloco }} {{ item.rankedSeason }}</span>
               }
               @if (item.clanSeasonId) {
-                <span>{{ 'monitor.season' | translate }} {{ item.clanSeasonId }}</span>
+                <span>{{ 'monitor.season' | transloco }} {{ item.clanSeasonId }}</span>
               }
               <small>{{ item.date | stDate:'medium-s' | async }}</small>
             </div>

@@ -1,27 +1,30 @@
 import { inject } from '@angular/core';
 import { CanActivateFn } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { getBrowserLang, TranslocoService } from '@jsverse/transloco';
 import { SettingsService } from '@services/settings.service';
-import { AppInitService, AUTH_SERVICE } from '@stewie/framework';
-import { PrimeNGConfig } from 'primeng/api';
+import { AppInitService, AUTH_SERVICE } from '@stewie/framework/common';
+import { PrimeNG } from 'primeng/config';
 import { forkJoin, from } from 'rxjs';
-import { first, map, switchMap, take } from 'rxjs/operators';
+import { first, map, switchMap, take, tap } from 'rxjs/operators';
 
 export function appCanActivate(): ReturnType<CanActivateFn> {
-  const primeNgConfig = inject(PrimeNGConfig);
-  const translate = inject(TranslateService);
+  const primeNgConfig = inject(PrimeNG);
+  const translate = inject(TranslocoService);
   const appInitService = inject(AppInitService);
   const settingsService = inject(SettingsService);
   const authService = inject(AUTH_SERVICE);
 
-  const primengName = 'primeng';
-  translate.get(primengName).pipe(take(1)).subscribe(res => primeNgConfig.setTranslation(res));
-
-  const lang = translate.langs.includes(translate.getBrowserLang()!)
-    ? translate.getBrowserLang()! : translate.defaultLang;
+  const availableLangs = translate.getAvailableLangs().map(l => typeof l === 'string' ? l : l.id);
+  const browserLang = getBrowserLang();
+  const lang = browserLang && availableLangs.includes(browserLang) ? browserLang : translate.getDefaultLang();
 
   return forkJoin([
-    translate.use(lang),
+    translate.load(lang).pipe(
+      take(1),
+      tap(() => {
+        translate.setActiveLang(lang);
+        primeNgConfig.setTranslation(translate.translateObject('primeng'));
+      })),
     authService.isLoaded$.pipe(first(v => v))
   ])
     .pipe(

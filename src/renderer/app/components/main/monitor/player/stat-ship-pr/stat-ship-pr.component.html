@@ -1,7 +1,7 @@
-<app-value-label [label]="'monitor.labels.pr' | translate"
+<app-value-label [label]="'monitor.labels.pr' | transloco"
                  [icon]="icon"
                  [solo]="soloStatsEnabled()">
-  <span [pTooltip]="'monitor.pr.poweredBy' | translate" tooltipPosition="bottom">
+  <span [pTooltip]="'monitor.pr.poweredBy' | transloco" tooltipPosition="bottom">
     <strong [style.color]="stats()?.personalRatingColor! | sanitizeCss">{{ stats()?.personalRating! }}</strong>
   </span>
 </app-value-label>

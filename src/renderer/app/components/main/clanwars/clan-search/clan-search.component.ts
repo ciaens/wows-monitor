@@ -3,8 +3,8 @@ import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output
 import { FormsModule } from '@angular/forms';
 import { CWClanSearchAppModel } from '@generated/models/c-w-clan-search-app-model';
 import { ClansApiService } from '@generated/services';
-import { TranslateModule } from '@ngx-translate/core';
-import { shareReplayRefCount, switchMapCatchError } from '@stewie/framework';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { shareReplayRefCount, switchMapCatchError } from '@stewie/framework/common';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
@@ -16,7 +16,7 @@ import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
   imports: [
     AutoCompleteModule,
     AsyncPipe,
-    TranslateModule,
+    TranslocoPipe,
     FormsModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush

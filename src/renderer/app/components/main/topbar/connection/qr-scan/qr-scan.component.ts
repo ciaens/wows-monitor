@@ -1,10 +1,10 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, inject, signal, ViewChild, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { GatewayTokenService } from '@services/gateway-token.service';
 import { ZXingScannerComponent, ZXingScannerModule } from '@zxing/ngx-scanner';
 import { SelectItem } from 'primeng/api';
-import { DropdownModule } from 'primeng/dropdown';
+import { SelectModule } from 'primeng/select';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 
 @Component({
@@ -12,9 +12,9 @@ import { DynamicDialogRef } from 'primeng/dynamicdialog';
   templateUrl: './qr-scan.component.html',
   standalone: true,
   imports: [
-    DropdownModule,
+    SelectModule,
     FormsModule,
-    TranslateModule,
+    TranslocoPipe,
     ZXingScannerModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

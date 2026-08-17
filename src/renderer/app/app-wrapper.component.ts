@@ -3,10 +3,11 @@ import { ChangeDetectionStrategy, Component, inject, isDevMode, signal } from '@
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { UPDATE_SERVICE } from '@interfaces/update.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ELECTRON_API } from '@services/interfaces/electron-api.interface';
 import { SettingsService } from '@services/settings.service';
-import { APP_STABLE_SERVICE, AppInitService } from '@stewie/framework';
+import { AppInitService } from '@stewie/framework/common';
+import { APP_STABLE_SERVICE } from '@shared/framework-compat';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { interval, switchMap } from 'rxjs';
 import { first, skip, take } from 'rxjs/operators';
@@ -18,7 +19,7 @@ import { IS_DESKTOP } from './tokens';
   imports: [
     AsyncPipe,
     ProgressBarModule,
-    TranslateModule,
+    TranslocoPipe,
     RouterOutlet
   ],
   standalone: true,

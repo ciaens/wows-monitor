@@ -1,8 +1,8 @@
-<app-value-label [label]="'monitor.labels.karma' | translate"
+<app-value-label [label]="'monitor.labels.karma' | transloco"
                  [icon]="icon"
                  [solo]="soloStatsEnabled()">
       <span
-        [pTooltip]="(('monitor.karma.game' | translate) + player.karma + '\n' + ('monitor.karma.wowsKarma' | translate) + (player.wowsKarma != null ? player.wowsKarma : 'N/A'))"
+        [pTooltip]="(('monitor.karma.game' | transloco) + player.karma + '\n' + ('monitor.karma.wowsKarma' | transloco) + (player.wowsKarma != null ? player.wowsKarma : 'N/A'))"
         tooltipPosition="bottom"
         [style.color]="karmaColor()! | sanitizeCss">
           <strong>{{ karma() }}</strong>
