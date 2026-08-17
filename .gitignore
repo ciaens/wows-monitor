@@ -51,3 +51,9 @@ Thumbs.db
 !release
 release/build
 release/app/dist
+
+# tsc --incremental artifacts
+*.tsbuildinfo
+
+# local planning docs (agent reports)
+/plans
