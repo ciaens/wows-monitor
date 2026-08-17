@@ -1,9 +1,7 @@
 <div class="floating-buttons">
   <a routerLink="/">
     <p-button [rounded]="true" [size]="'large'" styleClass="fa-button">
-      <ng-template pTemplate>
-        <fa-icon [icon]="faDesktop"></fa-icon>
-      </ng-template>
+      <fa-icon [icon]="faDesktop"></fa-icon>
     </p-button>
   </a>
 </div>
@@ -62,7 +60,7 @@
         </summary>
         <div class="input-wrap">
           <p-selectbutton [options]="fontSizeOptions" [formControl]="monitorConfig.fontSize">
-            <ng-template let-item pTemplate>
+            <ng-template let-item pTemplate="item">
               <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | transloco }}</span>
             </ng-template>
           </p-selectbutton>
@@ -77,7 +75,7 @@
         </summary>
         <div class="input-wrap">
           <p-selectbutton [options]="layoutModeOptions" [formControl]="monitorConfig.layoutMode">
-            <ng-template let-item pTemplate>
+            <ng-template let-item pTemplate="item">
               <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | transloco }}</span>
             </ng-template>
           </p-selectbutton>
@@ -107,7 +105,7 @@
         </summary>
         <div class="input-wrap">
           <p-selectbutton [options]="playerBackgroundsModeOptions" [formControl]="monitorConfig.playerBackgroundsMode">
-            <ng-template let-item pTemplate>
+            <ng-template let-item pTemplate="item">
               <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | transloco }}</span>
             </ng-template>
           </p-selectbutton>
@@ -126,7 +124,7 @@
         </summary>
         <div class="input-wrap">
           <p-selectbutton [options]="playerBackgroundsOptions" [formControl]="monitorConfig.playerBackgrounds">
-            <ng-template let-item pTemplate>
+            <ng-template let-item pTemplate="item">
               <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | transloco }}</span>
             </ng-template>
           </p-selectbutton>
@@ -213,7 +211,7 @@ weighted_WR = total_wins/total_battles
         </p-dialog>
         <div class="input-wrap">
           <p-selectbutton [options]="teamWinrateOptions" [formControl]="monitorConfig.teamWinrate">
-            <ng-template let-item pTemplate>
+            <ng-template let-item pTemplate="item">
               <span class="p-button-text p-clickable ng-star-inserted">{{ item.label | transloco }}</span>
             </ng-template>
           </p-selectbutton>

@@ -1,9 +1,7 @@
 <div class="floating-buttons">
   <a routerLink="/settings" fragment="appearance">
     <p-button [rounded]="true" [size]="'large'" styleClass="fa-button">
-      <ng-template pTemplate>
-        <fa-icon [icon]="faPaintBrush"></fa-icon>
-      </ng-template>
+      <fa-icon [icon]="faPaintBrush"></fa-icon>
     </p-button>
   </a>
 </div>
@@ -13,9 +11,7 @@
   @if (match.statsUnavailable) {
     <div class="secondary-container">
       <p-message severity="warn">
-        <ng-template pTemplate>
-          {{ 'monitor.statsUnavailable' | transloco }}
-        </ng-template>
+        {{ 'monitor.statsUnavailable' | transloco }}
       </p-message>
     </div>
   }
